@@ -152,6 +152,7 @@ The arm that waits parks straight out to its side with the hand level. Both arms
 |---|---|
 | `isaac_shelf_task.py` (shelf A 0.70 m -> tote -> shelf B 0.50 m) | **6/6 OK in 66 s** (was 90 s): item flat in the tote, placed on shelf B, upright |
 | `isaac_table_task.py` (table A -> tote -> table B, 0.75 m, both arms at once) | **10/10 OK in 76 s** (was 93 s; 0.12 m vertical approach with the 0.885 m lift) |
+| both again on the ±90° mounts and 0.45 m base (2026-11-26) | shelf **6/6 OK in 67 s** (item 2 mm from its target), table **10/10 OK in 76 s** (both products 1 mm). Changed for it: the shelf task stops 25 mm closer (`SHELF_REACH` 0.635), and its tote drop points the hand back and to the right (yaw 255°), because with the ±90° mounts its elbow bend can't reach the tote middle pointing straight back |
 | same with `--sequential` (one arm at a time) | 10/10 OK in 174 s (before the speed-up; not rerun) |
 
 Since 2026-11-11 both use the faster moves the mono tasks use: full allowed speed after a 0.3 s ramp (instead of a

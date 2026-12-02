@@ -58,7 +58,9 @@ TOTE = {'left': dict(x=-0.07, y=0.13, yaw=D(180), elbow=1), 'right': dict(x=-0.0
 TOTE2 = {'left': dict(x=-0.07, y=0.13, yaw=D(180), elbow=1), 'right': dict(x=-0.07, y=-0.13, yaw=-D(180), elbow=-1)}
 # shelf task (left arm, one item): same spot as TOTE but with the shelf's elbow bend, so shelf A -> tote -> shelf B
 # needs no elbow flip. With the flip (TOTE) the fast swing slid the lying item 52 mm down the jaws (Isaac, 2026-11-09).
-TOTE_SHELF = {'left': dict(x=-0.07, y=0.13, yaw=D(180), elbow=-1), 'right': dict(x=-0.07, y=-0.13, yaw=-D(180), elbow=1)}
+# mounts +-90 (2026-11-25): this elbow bend can't reach the tote middle with the hand pointing straight back (shoulder
+# limit); back and to the right (yaw 255) works over every drop height (offline IK + selfcol)
+TOTE_SHELF = {'left': dict(x=-0.09, y=0.13, yaw=D(255), elbow=-1), 'right': dict(x=-0.09, y=-0.13, yaw=-D(255), elbow=1)}
 ZT_FLAT = 0.263 + 0.045 / 2 + 0.008              # TCP height that sets a lying 45 mm item 8 mm above the tote floor
 ZT_UPRIGHT = 0.263 + 0.035 + 0.008               # same for an upright 70 mm product
 TOTE_UP = 0.12                                   # vertical approach above the tote
@@ -70,7 +72,7 @@ TABLE_PICK, TABLE_PLACE = (0.42, 0.15), (0.42, 0.28)   # 6 cm in from the edge; 
 TABLE_YAW, TABLE_ELBOW = 0.0, -1
 
 # shelf task (left arm): item straight ahead of the left arm, hand level, 0.08 m straight approach
-SHELF_REACH = (0.66, 0.22)                      # 130 / 130 links: whole straight-in move > 20 deg inside the joint limits
+SHELF_REACH = (0.635, 0.22)                     # 0.66 until the column moved 25 mm back (0.45 base, 2026-11-26); 130 / 130 links: whole straight-in move > 20 deg inside the joint limits
 SHELF_APPROACH = 0.08
 SHELF_ELBOW = -1
 
