@@ -3,7 +3,7 @@
 Layouts (use(layout)):
   prototype_mono_arm   THE one-arm prototype since 2026-11-23 (mono holder): the arm's own shoulder on the robot's
                        centreline 0.12 m forward, zero pose to the LEFT, the column 0.122 m to its right, the tote on the
-                       BASE behind the arm (as the ring robot's, floor TOTE_FLOOR). Used by scene_v0 (pick_place_mono,
+                       BASE behind the arm (as the ring robot's, floor TOTE_FLOOR). Used by scene_v1 (pick_place_mono,
                        stations_mono) and train_pipeline: STOW, TOTE_FLAT, TOTE_BOX. (The task plans further down,
                        table_steps / shelf_*_steps, are the ring's.)
   prototype_mono_ring  PARKED: the shoulder ring around the column, tote on the base (the tasks below were planned for it)

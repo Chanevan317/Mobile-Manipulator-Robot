@@ -1,4 +1,4 @@
-"""scene_v0: shelf / table store scene from the NVIDIA SimReady assets (download them first with fetch_assets.py).
+"""scene_v1: shelf / table store scene from the NVIDIA SimReady assets (download them first with fetch_assets.py).
 
     from scene import build
     items = build(stage)          # after the World exists, before world.reset()
@@ -81,7 +81,7 @@ STRIPS = [(x, y) for x in (-3.0, -1.6, -0.2) for y in (-1.0, 1.0)] + [(0.7, -0.6
 #   table: the hand comes along +x;  rack: along +y;  shelf: along -y
 _T = [('food_processed_yogurt_a01', 0.42, -0.45), ('food_processed_cannedFood_h01', 0.42, -0.57),
       ('food_beverage_coffeeCup_b01', 0.42, -0.69), ('food_processed_yogurt_c01', 0.42, -0.81)]
-# store sections: which product covers which location is in the PRODUCT DATABASE (scenes/scene_v0/products.json,
+# store sections: which product covers which location is in the PRODUCT DATABASE (scenes/scene_v1/products.json,
 # store_db.py; user 2026-11-17); the unit names stay here
 SECTION_NAMES = {'rack': 'breakfast and dry goods', 'rack2': 'snacks and canned', 'shelf': 'dairy', 'shelf2': 'sauces'}
 _P, _F = 'food_processed_', 'food_'
@@ -346,7 +346,7 @@ def _markers(stage, root):
     """A flat square + a heading bar on the floor at every station in stations.json (visual only, no collision):
     blue = home, green = a task product's station, yellow = another product run, orange dot = the turning (approach) point."""
     import json
-    f = os.path.join(RP.scene_dir('scene_v0'), 'stations.json')
+    f = os.path.join(RP.scene_dir('scene_v1'), 'stations.json')
     if not os.path.exists(f):
         return
     st = json.load(open(f))['stations']
@@ -447,7 +447,7 @@ def _fillers(stage, root, out, fill, seed, dynamic_fillers=True):
         dyn = dyn and dynamic_fillers                # False: every filler fixed in place (only the task products move)
         for a, b, run in runs:
             if run and SA.size(run)[2] / 1000 > clr:
-                print(f'scene_v0: {key}: {run} too tall for the board, run left empty', flush=True); continue
+                print(f'scene_v1: {key}: {run} too tall for the board, run left empty', flush=True); continue
             f = min(1.0, rnd.uniform(0.25 if run else 0.10, 1.0) * fill)      # this run's stock level
             u = a + 0.01
             while True:
@@ -486,7 +486,7 @@ def _fillers(stage, root, out, fill, seed, dynamic_fillers=True):
                                              bodies=[str(bd.GetPath()) for bd in _bodies(asset)], rest=(zt, xy[0], xy[1], hd), yaw=yaw, range=rng)
                     i += 1
                 u += w + (0.006 if run else rnd.uniform(0.004, 0.012))
-    print(f'scene_v0: {n_dyn} filler products with physics, {n_fix} fixed in place (fill {fill}, seed {seed})', flush=True)
+    print(f'scene_v1: {n_dyn} filler products with physics, {n_fix} fixed in place (fill {fill}, seed {seed})', flush=True)
 
 def slot_matrix(xy, yaw_deg, z_bottom, rng):
     """World matrix (row-vector convention) of a slot that puts the bounding box `rng` (min, max in the slot frame,
@@ -506,7 +506,7 @@ def slot_matrix(xy, yaw_deg, z_bottom, rng):
 UNITS = {'rack': ('R1', 10), 'rack2': ('R2', 10), 'shelf': ('S1', 6), 'shelf2': ('S2', 6)}   # unit code, slots per board
 UNIT_NAMES = {'R1': 'blue rack 1', 'R2': 'blue rack 2', 'S1': 'grey shelf 1', 'S2': 'grey shelf 2', 'T1': 'table'}
 TABLE_SPOTS = [(x, y) for _, x, y in _T]                 # T1-01.. (the table task products' pick spots)
-PRODUCTS_FILE = os.path.join(RP.scene_dir('scene_v0'), 'products.json')
+PRODUCTS_FILE = os.path.join(RP.scene_dir('scene_v1'), 'products.json')
 
 
 def locations():

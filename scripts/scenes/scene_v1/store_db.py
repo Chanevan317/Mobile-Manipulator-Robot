@@ -1,14 +1,14 @@
-"""Store locations + product database of scene_v0 (no simulator needed).
+"""Store locations + product database of scene_v1 (no simulator needed).
 
 Every board of the racks / shelves is cut into fixed-width slots, each with a location ID (scene.locations()):
     <unit>-B<board>-<slot>      unit R1 / R2 = blue racks, S1 / S2 = grey shelves; board 1 = the lowest;
                                 slot 01 = the leftmost as seen from the aisle      e.g. R1-B1-03
     T1-01 .. T1-04              the pick spots on the table
-The product database scenes/scene_v0/products.json says which locations each product covers (one or more, on one or
+The product database scenes/scene_v1/products.json says which locations each product covers (one or more, on one or
 more boards). It is the source of truth for the store layout: scene.py builds the product runs from it (fillers stock
 them, the shelf task products sit in them), and stations_mono.py ties every robot station to the locations it serves.
 
-    python3 scripts/scenes/scene_v0/store_db.py              check products.json, write locations.json, print the catalogue
+    python3 scripts/scenes/scene_v1/store_db.py              check products.json, write locations.json, print the catalogue
     ... --product P03            where product P03 is (also a package name or part of a name: --product cereal)
     ... --at R1-B1-03            what is at a location
 
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths 
 import scene as SC
 import assets as SA
 
-LOC_FILE = os.path.join(RP.scene_dir('scene_v0'), 'locations.json')
+LOC_FILE = os.path.join(RP.scene_dir('scene_v1'), 'locations.json')
 
 
 def short_ranges(ids):
@@ -40,7 +40,7 @@ def short_ranges(ids):
 
 def stations_by_location():
     try:                                                 # the file, not stations_mono.py (that needs numpy)
-        st = json.load(open(os.path.join(RP.scene_dir('scene_v0'), 'stations.json')))['stations']
+        st = json.load(open(os.path.join(RP.scene_dir('scene_v1'), 'stations.json')))['stations']
     except FileNotFoundError:
         return {}
     out = {}
@@ -96,7 +96,7 @@ if __name__ == '__main__':
         if abs(a['mass'] - p['mass_kg']) > 1e-6:
             bad.append(f"{pid}: mass {p['mass_kg']} kg, assets.py says {a['mass']}")
     with open(LOC_FILE, 'w') as f:
-        json.dump(dict(note='scene_v0 location IDs (store_db.py, from scene.locations()); world frame = robot start, m; '
+        json.dump(dict(note='scene_v1 location IDs (store_db.py, from scene.locations()); world frame = robot start, m; '
                             'u = along the board, centre = (x, y) at the board front; facing = approach heading (deg)',
                        locations={l: dict(o, product=owner.get(l), stations=st.get(l, [])) for l, o in L.items()}),
                   f, indent=1)

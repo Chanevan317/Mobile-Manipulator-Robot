@@ -1,4 +1,4 @@
-"""Check scene_v0 (scene.py) with the DUAL-arm prototype: the dual version of check_scene_mono.py.
+"""Check scene_v1 (scene.py) with the DUAL-arm prototype: the dual version of check_scene_mono.py.
 
 Part 0, reach (no physics, scara_ik 'prototype'): the pair stations (stations_dual.py): two task products on one board,
 the left arm picking one and the right arm the other from ONE base pose at ONE lift height (both arms on one carriage);
@@ -6,10 +6,10 @@ kinematics + joint limits + footprint + what stands beside the robot (low obstac
 Part 1, scene: everything is dropped from 3 mm and runs 3 s (as the mono check), with the dual robot standing there.
 Part 2, grasps: the dual robot's real test is both arms picking two products at once and putting them back, which needs
 the robot to drive between stations (this check holds the base fixed), so it is its own script:
-    OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v0/pick_to_tote_dual.py --headless --all --place
+    OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v1/pick_to_tote_dual.py --headless --all --place
 
 Run (Isaac Sim 5.1; ask the user before running, CLAUDE.md):
-    OMNI_KIT_ACCEPT_EULA=YES PYTHONUNBUFFERED=1 conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v0/check_scene_dual.py --headless
+    OMNI_KIT_ACCEPT_EULA=YES PYTHONUNBUFFERED=1 conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v1/check_scene_dual.py --headless
     ... --only ketchup,chocolate      only products whose name contains one of these (Part 1)
     (with a window it stays open to look at, physics paused; --res WxH to override the window size)
 """

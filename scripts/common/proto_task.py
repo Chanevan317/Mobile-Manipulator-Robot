@@ -86,7 +86,7 @@ class Task:
         self.t = 0.0
         self.profile = 'cosine'   # 'trap' (mono tasks): faster, same speed limits
         self.settle_log = []      # (seconds spent settling, None or the joint that never got within tol)
-        self.jaw_mode = 'fixed'   # 'stop' (scene_v0): a jaw action ends when the jaws stop, not after a fixed time
+        self.jaw_mode = 'fixed'   # 'stop' (scene_v1): a jaw action ends when the jaws stop, not after a fixed time
         self.settle_cap = None    # seconds: the longest a move may wait to settle (None = each move's own timeout)
         self.jaw_log = []
         self.settle_mode = 'tol'  # 'still' (mono tasks): also done once the arm joints + lift have stopped (< STILL_V for 0.1 s)
@@ -156,7 +156,7 @@ class Task:
 
     def settle(self, tol=0.035, timeout=6.0):
         d = self.driven; t0 = self.t
-        if self.settle_cap is not None:              # scene_v0: never sit out a long timeout (the next move starts from
+        if self.settle_cap is not None:              # scene_v1: never sit out a long timeout (the next move starts from
             timeout = min(timeout, self.settle_cap)  # the last target, so ending early can't jump)
         hist = []
         for _ in range(int(timeout * CTRL_HZ)):
@@ -165,7 +165,7 @@ class Task:
             hist = (hist + [q[self.still_idx].copy()])[-12:]
             reached = np.max(np.abs(self.q_cmd[d] - self.q_goal[d])) < 1e-6
             if reached and np.max(np.abs(q[d] - self.q_goal[d])) < tol:
-                if self.settle_cap is None:              # the older tasks keep their extra 0.1 s; scene_v0 (settle_cap)
+                if self.settle_cap is None:              # the older tasks keep their extra 0.1 s; scene_v1 (settle_cap)
                     self.wait(0.1)                       # goes on at once: the next move starts from this target anyway
                 self.settle_log.append((self.t - t0, False)); return True
             if reached and self.settle_mode == 'still' and len(hist) >= STILL_N:
@@ -203,7 +203,7 @@ class Task:
         self.q_goal[self.idx[f'{side}_finger_right']] = self.q_goal[self.idx[f'{side}_finger_left']] = v
 
     def jaw(self, side, v, seconds=0.7):
-        """Open / close a gripper. jaw_mode 'fixed' (default) waits `seconds`; 'stop' (scene_v0) waits until both jaws
+        """Open / close a gripper. jaw_mode 'fixed' (default) waits `seconds`; 'stop' (scene_v1) waits until both jaws
         have stopped (on the product, or at the target) for 4 steps, at least 0.15 s, at most `seconds`."""
         self.set_jaw(side, v)
         if self.jaw_mode != 'stop':

@@ -1,4 +1,4 @@
-"""What the robot's cameras see in scene_v0: drive the mono robot to a station, save each camera's picture.
+"""What the robot's cameras see in scene_v1: drive the mono robot to a station, save each camera's picture.
 
     OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/viewers/camera_view.py --headless
     ... --station table_cannedFood_h01     any station of stations.json (default: the milk on the grey shelf)

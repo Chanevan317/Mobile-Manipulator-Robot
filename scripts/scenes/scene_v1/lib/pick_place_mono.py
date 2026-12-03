@@ -41,7 +41,7 @@ CACHE_FILE = os.path.join(os.path.expanduser('~'), '.cache', 'mobile_manipulator
 # set by init()
 task = items = watch = st = cams = planner = chk = BL = None
 CACHE = {}
-OPT = dict(tilt=40.0, headless=False, out=None, scene_cam=CAM.SCENE_MODEL)
+OPT = dict(tilt=40.0, headless=False, out=None, scene_cam=CAM.SCENE_MODEL, scene=None, fixed=False)
 shots = []
 MOVABLE, START = {}, {}
 ROBOT = {'at': 'home', 'stow': MP.STOW}       # where the robot is parked and which travel fold it has
@@ -57,12 +57,14 @@ def _hook(event, **kw):
         fn(**kw)
 
 
-def init(task_, items_, watch_, st_, tilt=40.0, headless=False, out=None, workers=None):
-    """Bind to a loaded scene (scene_robot.load) and start the planner. out: folder for headless camera shots (None = off)."""
+def init(task_, items_, watch_, st_, tilt=40.0, headless=False, out=None, workers=None, scene=None, fixed=False):
+    """Bind to a loaded scene (scene_robot.load) and start the planner. out: folder for headless camera shots (None = off).
+    scene: the scene module whose furniture_boxes() the planner avoids (default scene_v1's `scene`); fixed: the base
+    never drives (scene_v0: one shelf, every station has the same base pose): no legs, no re-stationing."""
     global task, items, watch, st, cams, planner, chk, BL, CACHE, MOVABLE, START
     task, items, watch, st = task_, items_, dict(watch_), st_
     cams = task.cams
-    OPT.update(tilt=tilt, headless=headless, out=out, scene_cam=CAM.SCENE_MODEL)
+    OPT.update(tilt=tilt, headless=headless, out=out, scene_cam=CAM.SCENE_MODEL, scene=scene, fixed=fixed)
     if out:
         os.makedirs(out, exist_ok=True)
     planner = CO.Planner('prototype_mono_arm', workers) if workers else CO.Planner('prototype_mono_arm')
@@ -190,23 +192,26 @@ def pick(sid):
         a_p = G.side_poses(c_pred, 0.0, deep, gz_p, 0.03)[0] if S['grasp'] == 'side' else G.top_poses(c_pred, 0.0, fz_p, 0.10)[0]
         q_p = next((K.ik('left', *a_p, elbow=el) for el in (1, -1) if K.ik('left', *a_p, elbow=el)), None)
         stow = STOW_LEFT if (q_p and q_p['shoulder_pan'] > 0) else MP.STOW
-        if stow is not ROBOT['stow']:                 # the fold changes only at home (open space)
+        if OPT['fixed']:                              # scene_v0: the base stays where it is
+            stow = ROBOT['stow']
+        elif stow is not ROBOT['stow']:               # the fold changes only at home (open space)
             if ROBOT['at'] != 'home':
                 R.leg(task, st, ROBOT['at'], 'home'); ROBOT['at'] = 'home'
             task.report('travel fold', 'the grasp reaches round the ' + ('left: mirrored fold (ring +80 deg)' if stow is STOW_LEFT
                         else 'right: normal fold (ring -80 deg)') + ', switched at home')
             task.joint_move('left', dict(stow)); ROBOT['stow'] = stow
-        if ROBOT['at'] != sid:
+        if ROBOT['at'] != sid and not OPT['fixed']:
             R.leg(task, st, ROBOT['at'], sid)
         ROBOT['at'] = sid
         _hook('pick_start', sid=sid, name=name)
-        restation(sid, name)
+        if not OPT['fixed']:
+            restation(sid, name)
         p0 = R.positions(watch)
         c = task.to_base(p0[name])[:2]
         if HOOKS.get('grasp_offset'):                 # train_pipeline noise: aim a little off the product, like a person
             c = c + np.asarray(HOOKS['grasp_offset'](sid=sid, name=name), float)
         bp, byaw = task.base_pose()
-        furn = CO.boxes_to_base(SC.furniture_boxes(), bp[:2], byaw, margin=0.005)  # furniture, 5 mm margin
+        furn = CO.boxes_to_base((OPT['scene'] or SC).furniture_boxes(), bp[:2], byaw, margin=0.005)  # furniture, 5 mm margin
 
         def product_boxes(skip=()):
             """Products / fillers within 1.2 m as boxes where they rest (the scene's placement; the task product measured)."""
@@ -410,7 +415,7 @@ def pick(sid):
             """Pick the product out of the tote and put it back where it stood. The re-grasp keeps the hand-product
             relation of the shelf grasp: the TCP of the release, moved with the product (it drops 20 mm and may slide /
             turn), so the shelf moves of the pick, run backwards, set it down on its spot."""
-            if ROBOT['at'] != sid:
+            if ROBOT['at'] != sid and not OPT['fixed']:
                 if ROBOT['stow'] is not stow:
                     if ROBOT['at'] != 'home':
                         R.leg(task, st, ROBOT['at'], 'home'); ROBOT['at'] = 'home'
@@ -420,6 +425,7 @@ def pick(sid):
                     S_ = st[sid]
                     task.drive_to(np.array([S_['x'] + SHIFT[sid][0], S_['y'] + SHIFT[sid][1], math.radians(S_['yaw'])]),
                                   f'{sid} (where the pick was)')
+            ROBOT['at'] = sid
             print(f"\nPlace back: {name} from the tote to its spot at {sid}\n", flush=True)
             BL.steps = []
             _hook('place_start', sid=sid, name=name)

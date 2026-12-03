@@ -12,7 +12,7 @@
 Output: train_pipeline/data/raw/<name>/episode_XXXXXX.h5 (numbering continues in an existing folder).
 
 Source of the demonstrations:
-    planner   the offline-planned pick / place of scripts/scenes/scene_v0/lib/pick_place_mono.py (works now)
+    planner   the offline-planned pick / place of scripts/scenes/scene_v1/lib/pick_place_mono.py (works now)
     (the leader arm records with teleop_sim.py instead: a person in the Isaac window)
 
 One episode = from the robot parked at the station (arm folded) to the arm folded again: drive legs are not recorded

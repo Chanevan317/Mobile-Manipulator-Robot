@@ -1,9 +1,9 @@
-"""Fixed robot stations for scene_v0: named base poses (x, y, heading) the robot is DRIVEN to for arm training.
+"""Fixed robot stations for scene_v1: named base poses (x, y, heading) the robot is DRIVEN to for arm training.
 
 Not real navigation: drive_stations_mono.py moves the base between these marked coordinates on a fixed route. Run this file
 to (re)compute them after a layout change; it writes stations.json (kept in git) and prints the table.
 
-    python scripts/scenes/scene_v0/stations_mono.py           # no simulator needed
+    python scripts/scenes/scene_v1/stations_mono.py           # no simulator needed
 
 Stations (world frame = the robot's start pose, metres / degrees):
   home                      the start pose (0, 0, 0)
@@ -38,7 +38,7 @@ TURN_R = math.hypot(FOOT['front'], FOOT['side']) + 0.03     # clearance needed t
 HUB = (-1.20, 0.0)
 HOME = (round((SC.ROOM['x0'] + SC.ROOM['x1']) / 2, 3), round((SC.ROOM['y0'] + SC.ROOM['y1']) / 2, 3))   # the middle of the room
                                             # (2026-11-18, user: every script starts the robot there; it was the world origin at the table end)
-OUT = os.environ.get('MM_STATIONS') or os.path.join(RP.scene_dir('scene_v0'), 'stations.json')   # MM_STATIONS: a test set
+OUT = os.environ.get('MM_STATIONS') or os.path.join(RP.scene_dir('scene_v1'), 'stations.json')   # MM_STATIONS: a test set
 
 
 def obstacles():
@@ -239,7 +239,7 @@ def load():
 if __name__ == '__main__':
     st = compute()
     bad = [n for n, s_ in st.items() if 'x' not in s_ or s_.get('approach') is None]
-    json.dump(dict(note='scene_v0 robot stations (stations_mono.py); world frame = robot start; yaw deg; approach = turning point',
+    json.dump(dict(note='scene_v1 robot stations (stations_mono.py); world frame = robot start; yaw deg; approach = turning point',
                    footprint=FOOT, margin=MARGIN, turn_r=round(TURN_R, 3), hub=HUB, stations=st), open(OUT, 'w'), indent=1)
     print(f'{"station":28s} {"x":>7s} {"y":>7s} {"yaw":>5s}  grasp  reach entry  approach           section / product')
     for n, s_ in st.items():

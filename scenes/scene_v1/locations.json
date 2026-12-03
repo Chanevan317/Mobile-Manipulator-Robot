@@ -1,5 +1,5 @@
 {
- "note": "scene_v0 location IDs (store_db.py, from scene.locations()); world frame = robot start, m; u = along the board, centre = (x, y) at the board front; facing = approach heading (deg)",
+ "note": "scene_v1 location IDs (store_db.py, from scene.locations()); world frame = robot start, m; u = along the board, centre = (x, y) at the board front; facing = approach heading (deg)",
  "locations": {
   "R1-B1-01": {
    "unit": "R1",

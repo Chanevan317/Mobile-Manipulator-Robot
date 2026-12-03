@@ -1,7 +1,7 @@
 """Download the NVIDIA SimReady assets listed in assets.py into scenes/assets/simready/ (git-ignored).
 
-    python scripts/scenes/scene_v0/fetch_assets.py            # download / update (skips files already there)
-    python scripts/scenes/scene_v0/fetch_assets.py --check    # only report what is present / missing
+    python scripts/scenes/scene_v1/fetch_assets.py            # download / update (skips files already there)
+    python scripts/scenes/scene_v1/fetch_assets.py --check    # only report what is present / missing
 
 Needs `huggingface_hub` (in env_isaaclab). The dataset is public (no login needed; a login raises the rate limit).
 Each package is downloaded whole except its thumbnails (about 525 MB for the current list).

@@ -1,5 +1,5 @@
 {
- "note": "scene_v0 robot stations (stations_mono.py); world frame = robot start; yaw deg; approach = turning point",
+ "note": "scene_v1 robot stations (stations_mono.py); world frame = robot start; yaw deg; approach = turning point",
  "footprint": {
   "back": 0.225,
   "front": 0.235,

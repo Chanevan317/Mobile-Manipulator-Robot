@@ -1,7 +1,7 @@
-"""Robot stations for the DUAL-arm robot in scene_v0: one base pose per PAIR of task products, the left arm picking one,
+"""Robot stations for the DUAL-arm robot in scene_v1: one base pose per PAIR of task products, the left arm picking one,
 the right arm the other, at the same time (user 2026-11-20: "always showcase dual working in parallel").
 
-    python scripts/scenes/scene_v0/stations_dual.py        # no simulator needed; writes scenes/scene_v0/stations_dual.json
+    python scripts/scenes/scene_v1/stations_dual.py        # no simulator needed; writes scenes/scene_v1/stations_dual.json
 
 Why pairs on one board: both arms ride on ONE carriage, so the two grasps must be at the same height (one lift), and each
 arm reaches only its own half in front (scara_ik 'prototype': 0.10 .. 0.35 m from the centre line, 0.55 .. 0.65 m ahead
@@ -23,7 +23,7 @@ import grasp_plan_mono as G                 # dims, side_poses, grip_heights (ge
 import scara_ik as K
 
 LAYOUT = 'prototype'
-OUT = os.path.join(RP.scene_dir('scene_v0'), 'stations_dual.json')
+OUT = os.path.join(RP.scene_dir('scene_v1'), 'stations_dual.json')
 GAP = (0.12, 0.75)                          # m between the two products' centres (0.20 until the mounts turned to +-90, 2026-11-25)
 DZ = 0.02                                   # lift after grasping (as the mono stations)
 HUB = SM.HUB
@@ -158,7 +158,7 @@ def route(st, a, b):
 
 if __name__ == '__main__':
     st, tried = compute()
-    json.dump(dict(note='scene_v0 DUAL-arm pair stations (stations_dual.py); world frame; yaw deg; approach = turning point',
+    json.dump(dict(note='scene_v1 DUAL-arm pair stations (stations_dual.py); world frame; yaw deg; approach = turning point',
                    stations=st), open(OUT, 'w'), indent=1)
     for n, s_ in st.items():
         if n == 'home':

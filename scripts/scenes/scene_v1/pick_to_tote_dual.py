@@ -1,7 +1,7 @@
-"""DUAL robot: both arms pick two products at the same time into the tote (scene_v0). The dual version of
+"""DUAL robot: both arms pick two products at the same time into the tote (scene_v1). The dual version of
 pick_to_tote_mono.py; the pair stations come from stations_dual.py (two task products on one board, one per arm).
 
-    OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v0/pick_to_tote_dual.py
+    OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v1/pick_to_tote_dual.py
     ... --pair pair_rack_b0_box_cracker_a01__boxedFood_b01     which pair (default: the first)
     ... --headless [--all] [--place]                             no window; --all tries every pair, --place puts both
                                                                  products back after each pick (both arms at once)

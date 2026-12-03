@@ -1,6 +1,6 @@
 """One pick from a store shelf / table into the robot's tote, with the scene and wrist camera views side by side.
 
-    OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v0/pick_to_tote_mono.py
+    OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v1/pick_to_tote_mono.py
     ... --station shelf_b1_milk_b01   any station of stations.json (default: the milk carton on the grey shelf)
     ... --tilt 40                      scene camera pitch in deg (+ = down; its servo allows -10 .. 80)
     ... --scene_cam gemini2            scene camera model: gemini2 (Orbbec Gemini 2, 86 deg, the robot's), pro_w (OAK-D Pro W, 127 deg) or pro_af (OAK-D Pro AF, 66 deg)

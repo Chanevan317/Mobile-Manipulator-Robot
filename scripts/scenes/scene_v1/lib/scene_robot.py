@@ -1,4 +1,4 @@
-"""The mono robot in scene_v0, driven between the fixed stations (stations.json). Shared by drive_stations_mono.py and
+"""The mono robot in scene_v1, driven between the fixed stations (stations.json). Shared by drive_stations_mono.py and
 random_drive_mono.py.
 
 ARM TRAINING setup (2026-11-17, user: "we focus on arm training fidelity. navigation will be handled separately ... the
@@ -25,10 +25,12 @@ def start_app(headless):
     return sim_app.start(headless)
 
 
-def load(app, headless, fill=1.0, seed=0, urdf=None, wheels=False, layout='prototype_mono_arm', **sim):
+def load(app, headless, fill=1.0, seed=0, urdf=None, wheels=False, layout='prototype_mono_arm', build=None, home=None, **sim):
     """Robot + scene. Returns (task, items, watch): proto_task.Task, the scene's items, {name: prim path} of the task
     products and the crate (to report anything knocked over). Also tracks the base's largest tilt in task.tilt_max.
-    layout: 'prototype_mono_arm' (default) or 'prototype' (the dual-arm robot, both arms in proto_poses.STOW)."""
+    layout: 'prototype_mono_arm' (default) or 'prototype' (the dual-arm robot, both arms in proto_poses.STOW).
+    build: another scene's build(stage, **kw) (scene_v0: one shelf); home: (x, y, yaw rad) start pose instead of
+    stations.json's 'home' (scene_v0: the fixed base pose)."""
     import numpy as np
     import omni.usd
     from isaacsim.core.prims import SingleRigidPrim
@@ -40,7 +42,8 @@ def load(app, headless, fill=1.0, seed=0, urdf=None, wheels=False, layout='proto
     src = urdf or RP.urdf(layout)
     task = Task(app, src if wheels else UV.planar_base(src), headless, fix_base=not wheels, layout=layout,
                 self_collision=cfg['self_collision'], physics_hz=cfg['physics_hz'], gpu=cfg['gpu'], render_every=cfg['render_every'])
-    items = SC.build(omni.usd.get_context().get_stage(), fill=fill, seed=seed, dynamic_fillers=cfg['dynamic_fillers'])
+    items = (build or SC.build)(omni.usd.get_context().get_stage(), fill=fill, seed=seed, dynamic_fillers=cfg['dynamic_fillers'])
+    task.home = home
     # prim paths only: registering them in world.scene (SingleRigidPrim + scene.add) made EVERY physics step ~7x slower
     # (1.67 -> 0.25 x real time, 2026-11-17); positions() reads them only when asked
     watch = {n: it['bodies'][0] for n, it in items.items() if it['role'] in ('product', 'basket')}
@@ -65,7 +68,9 @@ def load(app, headless, fill=1.0, seed=0, urdf=None, wheels=False, layout='proto
     return task, items, watch
 
 
-def _home():
+def _home(task=None):
+    if task is not None and getattr(task, 'home', None) is not None:
+        return task.home
     h = ST.load()['home']
     return float(h['x']), float(h['y']), math.radians(float(h['yaw']))
 
@@ -83,7 +88,7 @@ def _home_joints(task):
     """planar base: the start pose is just the base joints' values (the anchor stays at the world origin)"""
     if not task.planar:
         return {}
-    x, y, yaw = _home()
+    x, y, yaw = _home(task)
     return {'base_x': x, 'base_y': y, 'base_yaw': yaw}
 
 
@@ -92,7 +97,7 @@ def _place_home(task):
     if task.planar:
         return
     import numpy as np
-    x, y, yaw = _home()
+    x, y, yaw = _home(task)
     p, _ = task.robot.get_world_pose()
     task.robot.set_world_pose(position=np.array([x, y, float(p[2])]), orientation=np.array([math.cos(yaw / 2), 0.0, 0.0, math.sin(yaw / 2)]))
 

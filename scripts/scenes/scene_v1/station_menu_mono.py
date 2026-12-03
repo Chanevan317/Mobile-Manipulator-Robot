@@ -1,6 +1,6 @@
-"""Drive the mono robot around scene_v0 from a small menu inside the Isaac Sim window (no terminal needed).
+"""Drive the mono robot around scene_v1 from a small menu inside the Isaac Sim window (no terminal needed).
 
-    OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v0/station_menu_mono.py
+    OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v1/station_menu_mono.py
     ... --physics_hz 120          # about 2x faster, fine for driving (240 = grasp fidelity, the default)
 
 The "Robot stations" panel:
@@ -38,7 +38,7 @@ import scene as SC
 import assets as SA
 from store_db import short_ranges
 st = ST.load()
-LOC = json.load(open(os.path.join(RP.scene_dir('scene_v0'), 'locations.json')))['locations']
+LOC = json.load(open(os.path.join(RP.scene_dir('scene_v1'), 'locations.json')))['locations']
 PROD = SC.PRODUCTS                                   # {P01: {name, package, locations, ...}}
 ANY = 'any product'
 NEAREST = 'nearest reachable'

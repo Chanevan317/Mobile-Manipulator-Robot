@@ -25,7 +25,7 @@ one arm on it, the tote on the base behind the arm):
 | `CAD/leader_arm/` | the leader arm for teleoperation |
 | `CAD/lift_stick/` | one-hand controller for the lift: thumbstick, dead-man and stored-position buttons |
 | `mobile_manipulator_description/` | the robot model (URDF, meshes) and the CAD generator |
-| `scenes/` | simulation scenes: `scene_v0/` store scene for the one-arm prototype (saved USD, robot stations), downloaded assets in `assets/` (not in git) |
+| `scenes/` | simulation scenes: `scene_v0/` one shelf with the robot standing still (arm test bench), `scene_v1/` store scene for the one-arm prototype (saved USD, robot stations), downloaded assets in `assets/` (not in git) |
 | `scripts/` | every simulation script, by topic: robot tests, viewers, tasks, planning, ROS, scenes (`scripts/README.md`) |
 | `train_pipeline/` | learning from demonstrations with LeRobot: record episodes in the store scene, check, convert to a LeRobotDataset, train ACT (`train_pipeline/README.md`) |
 

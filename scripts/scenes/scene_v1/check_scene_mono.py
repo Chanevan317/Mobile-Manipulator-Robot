@@ -1,4 +1,4 @@
-"""Check scene_v0 (scene.py) with the MONO prototype, then grasp-and-lift every product.
+"""Check scene_v1 (scene.py) with the MONO prototype, then grasp-and-lift every product.
 
 Part 0, reach (no physics, scara_ik): can the mono arm pick each product where it rests, from some base stop facing the
 furniture (the base drives there; navigation is scripted)? Kinematics + joint limits only, not collisions.
@@ -11,7 +11,7 @@ and goes back to its resting place. Pass: it rose >= 85 mm (the rest is arm sag)
 within 15 mm of where it was picked, upright (< 5 deg).
 
 Run from the package folder (Isaac Sim 5.1; ask the user before running, CLAUDE.md):
-    OMNI_KIT_ACCEPT_EULA=YES PYTHONUNBUFFERED=1 conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v0/check_scene_mono.py --headless
+    OMNI_KIT_ACCEPT_EULA=YES PYTHONUNBUFFERED=1 conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v1/check_scene_mono.py --headless
     ... --only ketchup,chocolate      only products whose name contains one of these
     ... --no_grasp                    reach + scene check only (with a window: then it stays open to look at, physics
                                       paused, at the screen's resolution; prints the frame rate; --res WxH to override)

@@ -1,7 +1,7 @@
-"""Drive the DUAL-arm robot around scene_v0 from a small menu inside the Isaac Sim window: the dual version of
+"""Drive the DUAL-arm robot around scene_v1 from a small menu inside the Isaac Sim window: the dual version of
 station_menu_mono.py, with the pair stations of stations_dual.py (two products, one per arm) and both arms' work.
 
-    OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v0/station_menu_dual.py
+    OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v1/station_menu_dual.py
     ... --physics_hz 120          # about 2x faster, fine for driving (240 = grasp fidelity, the default)
 
 The "Dual robot stations" panel:

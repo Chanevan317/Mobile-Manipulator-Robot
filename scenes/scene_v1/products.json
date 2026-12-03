@@ -1,5 +1,5 @@
 {
- "note": "scene_v0 product database (user 2026-11-17): product id -> name, package (assets.py), mass, size (x, y, z mm), locations it covers (location IDs, store_db.py). Edit the locations here; mass / size are copies of assets.py (store_db.py checks them).",
+ "note": "scene_v1 product database (user 2026-11-17): product id -> name, package (assets.py), mass, size (x, y, z mm), locations it covers (location IDs, store_db.py). Edit the locations here; mass / size are copies of assets.py (store_db.py checks them).",
  "products": {
   "P01": {
    "name": "Cereal box",

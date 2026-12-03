@@ -1,4 +1,4 @@
-"""Both arms of the DUAL robot pick two products at the same time into the tote (scene_v0, pair stations of stations_dual.py).
+"""Both arms of the DUAL robot pick two products at the same time into the tote (scene_v1, pair stations of stations_dual.py).
 
     import pick_place_dual as PD
     PD.init(task, items, watch, st)          # after scene_robot.load(..., layout='prototype')

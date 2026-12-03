@@ -1,9 +1,9 @@
-"""Drive the mono robot between the fixed stations of scene_v0 (stations.json). Scripted base moves for arm training,
+"""Drive the DUAL-arm robot between the fixed stations of scene_v1 (stations.json). Scripted base moves for arm training,
 not navigation: each leg backs out to the station's turning point, crosses the aisle (via the hub when the straight
-line isn't clear), and drives straight in. The arm stays folded (mono_poses.STOW) while driving; at a station the
+line isn't clear), and drives straight in. Both arms stay folded (proto_poses.STOW) while driving; at a station the
 wheels hold the base in place (proto_task.Task.hold_base).
 
-    OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v0/drive_stations_mono.py --headless
+    OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v1/drive_stations_dual.py --headless
     ... --route home,rack_b0_box_cracker_a01,shelf2_b1_ketchup_c01,home      any stations, in order (default: a short tour)
     ... --tour                                                              every station once, then home
     ... --list                                                              print the station names and stop
@@ -11,11 +11,12 @@ wheels hold the base in place (proto_task.Task.hold_base).
 Reports, per station reached: stop error (mm, deg) and drive time; at the end: whether any task product or the crate
 was knocked (moved > 10 mm), and the base's largest tilt (a bump into furniture shows up there).
 """
+# NOTE: uses the mono robot's stations (stations_mono.py) until dual stations exist: driving only, the arms stay folded.
 import argparse, json, math, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 ap = argparse.ArgumentParser()
-ap.add_argument('--urdf', default=RP.urdf('prototype_mono_arm'))
+ap.add_argument('--urdf', default=RP.urdf('prototype'))
 ap.add_argument('--route', default='home,rack_b0_boxedCereal_l01,rack2_b0_chocolate_e01,shelf2_b1_ketchup_c01,shelf_b1_milk_b01,table_yogurt_a01,home')
 ap.add_argument('--tour', action='store_true')
 ap.add_argument('--list', action='store_true')
@@ -42,7 +43,7 @@ if names[0] != 'home':
 import scene_robot as R
 app = R.start_app(args.headless)
 import numpy as np
-task, items, watch = R.load(app, args.headless, fill=args.fill, seed=args.seed, urdf=args.urdf, wheels=args.wheels, physics_hz=args.physics_hz, render_every=args.render_every)
+task, items, watch = R.load(app, args.headless, layout='prototype', fill=args.fill, seed=args.seed, urdf=args.urdf, wheels=args.wheels, physics_hz=args.physics_hz, render_every=args.render_every)
 p0 = R.positions(watch)
 
 print(f'\nroute: {" -> ".join(names)}', flush=True)

@@ -132,7 +132,7 @@ def run(task, steps, jaw_cmd, jaw_wait, on_jaw=None):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Blending for the scene_v0 pick / place (pick_place_mono.py, 2026-12-03, user: "planned moves are slow and not very
+# Blending for the scene_v1 pick / place (pick_place_mono.py, 2026-12-03, user: "planned moves are slow and not very
 # natural"): the moves between two jaw actions are queued and run as ONE TOPP-RA trajectory, without stopping and
 # settling at every waypoint. Straight hand lines keep their old TCP speed cap (proto_task.TCP_SPEED) and stay straight
 # (IK every DX); joint moves keep their straight joint-space path. Before running, the timed trajectory is checked

@@ -1,4 +1,4 @@
-"""The NVIDIA SimReady assets used by scene_v0 (manifest). fetch_assets.py downloads exactly these.
+"""The NVIDIA SimReady assets used by scene_v1 (manifest). fetch_assets.py downloads exactly these.
 
 Source: Hugging Face dataset nvidia/simready-assets (CC-BY-4.0, every package checked 2026-11-16). They are NOT in git:
 fetch_assets.py puts them in scenes/assets/simready/ (git-ignored). Attribution: CREDITS.md.

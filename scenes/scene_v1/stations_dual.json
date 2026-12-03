@@ -1,5 +1,5 @@
 {
- "note": "scene_v0 DUAL-arm pair stations (stations_dual.py); world frame; yaw deg; approach = turning point",
+ "note": "scene_v1 DUAL-arm pair stations (stations_dual.py); world frame; yaw deg; approach = turning point",
  "stations": {
   "home": {
    "x": -1.375,
