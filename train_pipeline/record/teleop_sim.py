@@ -41,6 +41,11 @@ ap.add_argument('--calib', default=LA.DEFAULT_NAME)
 ap.add_argument('--dummy_episode', default=None)
 ap.add_argument('--auto', action='store_true')
 ap.add_argument('--headless', action='store_true')
+ap.add_argument('--scene', default='v1', choices=('v1', 'v0'), help='v1 = the store (drives to the station), v0 = one '
+                'shelf, the robot standing still (scripts/scenes/scene_v0)')
+ap.add_argument('--product_xy', type=float, default=0.0, help='pick: move the product randomly by up to this (m) and '
+                '--product_yaw at "Go to station", so the demos vary (0 = it stands on its slot)')
+ap.add_argument('--product_yaw', type=float, default=8.0, help='deg, with --product_xy')
 ap.add_argument('--tilt', type=float, default=40.0, help='scene camera pitch, deg')
 ap.add_argument('--jpeg', type=int, default=95)
 ap.add_argument('--depth', action='store_true')
@@ -73,7 +78,11 @@ else:
 
 import stations_mono as ST                                                    # noqa: E402
 import scene_robot as R                                                  # noqa: E402
-st = ST.load()
+if args.scene == 'v0':
+    import shelf_v0 as V0
+    st = V0.stations()
+else:
+    st = ST.load()
 app = R.start_app(args.headless)
 import numpy as np                                                       # noqa: E402
 import cameras as CAM                                                    # noqa: E402
@@ -84,10 +93,14 @@ import pick_place_mono as PP                                                  # 
 import sim_common as SCM                                                 # noqa: E402
 import episode_writer as EW                                              # noqa: E402
 
-task, items, watch = R.load(app, args.headless)
+task, items, watch = (R.load(app, args.headless, fill=0.0, build=V0.build, home=V0.HOME_RAD) if args.scene == 'v0'
+                      else R.load(app, args.headless))
 if not task.cams:
     sys.exit('no cameras (MM_CAMERAS=0?): the recorder needs them')
-PP.init(task, items, watch, st, tilt=args.tilt, headless=args.headless, out=None)
+PP.init(task, items, watch, st, tilt=args.tilt, headless=args.headless, out=None,
+        **(dict(scene=V0, fixed=True) if args.scene == 'v0' else {}))
+if args.scene == 'v0':
+    PP.ROBOT['at'] = 'home'
 SCM.bind(task, items, PP)
 if DUMMY:
     leader = LA.Leader(bus=LA.ReplayBus(D['actions'], C.FPS, CAL,
@@ -182,6 +195,14 @@ def go_to(sid, kind):
         n = PP.restore()
         if n:
             print(f'      {n} product(s) put back where they started', flush=True)
+        if args.product_xy > 0 and not DUMMY:
+            import random
+            j = (random.uniform(-args.product_xy, args.product_xy), random.uniform(-args.product_xy, args.product_xy),
+                 math.radians(random.uniform(-args.product_yaw, args.product_yaw)))
+            SCM.jitter_product(name, *j)
+            print(f'      {name} moved {j[0] * 100:+.1f} / {j[1] * 100:+.1f} cm, {math.degrees(j[2]):+.1f} deg', flush=True)
+    if args.scene == 'v0':                            # the base never moves: every station is here
+        PP.ROBOT['at'] = sid
     if PP.ROBOT['at'] != sid:
         R.leg(task, st, PP.ROBOT['at'], sid)
         PP.ROBOT['at'] = sid
@@ -215,6 +236,7 @@ def stop_teleop():
         return 'save (N) or discard (X) the episode first'
     if S['mode'] == 'sync':
         task.vmax = S['vmax']
+
     S['mode'] = 'idle'; hold()
     return 'teleop off: the arm holds its pose'
 
@@ -285,7 +307,7 @@ ACTIONS = dict(go=None, start=start_teleop, stop=stop_teleop, record=record, sav
                restore=lambda: f'{PP.restore()} product(s) put back',
                reset=lambda: (stop_teleop() if not writer.active else None, PP.reset_robot(), 'robot back home')[-1])
 
-choices = sorted(PP.PICKABLE, key=PP.label)
+choices = sorted([n for n in st if n != 'home'] if args.scene == 'v0' else PP.PICKABLE, key=PP.label)
 sel = {'i': choices.index(D['attrs']['station']) if DUMMY and D['attrs']['station'] in choices else 0, 'kind': 0}
 if DUMMY and str(D['attrs']['kind']) == 'place':
     sel['kind'] = 1
@@ -307,6 +329,7 @@ if not args.headless:
     import carb.input, omni.appwindow, omni.ui as ui
     from omni.kit.viewport.utility import create_viewport_window
     sres, wres = CAM.SCENE['res'], CAM.WRIST['res']
+    views = []
     for title, cam, r, x in (('Scene camera', 'scene', sres, 20), ('Wrist camera', 'left_wrist', wres, sres[0] + 50)):
         v = create_viewport_window(title, width=r[0] + 20, height=r[1] + 45, position_x=x, position_y=820,
                                    camera_path=task.cams[cam].prim_path)
@@ -314,6 +337,7 @@ if not args.headless:
             v.viewport_api.resolution = r
         except Exception:
             pass
+        views.append(v)
     win = ui.Window('Teleop recording', width=640, height=330, position_x=40, position_y=90)
     btn = lambda label, req: ui.Button(label, clicked_fn=lambda: S.update(req=req))
     with win.frame:
@@ -335,6 +359,7 @@ if not args.headless:
                      style={'color': 0xFF9A9A9A}, word_wrap=True)
     combo.model.get_item_value_model().add_value_changed_fn(lambda m: sel.update(i=m.as_int))
     kcombo.model.get_item_value_model().add_value_changed_fn(lambda m: sel.update(kind=m.as_int))
+    LAYOUT = CAM.arrange(views, panel=win)            # cameras along the bottom, the panel a tab by Render Settings (keep alive)
 
     _KI = carb.input.KeyboardInput
     _press = carb.input.KeyboardEventType.KEY_PRESS

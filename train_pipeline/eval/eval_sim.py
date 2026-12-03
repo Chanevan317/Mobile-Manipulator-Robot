@@ -31,6 +31,8 @@ ap.add_argument('--base_yaw', type=float, default=3.0)
 ap.add_argument('--product_xy', type=float, default=0.01)
 ap.add_argument('--product_yaw', type=float, default=8.0)
 ap.add_argument('--light', type=float, default=0.25)
+ap.add_argument('--scene', default='v1', choices=('v1', 'v0'), help='v1 = the store (drives to the station), v0 = one shelf, '
+                'robot standing still (scripts/scenes/scene_v0; no robot-stop jitter there)')
 ap.add_argument('--tilt', type=float, default=40.0)
 ap.add_argument('--max_s', type=float, default=90.0)
 ap.add_argument('--n_action_steps', type=int, default=None)
@@ -62,7 +64,12 @@ threading.Thread(target=lambda: [print('  [server]', l.rstrip(), flush=True) for
 
 import stations_mono as ST                                                    # noqa: E402
 import scene_robot as R                                                  # noqa: E402
-st = ST.load()
+if args.scene == 'v0':
+    import shelf_v0 as V0
+    st = V0.stations()
+    args.base_xy = args.base_yaw = 0.0          # the base never moves in v0
+else:
+    st = ST.load()
 if args.station not in st:
     sys.exit(f'unknown station {args.station}')
 app = R.start_app(not args.window)
@@ -72,8 +79,12 @@ import cameras as CAM                                                    # noqa:
 import pick_place_mono as PP                                                  # noqa: E402
 import sim_common as SCM                                                 # noqa: E402
 
-task, items, watch = R.load(app, not args.window)
-PP.init(task, items, watch, st, tilt=args.tilt, headless=not args.window, out=None)
+task, items, watch = (R.load(app, not args.window, fill=0.0, build=V0.build, home=V0.HOME_RAD) if args.scene == 'v0'
+                      else R.load(app, not args.window))
+PP.init(task, items, watch, st, tilt=args.tilt, headless=not args.window, out=None,
+        **(dict(scene=V0, fixed=True) if args.scene == 'v0' else {}))
+if args.scene == 'v0':
+    PP.ROBOT['at'] = 'home'
 SCM.bind(task, items, PP)
 EVERY = round(60 / C.FPS)
 out = args.out or os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(ck))), f'eval_{time.strftime("%m%d_%H%M")}')

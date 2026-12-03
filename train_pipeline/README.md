@@ -60,6 +60,7 @@ elbow J2, wrist pan J3, pitch, roll, gripper: the same ids as `lerobot-setup-mot
 ```bash
 conda activate lerobot_env
 python train_pipeline/leader/setup_ids.py      # one servo at a time, gripper first
+python train_pipeline/leader/setup_ids.py --only J2      # only a replaced servo (here J2, the elbow)
 ```
 
 **Calibrate** (either env; all servos stay limp, you move the arm by hand):
@@ -168,7 +169,12 @@ the instruction (for example "pick the milk carton and put it in the tote") and 
 ```bash
 conda activate env_isaaclab
 OMNI_KIT_ACCEPT_EULA=YES python train_pipeline/record/teleop_sim.py --name teleop_v1      # calibrate first (step 0)
+
+# the one-shelf scene (scene_v0): the robot stands still; the product is moved up to 1.5 cm at each "Go to station"
+OMNI_KIT_ACCEPT_EULA=YES python train_pipeline/record/teleop_sim.py --scene v0 --product_xy 0.015 --name v0_milk_teleop
 ```
+
+`--scene v0` also works for `record_sim.py` and `eval_sim.py` (no robot-stop jitter there: the base never moves).
 
 A "Teleop recording" panel and the scene and wrist camera views (what the policy will see) open in the Isaac window.
 

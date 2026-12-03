@@ -53,7 +53,13 @@ def load(app, headless, fill=1.0, seed=0, urdf=None, wheels=False, layout='proto
     _place_home(task)
     if not headless:
         from isaacsim.core.utils.viewports import set_camera_view
-        set_camera_view(eye=np.array(CAMERA['eye']), target=np.array(CAMERA['target']))
+        if home is not None:                  # a robot that stays put (scene_v0): look over its shoulder, from behind
+            hx, hy, hyaw = home; c, s_ = math.cos(hyaw), math.sin(hyaw)
+            lx, ly = -s_, c                    # the robot's left: the arm works there, the lift column is on the right
+            set_camera_view(eye=np.array([hx - 1.70 * c + 0.45 * lx, hy - 1.70 * s_ + 0.45 * ly, 1.50]),
+                            target=np.array([hx + 0.35 * c + 0.10 * lx, hy + 0.35 * s_ + 0.10 * ly, 0.60]))
+        else:
+            set_camera_view(eye=np.array(CAMERA['eye']), target=np.array(CAMERA['target']))
     task.tilt_max = 0.0
     step = task.step_once
 

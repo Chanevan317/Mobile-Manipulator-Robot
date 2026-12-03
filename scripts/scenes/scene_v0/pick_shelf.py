@@ -22,7 +22,15 @@ ap.add_argument('--stations', default='', help='headless: comma-separated statio
 ap.add_argument('--out', default='', help='headless: folder for camera pictures at each stage')
 ap.add_argument('--loop', type=int, default=0, help='window: N random pick + place back first (-1 = forever)')
 ap.add_argument('--tilt', type=float, default=40.0)
+ap.add_argument('--perception', action='store_true', help='= --find camera')
+ap.add_argument('--find', default='truth', choices=('truth', 'map', 'camera'),
+                help='where the pick aims: truth = the simulator\'s product position (a cheat), map = the shelf-map slot only '
+                '(blind), camera = the scene camera (OWLv2 + depth, lib/perception_v0.py)')
+ap.add_argument('--shift', default='', help='"dx,dy" m (world): move every product this far from its slot before its pick, '
+                'WITHOUT telling the robot (tests whether the pick follows the product; dy < 0 = deeper into the shelf)')
 args = ap.parse_args()
+if args.perception:
+    args.find = 'camera'
 
 import shelf_v0 as V0
 import scene_robot as R
@@ -34,6 +42,38 @@ task, items, watch = R.load(app, args.headless, fill=0.0, build=V0.build, home=V
 import pick_place_mono as PP
 PP.init(task, items, watch, st, tilt=args.tilt, headless=args.headless, out=args.out or None, scene=V0, fixed=True)
 PP.ROBOT['at'] = 'home'
+if args.find == 'map':                            # blind: aim at the shelf map's slot, whatever is there
+    PP.HOOKS['locate'] = lambda sid, name: st[sid]['target'][:2]
+if args.find == 'camera':
+    import perception_v0 as PV
+    import grasp_plan_mono as G
+    DET = PV.Detector()
+
+    def _locate(sid, name):
+        S = st[sid]; board = int(S['board'][-1])
+        r = PV.locate_for(task, task.cams, DET, S, board, V0.short(S['product']), G.dims(S['product']))
+        return None if r is None else r['xy']
+    PP.HOOKS['locate'] = _locate
+
+
+if args.shift:
+    SHIFT = [float(v) for v in args.shift.split(',')]
+
+    def _shift(sid, name):
+        """Teleport the product (all its bodies) by SHIFT: a PhysX teleport + sleep / wake (as pick_place_mono.restore)."""
+        from omni.physx import get_physx_simulation_interface
+        from pxr import PhysicsSchemaTools
+        import omni.usd
+        sim = get_physx_simulation_interface(); sid_ = omni.usd.get_context().get_stage_id()
+        for b in PP.MOVABLE[name]:
+            p, q = b.get_world_pose()
+            b.set_world_pose(position=np.asarray(p) + np.array([SHIFT[0], SHIFT[1], 0.0]), orientation=q)
+            bid = PhysicsSchemaTools.sdfPathToInt(b.prim_path); sim.put_to_sleep(sid_, bid); sim.wake_up(sid_, bid)
+        task.wait(0.3)
+        print(f'      moved {name} by {SHIFT[0] * 1000:+.0f} / {SHIFT[1] * 1000:+.0f} mm (world x / y) from its slot; the '
+              f'robot is not told', flush=True)
+    PP.HOOKS['pick_chosen'] = _shift
+import numpy as np
 
 
 def label(sid):
@@ -70,10 +110,7 @@ for v, r in zip(views, (sres, wres)):
         v.viewport_api.resolution = r
     except Exception:
         pass
-from isaacsim.core.utils.viewports import set_camera_view
-import numpy as np
-hx, hy, _ = V0.HOME
-set_camera_view(eye=np.array([hx + 1.6, hy + 1.4, 1.6]), target=np.array([hx + 0.1, hy - 0.35, 0.8]))   # from behind-left
+import numpy as np                                   # (the viewport looks from behind the robot: scene_robot.load)
 
 state = {'req': None, 'busy': False, 'sel': 0, 'loop': args.loop}
 win = ui.Window('Shelf v0', width=480, height=200, position_x=40, position_y=90)
@@ -93,10 +130,7 @@ with win.frame:
             ui.Button('Reset robot', clicked_fn=lambda: state.update(req='reset') if not state['busy'] else None)
         status = ui.Label('choose a product', word_wrap=True)
 combo.model.get_item_value_model().add_value_changed_fn(lambda m: state.update(sel=m.as_int))
-try:
-    CAM.arrange(views, panel=win)
-except Exception:
-    pass
+LAYOUT = CAM.arrange(views, panel=win)             # keep the returned subscription alive
 print('pick_shelf: use the "Shelf v0" panel; close the window to exit.', flush=True)
 try:
     while app.is_running():

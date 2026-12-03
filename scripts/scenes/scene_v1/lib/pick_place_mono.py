@@ -47,7 +47,8 @@ MOVABLE, START = {}, {}
 ROBOT = {'at': 'home', 'stow': MP.STOW}       # where the robot is parked and which travel fold it has
 CTX = {}                                      # the last pick, while its product is in the tote: {'place': fn, 'sid', 'name'}
 # recording hooks (train_pipeline/record): HOOKS[event](sid=..., name=...) for 'pick_chosen' (product chosen, before
-# driving), 'pick_start' (parked at the station), 'pick_end' (folded, reports done), 'place_start', 'place_end'
+# driving), 'pick_start' (parked at the station), 'pick_end' (folded, reports done), 'place_start', 'place_end';
+# 'locate'(sid, name) -> world (x, y) of the product from perception (scene_v0), replacing the simulator's position
 HOOKS = {}
 
 
@@ -206,8 +207,17 @@ def pick(sid):
         _hook('pick_start', sid=sid, name=name)
         if not OPT['fixed']:
             restation(sid, name)
-        p0 = R.positions(watch)
-        c = task.to_base(p0[name])[:2]
+        p0 = R.positions(watch)                       # the truth: for the 'nothing else moved' / scoring reports
+        p_obj = p0[name]
+        if HOOKS.get('locate'):                       # perception (scene_v0): where the CAMERA sees the product
+            seen = HOOKS['locate'](sid=sid, name=name)
+            if seen is None:
+                raise RuntimeError('perception: the product was not found near its shelf-map slot')
+            p_obj = np.array([seen[0], seen[1], p0[name][2]])     # z is not used by the grasp (heights come from the map)
+            err = (p_obj[:2] - p0[name][:2]) * 1000
+            task.report('perception', f'seen {np.linalg.norm(err):.1f} mm from the true position ({err[0]:+.0f} / {err[1]:+.0f} '
+                        f'mm world x / y; the truth is only reported, not used)')
+        c = task.to_base(p_obj)[:2]
         if HOOKS.get('grasp_offset'):                 # train_pipeline noise: aim a little off the product, like a person
             c = c + np.asarray(HOOKS['grasp_offset'](sid=sid, name=name), float)
         bp, byaw = task.base_pose()
@@ -221,7 +231,7 @@ def pick(sid):
                     continue
                 zb, x, y, _ = it['rest']
                 if n == name:
-                    x, y = p0[name][:2]
+                    x, y = p_obj[:2]
                 if math.hypot(x - bp[0], y - bp[1]) > 1.2:
                     continue
                 sx, sy, sz = (v / 1000 for v in SA.size(it['pkg'])); yw = math.radians(it.get('yaw', 0.0))

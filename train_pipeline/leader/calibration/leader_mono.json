@@ -14,7 +14,7 @@
   "J1": {
    "id": 1,
    "zero": 1022.0,
-   "sign": 1
+   "sign": -1
   },
   "J2": {
    "id": 2,
@@ -33,7 +33,7 @@
   },
   "wrist_roll": {
    "id": 5,
-   "zero": 7.0,
+   "zero": 1965.0,
    "sign": -1
   },
   "gripper": {
@@ -45,8 +45,8 @@
  },
  "ranges_deg": {
   "J1": [
-   -173.5,
-   175.6
+   -175.6,
+   173.5
   ],
   "J2": [
    -135.2,
@@ -61,12 +61,13 @@
    174.2
   ],
   "wrist_roll": [
-   -330.7,
-   291.9
+   -22.1,
+   46.1
   ],
   "gripper": [
    -1.1,
    119.3
   ]
- }
+ },
+ "note": "2026-12-03: J1 sign flipped (user: shoulder rotation inverted in teleop); wrist_roll zero 7 -> 1965 (level read raw 1933..1997, the old zero was ~175 deg off; range from a roll sweep, raw 1441..2216)"
 }

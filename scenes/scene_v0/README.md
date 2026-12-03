@@ -37,6 +37,19 @@ OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python sc
 Other options: `--stations shelf_b1_milk_b01,...` (only these), `--out DIR` (save the camera pictures at each step),
 `--loop N` (window: N random picks first), `--tilt 40` (scene camera angle).
 
+**Where the arm aims** (`--find`):
+
+- `truth` (default): the simulator tells the robot where the product is. This is a cheat: a real robot can't know.
+- `camera` (or `--perception`): the scene camera finds the product. A detector (OWLv2, no training) draws a box around
+  it in the colour picture, and the depth picture says how far away it is. Set `PERCEPTION_SHOW=DIR` to save a picture
+  of what the detector saw at each look.
+- `map`: the robot aims at the spot the shelf map gives, without looking (to compare with).
+
+`--shift dx,dy` moves every product this far (metres) before its pick **without telling the robot**. This tests
+whether the camera really finds the product: with `--find map` the jaws close on air, with `--find camera` they
+should not. `capture_frames.py --out DIR` saves camera pictures with the true product positions, to test the
+detector without Isaac running.
+
 ## Results (2026-12-03)
 
 All 4 products picked and put back, 2-6 mm from where they stood, nothing else moved. Pick 18-29 s, put back

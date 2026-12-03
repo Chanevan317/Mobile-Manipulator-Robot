@@ -47,6 +47,8 @@ ap.add_argument('--base_yaw', type=float, default=3.0, help='deg')
 ap.add_argument('--product_xy', type=float, default=0.01, help='m, product jitter')
 ap.add_argument('--product_yaw', type=float, default=8.0, help='deg')
 ap.add_argument('--light', type=float, default=0.25, help='light intensity jitter (fraction)')
+ap.add_argument('--scene', default='v1', choices=('v1', 'v0'), help='v1 = the store (drives to the station), v0 = one shelf, '
+                'robot standing still (scripts/scenes/scene_v0; no robot-stop jitter there)')
 ap.add_argument('--tilt', type=float, default=40.0, help='scene camera pitch, deg')
 ap.add_argument('--seed', type=int, default=0)
 ap.add_argument('--depth', action='store_true')
@@ -59,17 +61,26 @@ args.source = 'planner'
 
 import stations_mono as ST                                                    # noqa: E402
 import scene_robot as R                                                  # noqa: E402
-st = ST.load()
+if args.scene == 'v0':
+    import shelf_v0 as V0
+    st = V0.stations()
+    args.base_xy = args.base_yaw = 0.0          # the base never moves in v0
+else:
+    st = ST.load()
 app = R.start_app(not args.window)
 import numpy as np                                                       # noqa: E402
 import pick_place_mono as PP                                                  # noqa: E402
 import sim_common as SCM                                                 # noqa: E402
 import episode_writer as EW                                               # noqa: E402
 
-task, items, watch = R.load(app, not args.window)
+task, items, watch = (R.load(app, not args.window, fill=0.0, build=V0.build, home=V0.HOME_RAD) if args.scene == 'v0'
+                      else R.load(app, not args.window))
 if not task.cams:
     sys.exit('no cameras (MM_CAMERAS=0?): the recorder needs them')
-PP.init(task, items, watch, st, tilt=args.tilt, headless=not args.window, out=None)
+PP.init(task, items, watch, st, tilt=args.tilt, headless=not args.window, out=None,
+        **(dict(scene=V0, fixed=True) if args.scene == 'v0' else {}))
+if args.scene == 'v0':
+    PP.ROBOT['at'] = 'home'
 SCM.bind(task, items, PP)
 rng = random.Random(args.seed)
 out_dir = C.RAW_DIR / args.name
@@ -128,7 +139,8 @@ PP.HOOKS.update(
     place_start=lambda sid, name: rec.start('place', sid, name),
     place_end=lambda sid, name: None)
 
-stations = [s for s in (args.stations.split(',') if args.stations else sorted(PP.PICKABLE)) if s]
+stations = [s for s in (args.stations.split(',') if args.stations else
+                        ([n for n in st if n != 'home'] if args.scene == 'v0' else sorted(PP.PICKABLE))) if s]
 bad = [s for s in stations if s not in st]
 if bad:
     sys.exit(f'unknown stations: {bad}')
