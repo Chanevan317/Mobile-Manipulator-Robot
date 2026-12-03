@@ -20,6 +20,7 @@ import scara_ik as K
 import collide as CO
 import scene as SC
 import assets as SA
+import smooth_path as SP
 
 P = math.pi / 2
 READY_GAP = 0.12        # m: the hand this far in front of the furniture while the arm unfolds / folds
@@ -27,13 +28,18 @@ STOW_LEFT = {**MP.STOW, 'shoulder_pan': -MP.STOW['shoulder_pan'], 'elbow_pan': -
              'wrist_pan': -MP.STOW['wrist_pan']}   # ring robot: the travel fold mirrored, clear at lift 0 .. 0.81 (offline check)
 if MP.LAYOUT == 'prototype_mono_arm':     # mono holder: the shoulder's +-115 never wraps past the back, one fold for every grasp
     STOW_LEFT = MP.STOW
-PLAN_SPEED = 0.4        # planned (waypoint) moves run at this fraction of the joint speeds
+PLAN_SPEED = 0.8        # planned (waypoint) moves run at this fraction of the joint speeds (0.4 until 2026-12-03: the
+                        # ring robot's geared ring lagged at full speed; the holder robot's shoulder is a plain STS3215)
+CARRY_SPEED = 0.6       # the place-back swing to the shelf (waypoint plans; 2026-12-03: at 0.8 it knocked the cracker's
+                        # neighbour 28 mm, yogurt_c01's 14 mm; 0.4 had passed). The swing into the tote stays at PLAN_SPEED
+BLEND = os.environ.get('P2T_BLEND', '1') != '0'   # the moves between two jaw actions as ONE trajectory (smooth_path.Blender,
+                                                  # 2026-12-03); P2T_BLEND=0 = the old move-settle-move
 PAUSE = 0.4             # fixed pauses (before a pick, after releasing, before checking where the product ended) x this
 SETTLE_CAP = 1.0        # s: the longest a move waits for the arm to stop (it hunted for up to 8 s holding a product)
 CACHE_FILE = os.path.join(os.path.expanduser('~'), '.cache', 'mobile_manipulator', 'pick_to_tote_plans.json')
 
 # set by init()
-task = items = watch = st = cams = planner = chk = None
+task = items = watch = st = cams = planner = chk = BL = None
 CACHE = {}
 OPT = dict(tilt=40.0, headless=False, out=None, scene_cam=CAM.SCENE_MODEL)
 shots = []
@@ -53,7 +59,7 @@ def _hook(event, **kw):
 
 def init(task_, items_, watch_, st_, tilt=40.0, headless=False, out=None, workers=None):
     """Bind to a loaded scene (scene_robot.load) and start the planner. out: folder for headless camera shots (None = off)."""
-    global task, items, watch, st, cams, planner, chk, CACHE, MOVABLE, START
+    global task, items, watch, st, cams, planner, chk, BL, CACHE, MOVABLE, START
     task, items, watch, st = task_, items_, dict(watch_), st_
     cams = task.cams
     OPT.update(tilt=tilt, headless=headless, out=out, scene_cam=CAM.SCENE_MODEL)
@@ -61,6 +67,7 @@ def init(task_, items_, watch_, st_, tilt=40.0, headless=False, out=None, worker
         os.makedirs(out, exist_ok=True)
     planner = CO.Planner('prototype_mono_arm', workers) if workers else CO.Planner('prototype_mono_arm')
     chk = planner.chk
+    BL = SP.Blender(task, chk, on=BLEND, log=lambda m: print(m, flush=True))
     try:
         CACHE = json.load(open(CACHE_FILE))
     except Exception:
@@ -164,6 +171,7 @@ def pick(sid):
         print(f'NOTE: {name} is a filler in a packed run (facings ~6 mm apart); the open jaws need ~15 mm beside the product, '
               f'so the grasp may fail. The scene leaves 50 mm gaps only around the task products (scene.TASK_GAP).', flush=True)
     watch = {**watch, name: cand[name]}
+    BL.steps = []                                 # nothing left queued from a pick that failed half-way
     _hook('pick_chosen', sid=sid, name=name)
     narrow, deep, h = G.dims(pkg)
     print(f"\nPick to tote: {name} ({pkg}), {narrow*1000:.0f} x {deep*1000:.0f} x {h*1000:.0f} mm, {S['grasp']} grasp, "
@@ -220,8 +228,8 @@ def pick(sid):
         if os.environ.get('P2T_DEBUG'):
             for nm, ctr, sz in sorted(product_boxes(), key=lambda b_: math.hypot(*b_[1][:2]))[:8]:
                 print(f'      [debug] {nm:40s} base ({ctr[0]:+.3f}, {ctr[1]:+.3f}, {ctr[2]:.3f}) size {np.round(sz, 3)}', flush=True)
-        def now(jaw):
-            return {**task.arm_now('left'), 'jaw': jaw}
+        def now(jaw):                             # where the queued moves end (= the robot's target when none are queued)
+            return {**BL.now(), 'jaw': jaw}
 
         gz, fz = G.grip_heights(S['surface'], h)
         ang = math.radians(S.get('entry', 0.0))         # the hand may enter at an angle (stations_mono, 2026-11-24)
@@ -267,16 +275,7 @@ def pick(sid):
         jopen = min(0.045, narrow / 2 + 0.015)
         task.report('product seen at', f'({c[0]:+.3f}, {c[1]:+.3f}) in the base frame, grip at z {gz if S["grasp"] == "side" else fz:.3f}')
 
-        def slow_move(q):
-            """A planned joint move at PLAN_SPEED of the usual speed: the geared ring lags the other joints at full speed, so
-            the arm leaves the checked straight joint path (on the way back it swung the hand into the shelf's front post)."""
-            v = task.vmax.copy(); task.vmax = v * PLAN_SPEED
-            try:
-                task.joint_move('left', {k: val for k, val in q.items() if k != 'jaw'})
-            finally:
-                task.vmax = v
-
-        def go(q, label, held_=None, jaw=0.0, env_=None):
+        def go(q, label, held_=None, jaw=0.0, env_=None, carry=False):
             """Joint move to q without contact (collide.py offline check): straight, or through a waypoint, or swinging at
             another lift height (lift there with the arm still, swing, lift back with the arm still): a ring swing past the
             front of a shelf only fits in the gap above the products and under the next board."""
@@ -305,8 +304,11 @@ def pick(sid):
                                    f'{chk.check(q0, env_, held_)[:3]}, goal touches {chk.check(q1, env_, held_)[:3]})')
             how = 'direct' if len(plan) == 1 else (f'{len(plan) - 1} waypoint(s)' + (f', moving at lift {plan[0]["lift"]:.2f}' if abs(plan[0]['lift'] - q0['lift']) > 1e-6 else ''))
             print(f'      plan "{label}": {how} ({time.time() - t0:.1f} s offline)', flush=True)
+            # queued (BL.flush runs them): waypoint plans at PLAN_SPEED (the ring robot's geared ring lagged at full speed
+            # and left the checked joint path; on the way back it swung the hand into the shelf's front post)
             for m in plan:
-                (task.joint_move('left', {k: v for k, v in m.items() if k != 'jaw'}) if len(plan) == 1 else slow_move(m))
+                BL.joint({k: v for k, v in m.items() if k != 'jaw'},
+                         1.0 if len(plan) == 1 else (CARRY_SPEED if carry else PLAN_SPEED), label)
             return plan
 
         # unfold to a READY pose in open space (hand level, pointing at the product, READY_GAP in front of the furniture),
@@ -327,10 +329,11 @@ def pick(sid):
                 if qr and not chk.check({**now(0.0), **qr}, env):
                     ready = (float(p_[0]), float(p_[1]), a[2], a[3], a[4]); break
         qa = task.ik('left', ready, e)
-        task.lift_to(qa['lift'])                          # the travel fold is clear at any lift
+        BL.joint({'lift': qa['lift']}, label='lift')      # the travel fold is clear at any lift
         unfold = go(qa, 'unfold to the ready pose', jaw=0.0)       # jaws closed while swinging: less to clear
         if ready is not a:
-            task.cart_move('left', ready, a, e)
+            BL.line(ready, a, e, 'in to the approach')
+        BL.flush(env, None, 0.0)
         task.jaw('left', jopen, 0.6)
         shot('in front of the product')
         task.cart_move('left', a, b, e, slow)
@@ -339,19 +342,23 @@ def pick(sid):
         gap = (q[task.idx['left_finger_right']] + q[task.idx['left_finger_left']]) * 1000
         shot('grasped')
         z_grasp = R.positions(watch)[name][2]
-        task.cart_move('left', b, up, e)
+        jaw_held = narrow / 2
+        BL.line(b, up, e, 'lift the product')
         if S['grasp'] == 'side':
+            BL.flush(env_held, held, jaw_held)
             task.cart_move('left', up, out, e, slow)
         if ready is not a:                                # back out level to the ready spot, then swing
-            task.cart_move('left', out, (ready[0], ready[1], out[2], out[3], out[4]), e)
-        rise = (R.positions(watch)[name][2] - z_grasp) * 1000
-        task.report('pick', f'jaw gap {gap:.1f} mm (product {narrow*1000:.0f}), lifted {rise:.0f} mm', ok=narrow * 500 < gap < narrow * 1000 + 8 and rise > 15)   # tapered cups: gripped below the rim, narrower than their box
+            BL.line(out, (ready[0], ready[1], out[2], out[3], out[4]), e, 'back out')
+
+        def _rise():
+            rise = (R.positions(watch)[name][2] - z_grasp) * 1000
+            task.report('pick', f'jaw gap {gap:.1f} mm (product {narrow*1000:.0f}), lifted {rise:.0f} mm', ok=narrow * 500 < gap < narrow * 1000 + 8 and rise > 15)   # tapered cups: gripped below the rim, narrower than their box
+        BL.mark(_rise)                                    # read when the arm gets here (the moves keep going)
 
         # over the tote, hand down: the heading / elbow whose release pose (and the pose above it) are clear with the product
         zr = MP.TOTE_FLOOR + below + float(os.environ.get('P2T_DROP', 0.02))   # release with the product's lowest point 20 mm over the tote floor
         hi = zr + MP.TOTE_UP
         tx, ty = MP.TOTE_FLAT
-        jaw_held = narrow / 2
         cur = now(jaw_held); keys = ('shoulder_pan', 'elbow_pan', 'wrist_pan')
         opts = []
         for yw in MP.YAWS:
@@ -368,8 +375,9 @@ def pick(sid):
             raise RuntimeError('no clear hand-down pose over the tote for this product')
         yt, et, qt = tote
         go(qt, 'swing to the tote', held, jaw_held, env_held)
-        shot('over the tote')
-        task.cart_move('left', (tx, ty, hi, yt, P), (tx, ty, zr, yt, P), et)
+        BL.mark(lambda: shot('over the tote'))
+        BL.line((tx, ty, hi, yt, P), (tx, ty, zr, yt, P), et, 'down into the tote')
+        BL.flush(env_held, held, jaw_held)
         rel_b = pose_b(cand[name])                    # the product in the hand just before release (for the re-grasp)
         def _tilt(tag):
             if os.environ.get('P2T_DEBUG'):
@@ -385,8 +393,9 @@ def pick(sid):
         _tilt('hand out')
         task.jaw('left', 0.0, 0.5)
         go({**stow, 'lift': task.arm_now('left')['lift']}, 'fold for travel', env_=env_held)
-        _tilt('folded')
-        task.joint_move('left', {'lift': stow['lift']})
+        BL.mark(lambda: _tilt('folded'))
+        BL.joint({'lift': stow['lift']}, label='lift to the fold height')
+        BL.flush(env_held, None, 0.0)
         task.wait(1.0 * PAUSE)
         _tilt('lift at the fold height')
         pb = task.to_base(R.positions(watch)[name])
@@ -412,6 +421,7 @@ def pick(sid):
                     task.drive_to(np.array([S_['x'] + SHIFT[sid][0], S_['y'] + SHIFT[sid][1], math.radians(S_['yaw'])]),
                                   f'{sid} (where the pick was)')
             print(f"\nPlace back: {name} from the tote to its spot at {sid}\n", flush=True)
+            BL.steps = []
             _hook('place_start', sid=sid, name=name)
             (pr, Rr), (pn, Rn) = rel_b, pose_b(cand[name])
             Rrel = Rn @ Rr.T
@@ -431,17 +441,33 @@ def pick(sid):
             task.report('in the tote', f'slid {np.linalg.norm((pn - pr)[:2])*1000:.0f} mm, turned {math.degrees(dyaw):+.0f} deg, '
                         f'dropped {(pr - pn)[2]*1000:.0f} mm since release')
             yaws = [K.wrap(yt + dyaw)] + ([K.wrap(yt + dyaw + math.pi)] if S['grasp'] != 'side' else [])   # lying: never flip
-            grab = None
+            grab = None; why = []
             for yw in yaws:
                 for el in (et, -et):
-                    qh, qg = K.ik('left', g[0], g[1], hig, yw, P, elbow=el), K.ik('left', g[0], g[1], g[2], yw, P, elbow=el)
-                    if qh and qg and not chk.check({**now(jopen), **qh}, env_held) and not chk.check({**now(jopen), **qg}, env_held):
+                    qh = K.ik('left', g[0], g[1], hig, yw, P, elbow=el)
+                    if not (qh and K.ik('left', g[0], g[1], g[2], yw, P, elbow=el)):
+                        why.append((round(math.degrees(yw)), el, 'no IK')); continue
+                    hit = chk.check({**now(jopen), **qh}, env_held)
+                    # a thin product lying flat (chocolate, 15 mm): the fingertips at the grip height can touch the tote
+                    # floor (5 mm3 in a 2026-12-03 run, 1 mm off the earlier run's landing): grip up to 6 mm higher
+                    for dz in (0.0, 0.002, 0.004, 0.006):
+                        if hit: break
+                        qg = K.ik('left', g[0], g[1], g[2] + dz, yw, P, elbow=el)
+                        hit2 = chk.check({**now(jopen), **qg}, env_held) if qg else ['no IK']
+                        if not hit2:
+                            g = np.array([g[0], g[1], g[2] + dz]); break
+                    else:
+                        hit = hit or hit2
+                    if not hit:
                         grab = (yw, el, qh); break
+                    why.append((round(math.degrees(yw)), el, hit[:2]))
                 if grab: break
             if grab is None:
-                raise RuntimeError('no clear hand-down re-grasp pose over the product in the tote')
+                raise RuntimeError(f'no clear hand-down re-grasp pose over the product in the tote (grasp at '
+                                   f'{np.round(g, 3)}: {why})')
             yg, eg, qh = grab
             go(qh, 'over the tote to re-grasp', jaw=0.0, env_=env_held)
+            BL.flush(env_held, None, 0.0)
             task.jaw('left', jopen + 0.01, 0.6)
             task.cart_move('left', (g[0], g[1], hig, yg, P), (g[0], g[1], g[2], yg, P), eg)
             task.jaw('left', 0.0, 1.0)
@@ -472,13 +498,15 @@ def pick(sid):
             b5 = sh((b[0], b[1], b[2] + 0.005, b[3], b[4]))
             if S['grasp'] == 'side':
                 start = (ready[0], ready[1], out_[2], out_[3], out_[4]) if ready is not a else out_
-                go(task.ik('left', start, e), 'swing back to the shelf', held, jaw_held, env_held)
+                go(task.ik('left', start, e), 'swing back to the shelf', held, jaw_held, env_held, carry=True)
                 if ready is not a:
-                    task.cart_move('left', start, out_, e)
+                    BL.line(start, out_, e, 'in to the shelf')
+                BL.flush(env_held, held, jaw_held)
                 task.cart_move('left', out_, up_, e, slow)
                 task.cart_move('left', up_, b5, e, slow)
             else:
-                go(task.ik('left', up_, e), 'swing back to the shelf', held, jaw_held, env_held)
+                go(task.ik('left', up_, e), 'swing back to the shelf', held, jaw_held, env_held, carry=True)
+                BL.flush(env_held, held, jaw_held)
                 task.cart_move('left', up_, b5, e, 1.5)
             task.jaw('left', jopen, 0.8)
             task.wait(0.4 * PAUSE)
@@ -491,7 +519,8 @@ def pick(sid):
                 task.cart_move('left', b5, up_, e)
             task.jaw('left', 0.0, 0.5)
             go({**stow, 'lift': task.arm_now('left')['lift']}, 'fold after placing', env_=env)   # product back on its shelf
-            task.joint_move('left', {'lift': stow['lift']})
+            BL.joint({'lift': stow['lift']}, label='lift to the fold height')
+            BL.flush(env, None, 0.0)
             task.wait(1.0 * PAUSE)
             pf, Rf = pose_b(cand[name])
             p_start = task.to_base(START[name][0][0])
