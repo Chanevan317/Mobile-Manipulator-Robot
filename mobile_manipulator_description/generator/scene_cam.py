@@ -39,7 +39,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import M, CS, box, cyl, ring, union, xf, T, Rx, Ry, Rz, basis, along, print_mesh
 from hw import screw_cut, insert_cut, nut_cut, Reg
-from joint import SERVO, HORN_HOLES, OUT_FACE, RIM, CTR_D, OUT_CTR, SO100, case_screw
+from joint import SERVO, HORN_HOLES, OUT_FACE, RIM, CTR_D, OUT_CTR, SO100, FIT, case_screw
 
 MX = 42.0                                     # mast axis x: the flange (x 22..62) stays clear of the beam and the top end mount
 FL = dict(wx=40.0, wy=44.0, t=6.0, bx=14.0, by=17.0)   # flange; bolts on (MX +- bx, +-by)
@@ -177,10 +177,12 @@ def head(zh):
     bar = box(MX - 14.0, AX + 14.8, *LIP(SRV_Y + SS * (RIM + 4.0), PIVOT_Y - SS * (ARM_TP + 9.0)), zh + FL['t'] - 0.01, zh + FL['t'] + 10.0)
     # servo cradle: walls round the case (servo y +-12.4 -> world x; servo x -35.2 .. 10.2 -> world z), open toward +y
     # (the horn) with lips over the output-face rim corners, a floor under its rear end, a strap on the idler face
-    W = 2.4
+    # fit = the leader / follower rule (joint.FIT, 2026-12-04, user: "servo clearance the same as leader"; was 0.05 mm):
+    # 0.2 around the case, 0.5 over its top end (a bridge: the head prints flange down); walls stay W thick
+    W, c, rf = 2.4, FIT['c'], FIT['roof']
     yi, yo = SRV_Y + SS * RIM, SRV_Y - SS * RIM                # idler face (outer), output face rim (inner, toward the camera)
-    walls = box(AX - 12.4 - W, AX + 12.4 + W, *LIP(yi, yo - SS * 2.0), min(za - 35.2 - W, zh + FL['t'] + 9.99), za + 10.2 + W)
-    pocket = box(AX - 12.45, AX + 12.45, *LIP(yi + SS * 1.0, yo - SS * 0.01), za - 35.25, za + 10.25)
+    walls = box(AX - 12.4 - c - W, AX + 12.4 + c + W, *LIP(yi, yo - SS * 2.0), min(za - 35.2 - c - W, zh + FL['t'] + 9.99), za + 10.2 + rf + W)
+    pocket = box(AX - 12.4 - c, AX + 12.4 + c, *LIP(yi + SS * 1.0, yo - SS * 0.01), za - 35.2 - c, za + 10.2 + rf)
     horn_win = box(AX - 10.4, AX + 10.4, *LIP(yo + SS * 0.01, yo - SS * 3.0), za - 35.3, za + 10.3)        # lips stay at |x| > 10.4
     pu = LIP(PIVOT_Y - SS * (ARM_TP + 1.0), PIVOT_Y - SS * (ARM_TP + 9.0))
     up = box(AX - 10.0, AX + 10.0, *pu, zh + FL['t'], za + 14.0)                              # pivot upright

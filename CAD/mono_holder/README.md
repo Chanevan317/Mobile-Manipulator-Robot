@@ -43,7 +43,7 @@ Made by `mobile_manipulator_description/generator/mono_holder.py` (shape, checks
 |---|---|---|---|---|
 | H01 | `H01_holder.stl` | the whole holder, 520 cm³ | **PETG** | on its back (the rear leg and post face on the bed); supports under the bar and the pad |
 
-The camera mast for this robot is `../scene_cam/C02_mast_98_mono.stl` (98 mm; the head and cradle are the same as the
+The camera mast for this robot is `../scene_cam/C02_mast_103_mono.stl` (103 mm; the head and cradle are the same as the
 two-arm robot's). `printed_parts.csv` has the size and volume; `fasteners.csv` every screw. `assembly_stl/` has the
 holder in place plus `context/` (the arm base, the camera mast, the kit's plate / wheels / beam).
 
