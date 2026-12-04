@@ -31,7 +31,7 @@ the part below, on a 28 × 34 mm pattern. So a different set-up is one replaceme
 | C01 | `C01_mast_244.stl` | two-arm robot: 36 × 26 hollow mast, 3 mm walls (cables inside), 244 mm flange to flange | **change the height**: the lens sits at **mount + L + 62 mm** over the carriage origin. Two-arm: 0.33 m with L 244 (L 194 → 0.28 m, L 294 → 0.38 m) |
 | C02 | `C02_mast_103_mono.stl` | one-arm robot: the same, 103 mm (it stands on the mono holder's bar, 165 mm over the plate top) | one-arm: 0.33 m with L 103 |
 | C03 | `C03_mast_178_mono_ring_parked.stl` | only for the PARKED ring robot: the same, 178 mm. Not needed now | — |
-| C04 | `C04_head.stl` | flange, crossbar reaching 23 mm forward, the servo's cradle (output face toward the camera, body hanging down; same servo fit as the arms: 0.2 mm play round the case, 0.5 mm over its top end) and the pivot upright | a forward offset or a different tilt mechanism: a new head |
+| C04 | `C04_head.stl` | flange, crossbar reaching 23 mm forward, the servo's cradle (output face toward the camera, body hanging down; same servo fit as the arms: 0.32 mm play round the case, 0.5 mm over its top end) and the pivot upright | a forward offset or a different tilt mechanism: a new head |
 | C05 | `C05_servo_strap.stl` | holds the servo in the head (2 case screws on its idler face + 2 M2 into the head) | — |
 | C06 | `C06_camera_cradle.stl` | holds the camera by its two back M3 holes on 2 mm standoffs (the cooling fins stay open); one arm on the servo horn (4 × M3), the other on an M5 pivot bolt 40 mm past the USB end; a slot for the cable and a cable-tie bridge on the back | another camera: a new cradle |
 

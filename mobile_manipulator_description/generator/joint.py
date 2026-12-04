@@ -46,7 +46,8 @@ RIM = 15.9                 # case rims on both faces (|Z|)
 # case face that is a printed bridge (every clamshell half prints split face down, so its pocket floor is the roof);
 # lead = 45 deg chamfer round the mouth (on the bed: takes the elephant's foot). SO100 above stays the line-to-line
 # reference (the leader's clamp / seat code builds its own play on top of it).
-FIT = dict(c=0.2, roof=0.5, lead=0.8)
+# 2026-12-04, user: "the clearance of the fit still need a little bit more room", then "give it 0.15", then "make it 0.12 mm not 0.15" -> c 0.2 + 0.12 = 0.32 (roof, lead unchanged)
+FIT = dict(c=0.32, roof=0.5, lead=0.8)
 # Horn centre screw (not in the servo model): the horn's centre boss is dia 6 up to Z = 18.45. The SO-100 leaves the
 # head open (dia 5.2 through its 6 mm horn plate). Here: a dia 7.2 recess with 3.5 mm over the boss top, enough for an
 # M3 socket head (3.0 mm) or pan head (2.4 mm). It stays below the four horn-screw heads (seat Z = 25.6).

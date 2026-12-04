@@ -192,7 +192,8 @@ def tilt_parts(frame):
                     seat = SOCK_ROLL - SO100['cz_horn'] - FIT['c'] - SO100['wall']   # 2.0 wall behind the FIT play
                     cut.append(case_screw((seat, yy, zz), (1, 0, 0), rr, 'roll servo case (SO-100)', cb=seat - F_TILT + 0.5))
         # lateral clamp bolts (heads on the idler/+Y side, inserts in the horn/-Y side)
-        for (x, z) in ((75.0, 38.7), (96.0, 38.7), (56.0, 24.0), (61.0, -9.0)):     # (56, 24): clear of the cable channel
+        # (75 / 96, 38.82): 2026-12-04 up 0.12 from 38.7 with FIT c 0.32, so the insert keeps 0.5 mm over the roll-servo pocket (0.68 to the clamp top)
+        for (x, z) in ((75.0, 38.82), (96.0, 38.82), (56.0, 24.0), (61.0, -9.0)):     # (56, 24): clear of the cable channel
             if sign < 0:
                 cut.append(screw_cut((x, 18.6 - 3.0, z), (0, -1, 0), 'M3', 15.8, cb=3.2))
                 rr.add('SHCS', 'M3', (x, 18.6 - 3.0, z), (0, -1, 0), 20, 'roll clamp')
