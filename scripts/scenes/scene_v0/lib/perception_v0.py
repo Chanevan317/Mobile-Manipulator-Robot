@@ -121,7 +121,9 @@ def locate_for(task, cams, det, S, board, short, dims, log=print):
     task.q_goal[task.idx['scene_camera_pitch']] = math.radians(tilt)
     task.joint_move('left', {'lift': lift})
     task.wait(0.3)
-    fr = CAM.capture(task, cams)
+    for _ in range(12):                 # flush the renderer: with a busy GPU a capture could still show the camera from
+        task.world.render()             # BEFORE the look move (2026-12-05: lower view + depth with the new pose -> the
+    fr = CAM.capture(task, cams)        # product placed wrong, 'none within 80 mm' in up to 2 / 3 of the trials)
     K, T = intrinsics(), camera_pose(cams)
     want = PROMPT.get(short, short.replace('_', ' '))
     dets = det(fr['scene_rgb'], [want] + [p for p in set(PROMPT.values()) if p != want])

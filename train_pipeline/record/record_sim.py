@@ -49,6 +49,8 @@ ap.add_argument('--product_yaw', type=float, default=8.0, help='deg')
 ap.add_argument('--light', type=float, default=0.25, help='light intensity jitter (fraction)')
 ap.add_argument('--scene', default='v1', choices=('v1', 'v0'), help='v1 = the store (drives to the station), v0 = one shelf, '
                 'robot standing still (scripts/scenes/scene_v0; no robot-stop jitter there)')
+ap.add_argument('--v0_layout', default='default', choices=('default', 'compare'), help='scene_v0 product layout (compare = '
+                'the milk alone on board 1 at b 0.165: room for +-3 cm; the policy comparison)')
 ap.add_argument('--tilt', type=float, default=40.0, help='scene camera pitch, deg')
 ap.add_argument('--seed', type=int, default=0)
 ap.add_argument('--depth', action='store_true')
@@ -56,6 +58,11 @@ ap.add_argument('--jpeg', type=int, default=95, help='JPEG quality of the stored
 ap.add_argument('--keep_failed', action='store_true')
 ap.add_argument('--window', action='store_true')
 ap.add_argument('--noise', choices=('none', 'mixed'), default='none')
+ap.add_argument('--lift_out', action='store_true', help='episode = pick + lift the product out of the shelf, ending at the '
+                'ready pose holding it (no tote; policy comparison, train_pipeline/compare_v0); stores handover_frame = '
+                'the frame where the arm stops at the ready pose in front of the shelf (the IK -> policy handover)')
+ap.add_argument('--dr', action='store_true', help='domain randomisation per episode: every light (intensity x0.4..1.6, colour '
+                '3000..7000 K), floor colour, scene camera tilt +-3 deg, the other products +-1 cm / +-5 deg')
 args = ap.parse_args()
 args.source = 'planner'
 
@@ -63,6 +70,7 @@ import stations_mono as ST                                                    # 
 import scene_robot as R                                                  # noqa: E402
 if args.scene == 'v0':
     import shelf_v0 as V0
+    V0.use_layout(args.v0_layout)
     st = V0.stations()
     args.base_xy = args.base_yaw = 0.0          # the base never moves in v0
 else:
@@ -77,7 +85,7 @@ task, items, watch = (R.load(app, not args.window, fill=0.0, build=V0.build, hom
                       else R.load(app, not args.window))
 if not task.cams:
     sys.exit('no cameras (MM_CAMERAS=0?): the recorder needs them')
-PP.init(task, items, watch, st, tilt=args.tilt, headless=not args.window, out=None,
+PP.init(task, items, watch, st, tilt=args.tilt, headless=not args.window, out=None, lift_out=args.lift_out,
         **(dict(scene=V0, fixed=True) if args.scene == 'v0' else {}))
 if args.scene == 'v0':
     PP.ROBOT['at'] = 'home'
@@ -85,8 +93,13 @@ SCM.bind(task, items, PP)
 rng = random.Random(args.seed)
 out_dir = C.RAW_DIR / args.name
 
+import perception_v0 as PV                                               # noqa: E402  (scene camera K / pose helpers)
+K_SCENE = PV.intrinsics()
 rec = EW.EpisodeWriter(task, items, out_dir, args.source, args.tilt, jpeg=args.jpeg, depth=args.depth,
-                       keep_failed=args.keep_failed)
+                       keep_failed=args.keep_failed,
+                       frame_extra=(lambda: {'observation.scene_cam_pose': PV.camera_pose(task.cams).reshape(-1)}) if args.depth else None)
+import domain_rand as DR                                                  # noqa: E402
+DRS = DR.DomainRand(task, items, PP) if args.dr else None
 _step = task.step_once
 
 # ---------------------------------------------------------------- human-like noise (--noise mixed)
@@ -133,8 +146,11 @@ nrng = np.random.default_rng(args.seed + 1)
 EP = {}                                         # per-episode jitter, also stored in the file
 PP.HOOKS.update(
     grasp_offset=lambda sid, name: EP.get('aim', (0.0, 0.0)),
-    pick_chosen=lambda sid, name: (SCM.jitter_product(name, *EP['product']) if EP.get('product') else None),
-    pick_start=lambda sid, name: rec.start('pick', sid, name),
+    pick_chosen=lambda sid, name: (SCM.jitter_product(name, *EP['product']) if EP.get('product') else None,
+                                   DRS.others(name, rng) if DRS else None),
+    approach=lambda sid, name, **kw: EP.__setitem__('handover', rec.frames() - 1),
+    pick_start=lambda sid, name: ([task.world.render() for _ in range(12)], rec.start('pick', sid, name)),   # fresh image:
+    # the renderer's temporal accumulation smeared the first frame after the teleport / light change (2026-12-04)
     pick_end=lambda sid, name: None,            # stopped after run() returns: it knows whether the pick passed
     place_start=lambda sid, name: rec.start('place', sid, name),
     place_end=lambda sid, name: None)
@@ -169,6 +185,9 @@ try:
         extra = dict(light_scale=light, base_jitter=[bx, by, byaw], product_jitter=[px, py, math.degrees(pyaw)], seed=args.seed, episode_in_run=e,
                      noise_level=lv or 'none', speed_scale=spd, aim_offset=list(EP['aim']))
         SCM.set_light(light)
+        EP['handover'] = None
+        if DRS:
+            extra.update(DRS.episode(rng, args.tilt))
         S0 = st[sid]; st[sid] = {**S0, 'x': S0['x'] + bx, 'y': S0['y'] + by, 'yaw': S0['yaw'] + byaw}   # PP shares this dict
         print(f'\n=== episode {e + 1}/{args.episodes}: {sid}  [noise {lv or "none"}, speed x{spd:.2f}, aim {EP["aim"][0]*1000:+.0f}/{EP["aim"][1]*1000:+.0f} mm]  (stop {bx*100:+.1f}/{by*100:+.1f} cm {byaw:+.1f} deg, product '
               f'{px*100:+.1f}/{py*100:+.1f} cm {math.degrees(pyaw):+.1f} deg, light x{light:.2f})', flush=True)
@@ -176,8 +195,15 @@ try:
             tried += 1
             ok, why = PP.run(sid)
             goal = np.array([np.concatenate([p, q]) for p, q in rec.pose0]) if rec.active else None   # where it stood
+            if args.lift_out:
+                extra['handover_frame'] = -1 if EP['handover'] is None else EP['handover']
+                prod = PP.NAMES.get(items[PP.st[sid]['product'].replace('food_', '')]['pkg'] if PP.st[sid]['product'].replace('food_', '') in items
+                                    else PP.st[sid]['product'], 'product')
+                extra['task'] = C.lift_out_text(prod)
+            if args.depth:
+                extra['scene_K'] = K_SCENE
             kept += rec.stop(ok, why, extra) is not None
-            if not ok:
+            if not ok or args.lift_out:
                 PP.reset_robot()
             elif args.place and sid not in PP.PICK_ONLY:
                 tried += 1

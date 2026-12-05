@@ -41,14 +41,16 @@ CACHE_FILE = os.path.join(os.path.expanduser('~'), '.cache', 'mobile_manipulator
 # set by init()
 task = items = watch = st = cams = planner = chk = BL = None
 CACHE = {}
-OPT = dict(tilt=40.0, headless=False, out=None, scene_cam=CAM.SCENE_MODEL, scene=None, fixed=False)
+OPT = dict(tilt=40.0, headless=False, out=None, scene_cam=CAM.SCENE_MODEL, scene=None, fixed=False, lift_out=False)
 shots = []
 MOVABLE, START = {}, {}
 ROBOT = {'at': 'home', 'stow': MP.STOW}       # where the robot is parked and which travel fold it has
 CTX = {}                                      # the last pick, while its product is in the tote: {'place': fn, 'sid', 'name'}
 # recording hooks (train_pipeline/record): HOOKS[event](sid=..., name=...) for 'pick_chosen' (product chosen, before
 # driving), 'pick_start' (parked at the station), 'pick_end' (folded, reports done), 'place_start', 'place_end';
-# 'locate'(sid, name) -> world (x, y) of the product from perception (scene_v0), replacing the simulator's position
+# 'locate'(sid, name) -> world (x, y) of the product from perception (scene_v0), replacing the simulator's position;
+# 'approach'(sid, name, ready, grasp, out, elbow, jopen) when the arm stops at the ready pose (lift_out mode only: the
+# IK -> policy handover of the policy comparison, train_pipeline/compare_v0)
 HOOKS = {}
 
 
@@ -58,14 +60,14 @@ def _hook(event, **kw):
         fn(**kw)
 
 
-def init(task_, items_, watch_, st_, tilt=40.0, headless=False, out=None, workers=None, scene=None, fixed=False):
+def init(task_, items_, watch_, st_, tilt=40.0, headless=False, out=None, workers=None, scene=None, fixed=False, lift_out=False):
     """Bind to a loaded scene (scene_robot.load) and start the planner. out: folder for headless camera shots (None = off).
     scene: the scene module whose furniture_boxes() the planner avoids (default scene_v1's `scene`); fixed: the base
     never drives (scene_v0: one shelf, every station has the same base pose): no legs, no re-stationing."""
     global task, items, watch, st, cams, planner, chk, BL, CACHE, MOVABLE, START
     task, items, watch, st = task_, items_, dict(watch_), st_
     cams = task.cams
-    OPT.update(tilt=tilt, headless=headless, out=out, scene_cam=CAM.SCENE_MODEL, scene=scene, fixed=fixed)
+    OPT.update(tilt=tilt, headless=headless, out=out, scene_cam=CAM.SCENE_MODEL, scene=scene, fixed=fixed, lift_out=lift_out)
     if out:
         os.makedirs(out, exist_ok=True)
     planner = CO.Planner('prototype_mono_arm', workers) if workers else CO.Planner('prototype_mono_arm')
@@ -346,6 +348,10 @@ def pick(sid):
         qa = task.ik('left', ready, e)
         BL.joint({'lift': qa['lift']}, label='lift')      # the travel fold is clear at any lift
         unfold = go(qa, 'unfold to the ready pose', jaw=0.0)       # jaws closed while swinging: less to clear
+        if OPT.get('lift_out'):                           # policy comparison (2026-12-04): stop at the ready pose = the
+            BL.flush(env, None, 0.0)                      # IK -> policy handover point; the hook marks it (or hands over)
+            task.wait(0.2)
+            _hook('approach', sid=sid, name=name, ready=ready, grasp=b, out=out, elbow=e, jopen=jopen)
         if ready is not a:
             BL.line(ready, a, e, 'in to the approach')
         BL.flush(env, None, 0.0)
@@ -369,6 +375,16 @@ def pick(sid):
             rise = (R.positions(watch)[name][2] - z_grasp) * 1000
             task.report('pick', f'jaw gap {gap:.1f} mm (product {narrow*1000:.0f}), lifted {rise:.0f} mm', ok=narrow * 500 < gap < narrow * 1000 + 8 and rise > 15)   # tapered cups: gripped below the rim, narrower than their box
         BL.mark(_rise)                                    # read when the arm gets here (the moves keep going)
+        if OPT.get('lift_out'):                           # pick + lift out only (policy comparison, 2026-12-04): end at the
+            BL.flush(env_held, held, jaw_held)            # ready pose holding the product, clear of the shelf
+            task.wait(0.5)
+            pb_ = task.to_base(R.positions(watch)[name]); p0b = task.to_base(p0[name])
+            held_ok = (pb_[2] - p0b[2]) > 0.015 and (p0b[0] - pb_[0]) > 0.05
+            task.report('lifted out', f'product {(pb_[2]-p0b[2])*1000:.0f} mm up, {(p0b[0]-pb_[0])*1000:.0f} mm out of its spot', ok=held_ok)
+            moved = {n: d for n, d in R.knocked(watch, p0).items() if n != name}
+            task.report('nothing else moved', ', '.join(f'{n} {d*1000:.0f} mm' for n, d in moved.items()) or 'none over 10 mm', ok=not moved)
+            _hook('pick_end', sid=sid, name=name)
+            return
 
         # over the tote, hand down: the heading / elbow whose release pose (and the pose above it) are clear with the product
         zr = MP.TOTE_FLOOR + below + float(os.environ.get('P2T_DROP', 0.02))   # release with the product's lowest point 20 mm over the tote floor

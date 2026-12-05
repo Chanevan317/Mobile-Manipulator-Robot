@@ -31,6 +31,16 @@ HOME_RAD = (HOME[0], HOME[1], math.radians(HOME[2]))
 LAYOUT = [(SC.MILK_B, 1, 0.130), (SC.KET_I, 1, 0.245),
           (SC.KET_C, 2, 0.130), (SC.KET_A, 2, 0.245)]
 HEADING = -90.0                                         # the hand's approach heading into the shelf (world)
+# Policy comparison layout (train_pipeline/compare_v0, 2026-12-04): ONE task product, the milk, centred at b 0.165 so it
+# can be moved +-3 cm sideways and stay in reach (offline IK map: the level side grasp needs b >= 0.125 for the whole
+# 10 cm push in); its board-1 neighbour removed (it would sit in the way), board 2 kept as distractors.
+LAYOUTS = {'default': list(LAYOUT),
+           'compare': [(SC.MILK_B, 1, 0.165), (SC.KET_C, 2, 0.130), (SC.KET_A, 2, 0.245)]}
+
+
+def use_layout(name):
+    """Pick the product layout before build() / stations() / rest() are called."""
+    LAYOUT[:] = LAYOUTS[name]
 
 
 def short(pkg):

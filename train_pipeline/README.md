@@ -25,6 +25,8 @@ train_pipeline/
   record/record_sim.py   Isaac: the planner does the episodes, write raw HDF5
   record/teleop_sim.py   Isaac window: a person does them with the leader arm (same files)
   record/episode_writer.py  one episode -> one HDF5 file (used by both recorders)
+  record/domain_rand.py  --dr: random lights, floor, camera tilt and other products per episode
+  compare_v0/            policy comparison on scene_v0 (ACT, PocketDP3, SmolVLA, with / without IK): results in REPORT.md
   tools/inspect_raw.py   list episodes, contact sheet of one episode (no Isaac)
   tools/replay_episode.py  Isaac: replay the recorded actions from the saved start, check the result
   convert/to_lerobot.py  raw HDF5 -> LeRobotDataset (AV1 videos)

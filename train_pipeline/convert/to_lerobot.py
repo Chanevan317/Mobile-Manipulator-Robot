@@ -6,6 +6,8 @@
     ... --kind pick|place   only that task (default: all episodes, each with its own instruction)
     ... --max_episodes N    quick test
     ... --push_to_hub --repo_id <hf user>/<name>
+    ... --depth             also the scene camera's depth as a grey picture (common.depth_to_rgb) -> observation.images.scene_depth
+    ... --from_handover     each episode from its handover_frame on (record_sim --lift_out: the IK -> policy handover)
 
 Reads train_pipeline/data/raw/<raw>/episode_*.h5 (record/record_sim.py), writes train_pipeline/data/lerobot/<out>/.
 Features: observation.state / action (7, names in common.JOINT_NAMES), observation.images.scene / .wrist (video),
@@ -35,6 +37,11 @@ def main():
     ap.add_argument('--max_episodes', type=int, default=None)
     ap.add_argument('--repo_id', default=None, help='default local/<out>')
     ap.add_argument('--push_to_hub', action='store_true')
+    ap.add_argument('--depth', action='store_true')
+    ap.add_argument('--encoder_threads', type=int, default=None)
+    ap.add_argument('--episodes', default=None, help='a slice of the episode list, e.g. 0:50 (parallel conversion; merge with '
+                    'lerobot.datasets.aggregate)')
+    ap.add_argument('--from_handover', action='store_true')
     args = ap.parse_args()
 
     raw = Path(args.raw) if Path(args.raw).is_dir() else C.RAW_DIR / args.raw
@@ -63,9 +70,18 @@ def main():
             sources.add(str(a['action_source'])); fpss.add(int(a['fps']))
             for key in C.CAMERAS:
                 shapes.setdefault(key, decode(f[key][0]).shape)
+            if args.depth:
+                if 'observation.depth.scene' not in f:
+                    sys.exit(f'{p.name}: no depth (record with --depth)')
+                shapes.setdefault(C.DEPTH_KEY, f['observation.depth.scene'].shape[1:] + (3,))
+            if args.from_handover and int(a.get('handover_frame', -1)) < 0:
+                continue
             use.append(p)
     if args.max_episodes:
         use = use[:args.max_episodes]
+    if args.episodes:
+        a0, a1 = (int(v) if v else None for v in args.episodes.split(':'))
+        use = use[a0:a1]
     if not use:
         sys.exit('no episodes to convert (all failed, or none of that --kind)')
     if len(sources) > 1:
@@ -84,23 +100,28 @@ def main():
     }
     for key, shp in shapes.items():
         features[key] = {'dtype': 'video', 'shape': shp, 'names': ['height', 'width', 'channel']}
-    ds = LeRobotDataset.create(repo_id=repo_id, root=out, fps=fps, features=features, robot_type=C.ROBOT_TYPE)
+    ds = LeRobotDataset.create(repo_id=repo_id, root=out, fps=fps, features=features, robot_type=C.ROBOT_TYPE,
+                               streaming_encoding=True, encoder_threads=args.encoder_threads)   # encode while adding frames
     frames = 0
     for i, p in enumerate(use):
         with h5py.File(p, 'r') as f:
             task = str(f.attrs['task'])
             st, ac = f['observation.state'][:], f['action'][:]
+            t0 = int(f.attrs['handover_frame']) if args.from_handover else 0
             n = len(st)
             for key in C.CAMERAS:
                 if len(f[key]) != n:
                     sys.exit(f'{p.name}: {key} has {len(f[key])} frames, state {n}')
-            print(f'[{i + 1}/{len(use)}] {p.name}: {n} frames, "{task}"', flush=True)
-            for t in range(n):
+            print(f'[{i + 1}/{len(use)}] {p.name}: frames {t0}..{n - 1}, "{task}"', flush=True)
+            dep = f['observation.depth.scene'] if args.depth else None
+            for t in range(t0, n):
                 fr = {'observation.state': st[t].astype(np.float32), 'action': ac[t].astype(np.float32), 'task': task}
                 for key in C.CAMERAS:
                     fr[key] = decode(f[key][t])
+                if dep is not None:
+                    fr[C.DEPTH_KEY] = C.depth_to_rgb(dep[t])
                 ds.add_frame(fr)
-            frames += n
+            frames += n - t0
         ds.save_episode()
     ds.finalize()                       # writes the parquet footers: without it the dataset is invalid (LeRobot >= 0.4)
     if args.push_to_hub:

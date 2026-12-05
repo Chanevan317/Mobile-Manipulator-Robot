@@ -33,6 +33,8 @@ ap.add_argument('--product_yaw', type=float, default=8.0)
 ap.add_argument('--light', type=float, default=0.25)
 ap.add_argument('--scene', default='v1', choices=('v1', 'v0'), help='v1 = the store (drives to the station), v0 = one shelf, '
                 'robot standing still (scripts/scenes/scene_v0; no robot-stop jitter there)')
+ap.add_argument('--v0_layout', default='default', choices=('default', 'compare'), help='scene_v0 product layout (compare = '
+                'the milk alone on board 1 at b 0.165: room for +-3 cm; the policy comparison)')
 ap.add_argument('--tilt', type=float, default=40.0)
 ap.add_argument('--max_s', type=float, default=90.0)
 ap.add_argument('--n_action_steps', type=int, default=None)
@@ -66,6 +68,7 @@ import stations_mono as ST                                                    # 
 import scene_robot as R                                                  # noqa: E402
 if args.scene == 'v0':
     import shelf_v0 as V0
+    V0.use_layout(args.v0_layout)
     st = V0.stations()
     args.base_xy = args.base_yaw = 0.0          # the base never moves in v0
 else:

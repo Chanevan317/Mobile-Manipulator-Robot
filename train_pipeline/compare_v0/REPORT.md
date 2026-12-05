@@ -1,0 +1,185 @@
+# Policy comparison on scene_v0 (2026-12-04 .. 12-06)
+
+**Short answer:** ACT for the whole move is the best here (30 / 30, and 20 / 20 outside the trained range, fastest).
+SmolVLA is as good but much heavier. PocketDP3 is perfect inside the trained range but stalls outside it. Starting
+with IK and handing over to a policy did not help; IK + ACT was the worst (12 / 30).
+
+**Question:** which way of controlling the arm picks the milk carton best: a learned policy for the whole move, or our
+own IK for the first part with a learned policy for the grasp? Policies tried: ACT, PocketDP3 and SmolVLA.
+
+## The test
+
+- **Scene:** scene_v0, one shelf. The milk (`milk_b01`) stands alone on board 1. The robot stands still.
+- **Task:** grasp the milk, lift it, pull it out of the shelf.
+- **Each trial:** the milk is moved by up to +-3 cm and turned by up to +-15 deg. Lights, floor, camera tilt (40 +- 3 deg)
+  and the other products also change (domain randomization).
+- **Success:** the milk is more than 15 mm up and more than 50 mm out of the shelf, tilted less than 30 deg, held for
+  1 s, and nothing else knocked over. The time limit for a policy is 30 s (25 s after an IK handover).
+- **30 trials** per approach. The trials are the same for every approach (seed 1000) and none of them was in the training data.
+
+## The data
+
+- **215 demos** made by our planner (`record_sim.py --scene v0 --v0_layout compare --lift_out --depth --dr`). All 215
+  were kept. That gives 70,626 frames at 30 fps (~11 s per demo).
+- Every demo saves the scene camera (colour + depth), the wrist camera, the 7 joints and the command sent.
+- **The same demos trained every policy.** Only the format differs:
+  - ACT and SmolVLA: LeRobot dataset with 3 pictures: scene colour, wrist colour and the depth as a picture.
+  - PocketDP3: the depth becomes a 3D point cloud (1024 points, robot frame, cut to the shelf area).
+- **"IK +" versions** are trained only on the part of each demo after the handover. The handover is the moment the
+  planner has brought the open hand to the ready pose, ~16 cm in front of the milk (frame 66). That leaves 56,436 frames.
+- **The IK part at test time:** the scene camera finds the milk (OWLv2 + depth, ~6 mm error) and the planner moves the
+  hand to the ready pose. Then the policy takes over.
+
+## Results
+
+| Approach | Success | Grasped | Policy time | Pulled out | Time per trial (all included) |
+|---|---|---|---|---|---|
+| **ACT only** | **30 / 30** | 30 / 30 | 9.3 s | 105 mm | 39 s |
+| **PocketDP3 only** | **30 / 30** | 30 / 30 | 9.6 s | 159 mm | 64 s |
+| **SmolVLA only** | **30 / 30** | 30 / 30 | 9.2 s | 105 mm | 43 s |
+| IK + ACT | 12 / 30 | 12 / 30 (18 knocked over) | 18 s | 43 mm | 117 s |
+| **IK + PocketDP3** | **29 / 30** | 29 / 30 | 8.4 s | 105 mm | 46 s |
+| Planner, true milk position (reference) | 30 / 30 | 30 / 30 | n/a | | 13 s |
+| Planner, camera finds the milk (reference) | 30 / 30 | 30 / 30 | n/a | | 26 s |
+
+Extra tests:
+
+| Test | Success | What it shows |
+|---|---|---|
+| IK + ACT, true milk position (no camera error) | 16 / 30 | The camera error is only a small part of the IK + ACT problem |
+| IK handover (true position), then the **ACT-only** model | 15 / 15 | The handover pose is fine: the model trained on whole demos takes over from it without trouble |
+| IK + ACT (true position), new plan every 10 steps instead of 100 | 11 / 15 | Re-planning more often helps a little (53 % -> 73 %), but does not fix it |
+| IK + ACT (true position), the 20k-step checkpoint instead of 40k | 7 / 15 | Not a case of training too long |
+
+"Grasped" means lifted and still upright. A milk knocked onto its side reads ~37 mm "up" in the sim (its origin is at
+its bottom face), so the first IK + ACT logs said "grasped 30 / 30": wrong, now fixed in `eval_cmp.py`.
+
+**Harder test** (to separate the approaches): the milk moved up to +-5 cm and turned up to +-25 deg, which is
+**outside the training range** (+-3 cm / +-15 deg). 20 new trials (seed 2000), the same for everyone.
+
+| Approach | Hard test | Failed trials |
+|---|---|---|
+| **ACT only** | **20 / 20** | |
+| **SmolVLA only** | **20 / 20** | |
+| PocketDP3 only | 17 / 20 | 1, 3, 19: the milk 42-46 mm to the side. The open jaws reach around the milk, then stop and never close |
+| IK + PocketDP3 | 17 / 20 | the same 3 trials, same way |
+| IK + ACT | 14 / 20 | 6 knocked over (5, 8, 11, 12, 18, 19) |
+| Planner, camera (reference) | 14 / 20 | 2 out of IK reach, 4 turned too far for its grasp (jaw gap 75 mm on a 66 mm carton: it grasps across the corners) |
+
+The policies beat our own planner here: they learned to adjust to the milk from the pictures, while the planner follows
+its fixed grasp rules.
+
+**Speed of one prediction** (RTX 5060 Ti, `predict_action_chunk`, 20 runs):
+
+| Policy | One prediction | Size | Note |
+|---|---|---|---|
+| ACT | 14 ms for 100 actions | 52 M | |
+| PocketDP3 | 24 ms for 16 actions (10 denoising steps) | 1.7 M | + ~120 ms per point cloud for our farthest-point sampling (a plain loop, not optimised) |
+| SmolVLA | 253 ms for 50 actions | 450 M (1 GB GPU) | 25 actions at 30 fps = 0.8 s, so it keeps up, but it is the heaviest for a Jetson |
+
+"Time per trial" includes everything: the IK part, building point clouds, the scene reset. It is not a fair speed test
+for the real robot. The policy time is the fair number.
+
+## Training
+
+| Policy | Size | Training | Time on the RTX 5060 Ti |
+|---|---|---|---|
+| ACT (ResNet-18, chunk 100) | ~52 M parameters | 40k steps, batch 32, bf16 | ~4 h each |
+| PocketDP3 (DP3 encoder + mixer decoder, 10 DDIM steps) | 1.7 M parameters | 60k steps, batch 128 | 73-75 min each |
+| SmolVLA (from `lerobot/smolvla_base`) | ~450 M parameters | 20k steps, batch 32 | 6.2 h (loss 0.030 at 2k -> 0.004 at 20k) |
+
+The ACT training loss was lowest at ~15k steps (0.059), then rose to 0.08. The rise comes from the KL term. The
+action error (L1) kept going down, from 0.026 to 0.015. PocketDP3's test-set loss ended at 0.0013 (full) and 0.0020 (from
+the handover).
+
+## Why (per approach)
+
+### ACT only, SmolVLA only: 30 / 30 and 20 / 20
+Both look at 3 pictures (scene colour, wrist colour, depth picture) and learned the whole move. The wrist camera sees
+the milk between the jaws just before closing, so the grasp is steered by what the camera sees, not by where the arm
+"should" be. That is why they also handle milk positions they never saw (hard test). SmolVLA is a big pretrained
+vision-language model: on this one task it brings nothing ACT can't do, and it costs 18 x more time per prediction
+and 1.5 x the training time. Its strength (following different text instructions, many tasks) was not tested here.
+
+### PocketDP3 only, IK + PocketDP3: 30 / 30 and 29 / 30, but 17 / 20 on the hard test
+It sees the scene only as 1024 points in the robot frame (from the depth) plus the joint values. It is tiny (1.7 M
+parameters, 75 min training) and very precise inside the trained range. Outside it, the three trials with the milk
+4+ cm to the side, it brought the open jaws around the milk and then waited: points in places it never saw, so it
+never "decided" to close. It has no wrist camera in this setup (DP3 uses one point cloud). It was also the most
+fragile to set up: with the plain normalizer it got 0 / 30 (bug 1 below).
+IK + PocketDP3 behaves the same as PocketDP3 alone: the IK part only replaces the first ~2 s of an easy move. The 1
+normal-test fail (trial 12) stopped the same way.
+
+### IK + ACT: 12 / 30 (16 / 30 with the true milk position), 14 / 20 on the hard test
+Every failure looks the same: in the first 2-4 s after the handover the jaws hit the side of the milk and it falls
+over. What we ruled out, one test at a time:
+- the camera's ~6 mm error: with the true position it is still 16 / 30;
+- the handover pose: the ACT-only model, started from the same IK handover, did 15 / 15;
+- the converted data: the handover dataset's first frames are exactly frame 66 of the full demos;
+- running the 100-action chunk blind: re-planning every 10 actions only raised it to 11 / 15;
+- training too long: the 20k-step checkpoint was worse (7 / 15).
+
+What is left is the model itself. On its own training demos, the handover model already gets the first second of the
+approach about 3 x less accurate at the shoulder than the ACT-only model (0.031 vs 0.010 rad on average). 0.03 rad
+there is ~8 mm sideways at the jaws: enough to catch the carton's edge. Why it learned the start worse is not proven.
+The likely reason is that every one of its episodes starts at a standing-still arm, so the first frames all look alike
+and the model has little to tell them apart. The ACT-only model saw the same frames as the middle of a move.
+PocketDP3 from the handover did not have this problem.
+
+### The reference planner
+With the true position it does 30 / 30. With the camera it also does 30 / 30, after bug 2 below was fixed. On the hard
+test it fails where its fixed rules don't fit (6 / 20).
+
+### Depth
+Every approach uses the depth: PocketDP3 as its only view (point cloud), ACT and SmolVLA as a third picture, the IK
+part to find the milk. Whether ACT / SmolVLA actually need the depth picture was not tested (they would need a second
+training run without it).
+
+## Bugs found on the way (and fixed)
+
+1. **PocketDP3 normalizer (0 / 30 -> 30 / 30).** In the planner demos, the wrist pitch and roll hardly move (roll
+   +-0.002 rad). PocketDP3 scales every joint by its range in the data, so a roll of 0.01 rad off became a value ~5
+   times outside anything it had seen. The policy then gave a worse command, the error grew, and the arm ran away and
+   stalled (roll 0.35 rad). Offline, on recorded data, the predictions looked perfect (< 0.01 rad error). That is why
+   this only showed up in the sim. Fix: every joint gets a minimum range (`MIN_RANGE` in `train_pdp3.py`).
+2. **Old camera picture when finding the milk (planner camera 22 / 30 -> 30 / 30).** After the camera tilted to look at
+   the shelf, the colour picture still showed the view from before the tilt, but the depth was combined with the new
+   pose. So the milk was "seen" in the wrong place. Fix: 12 renders before the picture is taken
+   (`perception_v0.locate_for`).
+3. **"Lifted" with the milk lying across the jaws.** An early test model counted as a success with the milk knocked
+   over and held sideways. Fix: success now also needs the milk within 30 deg of upright.
+4. **Out of GPU memory when training and testing at the same time.** SmolVLA training uses 10.4 of the 16 GB. The milk
+   finder (OWLv2) then could not load, and the first IK + PocketDP3 run failed in every trial before the policy started.
+   Not a policy result: it was rerun alone.
+
+## Rating
+
+Scores out of 10 for this robot (a Jetson AGX Orin later, real cameras, more products). Success counts the most.
+
+| Rank | Approach | Score | In short |
+|---|---|---|---|
+| 1 | **ACT only** | **9** | 30 / 30 and 20 / 20, the fastest prediction (14 ms), 4 h training, easy to run. The best choice for now |
+| 2 | **SmolVLA only** | **8** | Just as good on success, but 18 x slower per prediction, 450 M parameters, 6 h training. Worth it only if the robot must follow different spoken / written tasks |
+| 3 | **PocketDP3 only** | **7** | Perfect in range, small and quick to train, but stalls outside the trained range and was the trickiest to get working (normalizer). Needs a depth camera and point-cloud code on the robot |
+| 4 | **IK + PocketDP3** | **6.5** | Same as PocketDP3 alone (29 / 30, 17 / 20) with more parts: the camera milk finder, IK and the hand-over. No gain on this task |
+| 5 | **IK + ACT** | **3.5** | Knocks the milk over in about half the trials; the cause is in the handover-trained model (see above) |
+
+**Recommendation:** go on with **ACT, whole move, 3 pictures**. Keep PocketDP3 as the small-model option and look
+again when the tasks get harder (more clutter, other products), where a 3D view may matter more. The "IK first, then
+policy" split did not pay off here: the policies learned the easy approach move just as well. It may still be useful
+where the approach is long (the base driving to the shelf).
+
+**Limits of this test:** one product, one shelf, sim only, planner demos (very smooth, all alike), 30 + 20 trials each
+(a 30 / 30 result means "very likely above ~90 %", not "never fails"). Real leader-arm demos are noisier; the ranking
+may change with them.
+
+**Next tests worth doing:** ACT without the depth picture (does depth help?); several products in one model; real
+leader demos; a faster farthest-point sampling for PocketDP3.
+
+## Files
+
+- Code: `train_pipeline/compare_v0/` (`run_all.sh` = the whole run; `evals_round2.sh`, `evals_round3.sh`,
+  `evals_round4_hard.sh`, `evals_round5.sh`, `smolvla_after.sh`, `retrain_pdp3.sh` = the reruns after the fixes and the
+  extra tests).
+- Results: `train_pipeline/outputs/compare_v0/eval/<name>/results.json` + one picture strip per trial
+  (`trial_NN.jpg`: scene camera on top, wrist camera below, every 2 s). Logs in `outputs/compare_v0/logs/`.

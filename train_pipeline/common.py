@@ -51,3 +51,24 @@ def task_text(kind, product, where):
     if kind == 'pick':
         return f'pick the {product.lower()} and put it in the tote'
     return f'take the {product.lower()} out of the tote and put it back on the {where}'
+
+
+def lift_out_text(product):
+    """The instruction of a pick + lift-out episode (record_sim.py --lift_out; policy comparison 2026-12-04)."""
+    return f'pick up the {product.lower()} and lift it out of the shelf'
+
+
+# Depth as a picture for the image policies (ACT, SmolVLA; policy comparison 2026-12-04): the scene camera's depth (mm)
+# -> 8-bit grey, NEAR = bright, linear from DEPTH_NEAR (255) to DEPTH_FAR (1) m (4.7 mm per level), no depth = 0; the
+# same grey in all 3 channels (the pretrained image backbones want RGB). The point-cloud policies use the metric depth.
+DEPTH_KEY = 'observation.images.scene_depth'
+DEPTH_NEAR, DEPTH_FAR = 0.2, 1.4
+
+
+def depth_to_rgb(depth_mm):
+    import numpy as np
+    d = np.asarray(depth_mm, np.float32) / 1000.0
+    g = np.clip(1.0 + 254.0 * (DEPTH_FAR - d) / (DEPTH_FAR - DEPTH_NEAR), 1, 255)
+    g[(d <= 0) | (d > DEPTH_FAR)] = 0
+    g = g.astype(np.uint8)
+    return np.repeat(g[..., None], 3, axis=2)
