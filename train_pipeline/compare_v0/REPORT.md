@@ -3,6 +3,7 @@
 **Short answer:** ACT for the whole move is the best here (30 / 30, and 20 / 20 outside the trained range, fastest).
 SmolVLA is as good but much heavier. PocketDP3 is perfect inside the trained range but stalls outside it. Starting
 with IK and handing over to a policy did not help; IK + ACT was the worst (12 / 30).
+ACT does just as well without the depth picture (30 / 30, 20 / 20), so depth is not needed on this simple scene.
 
 **Question:** which way of controlling the arm picks the milk carton best: a learned policy for the whole move, or our
 own IK for the first part with a learned policy for the grasp? Policies tried: ACT, PocketDP3 and SmolVLA.
@@ -132,8 +133,21 @@ test it fails where its fixed rules don't fit (6 / 20).
 
 ### Depth
 Every approach uses the depth: PocketDP3 as its only view (point cloud), ACT and SmolVLA as a third picture, the IK
-part to find the milk. Whether ACT / SmolVLA actually need the depth picture was not tested (they would need a second
-training run without it).
+part to find the milk.
+
+**Does ACT need the depth picture? No, not on this task** (checked 2026-12-06). A second ACT model was trained on the
+same 215 demos with the same settings, but seeing only the scene and wrist pictures (`act_nodepth`):
+
+| ACT model | Normal test | Hard test | Policy time | Max tilt (hard) | Training memory / step time |
+|---|---|---|---|---|---|
+| With depth picture (`act_full`) | 30 / 30 | 20 / 20 | 9.3 s | 4.7 deg | 10.1 GB / 0.34 s |
+| Without depth picture (`act_nodepth`) | 30 / 30 | 20 / 20 | 9.3 s | 7.9 deg | 6.5 GB / 0.23 s |
+
+Both models also ended training at the same loss (l1 0.014 vs 0.015). The one milk alone on a plain board is easy to
+see in a colour picture, so the depth picture adds nothing here. Without it, training needs 35 % less memory and is
+~1.5 x faster per step (part of that gap: `act_full` shared the GPU with PocketDP3 training), and the robot would not need a depth camera for ACT. Depth may still matter with clutter,
+glass / shiny products or poor light, which this test does not have. (The SmolVLA depth check was not run: 6 h of
+training for the same likely answer.)
 
 ## Bugs found on the way (and fixed)
 
@@ -164,7 +178,8 @@ Scores out of 10 for this robot (a Jetson AGX Orin later, real cameras, more pro
 | 4 | **IK + PocketDP3** | **6.5** | Same as PocketDP3 alone (29 / 30, 17 / 20) with more parts: the camera milk finder, IK and the hand-over. No gain on this task |
 | 5 | **IK + ACT** | **3.5** | Knocks the milk over in about half the trials; the cause is in the handover-trained model (see above) |
 
-**Recommendation:** go on with **ACT, whole move, 3 pictures**. Keep PocketDP3 as the small-model option and look
+**Recommendation:** go on with **ACT, whole move**. The depth picture can be left out on this task (same
+results, see Depth); keep it in the recordings, so it can be tried again when the scenes get harder. Keep PocketDP3 as the small-model option and look
 again when the tasks get harder (more clutter, other products), where a 3D view may matter more. The "IK first, then
 policy" split did not pay off here: the policies learned the easy approach move just as well. It may still be useful
 where the approach is long (the base driving to the shelf).
@@ -173,13 +188,14 @@ where the approach is long (the base driving to the shelf).
 (a 30 / 30 result means "very likely above ~90 %", not "never fails"). Real leader-arm demos are noisier; the ranking
 may change with them.
 
-**Next tests worth doing:** ACT without the depth picture (does depth help?); several products in one model; real
+**Next tests worth doing:** several products in one model; real
 leader demos; a faster farthest-point sampling for PocketDP3.
 
 ## Files
 
 - Code: `train_pipeline/compare_v0/` (`run_all.sh` = the whole run; `evals_round2.sh`, `evals_round3.sh`,
   `evals_round4_hard.sh`, `evals_round5.sh`, `smolvla_after.sh`, `retrain_pdp3.sh` = the reruns after the fixes and the
-  extra tests).
+  extra tests; `depth_ablation.sh` = ACT without the depth picture, on `data/lerobot/v0cmp_nodepth`: v0cmp_full's
+  data / videos linked, metadata without the depth picture).
 - Results: `train_pipeline/outputs/compare_v0/eval/<name>/results.json` + one picture strip per trial
   (`trial_NN.jpg`: scene camera on top, wrist camera below, every 2 s). Logs in `outputs/compare_v0/logs/`.
