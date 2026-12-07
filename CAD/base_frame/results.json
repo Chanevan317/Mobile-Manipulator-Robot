@@ -1,0 +1,3716 @@
+{
+ "self_tests": {
+  "cantilever_x_mm": [
+   0.08535189426695432,
+   0.08535190590805894
+  ],
+  "cantilever_y_mm": [
+   0.40939955159248365,
+   0.40939981986407925
+  ],
+  "stiff_deck_vs_formula_N": {
+   "fe": [
+    45.4,
+    57.1,
+    -14.4,
+    -2.6
+   ],
+   "formula": [
+    45.9,
+    57.4,
+    -14.6,
+    -3.2
+   ],
+   "sum_fe": 85.4,
+   "weight": 85.5
+  }
+ },
+ "poses": {
+  "folded_low": {
+   "tcp": [
+    0.198,
+    0.332,
+    0.411
+   ]
+  },
+  "reach_front_low": {
+   "tcp": [
+    0.67,
+    -0.0,
+    0.411
+   ]
+  },
+  "reach_left_low": {
+   "tcp": [
+    0.155,
+    0.515,
+    0.411
+   ]
+  },
+  "reach_right_low": {
+   "tcp": [
+    0.622,
+    -0.218,
+    0.411
+   ]
+  },
+  "reach_back_low": {
+   "tcp": [
+    -0.36,
+    0.0,
+    0.411
+   ]
+  },
+  "folded_top": {
+   "tcp": [
+    0.198,
+    0.332,
+    1.282
+   ]
+  },
+  "reach_front_top": {
+   "tcp": [
+    0.67,
+    -0.0,
+    1.282
+   ]
+  },
+  "reach_left_top": {
+   "tcp": [
+    0.155,
+    0.515,
+    1.282
+   ]
+  },
+  "reach_right_top": {
+   "tcp": [
+    0.622,
+    -0.218,
+    1.282
+   ]
+  },
+  "reach_back_top": {
+   "tcp": [
+    -0.36,
+    0.0,
+    1.282
+   ]
+  }
+ },
+ "options": {
+  "A_ply18": {
+   "what": "plywood 18 mm only (no frame), 5 mm aluminium foot plate under the column",
+   "structure": [
+    [
+     "plywood 18 mm",
+     2.43
+    ],
+    [
+     "aluminium foot plate 5 mm",
+     0.15
+    ]
+   ],
+   "structure_kg": 2.58,
+   "nodes": 841,
+   "elements": 1871,
+   "static": {
+    "centre|tote0|folded_low": {
+     "wheels_N": [
+      62.8,
+      77.3,
+      32.2,
+      38.2
+     ],
+     "total_N": 210.5,
+     "min_share": 0.153,
+     "max_share": 0.367
+    },
+    "centre|tote0|reach_front_low": {
+     "wheels_N": [
+      69.8,
+      100.3,
+      21.3,
+      24.1
+     ],
+     "total_N": 215.4,
+     "min_share": 0.099,
+     "max_share": 0.465
+    },
+    "centre|tote0|reach_left_low": {
+     "wheels_N": [
+      73.6,
+      72.0,
+      35.6,
+      34.3
+     ],
+     "total_N": 215.4,
+     "min_share": 0.159,
+     "max_share": 0.341
+    },
+    "centre|tote0|reach_right_low": {
+     "wheels_N": [
+      63.5,
+      104.2,
+      19.9,
+      27.8
+     ],
+     "total_N": 215.4,
+     "min_share": 0.092,
+     "max_share": 0.484
+    },
+    "centre|tote0|reach_back_low": {
+     "wheels_N": [
+      51.8,
+      69.1,
+      39.2,
+      55.2
+     ],
+     "total_N": 215.4,
+     "min_share": 0.182,
+     "max_share": 0.321
+    },
+    "centre|tote0|folded_top": {
+     "wheels_N": [
+      62.8,
+      77.3,
+      32.2,
+      38.2
+     ],
+     "total_N": 210.5,
+     "min_share": 0.153,
+     "max_share": 0.367
+    },
+    "centre|tote0|reach_front_top": {
+     "wheels_N": [
+      69.8,
+      100.3,
+      21.3,
+      24.1
+     ],
+     "total_N": 215.4,
+     "min_share": 0.099,
+     "max_share": 0.465
+    },
+    "centre|tote0|reach_left_top": {
+     "wheels_N": [
+      73.6,
+      72.0,
+      35.6,
+      34.3
+     ],
+     "total_N": 215.4,
+     "min_share": 0.159,
+     "max_share": 0.341
+    },
+    "centre|tote0|reach_right_top": {
+     "wheels_N": [
+      63.5,
+      104.2,
+      19.9,
+      27.8
+     ],
+     "total_N": 215.4,
+     "min_share": 0.092,
+     "max_share": 0.484
+    },
+    "centre|tote0|reach_back_top": {
+     "wheels_N": [
+      51.8,
+      69.1,
+      39.2,
+      55.2
+     ],
+     "total_N": 215.4,
+     "min_share": 0.182,
+     "max_share": 0.321
+    },
+    "centre|tote3|folded_low": {
+     "wheels_N": [
+      65.3,
+      79.4,
+      44.4,
+      50.9
+     ],
+     "total_N": 240.0,
+     "min_share": 0.185,
+     "max_share": 0.331
+    },
+    "centre|tote3|reach_front_low": {
+     "wheels_N": [
+      72.3,
+      102.3,
+      33.5,
+      36.8
+     ],
+     "total_N": 244.9,
+     "min_share": 0.137,
+     "max_share": 0.418
+    },
+    "centre|tote3|reach_left_low": {
+     "wheels_N": [
+      76.1,
+      74.0,
+      47.7,
+      47.0
+     ],
+     "total_N": 244.9,
+     "min_share": 0.192,
+     "max_share": 0.311
+    },
+    "centre|tote3|reach_right_low": {
+     "wheels_N": [
+      66.1,
+      106.2,
+      32.1,
+      40.5
+     ],
+     "total_N": 244.9,
+     "min_share": 0.131,
+     "max_share": 0.434
+    },
+    "centre|tote3|reach_back_low": {
+     "wheels_N": [
+      54.4,
+      71.2,
+      51.4,
+      67.9
+     ],
+     "total_N": 244.9,
+     "min_share": 0.21,
+     "max_share": 0.291
+    },
+    "centre|tote3|folded_top": {
+     "wheels_N": [
+      65.3,
+      79.4,
+      44.4,
+      50.9
+     ],
+     "total_N": 240.0,
+     "min_share": 0.185,
+     "max_share": 0.331
+    },
+    "centre|tote3|reach_front_top": {
+     "wheels_N": [
+      72.3,
+      102.3,
+      33.5,
+      36.8
+     ],
+     "total_N": 244.9,
+     "min_share": 0.137,
+     "max_share": 0.418
+    },
+    "centre|tote3|reach_left_top": {
+     "wheels_N": [
+      76.1,
+      74.0,
+      47.7,
+      47.0
+     ],
+     "total_N": 244.9,
+     "min_share": 0.192,
+     "max_share": 0.311
+    },
+    "centre|tote3|reach_right_top": {
+     "wheels_N": [
+      66.1,
+      106.2,
+      32.1,
+      40.5
+     ],
+     "total_N": 244.9,
+     "min_share": 0.131,
+     "max_share": 0.434
+    },
+    "centre|tote3|reach_back_top": {
+     "wheels_N": [
+      54.4,
+      71.2,
+      51.4,
+      67.9
+     ],
+     "total_N": 244.9,
+     "min_share": 0.21,
+     "max_share": 0.291
+    },
+    "rear_left|tote0|folded_low": {
+     "wheels_N": [
+      57.3,
+      64.5,
+      51.2,
+      37.6
+     ],
+     "total_N": 210.5,
+     "min_share": 0.178,
+     "max_share": 0.306
+    },
+    "rear_left|tote0|reach_front_low": {
+     "wheels_N": [
+      64.3,
+      87.5,
+      40.2,
+      23.5
+     ],
+     "total_N": 215.4,
+     "min_share": 0.109,
+     "max_share": 0.406
+    },
+    "rear_left|tote0|reach_left_low": {
+     "wheels_N": [
+      68.1,
+      59.2,
+      54.5,
+      33.7
+     ],
+     "total_N": 215.4,
+     "min_share": 0.156,
+     "max_share": 0.316
+    },
+    "rear_left|tote0|reach_right_low": {
+     "wheels_N": [
+      58.1,
+      91.4,
+      38.8,
+      27.2
+     ],
+     "total_N": 215.4,
+     "min_share": 0.126,
+     "max_share": 0.424
+    },
+    "rear_left|tote0|reach_back_low": {
+     "wheels_N": [
+      46.4,
+      56.3,
+      58.1,
+      54.6
+     ],
+     "total_N": 215.4,
+     "min_share": 0.215,
+     "max_share": 0.27
+    },
+    "rear_left|tote0|folded_top": {
+     "wheels_N": [
+      57.3,
+      64.5,
+      51.2,
+      37.6
+     ],
+     "total_N": 210.5,
+     "min_share": 0.178,
+     "max_share": 0.306
+    },
+    "rear_left|tote0|reach_front_top": {
+     "wheels_N": [
+      64.3,
+      87.5,
+      40.2,
+      23.5
+     ],
+     "total_N": 215.4,
+     "min_share": 0.109,
+     "max_share": 0.406
+    },
+    "rear_left|tote0|reach_left_top": {
+     "wheels_N": [
+      68.1,
+      59.2,
+      54.5,
+      33.7
+     ],
+     "total_N": 215.4,
+     "min_share": 0.156,
+     "max_share": 0.316
+    },
+    "rear_left|tote0|reach_right_top": {
+     "wheels_N": [
+      58.1,
+      91.4,
+      38.8,
+      27.2
+     ],
+     "total_N": 215.4,
+     "min_share": 0.126,
+     "max_share": 0.424
+    },
+    "rear_left|tote0|reach_back_top": {
+     "wheels_N": [
+      46.4,
+      56.3,
+      58.1,
+      54.6
+     ],
+     "total_N": 215.4,
+     "min_share": 0.215,
+     "max_share": 0.27
+    },
+    "rear_left|tote3|folded_low": {
+     "wheels_N": [
+      59.8,
+      66.6,
+      63.3,
+      50.2
+     ],
+     "total_N": 240.0,
+     "min_share": 0.209,
+     "max_share": 0.277
+    },
+    "rear_left|tote3|reach_front_low": {
+     "wheels_N": [
+      66.8,
+      89.5,
+      52.4,
+      36.2
+     ],
+     "total_N": 244.9,
+     "min_share": 0.148,
+     "max_share": 0.366
+    },
+    "rear_left|tote3|reach_left_low": {
+     "wheels_N": [
+      70.6,
+      61.2,
+      66.7,
+      46.4
+     ],
+     "total_N": 244.9,
+     "min_share": 0.189,
+     "max_share": 0.288
+    },
+    "rear_left|tote3|reach_right_low": {
+     "wheels_N": [
+      60.6,
+      93.4,
+      51.0,
+      39.9
+     ],
+     "total_N": 244.9,
+     "min_share": 0.163,
+     "max_share": 0.382
+    },
+    "rear_left|tote3|reach_back_low": {
+     "wheels_N": [
+      48.9,
+      58.4,
+      70.3,
+      67.3
+     ],
+     "total_N": 244.9,
+     "min_share": 0.2,
+     "max_share": 0.287
+    },
+    "rear_left|tote3|folded_top": {
+     "wheels_N": [
+      59.8,
+      66.6,
+      63.3,
+      50.2
+     ],
+     "total_N": 240.0,
+     "min_share": 0.209,
+     "max_share": 0.277
+    },
+    "rear_left|tote3|reach_front_top": {
+     "wheels_N": [
+      66.8,
+      89.5,
+      52.4,
+      36.2
+     ],
+     "total_N": 244.9,
+     "min_share": 0.148,
+     "max_share": 0.366
+    },
+    "rear_left|tote3|reach_left_top": {
+     "wheels_N": [
+      70.6,
+      61.2,
+      66.7,
+      46.4
+     ],
+     "total_N": 244.9,
+     "min_share": 0.189,
+     "max_share": 0.288
+    },
+    "rear_left|tote3|reach_right_top": {
+     "wheels_N": [
+      60.6,
+      93.4,
+      51.0,
+      39.9
+     ],
+     "total_N": 244.9,
+     "min_share": 0.163,
+     "max_share": 0.382
+    },
+    "rear_left|tote3|reach_back_top": {
+     "wheels_N": [
+      48.9,
+      58.4,
+      70.3,
+      67.3
+     ],
+     "total_N": 244.9,
+     "min_share": 0.2,
+     "max_share": 0.287
+    }
+   },
+   "robot_kg": 21.46,
+   "com_folded_low": [
+    0.048,
+    -0.019,
+    0.283
+   ],
+   "wheel_lift_accel": {
+    "centre|forward_accel": {
+     "a_ms2": 3.64,
+     "pose": "reach_back_top"
+    },
+    "centre|braking": {
+     "a_ms2": 1.27,
+     "pose": "reach_front_top"
+    },
+    "centre|strafe_left": {
+     "a_ms2": 2.16,
+     "pose": "reach_right_top"
+    },
+    "centre|strafe_right": {
+     "a_ms2": 2.62,
+     "pose": "reach_front_top"
+    },
+    "rear_left|forward_accel": {
+     "a_ms2": 2.94,
+     "pose": "reach_back_top"
+    },
+    "rear_left|braking": {
+     "a_ms2": 1.23,
+     "pose": "reach_front_top"
+    },
+    "rear_left|strafe_left": {
+     "a_ms2": 3.0,
+     "pose": "reach_back_top"
+    },
+    "rear_left|strafe_right": {
+     "a_ms2": 2.66,
+     "pose": "reach_front_top"
+    }
+   },
+   "push_10N_top": {
+    "x": {
+     "top_mm": 2.03,
+     "column_bending_mm": 0.11,
+     "foot_and_deck_mm": 1.91,
+     "foot_tilt_deg": 0.085,
+     "stiffness_N_per_mm": 4.94
+    },
+    "y": {
+     "top_mm": 1.73,
+     "column_bending_mm": 0.53,
+     "foot_and_deck_mm": 1.2,
+     "foot_tilt_deg": 0.053,
+     "stiffness_N_per_mm": 5.77
+    }
+   },
+   "carriage_shift_mm_vs_folded": {
+    "reach_front_top": [
+     1.26,
+     -0.33,
+     -0.11
+    ],
+    "reach_right_top": [
+     1.15,
+     -0.84,
+     -0.11
+    ],
+    "reach_left_top": [
+     0.1,
+     0.84,
+     -0.0
+    ]
+   },
+   "bump_3mm": {
+    "level": [
+     62.8,
+     77.3,
+     32.2,
+     38.2
+    ],
+    "front-left": [
+     140.9,
+     -0.8,
+     -45.9,
+     116.3
+    ],
+    "front-right": [
+     -15.3,
+     155.4,
+     110.3,
+     -39.9
+    ],
+    "rear-left": [
+     -15.3,
+     155.4,
+     110.4,
+     -39.9
+    ],
+    "rear-right": [
+     140.9,
+     -0.8,
+     -45.9,
+     116.3
+    ]
+   },
+   "rough_case": {
+    "ply": 8.9,
+    "foot": 0.5,
+    "column": 12.0,
+    "wheels_x": [
+     182.1,
+     272.5,
+     -76.4,
+     -133.4
+    ],
+    "wheels_y": [
+     207.0,
+     -32.4,
+     104.9,
+     -34.6
+    ]
+   },
+   "rough_case_SF": {
+    "ply": 4.5,
+    "foot": 216.0,
+    "column": 9.0
+   }
+  },
+  "B_frame_ply12": {
+   "what": "2040 perimeter frame + plywood 12 mm, foot plate",
+   "structure": [
+    [
+     "plywood 12 mm",
+     1.62
+    ],
+    [
+     "aluminium foot plate 5 mm",
+     0.15
+    ],
+    [
+     "2040 perimeter (4 x 0.45 m) + 4 corner brackets",
+     1.64
+    ]
+   ],
+   "structure_kg": 3.41,
+   "nodes": 841,
+   "elements": 1981,
+   "static": {
+    "centre|tote0|folded_low": {
+     "wheels_N": [
+      71.4,
+      73.3,
+      28.1,
+      46.0
+     ],
+     "total_N": 218.7,
+     "min_share": 0.128,
+     "max_share": 0.335
+    },
+    "centre|tote0|reach_front_low": {
+     "wheels_N": [
+      77.6,
+      97.0,
+      18.4,
+      30.6
+     ],
+     "total_N": 223.6,
+     "min_share": 0.082,
+     "max_share": 0.434
+    },
+    "centre|tote0|reach_left_low": {
+     "wheels_N": [
+      82.7,
+      67.4,
+      29.9,
+      43.6
+     ],
+     "total_N": 223.6,
+     "min_share": 0.134,
+     "max_share": 0.37
+    },
+    "centre|tote0|reach_right_low": {
+     "wheels_N": [
+      71.3,
+      101.0,
+      17.7,
+      33.6
+     ],
+     "total_N": 223.6,
+     "min_share": 0.079,
+     "max_share": 0.452
+    },
+    "centre|tote0|reach_back_low": {
+     "wheels_N": [
+      61.4,
+      64.2,
+      34.7,
+      63.4
+     ],
+     "total_N": 223.6,
+     "min_share": 0.155,
+     "max_share": 0.287
+    },
+    "centre|tote0|folded_top": {
+     "wheels_N": [
+      71.4,
+      73.3,
+      28.1,
+      46.0
+     ],
+     "total_N": 218.7,
+     "min_share": 0.128,
+     "max_share": 0.335
+    },
+    "centre|tote0|reach_front_top": {
+     "wheels_N": [
+      77.6,
+      97.0,
+      18.4,
+      30.6
+     ],
+     "total_N": 223.6,
+     "min_share": 0.082,
+     "max_share": 0.434
+    },
+    "centre|tote0|reach_left_top": {
+     "wheels_N": [
+      82.7,
+      67.4,
+      29.9,
+      43.6
+     ],
+     "total_N": 223.6,
+     "min_share": 0.134,
+     "max_share": 0.37
+    },
+    "centre|tote0|reach_right_top": {
+     "wheels_N": [
+      71.3,
+      101.0,
+      17.7,
+      33.6
+     ],
+     "total_N": 223.6,
+     "min_share": 0.079,
+     "max_share": 0.452
+    },
+    "centre|tote0|reach_back_top": {
+     "wheels_N": [
+      61.4,
+      64.2,
+      34.7,
+      63.4
+     ],
+     "total_N": 223.6,
+     "min_share": 0.155,
+     "max_share": 0.287
+    },
+    "centre|tote3|folded_low": {
+     "wheels_N": [
+      74.3,
+      74.9,
+      39.8,
+      59.0
+     ],
+     "total_N": 248.1,
+     "min_share": 0.161,
+     "max_share": 0.302
+    },
+    "centre|tote3|reach_front_low": {
+     "wheels_N": [
+      80.6,
+      98.6,
+      30.2,
+      43.7
+     ],
+     "total_N": 253.0,
+     "min_share": 0.119,
+     "max_share": 0.39
+    },
+    "centre|tote3|reach_left_low": {
+     "wheels_N": [
+      85.6,
+      69.1,
+      41.7,
+      56.7
+     ],
+     "total_N": 253.0,
+     "min_share": 0.165,
+     "max_share": 0.338
+    },
+    "centre|tote3|reach_right_low": {
+     "wheels_N": [
+      74.2,
+      102.6,
+      29.5,
+      46.7
+     ],
+     "total_N": 253.0,
+     "min_share": 0.117,
+     "max_share": 0.406
+    },
+    "centre|tote3|reach_back_low": {
+     "wheels_N": [
+      64.3,
+      65.8,
+      46.4,
+      76.5
+     ],
+     "total_N": 253.0,
+     "min_share": 0.184,
+     "max_share": 0.302
+    },
+    "centre|tote3|folded_top": {
+     "wheels_N": [
+      74.3,
+      74.9,
+      39.8,
+      59.0
+     ],
+     "total_N": 248.1,
+     "min_share": 0.161,
+     "max_share": 0.302
+    },
+    "centre|tote3|reach_front_top": {
+     "wheels_N": [
+      80.6,
+      98.6,
+      30.2,
+      43.7
+     ],
+     "total_N": 253.0,
+     "min_share": 0.119,
+     "max_share": 0.39
+    },
+    "centre|tote3|reach_left_top": {
+     "wheels_N": [
+      85.6,
+      69.1,
+      41.7,
+      56.7
+     ],
+     "total_N": 253.0,
+     "min_share": 0.165,
+     "max_share": 0.338
+    },
+    "centre|tote3|reach_right_top": {
+     "wheels_N": [
+      74.2,
+      102.6,
+      29.5,
+      46.7
+     ],
+     "total_N": 253.0,
+     "min_share": 0.117,
+     "max_share": 0.406
+    },
+    "centre|tote3|reach_back_top": {
+     "wheels_N": [
+      64.3,
+      65.8,
+      46.4,
+      76.5
+     ],
+     "total_N": 253.0,
+     "min_share": 0.184,
+     "max_share": 0.302
+    },
+    "rear_left|tote0|folded_low": {
+     "wheels_N": [
+      64.6,
+      61.8,
+      47.2,
+      45.1
+     ],
+     "total_N": 218.7,
+     "min_share": 0.206,
+     "max_share": 0.295
+    },
+    "rear_left|tote0|reach_front_low": {
+     "wheels_N": [
+      70.8,
+      85.5,
+      37.5,
+      29.7
+     ],
+     "total_N": 223.6,
+     "min_share": 0.133,
+     "max_share": 0.382
+    },
+    "rear_left|tote0|reach_left_low": {
+     "wheels_N": [
+      75.9,
+      56.0,
+      49.0,
+      42.7
+     ],
+     "total_N": 223.6,
+     "min_share": 0.191,
+     "max_share": 0.339
+    },
+    "rear_left|tote0|reach_right_low": {
+     "wheels_N": [
+      64.5,
+      89.5,
+      36.8,
+      32.7
+     ],
+     "total_N": 223.6,
+     "min_share": 0.146,
+     "max_share": 0.4
+    },
+    "rear_left|tote0|reach_back_low": {
+     "wheels_N": [
+      54.6,
+      52.7,
+      53.8,
+      62.5
+     ],
+     "total_N": 223.6,
+     "min_share": 0.236,
+     "max_share": 0.28
+    },
+    "rear_left|tote0|folded_top": {
+     "wheels_N": [
+      64.6,
+      61.8,
+      47.2,
+      45.1
+     ],
+     "total_N": 218.7,
+     "min_share": 0.206,
+     "max_share": 0.295
+    },
+    "rear_left|tote0|reach_front_top": {
+     "wheels_N": [
+      70.8,
+      85.5,
+      37.5,
+      29.7
+     ],
+     "total_N": 223.6,
+     "min_share": 0.133,
+     "max_share": 0.382
+    },
+    "rear_left|tote0|reach_left_top": {
+     "wheels_N": [
+      75.9,
+      56.0,
+      49.0,
+      42.7
+     ],
+     "total_N": 223.6,
+     "min_share": 0.191,
+     "max_share": 0.339
+    },
+    "rear_left|tote0|reach_right_top": {
+     "wheels_N": [
+      64.5,
+      89.5,
+      36.8,
+      32.7
+     ],
+     "total_N": 223.6,
+     "min_share": 0.146,
+     "max_share": 0.4
+    },
+    "rear_left|tote0|reach_back_top": {
+     "wheels_N": [
+      54.6,
+      52.7,
+      53.8,
+      62.5
+     ],
+     "total_N": 223.6,
+     "min_share": 0.236,
+     "max_share": 0.28
+    },
+    "rear_left|tote3|folded_low": {
+     "wheels_N": [
+      67.5,
+      63.4,
+      59.0,
+      58.2
+     ],
+     "total_N": 248.1,
+     "min_share": 0.235,
+     "max_share": 0.272
+    },
+    "rear_left|tote3|reach_front_low": {
+     "wheels_N": [
+      73.8,
+      87.1,
+      49.3,
+      42.8
+     ],
+     "total_N": 253.0,
+     "min_share": 0.169,
+     "max_share": 0.344
+    },
+    "rear_left|tote3|reach_left_low": {
+     "wheels_N": [
+      78.8,
+      57.6,
+      60.8,
+      55.8
+     ],
+     "total_N": 253.0,
+     "min_share": 0.221,
+     "max_share": 0.311
+    },
+    "rear_left|tote3|reach_right_low": {
+     "wheels_N": [
+      67.4,
+      91.2,
+      48.6,
+      45.8
+     ],
+     "total_N": 253.0,
+     "min_share": 0.181,
+     "max_share": 0.36
+    },
+    "rear_left|tote3|reach_back_low": {
+     "wheels_N": [
+      57.5,
+      54.3,
+      65.6,
+      75.6
+     ],
+     "total_N": 253.0,
+     "min_share": 0.215,
+     "max_share": 0.299
+    },
+    "rear_left|tote3|folded_top": {
+     "wheels_N": [
+      67.5,
+      63.4,
+      59.0,
+      58.2
+     ],
+     "total_N": 248.1,
+     "min_share": 0.235,
+     "max_share": 0.272
+    },
+    "rear_left|tote3|reach_front_top": {
+     "wheels_N": [
+      73.8,
+      87.1,
+      49.3,
+      42.8
+     ],
+     "total_N": 253.0,
+     "min_share": 0.169,
+     "max_share": 0.344
+    },
+    "rear_left|tote3|reach_left_top": {
+     "wheels_N": [
+      78.8,
+      57.6,
+      60.8,
+      55.8
+     ],
+     "total_N": 253.0,
+     "min_share": 0.221,
+     "max_share": 0.311
+    },
+    "rear_left|tote3|reach_right_top": {
+     "wheels_N": [
+      67.4,
+      91.2,
+      48.6,
+      45.8
+     ],
+     "total_N": 253.0,
+     "min_share": 0.181,
+     "max_share": 0.36
+    },
+    "rear_left|tote3|reach_back_top": {
+     "wheels_N": [
+      57.5,
+      54.3,
+      65.6,
+      75.6
+     ],
+     "total_N": 253.0,
+     "min_share": 0.215,
+     "max_share": 0.299
+    }
+   },
+   "robot_kg": 22.29,
+   "com_folded_low": [
+    0.047,
+    -0.019,
+    0.28
+   ],
+   "wheel_lift_accel": {
+    "centre|forward_accel": {
+     "a_ms2": 3.16,
+     "pose": "reach_back_top"
+    },
+    "centre|braking": {
+     "a_ms2": 1.37,
+     "pose": "reach_right_top"
+    },
+    "centre|strafe_left": {
+     "a_ms2": 2.26,
+     "pose": "reach_right_top"
+    },
+    "centre|strafe_right": {
+     "a_ms2": 3.89,
+     "pose": "reach_front_top"
+    },
+    "rear_left|forward_accel": {
+     "a_ms2": 2.6,
+     "pose": "reach_back_top"
+    },
+    "rear_left|braking": {
+     "a_ms2": 1.47,
+     "pose": "reach_front_top"
+    },
+    "rear_left|strafe_left": {
+     "a_ms2": 3.52,
+     "pose": "reach_back_top"
+    },
+    "rear_left|strafe_right": {
+     "a_ms2": 3.39,
+     "pose": "reach_back_top"
+    }
+   },
+   "push_10N_top": {
+    "x": {
+     "top_mm": 1.75,
+     "column_bending_mm": 0.11,
+     "foot_and_deck_mm": 1.64,
+     "foot_tilt_deg": 0.072,
+     "stiffness_N_per_mm": 5.72
+    },
+    "y": {
+     "top_mm": 1.45,
+     "column_bending_mm": 0.53,
+     "foot_and_deck_mm": 0.91,
+     "foot_tilt_deg": 0.04,
+     "stiffness_N_per_mm": 6.9
+    }
+   },
+   "carriage_shift_mm_vs_folded": {
+    "reach_front_top": [
+     1.14,
+     -0.46,
+     -0.1
+    ],
+    "reach_right_top": [
+     1.11,
+     -0.88,
+     -0.11
+    ],
+    "reach_left_top": [
+     -0.04,
+     0.72,
+     0.0
+    ]
+   },
+   "bump_3mm": {
+    "level": [
+     71.4,
+     73.3,
+     28.1,
+     46.0
+    ],
+    "front-left": [
+     156.5,
+     -11.8,
+     -57.0,
+     131.0
+    ],
+    "front-right": [
+     -13.7,
+     158.4,
+     113.1,
+     -39.1
+    ],
+    "rear-left": [
+     -13.7,
+     158.3,
+     113.2,
+     -39.1
+    ],
+    "rear-right": [
+     156.4,
+     -11.8,
+     -57.0,
+     131.1
+    ]
+   },
+   "rough_case": {
+    "ply": 7.0,
+    "ext": 18.7,
+    "foot": 0.3,
+    "column": 12.0,
+    "wheels_x": [
+     181.8,
+     278.3,
+     -71.1,
+     -136.0
+    ],
+    "wheels_y": [
+     215.2,
+     -36.0,
+     85.0,
+     -11.2
+    ]
+   },
+   "rough_case_SF": {
+    "ply": 5.7,
+    "ext": 5.8,
+    "foot": 360.0,
+    "column": 9.0
+   }
+  },
+  "C_frame_cross": {
+   "what": "B + 3 cross rails (2040) boxing in the column / motor hole",
+   "structure": [
+    [
+     "plywood 12 mm",
+     1.62
+    ],
+    [
+     "aluminium foot plate 5 mm",
+     0.15
+    ],
+    [
+     "2040 perimeter (4 x 0.45 m) + 4 corner brackets",
+     1.64
+    ],
+    [
+     "2040 cross rails (3 x 0.43 m) + brackets",
+     1.18
+    ]
+   ],
+   "structure_kg": 4.59,
+   "nodes": 841,
+   "elements": 2056,
+   "static": {
+    "centre|tote0|folded_low": {
+     "wheels_N": [
+      71.3,
+      79.8,
+      33.2,
+      45.9
+     ],
+     "total_N": 230.3,
+     "min_share": 0.144,
+     "max_share": 0.347
+    },
+    "centre|tote0|reach_front_low": {
+     "wheels_N": [
+      79.9,
+      101.2,
+      21.1,
+      32.9
+     ],
+     "total_N": 235.2,
+     "min_share": 0.09,
+     "max_share": 0.43
+    },
+    "centre|tote0|reach_left_low": {
+     "wheels_N": [
+      81.0,
+      75.6,
+      36.6,
+      42.0
+     ],
+     "total_N": 235.2,
+     "min_share": 0.156,
+     "max_share": 0.345
+    },
+    "centre|tote0|reach_right_low": {
+     "wheels_N": [
+      74.4,
+      104.4,
+      19.7,
+      36.7
+     ],
+     "total_N": 235.2,
+     "min_share": 0.084,
+     "max_share": 0.444
+    },
+    "centre|tote0|reach_back_low": {
+     "wheels_N": [
+      60.4,
+      71.7,
+      40.7,
+      62.4
+     ],
+     "total_N": 235.2,
+     "min_share": 0.173,
+     "max_share": 0.305
+    },
+    "centre|tote0|folded_top": {
+     "wheels_N": [
+      71.3,
+      79.8,
+      33.2,
+      45.9
+     ],
+     "total_N": 230.3,
+     "min_share": 0.144,
+     "max_share": 0.347
+    },
+    "centre|tote0|reach_front_top": {
+     "wheels_N": [
+      79.9,
+      101.2,
+      21.1,
+      32.9
+     ],
+     "total_N": 235.2,
+     "min_share": 0.09,
+     "max_share": 0.43
+    },
+    "centre|tote0|reach_left_top": {
+     "wheels_N": [
+      81.0,
+      75.6,
+      36.6,
+      42.0
+     ],
+     "total_N": 235.2,
+     "min_share": 0.156,
+     "max_share": 0.345
+    },
+    "centre|tote0|reach_right_top": {
+     "wheels_N": [
+      74.4,
+      104.4,
+      19.7,
+      36.7
+     ],
+     "total_N": 235.2,
+     "min_share": 0.084,
+     "max_share": 0.444
+    },
+    "centre|tote0|reach_back_top": {
+     "wheels_N": [
+      60.4,
+      71.7,
+      40.7,
+      62.4
+     ],
+     "total_N": 235.2,
+     "min_share": 0.173,
+     "max_share": 0.305
+    },
+    "centre|tote3|folded_low": {
+     "wheels_N": [
+      74.2,
+      81.5,
+      45.1,
+      58.9
+     ],
+     "total_N": 259.7,
+     "min_share": 0.174,
+     "max_share": 0.314
+    },
+    "centre|tote3|reach_front_low": {
+     "wheels_N": [
+      82.8,
+      102.9,
+      33.0,
+      45.9
+     ],
+     "total_N": 264.6,
+     "min_share": 0.125,
+     "max_share": 0.389
+    },
+    "centre|tote3|reach_left_low": {
+     "wheels_N": [
+      83.9,
+      77.3,
+      48.5,
+      54.9
+     ],
+     "total_N": 264.6,
+     "min_share": 0.183,
+     "max_share": 0.317
+    },
+    "centre|tote3|reach_right_low": {
+     "wheels_N": [
+      77.3,
+      106.1,
+      31.5,
+      49.7
+     ],
+     "total_N": 264.6,
+     "min_share": 0.119,
+     "max_share": 0.401
+    },
+    "centre|tote3|reach_back_low": {
+     "wheels_N": [
+      63.2,
+      73.4,
+      52.6,
+      75.4
+     ],
+     "total_N": 264.6,
+     "min_share": 0.199,
+     "max_share": 0.285
+    },
+    "centre|tote3|folded_top": {
+     "wheels_N": [
+      74.2,
+      81.5,
+      45.1,
+      58.9
+     ],
+     "total_N": 259.7,
+     "min_share": 0.174,
+     "max_share": 0.314
+    },
+    "centre|tote3|reach_front_top": {
+     "wheels_N": [
+      82.8,
+      102.9,
+      33.0,
+      45.9
+     ],
+     "total_N": 264.6,
+     "min_share": 0.125,
+     "max_share": 0.389
+    },
+    "centre|tote3|reach_left_top": {
+     "wheels_N": [
+      83.9,
+      77.3,
+      48.5,
+      54.9
+     ],
+     "total_N": 264.6,
+     "min_share": 0.183,
+     "max_share": 0.317
+    },
+    "centre|tote3|reach_right_top": {
+     "wheels_N": [
+      77.3,
+      106.1,
+      31.5,
+      49.7
+     ],
+     "total_N": 264.6,
+     "min_share": 0.119,
+     "max_share": 0.401
+    },
+    "centre|tote3|reach_back_top": {
+     "wheels_N": [
+      63.2,
+      73.4,
+      52.6,
+      75.4
+     ],
+     "total_N": 264.6,
+     "min_share": 0.199,
+     "max_share": 0.285
+    },
+    "rear_left|tote0|folded_low": {
+     "wheels_N": [
+      66.1,
+      66.8,
+      50.7,
+      46.6
+     ],
+     "total_N": 230.3,
+     "min_share": 0.203,
+     "max_share": 0.29
+    },
+    "rear_left|tote0|reach_front_low": {
+     "wheels_N": [
+      74.7,
+      88.1,
+      38.7,
+      33.6
+     ],
+     "total_N": 235.2,
+     "min_share": 0.143,
+     "max_share": 0.375
+    },
+    "rear_left|tote0|reach_left_low": {
+     "wheels_N": [
+      75.8,
+      62.5,
+      54.2,
+      42.7
+     ],
+     "total_N": 235.2,
+     "min_share": 0.181,
+     "max_share": 0.322
+    },
+    "rear_left|tote0|reach_right_low": {
+     "wheels_N": [
+      69.2,
+      91.3,
+      37.2,
+      37.4
+     ],
+     "total_N": 235.2,
+     "min_share": 0.158,
+     "max_share": 0.388
+    },
+    "rear_left|tote0|reach_back_low": {
+     "wheels_N": [
+      55.1,
+      58.6,
+      58.3,
+      63.1
+     ],
+     "total_N": 235.2,
+     "min_share": 0.234,
+     "max_share": 0.268
+    },
+    "rear_left|tote0|folded_top": {
+     "wheels_N": [
+      66.1,
+      66.8,
+      50.7,
+      46.6
+     ],
+     "total_N": 230.3,
+     "min_share": 0.203,
+     "max_share": 0.29
+    },
+    "rear_left|tote0|reach_front_top": {
+     "wheels_N": [
+      74.7,
+      88.1,
+      38.7,
+      33.6
+     ],
+     "total_N": 235.2,
+     "min_share": 0.143,
+     "max_share": 0.375
+    },
+    "rear_left|tote0|reach_left_top": {
+     "wheels_N": [
+      75.8,
+      62.5,
+      54.2,
+      42.7
+     ],
+     "total_N": 235.2,
+     "min_share": 0.181,
+     "max_share": 0.322
+    },
+    "rear_left|tote0|reach_right_top": {
+     "wheels_N": [
+      69.2,
+      91.3,
+      37.2,
+      37.4
+     ],
+     "total_N": 235.2,
+     "min_share": 0.158,
+     "max_share": 0.388
+    },
+    "rear_left|tote0|reach_back_top": {
+     "wheels_N": [
+      55.1,
+      58.6,
+      58.3,
+      63.1
+     ],
+     "total_N": 235.2,
+     "min_share": 0.234,
+     "max_share": 0.268
+    },
+    "rear_left|tote3|folded_low": {
+     "wheels_N": [
+      68.9,
+      68.5,
+      62.6,
+      59.6
+     ],
+     "total_N": 259.7,
+     "min_share": 0.23,
+     "max_share": 0.265
+    },
+    "rear_left|tote3|reach_front_low": {
+     "wheels_N": [
+      77.5,
+      89.9,
+      50.6,
+      46.6
+     ],
+     "total_N": 264.6,
+     "min_share": 0.176,
+     "max_share": 0.34
+    },
+    "rear_left|tote3|reach_left_low": {
+     "wheels_N": [
+      78.6,
+      64.3,
+      66.1,
+      55.6
+     ],
+     "total_N": 264.6,
+     "min_share": 0.21,
+     "max_share": 0.297
+    },
+    "rear_left|tote3|reach_right_low": {
+     "wheels_N": [
+      72.0,
+      93.1,
+      49.1,
+      50.4
+     ],
+     "total_N": 264.6,
+     "min_share": 0.186,
+     "max_share": 0.352
+    },
+    "rear_left|tote3|reach_back_low": {
+     "wheels_N": [
+      58.0,
+      60.4,
+      70.2,
+      76.1
+     ],
+     "total_N": 264.6,
+     "min_share": 0.219,
+     "max_share": 0.287
+    },
+    "rear_left|tote3|folded_top": {
+     "wheels_N": [
+      68.9,
+      68.5,
+      62.6,
+      59.6
+     ],
+     "total_N": 259.7,
+     "min_share": 0.23,
+     "max_share": 0.265
+    },
+    "rear_left|tote3|reach_front_top": {
+     "wheels_N": [
+      77.5,
+      89.9,
+      50.6,
+      46.6
+     ],
+     "total_N": 264.6,
+     "min_share": 0.176,
+     "max_share": 0.34
+    },
+    "rear_left|tote3|reach_left_top": {
+     "wheels_N": [
+      78.6,
+      64.3,
+      66.1,
+      55.6
+     ],
+     "total_N": 264.6,
+     "min_share": 0.21,
+     "max_share": 0.297
+    },
+    "rear_left|tote3|reach_right_top": {
+     "wheels_N": [
+      72.0,
+      93.1,
+      49.1,
+      50.4
+     ],
+     "total_N": 264.6,
+     "min_share": 0.186,
+     "max_share": 0.352
+    },
+    "rear_left|tote3|reach_back_top": {
+     "wheels_N": [
+      58.0,
+      60.4,
+      70.2,
+      76.1
+     ],
+     "total_N": 264.6,
+     "min_share": 0.219,
+     "max_share": 0.287
+    }
+   },
+   "robot_kg": 23.47,
+   "com_folded_low": [
+    0.045,
+    -0.02,
+    0.277
+   ],
+   "wheel_lift_accel": {
+    "centre|forward_accel": {
+     "a_ms2": 3.73,
+     "pose": "reach_back_top"
+    },
+    "centre|braking": {
+     "a_ms2": 1.32,
+     "pose": "reach_right_top"
+    },
+    "centre|strafe_left": {
+     "a_ms2": 2.03,
+     "pose": "reach_right_top"
+    },
+    "centre|strafe_right": {
+     "a_ms2": 3.39,
+     "pose": "reach_front_top"
+    },
+    "rear_left|forward_accel": {
+     "a_ms2": 3.05,
+     "pose": "reach_back_top"
+    },
+    "rear_left|braking": {
+     "a_ms2": 1.75,
+     "pose": "reach_front_top"
+    },
+    "rear_left|strafe_left": {
+     "a_ms2": 3.94,
+     "pose": "reach_back_top"
+    },
+    "rear_left|strafe_right": {
+     "a_ms2": 3.58,
+     "pose": "reach_front_top"
+    }
+   },
+   "push_10N_top": {
+    "x": {
+     "top_mm": 1.41,
+     "column_bending_mm": 0.11,
+     "foot_and_deck_mm": 1.3,
+     "foot_tilt_deg": 0.055,
+     "stiffness_N_per_mm": 7.09
+    },
+    "y": {
+     "top_mm": 1.24,
+     "column_bending_mm": 0.53,
+     "foot_and_deck_mm": 0.7,
+     "foot_tilt_deg": 0.029,
+     "stiffness_N_per_mm": 8.09
+    }
+   },
+   "carriage_shift_mm_vs_folded": {
+    "reach_front_top": [
+     0.89,
+     -0.32,
+     -0.1
+    ],
+    "reach_right_top": [
+     0.84,
+     -0.69,
+     -0.1
+    ],
+    "reach_left_top": [
+     0.03,
+     0.62,
+     0.0
+    ]
+   },
+   "bump_3mm": {
+    "level": [
+     71.3,
+     79.8,
+     33.2,
+     45.9
+    ],
+    "front-left": [
+     175.9,
+     -24.8,
+     -71.4,
+     150.5
+    ],
+    "front-right": [
+     -33.3,
+     184.4,
+     137.8,
+     -58.7
+    ],
+    "rear-left": [
+     -33.3,
+     184.4,
+     137.8,
+     -58.6
+    ],
+    "rear-right": [
+     175.9,
+     -24.8,
+     -71.4,
+     150.5
+    ]
+   },
+   "rough_case": {
+    "ply": 2.5,
+    "ext": 14.4,
+    "foot": 0.1,
+    "column": 12.0,
+    "wheels_x": [
+     200.5,
+     267.5,
+     -84.7,
+     -118.7
+    ],
+    "wheels_y": [
+     199.3,
+     -13.6,
+     106.9,
+     -28.0
+    ]
+   },
+   "rough_case_SF": {
+    "ply": 16.0,
+    "ext": 7.5,
+    "foot": 1080.0,
+    "column": 9.0
+   }
+  },
+  "D_cross_brace": {
+   "what": "C + one 2020 brace from the column side (z 0.55) to the right edge of the deck",
+   "structure": [
+    [
+     "plywood 12 mm",
+     1.62
+    ],
+    [
+     "aluminium foot plate 5 mm",
+     0.15
+    ],
+    [
+     "2040 perimeter (4 x 0.45 m) + 4 corner brackets",
+     1.64
+    ],
+    [
+     "2040 cross rails (3 x 0.43 m) + brackets",
+     1.18
+    ],
+    [
+     "2020 brace (0.37 m) + 2 brackets",
+     0.27
+    ]
+   ],
+   "structure_kg": 4.86,
+   "nodes": 841,
+   "elements": 2057,
+   "static": {
+    "centre|tote0|folded_low": {
+     "wheels_N": [
+      72.0,
+      80.6,
+      33.6,
+      46.6
+     ],
+     "total_N": 232.9,
+     "min_share": 0.144,
+     "max_share": 0.346
+    },
+    "centre|tote0|reach_front_low": {
+     "wheels_N": [
+      80.6,
+      101.9,
+      21.6,
+      33.6
+     ],
+     "total_N": 237.8,
+     "min_share": 0.091,
+     "max_share": 0.429
+    },
+    "centre|tote0|reach_left_low": {
+     "wheels_N": [
+      81.8,
+      76.3,
+      37.0,
+      42.7
+     ],
+     "total_N": 237.8,
+     "min_share": 0.156,
+     "max_share": 0.344
+    },
+    "centre|tote0|reach_right_low": {
+     "wheels_N": [
+      75.1,
+      105.2,
+      20.1,
+      37.4
+     ],
+     "total_N": 237.8,
+     "min_share": 0.085,
+     "max_share": 0.442
+    },
+    "centre|tote0|reach_back_low": {
+     "wheels_N": [
+      61.1,
+      72.5,
+      41.2,
+      63.1
+     ],
+     "total_N": 237.8,
+     "min_share": 0.173,
+     "max_share": 0.305
+    },
+    "centre|tote0|folded_top": {
+     "wheels_N": [
+      72.0,
+      80.6,
+      33.6,
+      46.6
+     ],
+     "total_N": 232.9,
+     "min_share": 0.144,
+     "max_share": 0.346
+    },
+    "centre|tote0|reach_front_top": {
+     "wheels_N": [
+      80.6,
+      101.9,
+      21.6,
+      33.6
+     ],
+     "total_N": 237.8,
+     "min_share": 0.091,
+     "max_share": 0.429
+    },
+    "centre|tote0|reach_left_top": {
+     "wheels_N": [
+      81.8,
+      76.3,
+      37.0,
+      42.7
+     ],
+     "total_N": 237.8,
+     "min_share": 0.156,
+     "max_share": 0.344
+    },
+    "centre|tote0|reach_right_top": {
+     "wheels_N": [
+      75.1,
+      105.2,
+      20.1,
+      37.4
+     ],
+     "total_N": 237.8,
+     "min_share": 0.085,
+     "max_share": 0.442
+    },
+    "centre|tote0|reach_back_top": {
+     "wheels_N": [
+      61.1,
+      72.4,
+      41.2,
+      63.1
+     ],
+     "total_N": 237.8,
+     "min_share": 0.173,
+     "max_share": 0.305
+    },
+    "centre|tote3|folded_low": {
+     "wheels_N": [
+      74.9,
+      82.3,
+      45.5,
+      59.6
+     ],
+     "total_N": 262.3,
+     "min_share": 0.174,
+     "max_share": 0.314
+    },
+    "centre|tote3|reach_front_low": {
+     "wheels_N": [
+      83.5,
+      103.7,
+      33.5,
+      46.6
+     ],
+     "total_N": 267.2,
+     "min_share": 0.125,
+     "max_share": 0.388
+    },
+    "centre|tote3|reach_left_low": {
+     "wheels_N": [
+      84.6,
+      78.0,
+      48.9,
+      55.7
+     ],
+     "total_N": 267.2,
+     "min_share": 0.183,
+     "max_share": 0.317
+    },
+    "centre|tote3|reach_right_low": {
+     "wheels_N": [
+      77.9,
+      106.9,
+      32.0,
+      50.4
+     ],
+     "total_N": 267.2,
+     "min_share": 0.12,
+     "max_share": 0.4
+    },
+    "centre|tote3|reach_back_low": {
+     "wheels_N": [
+      63.9,
+      74.2,
+      53.1,
+      76.0
+     ],
+     "total_N": 267.2,
+     "min_share": 0.199,
+     "max_share": 0.285
+    },
+    "centre|tote3|folded_top": {
+     "wheels_N": [
+      74.9,
+      82.3,
+      45.5,
+      59.6
+     ],
+     "total_N": 262.3,
+     "min_share": 0.173,
+     "max_share": 0.314
+    },
+    "centre|tote3|reach_front_top": {
+     "wheels_N": [
+      83.5,
+      103.7,
+      33.5,
+      46.6
+     ],
+     "total_N": 267.2,
+     "min_share": 0.125,
+     "max_share": 0.388
+    },
+    "centre|tote3|reach_left_top": {
+     "wheels_N": [
+      84.6,
+      78.0,
+      48.9,
+      55.7
+     ],
+     "total_N": 267.2,
+     "min_share": 0.183,
+     "max_share": 0.317
+    },
+    "centre|tote3|reach_right_top": {
+     "wheels_N": [
+      77.9,
+      106.9,
+      32.0,
+      50.4
+     ],
+     "total_N": 267.2,
+     "min_share": 0.12,
+     "max_share": 0.4
+    },
+    "centre|tote3|reach_back_top": {
+     "wheels_N": [
+      63.9,
+      74.2,
+      53.1,
+      76.0
+     ],
+     "total_N": 267.2,
+     "min_share": 0.199,
+     "max_share": 0.285
+    },
+    "rear_left|tote0|folded_low": {
+     "wheels_N": [
+      66.8,
+      67.5,
+      51.2,
+      47.3
+     ],
+     "total_N": 232.9,
+     "min_share": 0.203,
+     "max_share": 0.29
+    },
+    "rear_left|tote0|reach_front_low": {
+     "wheels_N": [
+      75.4,
+      88.9,
+      39.1,
+      34.3
+     ],
+     "total_N": 237.8,
+     "min_share": 0.144,
+     "max_share": 0.374
+    },
+    "rear_left|tote0|reach_left_low": {
+     "wheels_N": [
+      76.5,
+      63.3,
+      54.6,
+      43.4
+     ],
+     "total_N": 237.8,
+     "min_share": 0.183,
+     "max_share": 0.322
+    },
+    "rear_left|tote0|reach_right_low": {
+     "wheels_N": [
+      69.9,
+      92.1,
+      37.7,
+      38.1
+     ],
+     "total_N": 237.8,
+     "min_share": 0.159,
+     "max_share": 0.387
+    },
+    "rear_left|tote0|reach_back_low": {
+     "wheels_N": [
+      55.8,
+      59.4,
+      58.8,
+      63.8
+     ],
+     "total_N": 237.8,
+     "min_share": 0.235,
+     "max_share": 0.268
+    },
+    "rear_left|tote0|folded_top": {
+     "wheels_N": [
+      66.8,
+      67.5,
+      51.2,
+      47.4
+     ],
+     "total_N": 232.9,
+     "min_share": 0.203,
+     "max_share": 0.29
+    },
+    "rear_left|tote0|reach_front_top": {
+     "wheels_N": [
+      75.4,
+      88.9,
+      39.1,
+      34.3
+     ],
+     "total_N": 237.8,
+     "min_share": 0.144,
+     "max_share": 0.374
+    },
+    "rear_left|tote0|reach_left_top": {
+     "wheels_N": [
+      76.5,
+      63.3,
+      54.6,
+      43.4
+     ],
+     "total_N": 237.8,
+     "min_share": 0.183,
+     "max_share": 0.322
+    },
+    "rear_left|tote0|reach_right_top": {
+     "wheels_N": [
+      69.9,
+      92.1,
+      37.7,
+      38.1
+     ],
+     "total_N": 237.8,
+     "min_share": 0.159,
+     "max_share": 0.387
+    },
+    "rear_left|tote0|reach_back_top": {
+     "wheels_N": [
+      55.8,
+      59.4,
+      58.8,
+      63.8
+     ],
+     "total_N": 237.8,
+     "min_share": 0.235,
+     "max_share": 0.268
+    },
+    "rear_left|tote3|folded_low": {
+     "wheels_N": [
+      69.6,
+      69.3,
+      63.1,
+      60.3
+     ],
+     "total_N": 262.3,
+     "min_share": 0.23,
+     "max_share": 0.265
+    },
+    "rear_left|tote3|reach_front_low": {
+     "wheels_N": [
+      78.2,
+      90.7,
+      51.0,
+      47.3
+     ],
+     "total_N": 267.2,
+     "min_share": 0.177,
+     "max_share": 0.339
+    },
+    "rear_left|tote3|reach_left_low": {
+     "wheels_N": [
+      79.4,
+      65.0,
+      66.5,
+      56.4
+     ],
+     "total_N": 267.2,
+     "min_share": 0.211,
+     "max_share": 0.297
+    },
+    "rear_left|tote3|reach_right_low": {
+     "wheels_N": [
+      72.7,
+      93.9,
+      49.6,
+      51.1
+     ],
+     "total_N": 267.2,
+     "min_share": 0.186,
+     "max_share": 0.351
+    },
+    "rear_left|tote3|reach_back_low": {
+     "wheels_N": [
+      58.6,
+      61.2,
+      70.6,
+      76.7
+     ],
+     "total_N": 267.2,
+     "min_share": 0.219,
+     "max_share": 0.287
+    },
+    "rear_left|tote3|folded_top": {
+     "wheels_N": [
+      69.6,
+      69.3,
+      63.1,
+      60.3
+     ],
+     "total_N": 262.3,
+     "min_share": 0.23,
+     "max_share": 0.265
+    },
+    "rear_left|tote3|reach_front_top": {
+     "wheels_N": [
+      78.2,
+      90.6,
+      51.0,
+      47.3
+     ],
+     "total_N": 267.2,
+     "min_share": 0.177,
+     "max_share": 0.339
+    },
+    "rear_left|tote3|reach_left_top": {
+     "wheels_N": [
+      79.4,
+      65.0,
+      66.4,
+      56.4
+     ],
+     "total_N": 267.2,
+     "min_share": 0.211,
+     "max_share": 0.297
+    },
+    "rear_left|tote3|reach_right_top": {
+     "wheels_N": [
+      72.7,
+      93.9,
+      49.6,
+      51.1
+     ],
+     "total_N": 267.2,
+     "min_share": 0.186,
+     "max_share": 0.351
+    },
+    "rear_left|tote3|reach_back_top": {
+     "wheels_N": [
+      58.6,
+      61.2,
+      70.6,
+      76.8
+     ],
+     "total_N": 267.2,
+     "min_share": 0.219,
+     "max_share": 0.287
+    }
+   },
+   "robot_kg": 23.74,
+   "com_folded_low": [
+    0.045,
+    -0.02,
+    0.277
+   ],
+   "wheel_lift_accel": {
+    "centre|forward_accel": {
+     "a_ms2": 3.75,
+     "pose": "reach_back_top"
+    },
+    "centre|braking": {
+     "a_ms2": 1.34,
+     "pose": "reach_right_top"
+    },
+    "centre|strafe_left": {
+     "a_ms2": 2.08,
+     "pose": "reach_right_top"
+    },
+    "centre|strafe_right": {
+     "a_ms2": 3.46,
+     "pose": "reach_front_top"
+    },
+    "rear_left|forward_accel": {
+     "a_ms2": 3.07,
+     "pose": "reach_back_top"
+    },
+    "rear_left|braking": {
+     "a_ms2": 1.77,
+     "pose": "reach_front_top"
+    },
+    "rear_left|strafe_left": {
+     "a_ms2": 3.95,
+     "pose": "reach_back_top"
+    },
+    "rear_left|strafe_right": {
+     "a_ms2": 3.65,
+     "pose": "reach_front_top"
+    }
+   },
+   "push_10N_top": {
+    "x": {
+     "top_mm": 1.41,
+     "column_bending_mm": 0.11,
+     "foot_and_deck_mm": 1.3,
+     "foot_tilt_deg": 0.055,
+     "stiffness_N_per_mm": 7.09
+    },
+    "y": {
+     "top_mm": 1.02,
+     "column_bending_mm": 0.53,
+     "foot_and_deck_mm": 0.49,
+     "foot_tilt_deg": 0.029,
+     "stiffness_N_per_mm": 9.76
+    }
+   },
+   "carriage_shift_mm_vs_folded": {
+    "reach_front_top": [
+     0.89,
+     -0.28,
+     -0.1
+    ],
+    "reach_right_top": [
+     0.84,
+     -0.58,
+     -0.1
+    ],
+    "reach_left_top": [
+     0.03,
+     0.5,
+     0.0
+    ]
+   },
+   "bump_3mm": {
+    "level": [
+     72.0,
+     80.6,
+     33.6,
+     46.6
+    ],
+    "front-left": [
+     176.7,
+     -24.1,
+     -71.0,
+     151.3
+    ],
+    "front-right": [
+     -32.6,
+     185.2,
+     138.2,
+     -58.0
+    ],
+    "rear-left": [
+     -32.6,
+     185.2,
+     138.3,
+     -58.0
+    ],
+    "rear-right": [
+     176.6,
+     -24.1,
+     -71.0,
+     151.3
+    ]
+   },
+   "rough_case": {
+    "ply": 2.5,
+    "ext": 14.4,
+    "foot": 0.1,
+    "column": 9.0,
+    "brace": 12.4,
+    "wheels_x": [
+     201.4,
+     268.4,
+     -84.4,
+     -118.1
+    ],
+    "wheels_y": [
+     200.6,
+     -13.5,
+     106.9,
+     -26.8
+    ]
+   },
+   "rough_case_SF": {
+    "ply": 16.0,
+    "ext": 7.5,
+    "foot": 1080.0,
+    "column": 12.0,
+    "brace": 8.7
+   }
+  }
+ },
+ "rocker": {
+  "centre|tote0|folded_low": {
+   "com": [
+    0.042,
+    -0.015,
+    0.277
+   ],
+   "kg": 23.48,
+   "rigid_N": [
+    70.3,
+    78.1,
+    37.0,
+    44.9
+   ],
+   "rocker_rear_N": [
+    66.4,
+    82.1,
+    41.0,
+    41.0
+   ],
+   "rocker_front_N": [
+    74.2,
+    74.2,
+    33.1,
+    48.8
+   ],
+   "tip_accel": {
+    "rigid": 3.65,
+    "rocker_rear": 3.52,
+    "rocker_front": 1.76
+   }
+  },
+  "centre|tote0|reach_front_low": {
+   "com": [
+    0.075,
+    -0.025,
+    0.28
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    82.3,
+    96.1,
+    21.6,
+    35.3
+   ],
+   "rocker_rear_N": [
+    75.5,
+    102.9,
+    28.4,
+    28.4
+   ],
+   "rocker_front_N": [
+    89.2,
+    89.2,
+    14.7,
+    42.1
+   ],
+   "tip_accel": {
+    "rigid": 2.45,
+    "rocker_rear": 2.45,
+    "rocker_front": 0.76
+   }
+  },
+  "centre|tote0|reach_right_low": {
+   "com": [
+    0.072,
+    -0.038,
+    0.28
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    77.7,
+    98.4,
+    19.2,
+    39.9
+   ],
+   "rocker_rear_N": [
+    67.3,
+    108.8,
+    29.6,
+    29.6
+   ],
+   "rocker_front_N": [
+    88.1,
+    88.1,
+    8.9,
+    50.3
+   ],
+   "tip_accel": {
+    "rigid": 2.55,
+    "rocker_rear": 2.55,
+    "rocker_front": 0.46
+   }
+  },
+  "centre|tote0|reach_left_low": {
+   "com": [
+    0.045,
+    0.005,
+    0.28
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    78.4,
+    75.5,
+    42.1,
+    39.3
+   ],
+   "rocker_rear_N": [
+    79.8,
+    74.1,
+    40.7,
+    40.7
+   ],
+   "rocker_front_N": [
+    77.0,
+    77.0,
+    43.5,
+    37.8
+   ],
+   "tip_accel": {
+    "rigid": 3.51,
+    "rocker_rear": 3.51,
+    "rocker_front": 1.95
+   }
+  },
+  "centre|tote0|reach_back_low": {
+   "com": [
+    0.014,
+    -0.025,
+    0.28
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    57.8,
+    71.5,
+    46.1,
+    59.8
+   ],
+   "rocker_rear_N": [
+    51.0,
+    78.4,
+    53.0,
+    53.0
+   ],
+   "rocker_front_N": [
+    64.7,
+    64.7,
+    39.3,
+    66.6
+   ],
+   "tip_accel": {
+    "rigid": 4.57,
+    "rocker_rear": 2.62,
+    "rocker_front": 2.02
+   }
+  },
+  "centre|tote0|folded_top": {
+   "com": [
+    0.042,
+    -0.015,
+    0.395
+   ],
+   "kg": 23.48,
+   "rigid_N": [
+    70.3,
+    78.1,
+    37.0,
+    44.9
+   ],
+   "rocker_rear_N": [
+    66.4,
+    82.1,
+    41.0,
+    41.0
+   ],
+   "rocker_front_N": [
+    74.2,
+    74.2,
+    33.1,
+    48.8
+   ],
+   "tip_accel": {
+    "rigid": 2.56,
+    "rocker_rear": 2.47,
+    "rocker_front": 1.23
+   }
+  },
+  "centre|tote0|reach_front_top": {
+   "com": [
+    0.075,
+    -0.025,
+    0.414
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    82.3,
+    96.1,
+    21.6,
+    35.3
+   ],
+   "rocker_rear_N": [
+    75.5,
+    102.9,
+    28.4,
+    28.4
+   ],
+   "rocker_front_N": [
+    89.2,
+    89.2,
+    14.7,
+    42.1
+   ],
+   "tip_accel": {
+    "rigid": 1.66,
+    "rocker_rear": 1.66,
+    "rocker_front": 0.51
+   }
+  },
+  "centre|tote0|reach_right_top": {
+   "com": [
+    0.072,
+    -0.038,
+    0.414
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    77.7,
+    98.4,
+    19.2,
+    39.9
+   ],
+   "rocker_rear_N": [
+    67.3,
+    108.8,
+    29.6,
+    29.6
+   ],
+   "rocker_front_N": [
+    88.1,
+    88.1,
+    8.9,
+    50.3
+   ],
+   "tip_accel": {
+    "rigid": 1.73,
+    "rocker_rear": 1.73,
+    "rocker_front": 0.31
+   }
+  },
+  "centre|tote0|reach_left_top": {
+   "com": [
+    0.045,
+    0.005,
+    0.414
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    78.4,
+    75.5,
+    42.1,
+    39.3
+   ],
+   "rocker_rear_N": [
+    79.8,
+    74.1,
+    40.7,
+    40.7
+   ],
+   "rocker_front_N": [
+    77.0,
+    77.0,
+    43.5,
+    37.8
+   ],
+   "tip_accel": {
+    "rigid": 2.38,
+    "rocker_rear": 2.38,
+    "rocker_front": 1.32
+   }
+  },
+  "centre|tote0|reach_back_top": {
+   "com": [
+    0.014,
+    -0.025,
+    0.414
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    57.8,
+    71.5,
+    46.1,
+    59.8
+   ],
+   "rocker_rear_N": [
+    51.0,
+    78.4,
+    53.0,
+    53.0
+   ],
+   "rocker_front_N": [
+    64.7,
+    64.7,
+    39.3,
+    66.6
+   ],
+   "tip_accel": {
+    "rigid": 3.1,
+    "rocker_rear": 1.78,
+    "rocker_front": 1.37
+   }
+  },
+  "centre|tote3|folded_low": {
+   "com": [
+    0.026,
+    -0.013,
+    0.28
+   ],
+   "kg": 26.48,
+   "rigid_N": [
+    72.6,
+    80.4,
+    49.5,
+    57.3
+   ],
+   "rocker_rear_N": [
+    68.7,
+    84.3,
+    53.4,
+    53.4
+   ],
+   "rocker_front_N": [
+    76.5,
+    76.5,
+    45.5,
+    61.2
+   ],
+   "tip_accel": {
+    "rigid": 4.18,
+    "rocker_rear": 3.2,
+    "rocker_front": 2.12
+   }
+  },
+  "centre|tote3|reach_front_low": {
+   "com": [
+    0.055,
+    -0.022,
+    0.282
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    84.6,
+    98.4,
+    34.0,
+    47.7
+   ],
+   "rocker_rear_N": [
+    77.8,
+    105.2,
+    40.9,
+    40.9
+   ],
+   "rocker_front_N": [
+    91.5,
+    91.5,
+    27.1,
+    54.6
+   ],
+   "tip_accel": {
+    "rigid": 3.11,
+    "rocker_rear": 3.11,
+    "rocker_front": 1.23
+   }
+  },
+  "centre|tote3|reach_right_low": {
+   "com": [
+    0.053,
+    -0.034,
+    0.282
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    80.0,
+    100.7,
+    31.6,
+    52.4
+   ],
+   "rocker_rear_N": [
+    69.6,
+    111.1,
+    42.0,
+    42.0
+   ],
+   "rocker_front_N": [
+    90.3,
+    90.3,
+    21.3,
+    62.7
+   ],
+   "tip_accel": {
+    "rigid": 3.2,
+    "rocker_rear": 3.16,
+    "rocker_front": 0.97
+   }
+  },
+  "centre|tote3|reach_left_low": {
+   "com": [
+    0.029,
+    0.005,
+    0.282
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    80.7,
+    77.8,
+    54.5,
+    51.7
+   ],
+   "rocker_rear_N": [
+    82.1,
+    76.4,
+    53.1,
+    53.1
+   ],
+   "rocker_front_N": [
+    79.2,
+    79.2,
+    55.9,
+    50.3
+   ],
+   "tip_accel": {
+    "rigid": 4.04,
+    "rocker_rear": 3.47,
+    "rocker_front": 2.28
+   }
+  },
+  "centre|tote3|reach_back_low": {
+   "com": [
+    0.002,
+    -0.022,
+    0.282
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    60.1,
+    73.8,
+    58.5,
+    72.2
+   ],
+   "rocker_rear_N": [
+    53.3,
+    80.6,
+    65.4,
+    65.4
+   ],
+   "rocker_front_N": [
+    67.0,
+    67.0,
+    51.7,
+    79.1
+   ],
+   "tip_accel": {
+    "rigid": 4.98,
+    "rocker_rear": 2.42,
+    "rocker_front": 2.34
+   }
+  },
+  "centre|tote3|folded_top": {
+   "com": [
+    0.026,
+    -0.013,
+    0.384
+   ],
+   "kg": 26.48,
+   "rigid_N": [
+    72.6,
+    80.4,
+    49.5,
+    57.3
+   ],
+   "rocker_rear_N": [
+    68.7,
+    84.3,
+    53.4,
+    53.4
+   ],
+   "rocker_front_N": [
+    76.5,
+    76.5,
+    45.5,
+    61.2
+   ],
+   "tip_accel": {
+    "rigid": 3.04,
+    "rocker_rear": 2.33,
+    "rocker_front": 1.55
+   }
+  },
+  "centre|tote3|reach_front_top": {
+   "com": [
+    0.055,
+    -0.022,
+    0.401
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    84.6,
+    98.4,
+    34.0,
+    47.7
+   ],
+   "rocker_rear_N": [
+    77.8,
+    105.2,
+    40.9,
+    40.9
+   ],
+   "rocker_front_N": [
+    91.5,
+    91.5,
+    27.1,
+    54.6
+   ],
+   "tip_accel": {
+    "rigid": 2.19,
+    "rocker_rear": 2.19,
+    "rocker_front": 0.87
+   }
+  },
+  "centre|tote3|reach_right_top": {
+   "com": [
+    0.053,
+    -0.034,
+    0.401
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    80.0,
+    100.7,
+    31.6,
+    52.4
+   ],
+   "rocker_rear_N": [
+    69.6,
+    111.1,
+    42.0,
+    42.0
+   ],
+   "rocker_front_N": [
+    90.3,
+    90.3,
+    21.3,
+    62.7
+   ],
+   "tip_accel": {
+    "rigid": 2.25,
+    "rocker_rear": 2.22,
+    "rocker_front": 0.68
+   }
+  },
+  "centre|tote3|reach_left_top": {
+   "com": [
+    0.029,
+    0.005,
+    0.401
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    80.7,
+    77.8,
+    54.5,
+    51.7
+   ],
+   "rocker_rear_N": [
+    82.1,
+    76.4,
+    53.1,
+    53.1
+   ],
+   "rocker_front_N": [
+    79.2,
+    79.2,
+    55.9,
+    50.3
+   ],
+   "tip_accel": {
+    "rigid": 2.85,
+    "rocker_rear": 2.44,
+    "rocker_front": 1.61
+   }
+  },
+  "centre|tote3|reach_back_top": {
+   "com": [
+    0.002,
+    -0.022,
+    0.401
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    60.1,
+    73.8,
+    58.5,
+    72.2
+   ],
+   "rocker_rear_N": [
+    53.3,
+    80.6,
+    65.4,
+    65.4
+   ],
+   "rocker_front_N": [
+    67.0,
+    67.0,
+    51.7,
+    79.1
+   ],
+   "tip_accel": {
+    "rigid": 3.51,
+    "rocker_rear": 1.7,
+    "rocker_front": 1.65
+   }
+  },
+  "rear_left|tote0|folded_low": {
+   "com": [
+    0.019,
+    0.008,
+    0.277
+   ],
+   "kg": 23.48,
+   "rigid_N": [
+    67.3,
+    62.8,
+    52.3,
+    47.8
+   ],
+   "rocker_rear_N": [
+    69.6,
+    60.6,
+    50.1,
+    50.1
+   ],
+   "rocker_front_N": [
+    65.1,
+    65.1,
+    54.6,
+    45.6
+   ],
+   "tip_accel": {
+    "rigid": 4.46,
+    "rocker_rear": 3.22,
+    "rocker_front": 2.42
+   }
+  },
+  "rear_left|tote0|reach_front_low": {
+   "com": [
+    0.052,
+    -0.003,
+    0.28
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    79.4,
+    80.8,
+    36.8,
+    38.3
+   ],
+   "rocker_rear_N": [
+    78.7,
+    81.5,
+    37.6,
+    37.6
+   ],
+   "rocker_front_N": [
+    80.1,
+    80.1,
+    36.1,
+    39.0
+   ],
+   "tip_accel": {
+    "rigid": 3.24,
+    "rocker_rear": 3.24,
+    "rocker_front": 1.86
+   }
+  },
+  "rear_left|tote0|reach_right_low": {
+   "com": [
+    0.05,
+    -0.015,
+    0.28
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    74.7,
+    83.1,
+    34.5,
+    42.9
+   ],
+   "rocker_rear_N": [
+    70.5,
+    87.3,
+    38.7,
+    38.7
+   ],
+   "rocker_front_N": [
+    78.9,
+    78.9,
+    30.3,
+    47.1
+   ],
+   "tip_accel": {
+    "rigid": 3.34,
+    "rocker_rear": 3.34,
+    "rocker_front": 1.56
+   }
+  },
+  "rear_left|tote0|reach_left_low": {
+   "com": [
+    0.022,
+    0.028,
+    0.28
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    75.4,
+    60.2,
+    57.4,
+    42.2
+   ],
+   "rocker_rear_N": [
+    83.0,
+    52.7,
+    49.8,
+    49.8
+   ],
+   "rocker_front_N": [
+    67.8,
+    67.8,
+    65.0,
+    34.6
+   ],
+   "tip_accel": {
+    "rigid": 4.3,
+    "rocker_rear": 2.71,
+    "rocker_front": 1.78
+   }
+  },
+  "rear_left|tote0|reach_back_low": {
+   "com": [
+    -0.008,
+    -0.003,
+    0.28
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    54.9,
+    56.2,
+    61.4,
+    62.8
+   ],
+   "rocker_rear_N": [
+    54.2,
+    56.9,
+    62.1,
+    62.1
+   ],
+   "rocker_front_N": [
+    55.5,
+    55.5,
+    60.7,
+    63.5
+   ],
+   "tip_accel": {
+    "rigid": 4.8,
+    "rocker_rear": 2.79,
+    "rocker_front": 3.12
+   }
+  },
+  "rear_left|tote0|folded_top": {
+   "com": [
+    0.019,
+    0.008,
+    0.395
+   ],
+   "kg": 23.48,
+   "rigid_N": [
+    67.3,
+    62.8,
+    52.3,
+    47.8
+   ],
+   "rocker_rear_N": [
+    69.6,
+    60.6,
+    50.1,
+    50.1
+   ],
+   "rocker_front_N": [
+    65.1,
+    65.1,
+    54.6,
+    45.6
+   ],
+   "tip_accel": {
+    "rigid": 3.13,
+    "rocker_rear": 2.26,
+    "rocker_front": 1.7
+   }
+  },
+  "rear_left|tote0|reach_front_top": {
+   "com": [
+    0.052,
+    -0.003,
+    0.414
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    79.4,
+    80.8,
+    36.8,
+    38.3
+   ],
+   "rocker_rear_N": [
+    78.7,
+    81.5,
+    37.6,
+    37.6
+   ],
+   "rocker_front_N": [
+    80.1,
+    80.1,
+    36.1,
+    39.0
+   ],
+   "tip_accel": {
+    "rigid": 2.2,
+    "rocker_rear": 2.2,
+    "rocker_front": 1.26
+   }
+  },
+  "rear_left|tote0|reach_right_top": {
+   "com": [
+    0.05,
+    -0.015,
+    0.414
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    74.7,
+    83.1,
+    34.5,
+    42.9
+   ],
+   "rocker_rear_N": [
+    70.5,
+    87.3,
+    38.7,
+    38.7
+   ],
+   "rocker_front_N": [
+    78.9,
+    78.9,
+    30.3,
+    47.1
+   ],
+   "tip_accel": {
+    "rigid": 2.26,
+    "rocker_rear": 2.26,
+    "rocker_front": 1.06
+   }
+  },
+  "rear_left|tote0|reach_left_top": {
+   "com": [
+    0.022,
+    0.028,
+    0.414
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    75.4,
+    60.2,
+    57.4,
+    42.2
+   ],
+   "rocker_rear_N": [
+    83.0,
+    52.7,
+    49.8,
+    49.8
+   ],
+   "rocker_front_N": [
+    67.8,
+    67.8,
+    65.0,
+    34.6
+   ],
+   "tip_accel": {
+    "rigid": 2.91,
+    "rocker_rear": 1.83,
+    "rocker_front": 1.21
+   }
+  },
+  "rear_left|tote0|reach_back_top": {
+   "com": [
+    -0.008,
+    -0.003,
+    0.414
+   ],
+   "kg": 23.98,
+   "rigid_N": [
+    54.9,
+    56.2,
+    61.4,
+    62.8
+   ],
+   "rocker_rear_N": [
+    54.2,
+    56.9,
+    62.1,
+    62.1
+   ],
+   "rocker_front_N": [
+    55.5,
+    55.5,
+    60.7,
+    63.5
+   ],
+   "tip_accel": {
+    "rigid": 3.25,
+    "rocker_rear": 1.89,
+    "rocker_front": 2.11
+   }
+  },
+  "rear_left|tote3|folded_low": {
+   "com": [
+    0.005,
+    0.007,
+    0.28
+   ],
+   "kg": 26.48,
+   "rigid_N": [
+    69.6,
+    65.1,
+    64.8,
+    60.3
+   ],
+   "rocker_rear_N": [
+    71.9,
+    62.9,
+    62.5,
+    62.5
+   ],
+   "rocker_front_N": [
+    67.4,
+    67.4,
+    67.0,
+    58.0
+   ],
+   "tip_accel": {
+    "rigid": 4.89,
+    "rocker_rear": 2.93,
+    "rocker_front": 2.71
+   }
+  },
+  "rear_left|tote3|reach_front_low": {
+   "com": [
+    0.035,
+    -0.002,
+    0.282
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    81.7,
+    83.1,
+    49.3,
+    50.7
+   ],
+   "rocker_rear_N": [
+    80.9,
+    83.8,
+    50.0,
+    50.0
+   ],
+   "rocker_front_N": [
+    82.4,
+    82.4,
+    48.6,
+    51.4
+   ],
+   "tip_accel": {
+    "rigid": 3.81,
+    "rocker_rear": 3.67,
+    "rocker_front": 2.2
+   }
+  },
+  "rear_left|tote3|reach_right_low": {
+   "com": [
+    0.033,
+    -0.014,
+    0.282
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    77.0,
+    85.4,
+    46.9,
+    55.3
+   ],
+   "rocker_rear_N": [
+    72.8,
+    89.6,
+    51.1,
+    51.1
+   ],
+   "rocker_front_N": [
+    81.2,
+    81.2,
+    42.7,
+    59.5
+   ],
+   "tip_accel": {
+    "rigid": 3.89,
+    "rocker_rear": 3.3,
+    "rocker_front": 1.94
+   }
+  },
+  "rear_left|tote3|reach_left_low": {
+   "com": [
+    0.009,
+    0.025,
+    0.282
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    77.7,
+    62.5,
+    69.8,
+    54.7
+   ],
+   "rocker_rear_N": [
+    85.3,
+    54.9,
+    62.2,
+    62.2
+   ],
+   "rocker_front_N": [
+    70.1,
+    70.1,
+    77.4,
+    47.1
+   ],
+   "tip_accel": {
+    "rigid": 4.74,
+    "rocker_rear": 2.49,
+    "rocker_front": 2.14
+   }
+  },
+  "rear_left|tote3|reach_back_low": {
+   "com": [
+    -0.018,
+    -0.002,
+    0.282
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    57.1,
+    58.5,
+    73.8,
+    75.2
+   ],
+   "rocker_rear_N": [
+    56.5,
+    59.2,
+    74.5,
+    74.5
+   ],
+   "rocker_front_N": [
+    57.8,
+    57.8,
+    73.1,
+    75.9
+   ],
+   "tip_accel": {
+    "rigid": 4.4,
+    "rocker_rear": 2.56,
+    "rocker_front": 3.32
+   }
+  },
+  "rear_left|tote3|folded_top": {
+   "com": [
+    0.005,
+    0.007,
+    0.384
+   ],
+   "kg": 26.48,
+   "rigid_N": [
+    69.6,
+    65.1,
+    64.8,
+    60.3
+   ],
+   "rocker_rear_N": [
+    71.9,
+    62.9,
+    62.5,
+    62.5
+   ],
+   "rocker_front_N": [
+    67.4,
+    67.4,
+    67.0,
+    58.0
+   ],
+   "tip_accel": {
+    "rigid": 3.56,
+    "rocker_rear": 2.13,
+    "rocker_front": 1.97
+   }
+  },
+  "rear_left|tote3|reach_front_top": {
+   "com": [
+    0.035,
+    -0.002,
+    0.401
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    81.7,
+    83.1,
+    49.3,
+    50.7
+   ],
+   "rocker_rear_N": [
+    80.9,
+    83.8,
+    50.0,
+    50.0
+   ],
+   "rocker_front_N": [
+    82.4,
+    82.4,
+    48.6,
+    51.4
+   ],
+   "tip_accel": {
+    "rigid": 2.68,
+    "rocker_rear": 2.58,
+    "rocker_front": 1.55
+   }
+  },
+  "rear_left|tote3|reach_right_top": {
+   "com": [
+    0.033,
+    -0.014,
+    0.401
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    77.0,
+    85.4,
+    46.9,
+    55.3
+   ],
+   "rocker_rear_N": [
+    72.8,
+    89.6,
+    51.1,
+    51.1
+   ],
+   "rocker_front_N": [
+    81.2,
+    81.2,
+    42.7,
+    59.5
+   ],
+   "tip_accel": {
+    "rigid": 2.74,
+    "rocker_rear": 2.32,
+    "rocker_front": 1.36
+   }
+  },
+  "rear_left|tote3|reach_left_top": {
+   "com": [
+    0.009,
+    0.025,
+    0.401
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    77.7,
+    62.5,
+    69.8,
+    54.7
+   ],
+   "rocker_rear_N": [
+    85.3,
+    54.9,
+    62.2,
+    62.2
+   ],
+   "rocker_front_N": [
+    70.1,
+    70.1,
+    77.4,
+    47.1
+   ],
+   "tip_accel": {
+    "rigid": 3.34,
+    "rocker_rear": 1.75,
+    "rocker_front": 1.5
+   }
+  },
+  "rear_left|tote3|reach_back_top": {
+   "com": [
+    -0.018,
+    -0.002,
+    0.401
+   ],
+   "kg": 26.98,
+   "rigid_N": [
+    57.1,
+    58.5,
+    73.8,
+    75.2
+   ],
+   "rocker_rear_N": [
+    56.5,
+    59.2,
+    74.5,
+    74.5
+   ],
+   "rocker_front_N": [
+    57.8,
+    57.8,
+    73.1,
+    75.9
+   ],
+   "tip_accel": {
+    "rigid": 3.1,
+    "rocker_rear": 1.8,
+    "rocker_front": 2.34
+   }
+  }
+ }
+}

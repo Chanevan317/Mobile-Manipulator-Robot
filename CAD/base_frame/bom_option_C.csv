@@ -1,0 +1,20 @@
+group,item,size,qty,notes
+frame,2040 aluminium extrusion (6 mm slot or V-slot; one system for all),450 mm,2,front + rear rail (run along y; stand on the 20 mm side: 40 mm tall)
+frame,2040 aluminium extrusion,410 mm,3,left + right side rails (between front / rear) + cross rail along y at x 0.095 (behind the column)
+frame,2040 aluminium extrusion,100 mm,2,front cross pieces along x at y -0.172 / -0.072 (front rail to the y cross rail): box in the motor hole
+frame,2040 aluminium extrusion,290 mm,2,rear cross pieces along x at y -0.172 / -0.072 (y cross rail to rear rail)
+frame,20-series L corner bracket (2 slots per leg),,30,2 per joint (top + bottom slot); 14 joints
+frame,M5 drop-in T-nut (match the slot),,100,brackets + deck + foot + battery (spares included)
+frame,M5 x 10 button head screw,,60,corner brackets
+deck,birch plywood 12 mm,450 x 450 mm,1,60 x 60 mm hole: centre 70 mm from the front edge and 103 mm from the right edge
+deck,M5 x 16 countersunk screw,,30,deck into T-nuts about every 100 mm along every rail
+foot,aluminium plate 5 mm (5052 / 6061),120 x 120 mm,1,same 60 x 60 hole; plate from 10 mm behind the front edge; centre on the column
+foot,M5 x 30 countersunk screw,,8,plate + plywood into T-nuts in the 4 rails around the hole
+foot,aluminium angle bracket ~40 x 40 x 40 (4-5 mm),,4,C-Beam to the foot plate; final holes after the lift is on the base (lift mount not designed yet)
+foot,M5 x 10 low-profile screw + C-Beam T-nut,,8,angle brackets to the C-Beam slots
+rocker,2040 aluminium extrusion,400 mm,1,rear rocker beam along y; carries both rear wheel motor brackets
+rocker,8 mm steel shaft (or M8 shoulder bolt),100 mm,1,pivot along x under the middle of the rear rail
+rocker,SK8 shaft support,,2,shaft to the frame (rear rail + y cross rail side)
+rocker,KFL08 flange bearing (8 mm),,2,on the rocker beam
+rocker,M5 rubber bumper ~10 mm,,2,swing stops: about +-3 deg
+battery,battery strap or 2 L brackets + strap,,1,battery at the rear-left under the deck
