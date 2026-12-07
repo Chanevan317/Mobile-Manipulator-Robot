@@ -7,6 +7,8 @@
 #   4. train ACT with / without the depth picture on the new data (same settings as act_full)
 #   5. test them; the planner with the camera = reference (which trials can be done at all)
 # Test: 30 trials, seed 1000 (the same milk placements as the normal test), robot +-5 cm / +-5 deg.
+# Depth noise (2026-12-07, user: "add depth noise to the recordings"): real-camera noise (depth_noise.py) on every depth
+# the policies see, in training (to_lerobot --depth_noise) and in the tests (eval_cmp --depth_noise).
 # Stages leave outputs/compare_v0/stages/<name>.done (run again to continue after a stop).
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
@@ -25,7 +27,7 @@ stage() {
 rec() { OMNI_KIT_ACCEPT_EULA=YES PYTHONUNBUFFERED=1 $IS "$P/record/record_sim.py" --scene v0 --v0_layout compare \
   --stations shelf_b1_milk_b01 --episodes 260 --name $RAW --lift_out --dr --depth --product_xy 0.03 --product_yaw 15 \
   --base_xy 0.05 --base_yaw 5 --seed 2; }
-conv() { rm -rf "$P/data/lerobot/v0base_full"; PATH=$LR:$PATH python "$P/convert/to_lerobot.py" --raw $RAW --out v0base_full --depth; }
+conv() { rm -rf "$P/data/lerobot/v0base_full"; PATH=$LR:$PATH python "$P/convert/to_lerobot.py" --raw $RAW --out v0base_full --depth --depth_noise; }
 nodepth_view() {
   local S=$P/data/lerobot/v0base_full D=$P/data/lerobot/v0base_nodepth
   rm -rf "$D"; mkdir -p "$D/meta" "$D/videos"
@@ -45,7 +47,7 @@ act() { PATH=$LR:$PATH DATASET=$1 JOB=compare_v0/$2 STEPS=40000 SAVE_FREQ=10000 
 LRS=lerobot_env:train_pipeline/compare_v0/lerobot_server.py
 ck() { echo "$OUT/$1/checkpoints/last/pretrained_model"; }
 ev() { local name=$1; shift; OMNI_KIT_ACCEPT_EULA=YES PYTHONUNBUFFERED=1 $IS "$P/compare_v0/eval_cmp.py" --name "$name" \
-  --trials 30 --base_xy 0.05 --base_yaw 5 "$@"; }
+  --trials 30 --base_xy 0.05 --base_yaw 5 --depth_noise "$@"; }
 
 stage rec_base rec || exit 1
 stage conv_base conv || exit 1

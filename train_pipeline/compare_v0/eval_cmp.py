@@ -39,6 +39,8 @@ ap.add_argument('--product_xy', type=float, default=0.03)
 ap.add_argument('--product_yaw', type=float, default=15.0)
 ap.add_argument('--base_xy', type=float, default=0.0, help='m: the robot put up to this far from its normal spot (x and y)')
 ap.add_argument('--base_yaw', type=float, default=0.0, help='deg: and turned up to this much')
+ap.add_argument('--depth_noise', action='store_true', help='real-camera depth noise (depth_noise.py) on the depth the POLICY '
+                'gets (the planner / IK camera finder keeps the clean depth)')
 ap.add_argument('--tilt', type=float, default=40.0)
 ap.add_argument('--max_s', type=float, default=None, help='policy time limit (default 30 s full, 25 s ik)')
 ap.add_argument('--port', type=int, default=9990)
@@ -76,6 +78,7 @@ import sim_common as SCM                                                 # noqa:
 import perception_v0 as PV                                               # noqa: E402
 import grasp_plan_mono as G                                              # noqa: E402
 import domain_rand as DR                                                 # noqa: E402
+import depth_noise as DN                                                 # noqa: E402
 
 task, items, watch = R.load(app, not args.window, fill=0.0, build=V0.build, home=V0.HOME_RAD)
 PP.init(task, items, watch, st, tilt=args.tilt, headless=not args.window, out=None, scene=V0, fixed=True,
@@ -186,6 +189,8 @@ for trial in range(args.first, args.trials):
     # robot spot: drawn AFTER the product / DR draws, so the milk placements stay those of the base-0 tests
     bx, by, byaw = ((rng.uniform(-args.base_xy, args.base_xy), rng.uniform(-args.base_xy, args.base_xy),
                      rng.uniform(-args.base_yaw, args.base_yaw)) if (args.base_xy or args.base_yaw) else (0.0, 0.0, 0.0))
+    if args.depth_noise:                              # drawn last: the milk / robot spots stay those of the clean tests
+        EP['nrng'] = np.random.default_rng([args.seed, trial]); EP['noise'] = DN.episode_params(EP['nrng'])
     task.home = (V0.HOME_RAD[0] + bx, V0.HOME_RAD[1] + by, V0.HOME_RAD[2] + math.radians(byaw))
     st[SID].update(x=S0['x'] + bx, y=S0['y'] + by, yaw=S0['yaw'] + byaw)
     PP.reset_robot()
@@ -217,6 +222,8 @@ for trial in range(args.first, args.trials):
         while task.t - t0 < MAX_S:
             fr = CAM.capture(task, task.cams)
             d_mm = np.clip(fr['scene_depth'] * 1000, 0, 65535).astype(np.uint16)
+            if args.depth_noise:
+                d_mm = DN.apply(d_mm, EP['noise'], EP['nrng'], fr['scene_rgb'])
             imgs = {key: (*fr[f'{cam}_rgb'].shape[:2], fr[f'{cam}_rgb'].tobytes()) for key, cam in C.CAMERAS.items()}
             a = ask({'state': [float(x) for x in SCM.state()], 'images': imgs, 'depth': (*d_mm.shape, d_mm.tobytes()),
                      'cam_pose': [float(x) for x in PV.camera_pose(task.cams).reshape(-1)],
@@ -255,6 +262,7 @@ for trial in range(args.first, args.trials):
                     if k not in ('trial', 'product_jitter', 'success')), flush=True)
     n = len(results)
     summ = dict(name=args.name, mode=args.mode, find=args.find, server=args.server, trials=n, base_xy=args.base_xy, base_yaw=args.base_yaw,
+                depth_noise=args.depth_noise,
                 success=sum(bool(r.get('success')) for r in results), grasped=sum(bool(r.get('grasped')) for r in results))
     json.dump(dict(summary=summ, trials=results), open(OUT / 'results.json', 'w'), indent=1)
 

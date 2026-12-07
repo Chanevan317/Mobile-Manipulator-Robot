@@ -10,6 +10,8 @@
     ... --from_handover     each episode from its handover_frame on (record_sim --lift_out: the IK -> policy handover)
     ... --pointcloud        also the scene as a point cloud -> observation.pointcloud (1024 x 6: x y z in the robot base
                             frame + r g b; compare_v0/pointcloud.py, crop CROP_WIDE; farthest-point sampled on the GPU)
+    ... --depth_noise       real-camera depth noise (depth_noise.py, new noise every frame) on the depth picture and the
+                            point cloud; the raw recording stays clean
     ... --cameras wrist     only these pictures (default: all; e.g. the point-cloud ACT needs only the wrist)
 
 Reads train_pipeline/data/raw/<raw>/episode_*.h5 (record/record_sim.py), writes train_pipeline/data/lerobot/<out>/.
@@ -47,6 +49,8 @@ def main():
                     'lerobot.datasets.aggregate)')
     ap.add_argument('--from_handover', action='store_true')
     ap.add_argument('--pointcloud', action='store_true')
+    ap.add_argument('--depth_noise', action='store_true')
+    ap.add_argument('--noise_seed', type=int, default=7)
     ap.add_argument('--points', type=int, default=1024)
     ap.add_argument('--cameras', default=None, help='comma-separated short names (scene, wrist); default all')
     args = ap.parse_args()
@@ -130,12 +134,19 @@ def main():
                     sys.exit(f'{p.name}: {key} has {len(f[key])} frames, state {n}')
             print(f'[{i + 1}/{len(use)}] {p.name}: frames {t0}..{n - 1}, "{task}"', flush=True)
             dep = f['observation.depth.scene'] if args.depth else None
+            noisy = None
+            if args.depth_noise and (args.depth or args.pointcloud):   # noisy depth for this episode, every frame
+                import depth_noise as DN
+                nrng = np.random.default_rng([args.noise_seed, i]); npar = DN.episode_params(nrng)
+                dd0 = f['observation.depth.scene']
+                noisy = [DN.apply(dd0[t], npar, nrng, decode(f['observation.images.scene'][t])) for t in range(t0, n)]
             pcs = None
             if args.pointcloud:                         # clouds of the whole episode at once (GPU farthest-point sampling)
                 K, b0, cp, dd = f.attrs['scene_K'], f.attrs['base0'], f['observation.scene_cam_pose'], f['observation.depth.scene']
                 clouds = []
                 for t in range(t0, n):
-                    c = PC.cloud(dd[t], decode(f['observation.images.scene'][t]), K, cp[t], b0, crop=PC.CROP_WIDE)
+                    c = PC.cloud(dd[t] if noisy is None else noisy[t - t0], decode(f['observation.images.scene'][t]), K, cp[t], b0,
+                                 crop=PC.CROP_WIDE)
                     clouds.append(c[prng.choice(len(c), PC.PRE, replace=False)] if len(c) > PC.PRE else c)
                 pcs = np.concatenate([PC.fps_batch(clouds[k:k + 256], args.points, dev) for k in range(0, len(clouds), 256)])
             for t in range(t0, n):
@@ -145,7 +156,7 @@ def main():
                 if pcs is not None:
                     fr[PC_KEY] = pcs[t - t0].astype(np.float32)
                 if dep is not None:
-                    fr[C.DEPTH_KEY] = C.depth_to_rgb(dep[t])
+                    fr[C.DEPTH_KEY] = C.depth_to_rgb(dep[t] if noisy is None else noisy[t - t0])
                 ds.add_frame(fr)
             frames += n - t0
         ds.save_episode()

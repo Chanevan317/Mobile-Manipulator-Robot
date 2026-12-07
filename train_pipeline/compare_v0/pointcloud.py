@@ -11,8 +11,10 @@ board itself is cut away so the product and the hand stand out; the board above 
 import numpy as np
 
 CROP = dict(x=(0.10, 0.72), y=(-0.12, 0.40), z=(0.675, 1.00))
-# robot put up to +-5 cm / +-5 deg from its spot (run_base.sh): the milk moves ~10 cm more in the base frame
-CROP_WIDE = dict(x=(0.05, 0.80), y=(-0.20, 0.46), z=(0.675, 1.00))
+# robot put up to +-5 cm / +-5 deg from its spot (run_base.sh): the milk moves ~10 cm more in the base frame. Bottom 23 mm
+# above the board (not 8): with real-camera depth noise (depth_noise.py) the board's pixels scatter up to ~15 mm and
+# filled the old crop with board points
+CROP_WIDE = dict(x=(0.05, 0.80), y=(-0.20, 0.46), z=(0.69, 1.00))
 PRE = 4096                                 # random pre-sample before farthest-point sampling
 STRIDE = 2                                 # use every 2nd pixel (320 x 180 of the 640 x 360 depth): plenty before FPS
 

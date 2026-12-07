@@ -15,4 +15,4 @@ class ACTPCConfig(ACTConfig):
     pc_scale: float = 0.35                        # crop half-size (m)
     pc_local_scale: float = 0.05                  # patch size (m): points inside a patch are divided by this
     # the crop the clouds were made with (pointcloud.cloud), kept here so the policy server makes the same clouds
-    pc_crop: dict = field(default_factory=lambda: {"x": [0.05, 0.80], "y": [-0.20, 0.46], "z": [0.675, 1.00]})
+    pc_crop: dict = field(default_factory=lambda: {"x": [0.05, 0.80], "y": [-0.20, 0.46], "z": [0.69, 1.00]})
