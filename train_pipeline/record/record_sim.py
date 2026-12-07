@@ -42,13 +42,13 @@ ap.add_argument('--name', default='pick_tote_planner', help='recording set: data
 ap.add_argument('--stations', default='', help='comma-separated stations (default: pick_place.PICKABLE)')
 ap.add_argument('--place', action='store_true', help='also record the place-back of each picked product')
 ap.add_argument('--no_jitter', action='store_true')
-ap.add_argument('--base_xy', type=float, default=0.02, help='m, robot stop jitter')
-ap.add_argument('--base_yaw', type=float, default=3.0, help='deg')
+ap.add_argument('--base_xy', type=float, default=None, help='m, robot stop jitter (default 0.02; scene v0: 0 = the robot never moves)')
+ap.add_argument('--base_yaw', type=float, default=None, help='deg (default 3; scene v0: 0)')
 ap.add_argument('--product_xy', type=float, default=0.01, help='m, product jitter')
 ap.add_argument('--product_yaw', type=float, default=8.0, help='deg')
 ap.add_argument('--light', type=float, default=0.25, help='light intensity jitter (fraction)')
 ap.add_argument('--scene', default='v1', choices=('v1', 'v0'), help='v1 = the store (drives to the station), v0 = one shelf, '
-                'robot standing still (scripts/scenes/scene_v0; no robot-stop jitter there)')
+                'robot standing still (scripts/scenes/scene_v0; --base_xy / --base_yaw there = the robot put somewhere else each episode)')
 ap.add_argument('--v0_layout', default='default', choices=('default', 'compare'), help='scene_v0 product layout (compare = '
                 'the milk alone on board 1 at b 0.165: room for +-3 cm; the policy comparison)')
 ap.add_argument('--tilt', type=float, default=40.0, help='scene camera pitch, deg')
@@ -72,9 +72,12 @@ if args.scene == 'v0':
     import shelf_v0 as V0
     V0.use_layout(args.v0_layout)
     st = V0.stations()
-    args.base_xy = args.base_yaw = 0.0          # the base never moves in v0
+    args.base_xy = args.base_xy or 0.0          # v0: the base never drives; with --base_xy / --base_yaw it is put at a
+    args.base_yaw = args.base_yaw or 0.0        # new spot before each episode (teleported, then the arm works from there)
 else:
     st = ST.load()
+    args.base_xy = 0.02 if args.base_xy is None else args.base_xy
+    args.base_yaw = 3.0 if args.base_yaw is None else args.base_yaw
 app = R.start_app(not args.window)
 import numpy as np                                                       # noqa: E402
 import pick_place_mono as PP                                                  # noqa: E402
@@ -193,6 +196,9 @@ try:
               f'{px*100:+.1f}/{py*100:+.1f} cm {math.degrees(pyaw):+.1f} deg, light x{light:.2f})', flush=True)
         try:
             tried += 1
+            if args.scene == 'v0' and (bx or by or byaw):   # put the robot at its new spot (PP plans from the real base pose)
+                task.home = (V0.HOME_RAD[0] + bx, V0.HOME_RAD[1] + by, V0.HOME_RAD[2] + math.radians(byaw))
+                PP.reset_robot()
             ok, why = PP.run(sid)
             goal = np.array([np.concatenate([p, q]) for p, q in rec.pose0]) if rec.active else None   # where it stood
             if args.lift_out:

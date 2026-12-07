@@ -37,6 +37,8 @@ ap.add_argument('--first', type=int, default=0, help='start at this trial index 
 ap.add_argument('--seed', type=int, default=1000)
 ap.add_argument('--product_xy', type=float, default=0.03)
 ap.add_argument('--product_yaw', type=float, default=15.0)
+ap.add_argument('--base_xy', type=float, default=0.0, help='m: the robot put up to this far from its normal spot (x and y)')
+ap.add_argument('--base_yaw', type=float, default=0.0, help='deg: and turned up to this much')
 ap.add_argument('--tilt', type=float, default=40.0)
 ap.add_argument('--max_s', type=float, default=None, help='policy time limit (default 30 s full, 25 s ik)')
 ap.add_argument('--port', type=int, default=9990)
@@ -64,6 +66,7 @@ import shelf_v0 as V0                                                    # noqa:
 V0.use_layout('compare')
 st = V0.stations()
 SID = 'shelf_b1_milk_b01'
+S0 = dict(st[SID])
 app = R.start_app(not args.window)
 import numpy as np                                                       # noqa: E402
 from PIL import Image, ImageDraw                                          # noqa: E402
@@ -180,10 +183,16 @@ for trial in range(args.first, args.trials):
     EP['product'] = (rng.uniform(-args.product_xy, args.product_xy), rng.uniform(-args.product_xy, args.product_xy),
                      math.radians(rng.uniform(-args.product_yaw, args.product_yaw)))
     dr = DRS.episode(rng, args.tilt); EP['tilt'] = dr['dr_camera_tilt_deg']
+    # robot spot: drawn AFTER the product / DR draws, so the milk placements stay those of the base-0 tests
+    bx, by, byaw = ((rng.uniform(-args.base_xy, args.base_xy), rng.uniform(-args.base_xy, args.base_xy),
+                     rng.uniform(-args.base_yaw, args.base_yaw)) if (args.base_xy or args.base_yaw) else (0.0, 0.0, 0.0))
+    task.home = (V0.HOME_RAD[0] + bx, V0.HOME_RAD[1] + by, V0.HOME_RAD[2] + math.radians(byaw))
+    st[SID].update(x=S0['x'] + bx, y=S0['y'] + by, yaw=S0['yaw'] + byaw)
     PP.reset_robot()
     PP.restore()
     name = None; t_wall = time.time(); res = dict(trial=trial, product_jitter=[EP['product'][0], EP['product'][1],
-                                                                             math.degrees(EP['product'][2])])
+                                                                             math.degrees(EP['product'][2])],
+                                                   base_jitter=[bx, by, byaw])
     n0 = len(task.results)
     try:
         if args.mode == 'planner':
@@ -245,7 +254,7 @@ for trial in range(args.first, args.trials):
           ', '.join(f'{k} {v:.0f}' if isinstance(v, float) else f'{k} {v}' for k, v in res.items()
                     if k not in ('trial', 'product_jitter', 'success')), flush=True)
     n = len(results)
-    summ = dict(name=args.name, mode=args.mode, find=args.find, server=args.server, trials=n,
+    summ = dict(name=args.name, mode=args.mode, find=args.find, server=args.server, trials=n, base_xy=args.base_xy, base_yaw=args.base_yaw,
                 success=sum(bool(r.get('success')) for r in results), grasped=sum(bool(r.get('grasped')) for r in results))
     json.dump(dict(summary=summ, trials=results), open(OUT / 'results.json', 'w'), indent=1)
 

@@ -30,6 +30,38 @@ if os.environ.get('FAST_COMPILE', '1') == '1':
         _init(self, *a, **k)
         self.model.forward = torch.compile(self.model.forward)   # instance attribute: state_dict keys unchanged
     _M.ACTPolicy.__init__ = _compiled_init
+    try:                                  # the point-cloud ACT (compare_v0/act_depth) swaps in its own model after
+        from lerobot_policy_act_depth import modeling_act_pc as _P     # ACTPolicy.__init__: compile that one too
+        _pc_init = _P.ACTPCPolicy.__init__
+
+        def _compiled_pc_init(self, *a, **k):
+            _pc_init(self, *a, **k)
+            self.model.forward = torch.compile(self.model.forward)
+        _P.ACTPCPolicy.__init__ = _compiled_pc_init
+    except ImportError:
+        pass
+
+# Faster action-chunk reads (2026-12-07): LeRobot reads the 100 future actions with hf_dataset[key][indices], which runs
+# its to-torch transform on every column of those rows; with a point cloud per frame (1024 x 6) that took 0.28 s per
+# sample (training ~50 h). Reading from a one-column view gives the same tensors (checked) in 1.4 ms.
+from lerobot.datasets import dataset_reader as _DR  # noqa: E402
+
+
+def _query_hf_dataset(self, query_indices):
+    result, cache = {}, self.__dict__.setdefault('_one_column', {})
+    for key, q_idx in query_indices.items():
+        if key in self._meta.video_keys:
+            continue
+        rel = q_idx if self._absolute_to_relative_idx is None else [self._absolute_to_relative_idx[i] for i in q_idx]
+        if key not in cache:
+            cache[key] = self.hf_dataset.select_columns([key])
+        result[key] = torch.stack(cache[key][rel][key])
+    return result
+
+
+for _cls in vars(_DR).values():
+    if isinstance(_cls, type) and '_query_hf_dataset' in vars(_cls):
+        _cls._query_hf_dataset = _query_hf_dataset
 
 from lerobot.scripts.lerobot_train import main  # noqa: E402
 

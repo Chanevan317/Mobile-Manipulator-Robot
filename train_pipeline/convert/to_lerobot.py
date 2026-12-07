@@ -8,6 +8,9 @@
     ... --push_to_hub --repo_id <hf user>/<name>
     ... --depth             also the scene camera's depth as a grey picture (common.depth_to_rgb) -> observation.images.scene_depth
     ... --from_handover     each episode from its handover_frame on (record_sim --lift_out: the IK -> policy handover)
+    ... --pointcloud        also the scene as a point cloud -> observation.pointcloud (1024 x 6: x y z in the robot base
+                            frame + r g b; compare_v0/pointcloud.py, crop CROP_WIDE; farthest-point sampled on the GPU)
+    ... --cameras wrist     only these pictures (default: all; e.g. the point-cloud ACT needs only the wrist)
 
 Reads train_pipeline/data/raw/<raw>/episode_*.h5 (record/record_sim.py), writes train_pipeline/data/lerobot/<out>/.
 Features: observation.state / action (7, names in common.JOINT_NAMES), observation.images.scene / .wrist (video),
@@ -23,6 +26,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common as C                                                       # noqa: E402
+PC_KEY = 'observation.pointcloud'
 
 
 def decode(b):
@@ -42,8 +46,12 @@ def main():
     ap.add_argument('--episodes', default=None, help='a slice of the episode list, e.g. 0:50 (parallel conversion; merge with '
                     'lerobot.datasets.aggregate)')
     ap.add_argument('--from_handover', action='store_true')
+    ap.add_argument('--pointcloud', action='store_true')
+    ap.add_argument('--points', type=int, default=1024)
+    ap.add_argument('--cameras', default=None, help='comma-separated short names (scene, wrist); default all')
     args = ap.parse_args()
 
+    cams = {k: v for k, v in C.CAMERAS.items() if not args.cameras or k.split('.')[-1] in args.cameras.split(',')}
     raw = Path(args.raw) if Path(args.raw).is_dir() else C.RAW_DIR / args.raw
     files = sorted(raw.glob('episode_*.h5'))
     if not files:
@@ -68,8 +76,10 @@ def main():
             if list(a['joint_names']) != C.JOINT_NAMES:
                 sys.exit(f'{p.name}: joint names {list(a["joint_names"])} differ from common.JOINT_NAMES')
             sources.add(str(a['action_source'])); fpss.add(int(a['fps']))
-            for key in C.CAMERAS:
+            for key in cams:
                 shapes.setdefault(key, decode(f[key][0]).shape)
+            if args.pointcloud and not all(k in f for k in ('observation.depth.scene', 'observation.scene_cam_pose')):
+                sys.exit(f'{p.name}: no depth / camera pose (record with --depth)')
             if args.depth:
                 if 'observation.depth.scene' not in f:
                     sys.exit(f'{p.name}: no depth (record with --depth)')
@@ -100,6 +110,12 @@ def main():
     }
     for key, shp in shapes.items():
         features[key] = {'dtype': 'video', 'shape': shp, 'names': ['height', 'width', 'channel']}
+    if args.pointcloud:
+        import torch
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'compare_v0'))
+        import pointcloud as PC
+        features[PC_KEY] = {'dtype': 'float32', 'shape': (args.points, 6), 'names': None}
+        dev = 'cuda' if torch.cuda.is_available() else 'cpu'; prng = np.random.default_rng(0)
     ds = LeRobotDataset.create(repo_id=repo_id, root=out, fps=fps, features=features, robot_type=C.ROBOT_TYPE,
                                streaming_encoding=True, encoder_threads=args.encoder_threads)   # encode while adding frames
     frames = 0
@@ -109,15 +125,25 @@ def main():
             st, ac = f['observation.state'][:], f['action'][:]
             t0 = int(f.attrs['handover_frame']) if args.from_handover else 0
             n = len(st)
-            for key in C.CAMERAS:
+            for key in cams:
                 if len(f[key]) != n:
                     sys.exit(f'{p.name}: {key} has {len(f[key])} frames, state {n}')
             print(f'[{i + 1}/{len(use)}] {p.name}: frames {t0}..{n - 1}, "{task}"', flush=True)
             dep = f['observation.depth.scene'] if args.depth else None
+            pcs = None
+            if args.pointcloud:                         # clouds of the whole episode at once (GPU farthest-point sampling)
+                K, b0, cp, dd = f.attrs['scene_K'], f.attrs['base0'], f['observation.scene_cam_pose'], f['observation.depth.scene']
+                clouds = []
+                for t in range(t0, n):
+                    c = PC.cloud(dd[t], decode(f['observation.images.scene'][t]), K, cp[t], b0, crop=PC.CROP_WIDE)
+                    clouds.append(c[prng.choice(len(c), PC.PRE, replace=False)] if len(c) > PC.PRE else c)
+                pcs = np.concatenate([PC.fps_batch(clouds[k:k + 256], args.points, dev) for k in range(0, len(clouds), 256)])
             for t in range(t0, n):
                 fr = {'observation.state': st[t].astype(np.float32), 'action': ac[t].astype(np.float32), 'task': task}
-                for key in C.CAMERAS:
+                for key in cams:
                     fr[key] = decode(f[key][t])
+                if pcs is not None:
+                    fr[PC_KEY] = pcs[t - t0].astype(np.float32)
                 if dep is not None:
                     fr[C.DEPTH_KEY] = C.depth_to_rgb(dep[t])
                 ds.add_frame(fr)

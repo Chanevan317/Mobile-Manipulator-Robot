@@ -22,32 +22,9 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
 import common as C                                                        # noqa: E402
 import pointcloud as PC                                                   # noqa: E402
+from pointcloud import fps_batch                                          # noqa: E402,F401  (moved there 2026-12-07)
 
 PRE = 4096                                                                # random pre-sample before FPS
-
-
-def fps_batch(clouds, n, dev):
-    """Farthest-point sampling of a list of (Ni, 6) arrays to n points each, all at once on the GPU."""
-    B = len(clouds); M = max(max(len(c) for c in clouds), 1)
-    X = torch.zeros(B, M, 6, device=dev); valid = torch.zeros(B, M, dtype=torch.bool, device=dev)
-    for i, c in enumerate(clouds):
-        if len(c):
-            X[i, :len(c)] = torch.as_tensor(c, device=dev); valid[i, :len(c)] = True
-    xyz = X[..., :3]
-    dist = torch.full((B, M), 1e10, device=dev); dist[~valid] = -1
-    far = torch.zeros(B, dtype=torch.long, device=dev)
-    sel = torch.zeros(B, n, dtype=torch.long, device=dev)
-    ar = torch.arange(B, device=dev)
-    for k in range(n):
-        sel[:, k] = far
-        d = ((xyz - xyz[ar, far][:, None]) ** 2).sum(-1)
-        dist = torch.where(valid, torch.minimum(dist, d), dist)
-        far = torch.argmax(dist, 1)
-    out = X[ar[:, None], sel].cpu().numpy()
-    for i, c in enumerate(clouds):                                        # fewer points than n: FPS repeats the last
-        if len(c) == 0:
-            out[i] = 0
-    return out
 
 
 def main():

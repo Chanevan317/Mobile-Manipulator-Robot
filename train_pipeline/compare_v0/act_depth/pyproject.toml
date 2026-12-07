@@ -1,0 +1,12 @@
+[project]
+name = "lerobot_policy_act_depth"
+version = "0.1.0"
+description = "Two depth-aware ACT variants for LeRobot (policy comparison, scene_v0): act_rgbd, act_pc"
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["lerobot_policy_act_depth"]

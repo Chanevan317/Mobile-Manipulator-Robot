@@ -11,6 +11,9 @@ board itself is cut away so the product and the hand stand out; the board above 
 import numpy as np
 
 CROP = dict(x=(0.10, 0.72), y=(-0.12, 0.40), z=(0.675, 1.00))
+# robot put up to +-5 cm / +-5 deg from its spot (run_base.sh): the milk moves ~10 cm more in the base frame
+CROP_WIDE = dict(x=(0.05, 0.80), y=(-0.20, 0.46), z=(0.675, 1.00))
+PRE = 4096                                 # random pre-sample before farthest-point sampling
 STRIDE = 2                                 # use every 2nd pixel (320 x 180 of the 640 x 360 depth): plenty before FPS
 
 
@@ -54,3 +57,30 @@ def sample(pts, n=1024, rng=None, torch_device=None):
         sel[i] = far
         dist = np.minimum(dist, ((X - X[far]) ** 2).sum(1)); far = int(np.argmax(dist))
     return pts[sel]
+
+
+def fps_batch(clouds, n, dev):
+    """Farthest-point sampling of a list of (Ni, 6) arrays to n points each, all at once on the GPU."""
+    import torch
+    B = len(clouds); M = max(max(len(c) for c in clouds), 1)
+    X = torch.zeros(B, M, 6, device=dev); valid = torch.zeros(B, M, dtype=torch.bool, device=dev)
+    for i, c in enumerate(clouds):
+        if len(c):
+            X[i, :len(c)] = torch.as_tensor(c, device=dev); valid[i, :len(c)] = True
+    xyz = X[..., :3]
+    dist = torch.full((B, M), 1e10, device=dev); dist[~valid] = -1
+    far = torch.zeros(B, dtype=torch.long, device=dev)
+    sel = torch.zeros(B, n, dtype=torch.long, device=dev)
+    ar = torch.arange(B, device=dev)
+    for k in range(n):
+        sel[:, k] = far
+        d = ((xyz - xyz[ar, far][:, None]) ** 2).sum(-1)
+        dist = torch.where(valid, torch.minimum(dist, d), dist)
+        far = torch.argmax(dist, 1)
+    out = X[ar[:, None], sel].cpu().numpy()
+    for i, c in enumerate(clouds):                                        # fewer points than n: FPS repeats the last
+        if len(c) == 0:
+            out[i] = 0
+    return out
+
+

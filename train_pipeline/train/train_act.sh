@@ -31,6 +31,7 @@ CHUNK="${CHUNK:-100}"
 # FAST=1 (default): bf16 mixed precision + torch.compile through lerobot_train_fast.py, ~2x faster on the RTX 5060 Ti
 # (measured 2026-11-20, see that file). FAST=0 = plain lerobot-train in float32.
 FAST="${FAST:-1}"
+# POLICY=act_rgbd / act_pc: the depth-aware ACT variants (pip install -e train_pipeline/compare_v0/act_depth)
 
 if [[ ! -d "$DATASET_ROOT" ]]; then
   echo "no dataset at $DATASET_ROOT (convert first: python train_pipeline/convert/to_lerobot.py --raw <raw name>)" >&2
@@ -53,7 +54,7 @@ fi
 exec "${TRAIN[@]}" \
   --dataset.repo_id="$REPO_ID" \
   --dataset.root="$DATASET_ROOT" \
-  --policy.type=act \
+  --policy.type="${POLICY:-act}" \
   --policy.device=cuda \
   --policy.push_to_hub=false \
   --policy.chunk_size="$CHUNK" \

@@ -4,7 +4,9 @@
 
 The policy type comes from the checkpoint's config.json. Inputs it was trained with are filled from the request:
 observation.state, observation.images.scene / .wrist (RGB), observation.images.scene_depth (common.depth_to_rgb of the
-depth, the same picture the converter made). Protocol: see eval_cmp.py.
+depth, the same picture the converter made), observation.pointcloud (act_pc: made from the depth + scene picture with
+pointcloud.py and the crop stored in the checkpoint, only when the policy is about to predict). The depth-aware ACT
+variants (act_rgbd, act_pc) come from the act_depth plugin. Protocol: see eval_cmp.py.
 """
 import argparse, json, os, pickle, socket, struct, sys
 
@@ -13,6 +15,7 @@ import torch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..'))
+sys.path.insert(0, HERE)
 import common as C                                                       # noqa: E402
 
 
@@ -42,6 +45,8 @@ def main():
     ap.add_argument('--port', type=int, default=9990)
     ap.add_argument('--n_action_steps', type=int, default=None)
     args = ap.parse_args()
+    from lerobot.utils.import_utils import register_third_party_plugins
+    register_third_party_plugins()                  # act_rgbd / act_pc (compare_v0/act_depth)
     from lerobot.policies.factory import get_policy_class
     from lerobot.processor import PolicyProcessorPipeline
     typ = json.load(open(os.path.join(args.checkpoint, 'config.json')))['type']
@@ -81,6 +86,21 @@ def main():
                 h, w, raw = req['depth']
                 im = C.depth_to_rgb(np.frombuffer(raw, np.uint16).reshape(h, w))
                 batch[C.DEPTH_KEY] = torch.from_numpy(im).permute(2, 0, 1).float().div(255.0)[None].to(dev)
+            pc_key = getattr(policy.config, 'pc_key', None)
+            if pc_key:                                   # the cloud costs ~0.1 s: make it only when the chunk runs out
+                if req.get('reset') or len(getattr(policy, '_action_queue', [])) == 0:
+                    import pointcloud as PC
+                    h, w, raw = req['depth']
+                    sh, sw, sraw = req['images']['observation.images.scene']
+                    c = PC.cloud(np.frombuffer(raw, np.uint16).reshape(h, w), np.frombuffer(sraw, np.uint8).reshape(sh, sw, 3),
+                                 np.asarray(req['K']).reshape(3, 3), np.asarray(req['cam_pose']).reshape(4, 4), req['base0'],
+                                 crop=policy.config.pc_crop)
+                    if len(c) > PC.PRE:
+                        c = c[np.random.default_rng(n).choice(len(c), PC.PRE, replace=False)]
+                    pc = PC.fps_batch([c], policy.config.input_features[pc_key].shape[0], dev)[0]
+                else:                                    # not used: the next action comes from the queue
+                    pc = np.zeros(policy.config.input_features[pc_key].shape, np.float32)
+                batch[pc_key] = torch.from_numpy(pc)[None].float().to(dev)
             batch['task'] = [req.get('task', '')]
             act = policy.select_action(pre(batch))
             act = post({'action': act}) if not isinstance(act, dict) else post(act)
