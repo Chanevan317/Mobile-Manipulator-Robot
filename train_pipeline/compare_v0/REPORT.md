@@ -76,7 +76,8 @@ its fixed grasp rules.
 |---|---|---|---|
 | ACT | 14 ms for 100 actions | 52 M | |
 | PocketDP3 | 24 ms for 16 actions (10 denoising steps) | 1.7 M | + ~120 ms per point cloud for our farthest-point sampling (a plain loop, not optimised) |
-| SmolVLA | 253 ms for 50 actions | 450 M (1 GB GPU) | 25 actions at 30 fps = 0.8 s, so it keeps up, but it is the heaviest for a Jetson |
+| SmolVLA | 237-253 ms for 50 actions | 450 M (1 GB GPU) | it runs all 50 (1.7 s at 30 fps) before the next prediction, so it keeps up, but it is the heaviest for a Jetson |
+| ACT without the depth picture | 10 ms for 100 actions | 52 M (0.3 GB GPU) | one picture less to read |
 
 "Time per trial" includes everything: the IK part, building point clouds, the scene reset. It is not a fair speed test
 for the real robot. The policy time is the fair number.
