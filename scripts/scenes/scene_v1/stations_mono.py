@@ -31,14 +31,19 @@ import scene as SC
 import grasp_plan_mono as G
 import scara_ik as K
 
-FOOT = dict(back=0.225, front=0.235, side=0.225)   # (0.25 / 0.26 / 0.25 on the 0.50 base until 2026-11-24)   # robot frame: base 0.50 x 0.50 + bumper (mono holder: the scene camera is
+FOOT = dict(back=0.295, front=0.295, side=0.29) if G.LAYOUT == 'prototype_mono_easymech' else dict(back=0.225, front=0.235, side=0.225)
+# EasyMech DRAFT: 152 mm wheels reach x +-0.291, y +-0.29 (frame 550 x 380); since 2026-12-08 the corner lidars (front-left,
+# rear-right, centred on the frame's corners, above the wheels) stick out past the body: FOOT_EXTRA (robot frame u0, u1, v0, v1), so only those
+# corners grow Mono holder:   # (0.25 / 0.26 / 0.25 on the 0.50 base until 2026-11-24)   # robot frame: base 0.50 x 0.50 + bumper (mono holder: the scene camera is
                                                 # inside, x ~0.14; with the ring it reached x 0.341 -> front 0.34)
+FOOT_EXTRA = [(0.235, 0.315, 0.150, 0.230), (-0.315, -0.235, -0.230, -0.150)] if G.LAYOUT == 'prototype_mono_easymech' else []
 MARGIN = 0.02
-TURN_R = math.hypot(FOOT['front'], FOOT['side']) + 0.03     # clearance needed to turn on the spot
+TURN_R = max([math.hypot(FOOT['front'], FOOT['side'])] + [math.hypot(max(abs(a), abs(b)), max(abs(c), abs(d)))
+              for a, b, c, d in FOOT_EXTRA]) + 0.03     # clearance needed to turn on the spot
 HUB = (-1.20, 0.0)
 HOME = (round((SC.ROOM['x0'] + SC.ROOM['x1']) / 2, 3), round((SC.ROOM['y0'] + SC.ROOM['y1']) / 2, 3))   # the middle of the room
                                             # (2026-11-18, user: every script starts the robot there; it was the world origin at the table end)
-OUT = os.environ.get('MM_STATIONS') or os.path.join(RP.scene_dir('scene_v1'), 'stations.json')   # MM_STATIONS: a test set
+OUT = os.environ.get('MM_STATIONS') or os.path.join(RP.scene_dir('scene_v1'), 'stations_easymech.json' if G.LAYOUT == 'prototype_mono_easymech' else 'stations.json')   # MM_STATIONS: a test set
 
 
 def obstacles():
@@ -63,14 +68,21 @@ OBST = obstacles()
 
 
 def footprint(x, y, yaw_deg, margin=MARGIN):
-    """World box of the robot outline at a heading that is a multiple of 90 deg."""
+    """World box of the robot outline at a heading that is a multiple of 90 deg (with FOOT_EXTRA: a list of boxes, the
+    body first)."""
     c, s = round(math.cos(math.radians(yaw_deg))), round(math.sin(math.radians(yaw_deg)))
-    pts = [(x + c * u - s * v, y + s * u + c * v) for u in (-FOOT['back'], FOOT['front']) for v in (-FOOT['side'], FOOT['side'])]
-    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
-    return min(xs) - margin, max(xs) + margin, min(ys) - margin, max(ys) + margin
+    def wbox(u0, u1, v0, v1):
+        pts = [(x + c * u - s * v, y + s * u + c * v) for u in (u0, u1) for v in (v0, v1)]
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+        return min(xs) - margin, max(xs) + margin, min(ys) - margin, max(ys) + margin
+    body = wbox(-FOOT['back'], FOOT['front'], -FOOT['side'], FOOT['side'])
+    return [body] + [wbox(*e) for e in FOOT_EXTRA] if FOOT_EXTRA else body
 
 
 def hits(box):
+    """Obstacles a box (x0, x1, y0, y1) or a list of boxes (footprint() with FOOT_EXTRA) overlaps."""
+    if isinstance(box, list):
+        return sorted({n for b in box for n in hits(b)})
     return [n for n, (a0, a1, b0, b1) in OBST.items() if box[0] < a1 and a0 < box[1] and box[2] < b1 and b0 < box[3]]
 
 

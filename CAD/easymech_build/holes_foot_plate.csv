@@ -1,0 +1,10 @@
+what,size (mm),X from the left edge (mm),Y from the rear edge (mm)
+front rail,Ø5.5,70.0,140.0
+front rail,Ø5.5,20.0,140.0
+cross rail,Ø5.5,70.0,40.0
+cross rail,Ø5.5,20.0,40.0
+right side rail,Ø5.5,130.0,10.0
+rear post bracket -> cross rail T-nut,slot 5.5 x 12 (front-back),122.0,40.0
+front post bracket -> nut + washer under the top plate,slot 5.5 x 12 (front-back),122.0,120.0
+rear post bracket -> cross rail T-nut,slot 5.5 x 12 (front-back),102.0,40.0
+front post bracket -> nut + washer under the top plate,slot 5.5 x 12 (front-back),102.0,120.0

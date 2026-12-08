@@ -25,7 +25,7 @@ def start_app(headless):
     return sim_app.start(headless)
 
 
-def load(app, headless, fill=1.0, seed=0, urdf=None, wheels=False, layout='prototype_mono_arm', build=None, home=None, **sim):
+def load(app, headless, fill=1.0, seed=0, urdf=None, wheels=False, layout=None, build=None, home=None, **sim):
     """Robot + scene. Returns (task, items, watch): proto_task.Task, the scene's items, {name: prim path} of the task
     products and the crate (to report anything knocked over). Also tracks the base's largest tilt in task.tilt_max.
     layout: 'prototype_mono_arm' (default) or 'prototype' (the dual-arm robot, both arms in proto_poses.STOW).
@@ -38,6 +38,7 @@ def load(app, headless, fill=1.0, seed=0, urdf=None, wheels=False, layout='proto
     import scene as SC
     import mono_poses as MP
     import urdf_variants as UV
+    layout = layout or MP.LAYOUT          # MM_LAYOUT (mono_poses) picks the one-arm robot
     cfg = dict(SIM, **sim)
     src = urdf or RP.urdf(layout)
     task = Task(app, src if wheels else UV.planar_base(src), headless, fix_base=not wheels, layout=layout,
@@ -81,7 +82,7 @@ def _home(task=None):
     return float(h['x']), float(h['y']), math.radians(float(h['yaw']))
 
 
-def stow_joints(layout='prototype_mono_arm'):
+def stow_joints(layout=None):
     """Joint values of the travel fold: the mono STOW, or both dual arms in proto_poses.STOW."""
     if layout == 'prototype':
         import proto_poses as PPo

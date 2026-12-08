@@ -1,0 +1,22 @@
+group,item,notes,qty
+chassis,EasyMech Independent Suspension Shock Absorber Chassis (Robu SKU 1363935),the base,1
+column mount,"foot plate, laser / waterjet cut from foot_plate_aluminium_8mm.dxf","8 mm aluminium 5052 or 6061, 150 x 140, holes cut",1
+column mount,"V-slot 4040 extrusion, cut to 252 mm","the post; square ends, no tapping",1
+column mount,"40-series L bracket for 4040 (40 wide, 2 holes per leg)",post to the foot plate (front + rear). CHECK: bolt 20 mm from the corner,2
+column mount,20-series L bracket (2020),post to the C-Beam: 2 rows x 2 sides,4
+column mount,M5 drop-in T-nut for 2020 (6 mm slot),"foot plate into the chassis rails (5), rear post bracket (2), lidar plates (4), box (4), +spares",16
+column mount,"M5 drop-in T-nut, V-slot 20 / 40 series",post brackets into the C-Beam and the 4040,12
+column mount,M5 x 20 button head screw + washer,foot plate (8 mm) + top plate (3 mm) into the rail T-nuts,7
+column mount,M5 x 25 button head screw + washer + M5 nyloc nut,front post bracket: nut under the top plate,2
+column mount,M5 x 10 button head screw,"bracket legs into T-nuts (post, beam)",12
+suspension,"printed strut P4 (PETG, 100 % infill) + 2 x M4 x 25 bolt + nyloc each",replaces each FRONT shock (same 98 mm eye-to-eye),2
+lidar,"lidar (not chosen; RPLIDAR A2 / C1 / S2 size, Ø <= 80 mm)","front-left + rear-right frame corners, scan plane 206 mm",2
+lidar,printed plate P1 (PETG) + 2 x M5 x 16 + 2 T-nuts (above) + 4 x M2.5 / M3 x 10 each,"on the top plate corner, bolted into the side rail",2
+electronics,printed box P2 + lid P3 (PETG) + 4 x M3 x 8 heat-set insert + 4 x M3 x 12,computer + lift driver + USB hub,1
+electronics,"4 x M5 x 12 button head + washer (or 3M Dual Lock tape, no drilling)",box floor into the front / cross rails,4
+electronics,"battery 24 V LiFePO4 ~20 Ah, <= 230 x 140 x 80 (or what the base owner picks)","under the top plate, at the rear",1
+electronics,"drag chain 10 x 20 mm inside, 1 m","lift cables (power, USB, servo bus) from the box to the carriage",1
+tote,"tote panels, CNC-cut from tote_plywood_6mm.dxf","6 mm birch plywood, 2 x side wall (x2), 2 x front / back wall (x2), 1 x floor, 1 x back board, 2 x board rib (x2)",1
+tote,wood glue (PVA) + masking tape,tote joints; tape holds them while the glue dries,1
+tote,4 x self-adhesive rubber foot 10 mm tall + 3M Dual Lock 25 mm,"the tote stands 10 mm over the top plate (sim), Dual Lock holds it",1
+tools,hand drill + 5.5 mm bit (HSS),only to drill the EasyMech top plate through the foot plate / box holes (3 mm aluminium),1

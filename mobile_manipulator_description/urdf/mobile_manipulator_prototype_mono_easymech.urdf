@@ -39,51 +39,59 @@
   <material name="mat_32"><color rgba="0.3 0.33 0.37 1"/></material>
   <material name="mat_33"><color rgba="0.85 0.16 0.14 1"/></material>
   <material name="mat_36"><color rgba="0.2 0.21 0.23 1"/></material>
-  <material name="mat_37"><color rgba="0.9 0.45 0.12 1"/></material>
+  <material name="mat_37"><color rgba="0.16 0.17 0.19 1"/></material>
+  <material name="mat_38"><color rgba="0.9 0.45 0.12 1"/></material>
+  <material name="mat_39"><color rgba="0.1 0.1 0.11 1"/></material>
+  <material name="mat_40"><color rgba="0.92 0.92 0.95 1"/></material>
   <link name="base_link">
     <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/><inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08"/></inertial>
   </link>
   <link name="base_body">
-    <inertial><origin xyz="0.00614901 -0.0036894 0.0963371" rpy="0 0 0"/><mass value="14.7536"/><inertia ixx="0.238366" ixy="0.0105517" ixz="-0.00686414" iyy="0.391749" iyz="0.00411848" izz="0.585602"/></inertial>
-    <visual><origin xyz="0.1375 0 0.1665" rpy="0 0 0"/><geometry><box size="0.274 0.38 0.003"/></geometry><material name="mat_36"/></visual>
-    <visual><origin xyz="-0.1375 0 0.1665" rpy="0 0 0"/><geometry><box size="0.274 0.38 0.003"/></geometry><material name="mat_36"/></visual>
-    <visual><origin xyz="0 0.18 0.155" rpy="0 0 0"/><geometry><box size="0.55 0.02 0.02"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="0 -0.18 0.155" rpy="0 0 0"/><geometry><box size="0.55 0.02 0.02"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="0.265 0 0.155" rpy="0 0 0"/><geometry><box size="0.02 0.34 0.02"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="0.165 0 0.155" rpy="0 0 0"/><geometry><box size="0.02 0.34 0.02"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="-0.265 0 0.155" rpy="0 0 0"/><geometry><box size="0.02 0.34 0.02"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="-0.165 0 0.155" rpy="0 0 0"/><geometry><box size="0.02 0.34 0.02"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="0.165 0 0.051" rpy="0 0 0"/><geometry><box size="0.02 0.38 0.02"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="-0.165 0 0.051" rpy="0 0 0"/><geometry><box size="0.02 0.38 0.02"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="0 0.11 0.051" rpy="0 0 0"/><geometry><box size="0.31 0.02 0.02"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="0 -0.11 0.051" rpy="0 0 0"/><geometry><box size="0.31 0.02 0.02"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="0.165 0.11 0.103" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.084"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="0.165 -0.11 0.103" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.084"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="-0.165 0.11 0.103" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.084"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="-0.165 -0.11 0.103" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.084"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="0 0 0.0395" rpy="0 0 0"/><geometry><box size="0.35 0.234 0.003"/></geometry><material name="mat_36"/></visual>
-    <visual><origin xyz="0 0 0.081" rpy="0 0 0"/><geometry><box size="0.3 0.2 0.08"/></geometry><material name="mat_27"/></visual>
-    <visual><origin xyz="0.215 0.225 0.076" rpy="0 0 0"/><geometry><box size="0.05 0.03 0.06"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="0.215 0.14 0.076" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0225" length="0.14"/></geometry><material name="mat_37"/></visual>
-    <visual><origin xyz="0.18 0.2 0.088" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
-    <visual><origin xyz="0.18 0.2 0.124" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
-    <visual><origin xyz="0.25 0.202 0.111" rpy="0.35 0 0"/><geometry><cylinder radius="0.011" length="0.098"/></geometry><material name="mat_33"/></visual>
-    <visual><origin xyz="0.215 -0.225 0.076" rpy="0 0 0"/><geometry><box size="0.05 0.03 0.06"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="0.215 -0.14 0.076" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0225" length="0.14"/></geometry><material name="mat_37"/></visual>
-    <visual><origin xyz="0.18 -0.2 0.088" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
-    <visual><origin xyz="0.18 -0.2 0.124" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
-    <visual><origin xyz="0.25 -0.202 0.111" rpy="-0.35 0 0"/><geometry><cylinder radius="0.011" length="0.098"/></geometry><material name="mat_33"/></visual>
-    <visual><origin xyz="-0.215 0.225 0.076" rpy="0 0 0"/><geometry><box size="0.05 0.03 0.06"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="-0.215 0.14 0.076" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0225" length="0.14"/></geometry><material name="mat_37"/></visual>
-    <visual><origin xyz="-0.18 0.2 0.088" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
-    <visual><origin xyz="-0.18 0.2 0.124" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
-    <visual><origin xyz="-0.25 0.202 0.111" rpy="0.35 0 0"/><geometry><cylinder radius="0.011" length="0.098"/></geometry><material name="mat_33"/></visual>
-    <visual><origin xyz="-0.215 -0.225 0.076" rpy="0 0 0"/><geometry><box size="0.05 0.03 0.06"/></geometry><material name="mat_00"/></visual>
-    <visual><origin xyz="-0.215 -0.14 0.076" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0225" length="0.14"/></geometry><material name="mat_37"/></visual>
-    <visual><origin xyz="-0.18 -0.2 0.088" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
-    <visual><origin xyz="-0.18 -0.2 0.124" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
-    <visual><origin xyz="-0.25 -0.202 0.111" rpy="-0.35 0 0"/><geometry><cylinder radius="0.011" length="0.098"/></geometry><material name="mat_33"/></visual>
-    <visual><origin xyz="0.2 -0.12 0.172" rpy="0 0 0"/><geometry><box size="0.15 0.14 0.008"/></geometry><material name="mat_00"/></visual>
+    <inertial><origin xyz="0.00368734 0.00392425 0.106765" rpy="0 0 0"/><mass value="16.4536"/><inertia ixx="0.26886" ixy="-0.012497" ixz="-0.0483109" iyy="0.513092" iyz="-0.00879359" izz="0.693128"/></inertial>
+    <visual name="top_plate"><origin xyz="0.1375 0 0.1665" rpy="0 0 0"/><geometry><box size="0.274 0.38 0.003"/></geometry><material name="mat_36"/></visual>
+    <visual name="top_plate__1"><origin xyz="-0.1375 0 0.1665" rpy="0 0 0"/><geometry><box size="0.274 0.38 0.003"/></geometry><material name="mat_36"/></visual>
+    <visual name="frame_2020"><origin xyz="0 0.18 0.155" rpy="0 0 0"/><geometry><box size="0.55 0.02 0.02"/></geometry><material name="mat_00"/></visual>
+    <visual name="frame_2020__1"><origin xyz="0 -0.18 0.155" rpy="0 0 0"/><geometry><box size="0.55 0.02 0.02"/></geometry><material name="mat_00"/></visual>
+    <visual name="frame_2020__2"><origin xyz="0.265 0 0.155" rpy="0 0 0"/><geometry><box size="0.02 0.34 0.02"/></geometry><material name="mat_00"/></visual>
+    <visual name="frame_2020__3"><origin xyz="0.165 0 0.155" rpy="0 0 0"/><geometry><box size="0.02 0.34 0.02"/></geometry><material name="mat_00"/></visual>
+    <visual name="frame_2020__4"><origin xyz="-0.265 0 0.155" rpy="0 0 0"/><geometry><box size="0.02 0.34 0.02"/></geometry><material name="mat_00"/></visual>
+    <visual name="frame_2020__5"><origin xyz="-0.165 0 0.155" rpy="0 0 0"/><geometry><box size="0.02 0.34 0.02"/></geometry><material name="mat_00"/></visual>
+    <visual name="frame_2020__6"><origin xyz="0.165 0 0.051" rpy="0 0 0"/><geometry><box size="0.02 0.38 0.02"/></geometry><material name="mat_00"/></visual>
+    <visual name="frame_2020__7"><origin xyz="-0.165 0 0.051" rpy="0 0 0"/><geometry><box size="0.02 0.38 0.02"/></geometry><material name="mat_00"/></visual>
+    <visual name="frame_2020__8"><origin xyz="0 0.11 0.051" rpy="0 0 0"/><geometry><box size="0.31 0.02 0.02"/></geometry><material name="mat_00"/></visual>
+    <visual name="frame_2020__9"><origin xyz="0 -0.11 0.051" rpy="0 0 0"/><geometry><box size="0.31 0.02 0.02"/></geometry><material name="mat_00"/></visual>
+    <visual name="frame_2020__10"><origin xyz="0.165 0.11 0.103" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.084"/></geometry><material name="mat_00"/></visual>
+    <visual name="frame_2020__11"><origin xyz="0.165 -0.11 0.103" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.084"/></geometry><material name="mat_00"/></visual>
+    <visual name="frame_2020__12"><origin xyz="-0.165 0.11 0.103" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.084"/></geometry><material name="mat_00"/></visual>
+    <visual name="frame_2020__13"><origin xyz="-0.165 -0.11 0.103" rpy="0 0 0"/><geometry><box size="0.02 0.02 0.084"/></geometry><material name="mat_00"/></visual>
+    <visual name="bottom_plate"><origin xyz="0 0 0.0395" rpy="0 0 0"/><geometry><box size="0.35 0.234 0.003"/></geometry><material name="mat_36"/></visual>
+    <visual name="batt"><origin xyz="-0.115 0 0.081" rpy="0 0 0"/><geometry><box size="0.1 0.14 0.08"/></geometry><material name="mat_27"/></visual>
+    <visual name="drv"><origin xyz="0.0925 0 0.0585" rpy="0 0 0"/><geometry><box size="0.135 0.18 0.035"/></geometry><material name="mat_27"/></visual>
+    <visual name="electronics_box"><origin xyz="0.1985 0.05 0.2105" rpy="0 0 0"/><geometry><box size="0.147 0.19 0.085"/></geometry><material name="mat_37"/></visual>
+    <visual name="electronics_box__1"><origin xyz="0.1565 0.165 0.2105" rpy="0 0 0"/><geometry><box size="0.063 0.04 0.085"/></geometry><material name="mat_37"/></visual>
+    <visual name="suspension"><origin xyz="0.215 0.225 0.076" rpy="0 0 0"/><geometry><box size="0.05 0.03 0.06"/></geometry><material name="mat_00"/></visual>
+    <visual name="drive_motor"><origin xyz="0.215 0.14 0.076" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0225" length="0.14"/></geometry><material name="mat_38"/></visual>
+    <visual name="suspension__1"><origin xyz="0.18 0.2 0.088" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
+    <visual name="suspension__2"><origin xyz="0.18 0.2 0.124" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
+    <visual name="suspension__3"><origin xyz="0.25 0.202 0.111" rpy="0.35 0 0"/><geometry><cylinder radius="0.011" length="0.098"/></geometry><material name="mat_33"/></visual>
+    <visual name="suspension__4"><origin xyz="0.215 -0.225 0.076" rpy="0 0 0"/><geometry><box size="0.05 0.03 0.06"/></geometry><material name="mat_00"/></visual>
+    <visual name="drive_motor__1"><origin xyz="0.215 -0.14 0.076" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0225" length="0.14"/></geometry><material name="mat_38"/></visual>
+    <visual name="suspension__5"><origin xyz="0.18 -0.2 0.088" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
+    <visual name="suspension__6"><origin xyz="0.18 -0.2 0.124" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
+    <visual name="suspension__7"><origin xyz="0.25 -0.202 0.111" rpy="-0.35 0 0"/><geometry><cylinder radius="0.011" length="0.098"/></geometry><material name="mat_33"/></visual>
+    <visual name="suspension__8"><origin xyz="-0.215 0.225 0.076" rpy="0 0 0"/><geometry><box size="0.05 0.03 0.06"/></geometry><material name="mat_00"/></visual>
+    <visual name="drive_motor__2"><origin xyz="-0.215 0.14 0.076" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0225" length="0.14"/></geometry><material name="mat_38"/></visual>
+    <visual name="suspension__9"><origin xyz="-0.18 0.2 0.088" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
+    <visual name="suspension__10"><origin xyz="-0.18 0.2 0.124" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
+    <visual name="suspension__11"><origin xyz="-0.25 0.202 0.111" rpy="0.35 0 0"/><geometry><cylinder radius="0.011" length="0.098"/></geometry><material name="mat_33"/></visual>
+    <visual name="suspension__12"><origin xyz="-0.215 -0.225 0.076" rpy="0 0 0"/><geometry><box size="0.05 0.03 0.06"/></geometry><material name="mat_00"/></visual>
+    <visual name="drive_motor__3"><origin xyz="-0.215 -0.14 0.076" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0225" length="0.14"/></geometry><material name="mat_38"/></visual>
+    <visual name="suspension__13"><origin xyz="-0.18 -0.2 0.088" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
+    <visual name="suspension__14"><origin xyz="-0.18 -0.2 0.124" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
+    <visual name="suspension__15"><origin xyz="-0.25 -0.202 0.111" rpy="-0.35 0 0"/><geometry><cylinder radius="0.011" length="0.098"/></geometry><material name="mat_33"/></visual>
+    <visual name="foot_plate"><origin xyz="0.2 -0.12 0.172" rpy="0 0 0"/><geometry><box size="0.15 0.14 0.008"/></geometry><material name="mat_00"/></visual>
+    <collision><origin xyz="0.1985 0.05 0.2105" rpy="0 0 0"/><geometry><box size="0.147 0.19 0.085"/></geometry></collision>
+    <collision><origin xyz="0.1565 0.165 0.2105" rpy="0 0 0"/><geometry><box size="0.063 0.04 0.085"/></geometry></collision>
     <collision><origin xyz="0 0 0.103" rpy="0 0 0"/><geometry><box size="0.55 0.38 0.13"/></geometry></collision>
     <collision><origin xyz="0.215 0.155 0.076" rpy="0 0 0"/><geometry><box size="0.05 0.17 0.06"/></geometry></collision>
     <collision><origin xyz="0.215 -0.155 0.076" rpy="0 0 0"/><geometry><box size="0.05 0.17 0.06"/></geometry></collision>
@@ -596,13 +604,34 @@
     <collision><origin xyz="0 0 -0.016" rpy="0 0 0"/><geometry><sphere radius="0.011475"/></geometry></collision>
   </link>
   <joint name="wheel_rr_roller_14_joint" type="continuous"><parent link="wheel_rr"/><child link="wheel_rr_roller_14"/><origin xyz="-0.025421 0 0.0570966" rpy="-1.1845 0.702299 -0.483314"/><axis xyz="0 0 1"/><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200"/><dynamics damping="0.0005" friction="0"/></joint>
-  <link name="lidar_link">
-    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.17"/><inertia ixx="9.49167e-05" ixy="0" ixz="0" iyy="9.49167e-05" iyz="0" izz="0.000104125"/></inertial>
-    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.035" length="0.055"/></geometry><material name="mat_27"/></visual>
+  <link name="lidar_front_left">
+    <inertial><origin xyz="0 0 0.0162391" rpy="0 0 0"/><mass value="0.23"/><inertia ixx="0.000131254" ixy="0" ixz="0" iyy="0.000131254" iyz="0" izz="0.00016918"/></inertial>
+    <visual name="lidar"><origin xyz="0 0 0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.038" length="0.041"/></geometry><material name="mat_39"/></visual>
+    <visual name="lidar_bracket"><origin xyz="0 0 -0.004" rpy="0 0 0"/><geometry><cylinder radius="0.04" length="0.008"/></geometry><material name="mat_40"/></visual>
+    <visual name="lidar_bracket__1"><origin xyz="-0.0575 -0.011 -0.004" rpy="0 0 0"/><geometry><box size="0.045 0.022 0.008"/></geometry><material name="mat_40"/></visual>
+    <collision><origin xyz="0 0 0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.038" length="0.041"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.004" rpy="0 0 0"/><geometry><cylinder radius="0.04" length="0.008"/></geometry></collision>
   </link>
-  <joint name="lidar_fixed" type="fixed"><parent link="base_link"/><child link="lidar_link"/><origin xyz="0.04 0 0.098" rpy="0 0 0"/></joint>
+  <joint name="lidar_front_left_fixed" type="fixed"><parent link="base_link"/><child link="lidar_front_left"/><origin xyz="0.275 0.19 0.176" rpy="0 0 0"/></joint>
+  <link name="lidar_front_left_scan">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/><inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08"/></inertial>
+  </link>
+  <joint name="lidar_front_left_scan_fixed" type="fixed"><parent link="lidar_front_left"/><child link="lidar_front_left_scan"/><origin xyz="0 0 0.03" rpy="0 0 0"/></joint>
+  <link name="lidar_rear_right">
+    <inertial><origin xyz="0 0 0.0162391" rpy="0 0 0"/><mass value="0.23"/><inertia ixx="0.000131254" ixy="0" ixz="0" iyy="0.000131254" iyz="0" izz="0.00016918"/></inertial>
+    <visual name="lidar__1"><origin xyz="0 0 0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.038" length="0.041"/></geometry><material name="mat_39"/></visual>
+    <visual name="lidar_bracket__2"><origin xyz="0 0 -0.004" rpy="0 0 0"/><geometry><cylinder radius="0.04" length="0.008"/></geometry><material name="mat_40"/></visual>
+    <visual name="lidar_bracket__3"><origin xyz="-0.0575 -0.011 -0.004" rpy="0 0 0"/><geometry><box size="0.045 0.022 0.008"/></geometry><material name="mat_40"/></visual>
+    <collision><origin xyz="0 0 0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.038" length="0.041"/></geometry></collision>
+    <collision><origin xyz="0 0 -0.004" rpy="0 0 0"/><geometry><cylinder radius="0.04" length="0.008"/></geometry></collision>
+  </link>
+  <joint name="lidar_rear_right_fixed" type="fixed"><parent link="base_link"/><child link="lidar_rear_right"/><origin xyz="-0.275 -0.19 0.176" rpy="0 0 3.14159"/></joint>
+  <link name="lidar_rear_right_scan">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/><inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08"/></inertial>
+  </link>
+  <joint name="lidar_rear_right_scan_fixed" type="fixed"><parent link="lidar_rear_right"/><child link="lidar_rear_right_scan"/><origin xyz="0 0 0.03" rpy="0 0 0"/></joint>
   <link name="tote">
-    <inertial><origin xyz="-0.14664 -4.36633e-18 0.230277" rpy="0 0 0"/><mass value="0.876"/><inertia ixx="0.014892" ixy="7.56719e-19" ixz="-0.000342244" iyy="0.0144505" iyz="-8.80787e-19" izz="0.0255195"/></inertial>
+    <inertial><origin xyz="-0.145151 0.0225 0.231184" rpy="0 0 0"/><mass value="0.768"/><inertia ixx="0.0107414" ixy="-1.36424e-18" ixz="-0.000341499" iyy="0.0127708" iyz="2.27374e-18" izz="0.0200754"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/emtote_tote.stl"/></geometry><material name="mat_29"/></visual>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/emtote_c00.stl"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/emtote_c01.stl"/></geometry></collision>
@@ -613,22 +642,22 @@
   </link>
   <joint name="tote_fixed" type="fixed"><parent link="base_link"/><child link="tote"/><origin xyz="0 0 0" rpy="0 0 0"/></joint>
   <link name="column">
-    <inertial><origin xyz="0.00223854 3.51604e-06 0.299162" rpy="0 0 0"/><mass value="3.8668"/><inertia ixx="0.475024" ixy="2.16537e-07" ixz="0.000753629" iyy="0.474525" iyz="4.47499e-06" izz="0.00330124"/></inertial>
+    <inertial><origin xyz="0.00194329 3.54353e-06 0.302494" rpy="0 0 0"/><mass value="3.8368"/><inertia ixx="0.469528" ixy="2.12523e-07" ixz="0.000267079" iyy="0.468986" iyz="4.5203e-06" izz="0.00325012"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/cbeam_beam.stl"/></geometry><material name="mat_32"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/cbeam_column_hw.stl"/></geometry><material name="mat_00"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/cbeam_motor.stl"/></geometry><material name="mat_28"/></visual>
-    <visual><origin xyz="0.04 0 -0.001" rpy="0 0 0"/><geometry><box size="0.04 0.04 0.272"/></geometry><material name="mat_00"/></visual>
+    <visual name="post_4040"><origin xyz="0.04 0 0.009" rpy="0 0 0"/><geometry><box size="0.04 0.04 0.252"/></geometry><material name="mat_00"/></visual>
     <collision><origin xyz="0 0 0.5" rpy="0 0 0"/><geometry><box size="0.04 0.08 1"/></geometry></collision>
     <collision><origin xyz="-0.010335 0 -0.054" rpy="0 0 0"/><geometry><box size="0.06067 0.08 0.108"/></geometry></collision>
-    <collision><origin xyz="0.04 0 -0.001" rpy="0 0 0"/><geometry><box size="0.04 0.04 0.272"/></geometry></collision>
+    <collision><origin xyz="0.04 0 0.009" rpy="0 0 0"/><geometry><box size="0.04 0.04 0.252"/></geometry></collision>
   </link>
-  <joint name="column_fixed" type="fixed"><parent link="base_link"/><child link="column"/><origin xyz="0.205 -0.122 0.313" rpy="0 0 -1.5708"/></joint>
+  <joint name="column_fixed" type="fixed"><parent link="base_link"/><child link="column"/><origin xyz="0.205 -0.122 0.293" rpy="0 0 -1.5708"/></joint>
   <link name="top_beam">
     <inertial><origin xyz="-0.00486948 1.81726e-06 0.00558039" rpy="0 0 0"/><mass value="0.1456"/><inertia ixx="8.06856e-05" ixy="3.30126e-09" ixz="-7.25664e-08" iyy="3.23254e-05" iyz="5.88752e-10" izz="0.000108533"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/cbeam_top.stl"/></geometry><material name="mat_00"/></visual>
     <collision><origin xyz="-0.005 0 0.006" rpy="0 0 0"/><geometry><box size="0.05 0.08 0.012"/></geometry></collision>
   </link>
-  <joint name="top_beam_fixed" type="fixed"><parent link="base_link"/><child link="top_beam"/><origin xyz="0.205 -0.122 1.313" rpy="0 0 -1.5708"/></joint>
+  <joint name="top_beam_fixed" type="fixed"><parent link="base_link"/><child link="top_beam"/><origin xyz="0.205 -0.122 1.293" rpy="0 0 -1.5708"/></joint>
   <link name="estop">
     <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.03"/><inertia ixx="4.63e-06" ixy="0" ixz="0" iyy="4.63e-06" iyz="0" izz="7.26e-06"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.022" length="0.02"/></geometry><material name="mat_33"/></visual>
@@ -714,7 +743,7 @@
     <collision><origin xyz="-0.00775 0.05 -0.0425" rpy="0 0 0"/><geometry><box size="0.0165 0.0239954 0.125"/></geometry></collision>
     <collision><origin xyz="-0.00775 -0.05 -0.0425" rpy="0 0 0"/><geometry><box size="0.0165 0.0239954 0.125"/></geometry></collision>
   </link>
-  <joint name="lift" type="prismatic"><parent link="base_link"/><child link="carriage"/><origin xyz="0.205 -0.122 0.42" rpy="0 0 -1.5708"/><axis xyz="0 0 1"/><limit lower="0" upper="0.871" effort="300" velocity="0.1"/><dynamics damping="50" friction="5"/></joint>
+  <joint name="lift" type="prismatic"><parent link="base_link"/><child link="carriage"/><origin xyz="0.205 -0.122 0.4" rpy="0 0 -1.5708"/><axis xyz="0 0 1"/><limit lower="0" upper="0.871" effort="300" velocity="0.1"/><dynamics damping="50" friction="5"/></joint>
   <link name="scene_mast">
     <inertial><origin xyz="0.0548184 0.0177536 0.27949" rpy="0 0 0"/><mass value="0.214913"/><inertia ixx="0.000973696" ixy="-4.42031e-05" ixz="-6.78987e-05" iyy="0.000385775" iyz="-0.000149116" izz="0.000688016"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/scene_mast_103.stl"/></geometry><material name="mat_01"/></visual>

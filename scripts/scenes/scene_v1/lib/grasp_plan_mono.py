@@ -14,7 +14,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import scara_ik as K
 import assets as SA
 
-K.use('prototype_mono_arm')
+LAYOUT = os.environ.get('MM_LAYOUT', 'prototype_mono_arm')   # MM_LAYOUT=prototype_mono_easymech: the EasyMech DRAFT
+K.use(LAYOUT)
 SIDE = 'left'                 # the mono arm's joint prefix
 # the hand may enter a shelf this many deg off straight in (user 2026-11-24, "angled entry"). ROUND products only: the
 # product sits in the hand turned by the entry angle, which the hand-down drop into the tote turns into a roll about the
@@ -27,7 +28,8 @@ def entry_max(pkg):
     return ENTRY.get(SA.PRODUCTS[pkg].get('shape', 'box'), 0)
 TOP_H = 0.070
 APPROACH = 0.10               # side: straight-in length; top: height above the grasp
-FRONT_MIN = 0.255              # furniture front at least this far ahead of the base centre: bumper 0.259 + 2 cm (the mono
+FRONT_MIN = {'prototype_mono_easymech': 0.315}.get(LAYOUT, 0.255)   # EasyMech: its wheels reach x 0.291 (frame 0.275) + 2 cm;
+                              #              # furniture front at least this far ahead of the base centre: bumper 0.259 + 2 cm (the mono
                               # holder's scene camera is inside the footprint, x ~0.14; with the ring it reached 0.341 -> 0.36)
 
 
@@ -49,7 +51,7 @@ def _clear(poses, e):
     holder): with the shoulder on the carriage, a straight-in move that starts close to the robot folds the forearm onto
     the carriage, which kinematics alone allow."""
     if not _CHK:
-        _CHK.append(CO().Checker('prototype_mono_arm'))
+        _CHK.append(CO().Checker(LAYOUT))
     return not any(_CHK[0].check({**K.ik(SIDE, *p, elbow=e), 'jaw': 0.03}) for p in poses)
 
 

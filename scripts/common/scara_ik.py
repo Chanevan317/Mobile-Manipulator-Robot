@@ -35,7 +35,8 @@ SHOULDER_LIM = {'prototype': D(115), 'prototype_mono_arm': D(115), 'prototype_mo
 ELBOW_LIM = {'prototype': D(125), 'prototype_mono_arm': D(125), 'prototype_mono_easymech': D(125), 'prototype_mono_ring': D(115), 'prototype_mono_ring_side': D(115)}   # ring: the 'elbow' is the arm base's shoulder servo (+-115)
 # per layout: (L1, Z0). Ring (layout B, 2026-11-13): ring axis -> base shoulder 0.161 m; arm plane carriage z 0.084
 # (prototype 0.0655), so the TCP at lift 0, pitch 0 is 18.5 mm higher. The mono holder uses the prototype's arm plane.
-ARM_GEOM = {'prototype': (0.13, 0.4109), 'prototype_mono_arm': (0.13, 0.4109), 'prototype_mono_easymech': (0.13, 0.4109), 'prototype_mono_ring': (0.161, 0.4109 + 0.0185),
+ARM_GEOM = {'prototype': (0.13, 0.4109), 'prototype_mono_arm': (0.13, 0.4109), 'prototype_mono_easymech': (0.13, 0.4109 - 0.020),   # column 20 mm lower (urdf_build EM_DZ)
+            'prototype_mono_ring': (0.161, 0.4109 + 0.0185),
             'prototype_mono_ring_side': (0.161, 0.4109 + 0.0185)}
 LAYOUT = 'prototype'
 ARM_Y = 0.15              # arm mount y (ARM_Y / SHOULDER / MOUNT_YAW are set by use(); see the end of this file)

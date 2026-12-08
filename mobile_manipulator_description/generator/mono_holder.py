@@ -100,21 +100,22 @@ TOTE_DEPTH = 0.12                 # m: deck top .. rim
 TOTE_SLOPE = 30.0                 # deg: cardboard / plastic on PP or PETG slide from ~20-25 deg
 
 
-def base_tote(base_x=None, base_y=None, robot_x=None, z0=0.256, simple=False, back=None, ramp=None, depth=None):
+def base_tote(base_x=None, base_y=None, robot_x=None, z0=0.256, simple=False, back=None, ramp=None, depth=None, ys=None):
     """The L tote for a deck base_x (along x) x base_y, the shoulder robot_x forward, tote bottom z0 (defaults: this
     robot's 0.45 deck). TOTE_FLAT (traced for ROBOT_X) moves with the shoulder ('flat_dx').
     simple: a plain 4-sided box with a flat floor, part A only (behind the arm, full width; user 2026-12-08);
     back: its back wall's inner face x (m; default the deck's back edge); ramp: (x_foot m, deg) a slanted board from the
     floor at x_foot up toward the back wall, so products that slide back come down to where the hand reaches; depth:
-    tote bottom .. rim (m; default TOTE_DEPTH)."""
+    tote bottom .. rim (m; default TOTE_DEPTH); ys: (y0, y1) the simple box's inner side faces (default +-the deck edge
+    less 7 mm)."""
     bx_, by_, rx = base_x or BASE, base_y or BASE, ROBOT_X if robot_x is None else robot_x
     ex, ey = round(bx_ / 2 - 0.007, 3), round(by_ / 2 - 0.007, 3)   # the walls' inner faces 7 mm inside the deck edge
     A = (-ex, round(rx - 0.09, 3), -ey, ey)
     B = (A[1], ex, 0.06, ey)
     t = dict(rects=[A, B], x=(A[0], B[1]), y=(A[2], A[3]), z=(z0, round(z0 + (depth or TOTE_DEPTH), 3)), wall=0.007)
     if simple:
-        A = (A[0] if back is None else back,) + A[1:]
-        t = dict(t, rects=[A], x=(A[0], A[1]), simple=True)
+        A = (A[0] if back is None else back, A[1]) + (A[2:] if ys is None else tuple(ys))
+        t = dict(t, rects=[A], x=(A[0], A[1]), y=(A[2], A[3]), simple=True)
         if ramp:
             t['ramp'] = ramp
         return t

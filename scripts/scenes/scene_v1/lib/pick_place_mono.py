@@ -26,7 +26,7 @@ P = math.pi / 2
 READY_GAP = 0.12        # m: the hand this far in front of the furniture while the arm unfolds / folds
 STOW_LEFT = {**MP.STOW, 'shoulder_pan': -MP.STOW['shoulder_pan'], 'elbow_pan': -MP.STOW['elbow_pan'],
              'wrist_pan': -MP.STOW['wrist_pan']}   # ring robot: the travel fold mirrored, clear at lift 0 .. 0.81 (offline check)
-if MP.LAYOUT == 'prototype_mono_arm':     # mono holder: the shoulder's +-115 never wraps past the back, one fold for every grasp
+if MP.LAYOUT in ('prototype_mono_arm', 'prototype_mono_easymech'):     # mono holder: the shoulder's +-115 never wraps past the back, one fold for every grasp
     STOW_LEFT = MP.STOW
 PLAN_SPEED = 0.8        # planned (waypoint) moves run at this fraction of the joint speeds (0.4 until 2026-12-03: the
                         # ring robot's geared ring lagged at full speed; the holder robot's shoulder is a plain STS3215)
@@ -36,7 +36,12 @@ BLEND = os.environ.get('P2T_BLEND', '1') != '0'   # the moves between two jaw ac
                                                   # 2026-12-03); P2T_BLEND=0 = the old move-settle-move
 PAUSE = 0.4             # fixed pauses (before a pick, after releasing, before checking where the product ended) x this
 SETTLE_CAP = 1.0        # s: the longest a move waits for the arm to stop (it hunted for up to 8 s holding a product)
-CACHE_FILE = os.path.join(os.path.expanduser('~'), '.cache', 'mobile_manipulator', 'pick_to_tote_plans.json')
+# furniture boxes grow by this on every side in the offline collision checks (5 mm). P2T_FURN_MARGIN (m) overrides it
+# (2026-12-08: the EasyMech cereal place back hit the detailed rack in Isaac on a route the 5 mm boxes called clear)
+FURN_MARGIN = float(os.environ.get('P2T_FURN_MARGIN', 0.005))
+CACHE_FILE = os.path.join(os.path.expanduser('~'), '.cache', 'mobile_manipulator',
+                          ('pick_to_tote_plans.json' if MP.LAYOUT == 'prototype_mono_arm' else f'pick_to_tote_plans_{MP.LAYOUT}.json')
+                          .replace('.json', '.json' if FURN_MARGIN == 0.005 else f'_m{FURN_MARGIN * 1000:.0f}.json'))   # own cache per margin
 
 # set by init()
 task = items = watch = st = cams = planner = chk = BL = None
@@ -70,7 +75,7 @@ def init(task_, items_, watch_, st_, tilt=40.0, headless=False, out=None, worker
     OPT.update(tilt=tilt, headless=headless, out=out, scene_cam=CAM.SCENE_MODEL, scene=scene, fixed=fixed, lift_out=lift_out)
     if out:
         os.makedirs(out, exist_ok=True)
-    planner = CO.Planner('prototype_mono_arm', workers) if workers else CO.Planner('prototype_mono_arm')
+    planner = CO.Planner(MP.LAYOUT, workers) if workers else CO.Planner(MP.LAYOUT)
     chk = planner.chk
     BL = SP.Blender(task, chk, on=BLEND, log=lambda m: print(m, flush=True))
     try:
@@ -223,7 +228,7 @@ def pick(sid):
         if HOOKS.get('grasp_offset'):                 # train_pipeline noise: aim a little off the product, like a person
             c = c + np.asarray(HOOKS['grasp_offset'](sid=sid, name=name), float)
         bp, byaw = task.base_pose()
-        furn = CO.boxes_to_base((OPT['scene'] or SC).furniture_boxes(), bp[:2], byaw, margin=0.005)  # furniture, 5 mm margin
+        furn = CO.boxes_to_base((OPT['scene'] or SC).furniture_boxes(), bp[:2], byaw, margin=FURN_MARGIN)
 
         def product_boxes(skip=()):
             """Products / fillers within 1.2 m as boxes where they rest (the scene's placement; the task product measured)."""
@@ -430,7 +435,7 @@ def pick(sid):
         task.wait(1.0 * PAUSE)
         _tilt('lift at the fold height')
         pb = task.to_base(R.positions(watch)[name])
-        inside = MP.in_tote(pb[0], pb[1]) and pb[2] < MP.TOTE_FLOOR + 0.113   # under the rim
+        inside = MP.in_tote(pb[0], pb[1]) and pb[2] < MP.TOTE_FLOOR + MP.TOTE_RIM   # under the rim
         task.report('in the tote', f'product at ({pb[0]:+.3f}, {pb[1]:+.3f}, {pb[2]:.3f}) in the base frame', ok=inside)
         moved = {n: d for n, d in R.knocked(watch, p0).items() if n != name}
         task.report('nothing else moved', ', '.join(f'{n} {d*1000:.0f} mm' for n, d in moved.items()) or 'none over 10 mm', ok=not moved)
@@ -469,6 +474,13 @@ def pick(sid):
             cz, sz_ = math.cos(dyaw), math.sin(dyaw)
             d = np.array([tx, ty, zr]) - pr
             g = pn + np.array([cz * d[0] - sz_ * d[1], sz_ * d[0] + cz * d[1], d[2]])
+            # the lowest hand-down TCP the lift allows (IK keeps 3 mm off the bottom stop). On the EasyMech draft the tote
+            # floor (0.185) is only 11 mm under it, so a thin product lying flat (chocolate, 15 mm) has its grip point
+            # just below: grip up to 8 mm higher on the product (the fingertips reach 12 mm under the TCP)
+            zmin = K.LIMITS['lift'][0] + 0.0035 + K.Z0 - K.TOOL * math.sin(P)
+            if g[2] < zmin <= g[2] + 0.008:
+                task.report('grip higher', f'{(zmin - g[2]) * 1000:.1f} mm higher on the product (lift bottom)')
+                g = np.array([g[0], g[1], zmin])
             hig = g[2] + MP.TOTE_UP
             task.report('in the tote', f'slid {np.linalg.norm((pn - pr)[:2])*1000:.0f} mm, turned {math.degrees(dyaw):+.0f} deg, '
                         f'dropped {(pr - pn)[2]*1000:.0f} mm since release')

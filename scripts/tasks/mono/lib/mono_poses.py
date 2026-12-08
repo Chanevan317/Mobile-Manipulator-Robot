@@ -18,7 +18,7 @@ Pure Python (scara_ik only), so the offline collision check and the Isaac task u
 Base frame (base_link), robot parked. Ring robot: the shoulder ring is on the column axis (0.18, 0), zero pose forward.
 Spots come from reach_test.py --layout prototype_mono_arm (hand down, any of 8 headings, either elbow).
 """
-import math
+import math, os
 import scara_ik as K
 
 K.use('prototype_mono_ring')                  # the task plans below were made for the ring; use() at the end picks the layout
@@ -32,6 +32,7 @@ PICK = (0.40, 0.09)                  # on the table (was 0.375; the table task u
 PLACE = (0.40, -0.09)                # on the table, the second spot
 TOTE = (-0.073, 0.06)                # in the tote behind the column (floor top 0.263 m)
 TOTE_FLOOR = 0.263
+TOTE_RIM = 0.113                     # tote floor .. rim (use() sets both per layout)
 CLEAR = 0.005                        # put the product down 5 mm above the surface
 YAWS = [k * math.pi / 4 for k in range(8)]
 
@@ -206,8 +207,9 @@ def use(layout):
     left side). The side values are the front ones turned with the column: the same arm moves relative to the column
     (shelf reach), the tote spot 90 deg from the shelf instead of 180, and its own fold (searched offline: inside the
     footprint, clear at lift 0 / 0.2 / 0.81)."""
-    global LAYOUT, STOW, TOTE_FLAT, TOTE_BOX, TOTE_RECTS
+    global LAYOUT, STOW, TOTE_FLAT, TOTE_BOX, TOTE_RECTS, TOTE_FLOOR, TOTE_RIM
     TOTE_RECTS = None
+    TOTE_FLOOR, TOTE_RIM = 0.263, 0.113
     LAYOUT = layout; K.use(layout)
     if layout == 'prototype_mono_arm':
         # mono holder (2026-11-24: shoulder at x 0.18): the L tote on the base (mono_holder.base_tote(): behind the arm
@@ -218,6 +220,16 @@ def use(layout):
         TOTE_FLAT = (-0.045, 0.0)                        # drop spot: behind the arm, 0.20 from the shoulder (flat floor)
         TOTE_BOX = (-0.218, 0.218, -0.218, 0.218)        # bounding box of the inside (in_tote() for the L shape)
         TOTE_RECTS = [(-0.218, 0.065, -0.218, 0.218), (0.065, 0.218, 0.06, 0.218)]
+    elif layout == 'prototype_mono_easymech':
+        # DRAFT (2026-12-08): the mono holder robot on the EasyMech chassis. The shoulder sits at x 0.205 (0.05 further
+        # forward of the base centre than on the 0.45 base) at the same height, so the arm moves are the same relative to
+        # the shoulder. Tote: the plain box (urdf_build EM_TOTE) x -0.268..0.115, y -0.138..0.183, floor z 0.185 (the top
+        # plates are 72 mm lower than the old deck), 183 mm to the rim, flat for x >= -0.07, slanted board behind
+        STOW = _q(10, 110, 60, 0, 0.20)                  # the mono_arm fold (checked clear with the box tote, offline)
+        TOTE_FLAT = (0.005, 0.0)                         # drop spot: 0.20 behind the shoulder, as on prototype_mono_arm
+        TOTE_BOX = (-0.268, 0.115, -0.138, 0.183)       # right wall moved in for the rear-right lidar (2026-12-08)
+        TOTE_RECTS = [TOTE_BOX]
+        TOTE_FLOOR, TOTE_RIM = 0.185, 0.183
     elif layout == 'prototype_mono_ring_side':
         cx, cy = K.SHOULDER['left']
         SHELF['reach'] = (cx + 0.51, cy + 0.10)          # front: (0.69, 0.10) = column + (0.51, 0.10)
@@ -256,4 +268,5 @@ def run(task, steps, jaw_open=JAW_OPEN, on_jaw=None, debug=None, smooth=False):
         if debug: debug(label)
 
 
-use('prototype_mono_arm')             # the official one-arm prototype by default (the ring-era tasks call use('prototype_mono_ring'))
+use(os.environ.get('MM_LAYOUT', 'prototype_mono_arm'))   # the official one-arm prototype by default (MM_LAYOUT: e.g.
+                                                           # prototype_mono_easymech; the ring-era tasks call use('prototype_mono_ring'))

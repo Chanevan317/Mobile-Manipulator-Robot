@@ -1,0 +1,512 @@
+{
+ "note": "scene_v1 robot stations (stations_mono.py); world frame = robot start; yaw deg; approach = turning point",
+ "footprint": {
+  "back": 0.295,
+  "front": 0.295,
+  "side": 0.29
+ },
+ "margin": 0.02,
+ "turn_r": 0.444,
+ "hub": [
+  -1.2,
+  0.0
+ ],
+ "stations": {
+  "home": {
+   "x": -1.375,
+   "y": -0.05,
+   "yaw": 0.0,
+   "product": null,
+   "board": "start",
+   "note": "start pose: the middle of the room, facing the table",
+   "approach": [
+    -1.375,
+    -0.05
+   ]
+  },
+  "rack_b0_boxedCereal_l01": {
+   "x": -1.224,
+   "y": 0.71,
+   "yaw": 90.0,
+   "grasp": "side",
+   "reach": 0.5,
+   "offset": 0.2,
+   "entry": 0,
+   "product": "food_processed_boxedCereal_l01",
+   "board": "rack_b0",
+   "surface": 0.761,
+   "section": "breakfast and dry goods",
+   "target": [
+    -1.424,
+    1.21
+   ],
+   "task": true,
+   "locations": [
+    "R1-B1-01",
+    "R1-B1-02"
+   ],
+   "approach": [
+    -1.224,
+    0.61
+   ]
+  },
+  "rack_b0_box_cracker_a01": {
+   "x": -0.812,
+   "y": 0.712,
+   "yaw": 90.0,
+   "grasp": "side",
+   "reach": 0.51,
+   "offset": 0.2,
+   "entry": 0,
+   "product": "food_box_cracker_a01",
+   "board": "rack_b0",
+   "surface": 0.761,
+   "section": "breakfast and dry goods",
+   "target": [
+    -1.012,
+    1.222
+   ],
+   "task": true,
+   "locations": [
+    "R1-B1-03",
+    "R1-B1-04"
+   ],
+   "approach": [
+    -0.812,
+    0.612
+   ]
+  },
+  "rack_b0_boxedFood_b01": {
+   "x": -0.4,
+   "y": 0.714,
+   "yaw": 90.0,
+   "grasp": "side",
+   "reach": 0.49,
+   "offset": 0.2,
+   "entry": 0,
+   "product": "food_processed_boxedFood_b01",
+   "board": "rack_b0",
+   "surface": 0.761,
+   "section": "breakfast and dry goods",
+   "target": [
+    -0.6,
+    1.205
+   ],
+   "task": true,
+   "locations": [
+    "R1-B1-05",
+    "R1-B1-06"
+   ],
+   "approach": [
+    -0.4,
+    0.614
+   ]
+  },
+  "rack_b0_boxedFood_c01": {
+   "x": 0.012,
+   "y": 0.707,
+   "yaw": 90.0,
+   "grasp": "side",
+   "reach": 0.5,
+   "offset": 0.2,
+   "entry": 0,
+   "product": "food_processed_boxedFood_c01",
+   "board": "rack_b0",
+   "surface": 0.761,
+   "section": "breakfast and dry goods",
+   "target": [
+    -0.188,
+    1.208
+   ],
+   "task": true,
+   "locations": [
+    "R1-B1-07",
+    "R1-B1-08"
+   ],
+   "approach": [
+    -0.088,
+    0.607
+   ]
+  },
+  "rack_b0_boxedFood_d01": {
+   "product": "food_processed_boxedFood_d01",
+   "board": "rack_b0",
+   "surface": 0.761,
+   "section": "breakfast and dry goods",
+   "target": [
+    0.224,
+    1.192
+   ],
+   "task": true,
+   "locations": [
+    "R1-B1-09",
+    "R1-B1-10"
+   ],
+   "note": "NO STATION: not reachable with a clear footprint"
+  },
+  "shelf_b1_milk_b01": {
+   "x": -1.145,
+   "y": -0.779,
+   "yaw": -90.0,
+   "grasp": "side",
+   "reach": 0.46,
+   "offset": 0.2,
+   "entry": 0,
+   "product": "food_processed_milk_b01",
+   "board": "shelf_b1",
+   "surface": 0.667,
+   "section": "dairy",
+   "target": [
+    -0.945,
+    -1.239
+   ],
+   "task": true,
+   "locations": [
+    "S1-B2-04",
+    "S1-B2-05",
+    "S1-B2-06"
+   ],
+   "approach": [
+    -1.145,
+    -0.679
+   ]
+  },
+  "shelf_b1_yogurt_a01": {
+   "product": "food_processed_yogurt_a01",
+   "board": "shelf_b1",
+   "surface": 0.667,
+   "section": "dairy",
+   "target": [
+    -0.255,
+    -1.227
+   ],
+   "task": false,
+   "locations": [
+    "S1-B2-01",
+    "S1-B2-02",
+    "S1-B2-03"
+   ],
+   "note": "NO STATION: not reachable with a clear footprint"
+  },
+  "shelf_b2_yogurt_c01": {
+   "x": -1.145,
+   "y": -0.77,
+   "yaw": -90.0,
+   "grasp": "side",
+   "reach": 0.46,
+   "offset": 0.2,
+   "entry": 0,
+   "product": "food_processed_yogurt_c01",
+   "board": "shelf_b2",
+   "surface": 1.07,
+   "section": "dairy",
+   "target": [
+    -0.945,
+    -1.23
+   ],
+   "task": false,
+   "locations": [
+    "S1-B3-04",
+    "S1-B3-05",
+    "S1-B3-06"
+   ],
+   "approach": [
+    -1.145,
+    -0.67
+   ]
+  },
+  "shelf_b2_milk_c01": {
+   "x": -0.455,
+   "y": -0.775,
+   "yaw": -90.0,
+   "grasp": "side",
+   "reach": 0.46,
+   "offset": 0.2,
+   "entry": 0,
+   "product": "food_processed_milk_c01",
+   "board": "shelf_b2",
+   "surface": 1.07,
+   "section": "dairy",
+   "target": [
+    -0.255,
+    -1.235
+   ],
+   "task": true,
+   "locations": [
+    "S1-B3-01",
+    "S1-B3-02",
+    "S1-B3-03"
+   ],
+   "approach": [
+    -0.455,
+    -0.675
+   ]
+  },
+  "rack2_b0_cannedFood_h01": {
+   "x": -3.215,
+   "y": 0.737,
+   "yaw": 90.0,
+   "grasp": "top",
+   "reach": 0.44,
+   "offset": 0.05,
+   "entry": 0,
+   "product": "food_processed_cannedFood_h01",
+   "board": "rack2_b0",
+   "surface": 0.761,
+   "section": "snacks and canned",
+   "target": [
+    -3.265,
+    1.177
+   ],
+   "task": false,
+   "locations": [
+    "R2-B1-01",
+    "R2-B1-02",
+    "R2-B1-03",
+    "R2-B1-04",
+    "R2-B1-05"
+   ],
+   "approach": [
+    -3.215,
+    0.637
+   ]
+  },
+  "rack2_b0_chocolate_e01": {
+   "x": -2.235,
+   "y": 0.762,
+   "yaw": 90.0,
+   "grasp": "top",
+   "reach": 0.46,
+   "offset": 0.0,
+   "entry": 0,
+   "product": "food_processed_chocolate_e01",
+   "board": "rack2_b0",
+   "surface": 0.761,
+   "section": "snacks and canned",
+   "target": [
+    -2.235,
+    1.223
+   ],
+   "task": true,
+   "locations": [
+    "R2-B1-06",
+    "R2-B1-07",
+    "R2-B1-08",
+    "R2-B1-09",
+    "R2-B1-10"
+   ],
+   "approach": [
+    -2.235,
+    0.612
+   ]
+  },
+  "shelf2_b1_ketchup_c01": {
+   "x": -2.695,
+   "y": -0.772,
+   "yaw": -90.0,
+   "grasp": "side",
+   "reach": 0.46,
+   "offset": 0.2,
+   "entry": 0,
+   "product": "food_processed_ketchup_c01",
+   "board": "shelf2_b1",
+   "surface": 0.667,
+   "section": "sauces",
+   "target": [
+    -2.495,
+    -1.232
+   ],
+   "task": true,
+   "locations": [
+    "S2-B2-04",
+    "S2-B2-05",
+    "S2-B2-06"
+   ],
+   "approach": [
+    -2.695,
+    -0.672
+   ]
+  },
+  "shelf2_b1_ketchup_i01": {
+   "x": -2.005,
+   "y": -0.772,
+   "yaw": -90.0,
+   "grasp": "side",
+   "reach": 0.46,
+   "offset": 0.2,
+   "entry": 0,
+   "product": "food_processed_ketchup_i01",
+   "board": "shelf2_b1",
+   "surface": 0.667,
+   "section": "sauces",
+   "target": [
+    -1.805,
+    -1.232
+   ],
+   "task": true,
+   "locations": [
+    "S2-B2-01",
+    "S2-B2-02",
+    "S2-B2-03"
+   ],
+   "approach": [
+    -2.005,
+    -0.672
+   ]
+  },
+  "shelf2_b2_ketchup_a02": {
+   "x": -2.695,
+   "y": -0.772,
+   "yaw": -90.0,
+   "grasp": "side",
+   "reach": 0.47,
+   "offset": 0.2,
+   "entry": 0,
+   "product": "food_condiment_ketchup_a02",
+   "board": "shelf2_b2",
+   "surface": 1.07,
+   "section": "sauces",
+   "target": [
+    -2.495,
+    -1.242
+   ],
+   "task": true,
+   "locations": [
+    "S2-B3-04",
+    "S2-B3-05",
+    "S2-B3-06"
+   ],
+   "approach": [
+    -2.695,
+    -0.672
+   ]
+  },
+  "shelf2_b2_ketchup_c01": {
+   "x": -2.005,
+   "y": -0.762,
+   "yaw": -90.0,
+   "grasp": "side",
+   "reach": 0.46,
+   "offset": 0.2,
+   "entry": 0,
+   "product": "food_processed_ketchup_c01",
+   "board": "shelf2_b2",
+   "surface": 1.07,
+   "section": "sauces",
+   "target": [
+    -1.805,
+    -1.223
+   ],
+   "task": false,
+   "locations": [
+    "S2-B3-01",
+    "S2-B3-02",
+    "S2-B3-03"
+   ],
+   "approach": [
+    -2.005,
+    -0.662
+   ]
+  },
+  "table_cannedFood_h01": {
+   "x": -0.02,
+   "y": -0.62,
+   "yaw": 0.0,
+   "grasp": "top",
+   "reach": 0.44,
+   "offset": 0.05,
+   "entry": 0,
+   "product": "food_processed_cannedFood_h01",
+   "board": "table",
+   "surface": 0.85,
+   "section": "table",
+   "target": [
+    0.42,
+    -0.57
+   ],
+   "task": true,
+   "locations": [
+    "T1-02"
+   ],
+   "approach": [
+    -0.12,
+    -0.62
+   ]
+  },
+  "table_coffeeCup_b01": {
+   "x": -0.23,
+   "y": -0.79,
+   "yaw": 0.0,
+   "grasp": "side",
+   "reach": 0.65,
+   "offset": 0.1,
+   "entry": 0,
+   "product": "food_beverage_coffeeCup_b01",
+   "board": "table",
+   "surface": 0.85,
+   "section": "table",
+   "target": [
+    0.42,
+    -0.69
+   ],
+   "task": true,
+   "locations": [
+    "T1-03"
+   ],
+   "approach": [
+    -0.23,
+    -0.69
+   ]
+  },
+  "table_yogurt_a01": {
+   "x": -0.02,
+   "y": -0.5,
+   "yaw": 0.0,
+   "grasp": "top",
+   "reach": 0.44,
+   "offset": 0.05,
+   "entry": 0,
+   "product": "food_processed_yogurt_a01",
+   "board": "table",
+   "surface": 0.85,
+   "section": "table",
+   "target": [
+    0.42,
+    -0.45
+   ],
+   "task": true,
+   "locations": [
+    "T1-01"
+   ],
+   "approach": [
+    -0.12,
+    -0.5
+   ]
+  },
+  "table_yogurt_c01": {
+   "x": -0.23,
+   "y": -0.71,
+   "yaw": 0.0,
+   "grasp": "side",
+   "reach": 0.65,
+   "offset": -0.1,
+   "entry": 0,
+   "product": "food_processed_yogurt_c01",
+   "board": "table",
+   "surface": 0.85,
+   "section": "table",
+   "target": [
+    0.42,
+    -0.81
+   ],
+   "task": true,
+   "locations": [
+    "T1-04"
+   ],
+   "approach": [
+    -0.23,
+    -0.61
+   ]
+  }
+ }
+}
