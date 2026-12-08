@@ -10,6 +10,7 @@ PhysX collision shapes:
     OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v1/lidar_view_mono.py
     ... --route home,shelf_b1_milk_b01,table_yogurt_a01,home   stations to drive (looped until the window is closed)
     ... --still                                               stay at home, no driving
+    ... --random [--stay 2 --seed 1]                          product station to product station at random, until closed
     ... --rays 360 --range 4.0 --alpha 0.35     (ray opacity)
 """
 import argparse, math, os, sys
@@ -19,9 +20,15 @@ sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths 
 ap = argparse.ArgumentParser()
 ap.add_argument('--route', default='home,rack_b0_boxedCereal_l01,shelf_b1_milk_b01,shelf2_b1_ketchup_c01,table_yogurt_a01,home')
 ap.add_argument('--still', action='store_true', help='stay at home (no driving)')
+ap.add_argument('--random', action='store_true', help='drive to random product stations (never the same twice in a row), until closed')
+ap.add_argument('--stay', type=float, default=2.0, help='--random: seconds at each station')
+ap.add_argument('--seed', type=int, default=None, help='--random: random sequence (default: different every run)')
 ap.add_argument('--rays', type=int, default=360, help='rays per lidar per turn')
 ap.add_argument('--range', type=float, default=4.0, help='max range, m')
-ap.add_argument('--alpha', type=float, default=0.35, help='ray opacity 0..1 (rays that hit nothing: a third of it)')
+ap.add_argument('--alpha', type=float, default=0.2, help='ray opacity 0..1 (rays that hit nothing: a third of it)')
+ap.add_argument('--scan_every', type=int, default=3, help='cast + draw the rays every Nth step (1 = every 1/60 s; the casts are slow Python)')
+ap.add_argument('--physics_hz', type=int, default=240, help='240 (the mecanum rollers need it: at 120 the robot got stuck mid-drive)')
+ap.add_argument('--render_every', type=int, default=1, help='draw every Nth frame only (2 = faster sim)')
 ap.add_argument('--headless', action='store_true', help='quick check: prints the hit counts')
 ap.add_argument('--duration', type=float, default=0.0, help='--still: seconds to run (0 = until the window is closed)')
 args = ap.parse_args()
@@ -47,7 +54,8 @@ enable_extension('isaacsim.util.debug_draw'); app.update()
 from isaacsim.util.debug_draw import _debug_draw
 draw = _debug_draw.acquire_debug_draw_interface()
 
-task, items, watch = R.load(app, args.headless, urdf=RP.urdf(LAYOUT), wheels=True, layout=LAYOUT)
+task, items, watch = R.load(app, args.headless, urdf=RP.urdf(LAYOUT), wheels=True, layout=LAYOUT,
+                            physics_hz=args.physics_hz, render_every=args.render_every)
 stage = omni.usd.get_context().get_stage()
 scan_prims = {}                                   # every lidar_*_scan frame of the robot (whatever the layout has)
 for p in stage.Traverse():
@@ -95,13 +103,28 @@ def scan():
 step = task.step_once
 count = [0]
 def step_and_scan():
-    step(); scan(); count[0] += 1
+    step(); count[0] += 1
+    if count[0] % max(1, args.scan_every) == 0:
+        scan()
     if count[0] % 240 == 0:
         print('  '.join(f'{n}: {a} rays on the robot ({100 * a / args.rays:.0f} % blind), {b} on the store, {c} free'
                         for n, (a, b, c) in stats.items()), flush=True)
 task.step_once = step_and_scan
 
-if args.still:
+if args.random:
+    import random
+    rng = random.Random(args.seed)
+    pool = [n for n, s_ in st.items() if s_.get('product') and 'x' in s_]
+    print(f'random drive over {len(pool)} product stations', flush=True)
+    here = 'home'
+    while app.is_running():
+        nxt = rng.choice([n for n in pool if n != here])
+        print(f'[{task.t:7.1f} s] {here} -> {nxt}', flush=True)
+        R.leg(task, st, here, nxt); here = nxt
+        task.wait(args.stay)
+        if args.headless and task.t > (args.duration or 60):
+            break
+elif args.still:
     t_end = task.t + args.duration if args.duration > 0 else float('inf')
     while app.is_running() and task.t < t_end:
         task.step_once()

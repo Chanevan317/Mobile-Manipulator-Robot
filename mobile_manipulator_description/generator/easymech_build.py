@@ -201,7 +201,7 @@ def lidar_bracket():
             cut.append(cyl(1.7, z0 - 1, z1 + 1, lx + rr * math.cos(a), ly + rr * math.sin(a), n=16))
     cut.append(cyl(8.0, z0 - 1, z1 + 1, lx, ly))
     gx, gy = guard_post_xy()
-    cut.append(cyl(2.1, z1 - 7, z1 + 1, gx, gy, hole=True))          # M3 insert (Ø4.2) for the guard's post
+    cut.append(cyl(2.1, z0 - 1, z1 + 1, gx, gy, hole=True))          # M3 x 6 insert (Ø4.2) for the guard's post, through the plate
     return b - union(cut)
 
 
@@ -213,7 +213,7 @@ def guard_post_xy():
 def lidar_guard():
     """Guard over the lidar (front-left one, robot frame mm): a 5 mm roof 5 mm over the lidar's top on one 10 mm post
     that stands on the plate's tab, toward the electronics box (the rear-right one: toward the tote), where the robot
-    already blocks the lidar's view. One M3 x 50 through the post into the plate's insert; head in the roof."""
+    already blocks the lidar's view. One M3 x 55 through the post into the plate's M3 x 6 insert; head in the roof."""
     lx, ly = LID['x'] * MM, LID['y'] * MM; gx, gy = guard_post_xy()
     (r0, r1), pz = [v * MM for v in LG['roof_z']], LB['plate_z'][1] * MM
     g = union([cyl(LG['roof_r'] * MM, r0, r1, lx, ly), cyl(LG['post_r'] * MM + 2, r0, r1, gx, gy),
@@ -323,6 +323,8 @@ def checks(rows_tote, info):
     gx, gy = guard_post_xy()
     ok(LG['roof_z'][0] * MM - (LID['z0'] + LID['h']) * MM >= 4, f'guard roof {LG["roof_z"][0] * MM - (LID["z0"] + LID["h"]) * MM:.0f} mm over the lidar top')
     ok(math.hypot(gx - LID['x'] * MM, gy - LID['y'] * MM) - LG['post_r'] * MM - LID['r'] * MM >= 2, 'guard post clear of the lidar')
+    seat = LG['roof_z'][1] * MM - 3.0; tip = seat - 55.0; pz0, pz1 = [v * MM for v in LB['plate_z']]     # M3 x 55, head 3 mm deep in the roof
+    ok(pz1 - max(tip, pz1 - 6.0) >= 5.0 and tip >= pz0, f'guard screw M3 x 55: {pz1 - max(tip, pz1 - 6.0):.0f} mm in the 6 mm insert, tip {tip - pz0:.0f} mm over the top plate')
     for bxp in LB['bolts_x']:
         ok(math.hypot(bxp * MM - gx, LB['bolt_y'] * MM - gy) - LG['post_r'] * MM - 4.5 >= 2, f'plate bolt at x {bxp * MM:.0f} clear of the guard post')
     tg = (-(TOTE['y'][0] - TOTE['wall']) - LID['y']) * MM                                     # tote wall vs rear guard roof
@@ -490,7 +492,7 @@ def shopping(out, plate_rows, tote_rows):
         ('suspension', 'printed strut P4 (PETG, 100 % infill) + 2 x M4 x 25 bolt + nyloc each', 'replaces each FRONT shock (same 98 mm eye-to-eye)', 2),
         ('lidar', 'lidar (not chosen; RPLIDAR A2 / C1 / S2 size, Ø <= 80 mm)', 'front-left + rear-right frame corners, scan plane 206 mm', 2),
         ('lidar', 'printed plate P1 (PETG) + 2 x M5 x 16 + 2 T-nuts (above) + 4 x M2.5 / M3 x 10 each', 'on the top plate corner, bolted into the side rail', 2),
-        ('lidar', 'printed guard P5 (PETG) + 1 x M3 x 50 + 1 M3 heat-set insert each', 'roof over the lidar, screwed to the plate', 2),
+        ('lidar', 'printed guard P5 (PETG) + 1 x M3 x 55 + 1 M3 x 6 heat-set insert each', 'roof over the lidar, screwed to the plate', 2),
         ('electronics', 'printed box P2 + lid P3 (PETG) + 4 x M3 x 8 heat-set insert + 4 x M3 x 12', 'computer + lift driver + USB hub', 1),
         ('electronics', '4 x M5 x 12 button head + washer (or 3M Dual Lock tape, no drilling)', 'box floor into the front / cross rails', 4),
         ('electronics', 'battery 24 V LiFePO4 ~20 Ah, <= 230 x 140 x 80 (or what the base owner picks)', 'under the top plate, at the rear', 1),

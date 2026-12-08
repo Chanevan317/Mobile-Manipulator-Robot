@@ -18,6 +18,7 @@ OK   lidar plate sticks out 40 mm past the frame (limit 50)
 OK   rear-right lidar 12 mm from the tote wall
 OK   guard roof 5 mm over the lidar top
 OK   guard post clear of the lidar
+OK   guard screw M3 x 55: 6 mm in the 6 mm insert, tip 1 mm over the top plate
 OK   plate bolt at x 205 clear of the guard post
 OK   plate bolt at x 218 clear of the guard post
 OK   rear guard roof 4 mm from the tote wall

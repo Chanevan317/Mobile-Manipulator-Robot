@@ -118,7 +118,7 @@ The full list with quantities is in `shopping_list.csv`.
    other, turned round, on the **rear-right** corner, the lidar centred on the corner. Drill the top plate through the
    plate's 2 holes (5.5 mm) and bolt with 2 × M5 × 16 each into the side-rail T-nuts. Check the lidar is level, and point
    its cable exit toward the chassis. Then put the guard (P5) on: press an M3 heat-set insert into the plate's small
-   hole beside the lidar, stand the guard's post on it and screw it down with an M3 × 50 through the roof. The roof must
+   hole beside the lidar (an M3 × 6, flush with the plate top), stand the guard's post on it and screw it down with an M3 × 55 through the roof. The roof must
    not touch the lidar (5 mm gap).
 8. **Under the top plate.** Battery at the rear, drivers / fuses / converters in front of it (`layout_2`).
 9. **Electronics box.** Press 5 M3 heat-set inserts into the corner posts. Put the box front-left, next to the column,
