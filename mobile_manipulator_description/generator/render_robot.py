@@ -23,18 +23,19 @@ def subdivide(t, edge):
     return np.concatenate(out) if out else t
 
 
-def render(pkg, layout, out, q=None, el=22, az=-55, title=None, zoom=1.7):
+def render(pkg, layout, out, q=None, el=22, az=-55, title=None, zoom=1.7, edge=0.02, simplify=0.0):
+    """simplify > 0: merge mesh detail finer than that (m) first; big robots (EasyMech: 0.7 M triangles) need ~0.001."""
     R = Robot(pkg, layout)
-    render_items([(s, c) for nm, s, c in R.solids(q or {})], out, el, az, title, zoom)
+    render_items([(s.simplify(simplify) if simplify else s, c) for nm, s, c in R.solids(q or {})], out, el, az, title, zoom, edge)
 
 
-def render_items(items, out, el=22, az=-55, title=None, zoom=1.7):
+def render_items(items, out, el=22, az=-55, title=None, zoom=1.7, edge=0.02):
     """Draw any list of (solid in metres, rgb) in the same style."""
     tris, cols = [], []
     for s, c in items:
         m = s.to_mesh(); t = np.asarray(m.vert_properties)[:, :3][np.asarray(m.tri_verts)]
         if not len(t): continue
-        t = subdivide(t, 0.02)                                       # big flat faces -> small pieces, so the depth sort works
+        t = subdivide(t, edge)                                       # big flat faces -> small pieces, so the depth sort works
         tris.append(t); cols.append(np.tile(np.r_[c[:3]], (len(t), 1)))
     T_ = np.vstack(tris); C = np.vstack(cols)
     N = np.cross(T_[:, 1] - T_[:, 0], T_[:, 2] - T_[:, 0]); N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-12
@@ -57,10 +58,10 @@ if __name__ == '__main__':
     render(pkg, layout, out, q)
 
 
-def render_pair(pkg, layout, out, q1, q2, titles, tmp_prefix, az=(-55, -55)):
+def render_pair(pkg, layout, out, q1, q2, titles, tmp_prefix, az=(-55, -55), edge=0.02, simplify=0.0):
     """Two views side by side (e.g. the mono arm facing the front and turned toward the tote); az per view."""
-    render(pkg, layout, tmp_prefix + '_a.png', q1, az=az[0], zoom=1.5)
-    render(pkg, layout, tmp_prefix + '_b.png', q2, az=az[1], zoom=1.5)
+    render(pkg, layout, tmp_prefix + '_a.png', q1, az=az[0], zoom=1.5, edge=edge, simplify=simplify)
+    render(pkg, layout, tmp_prefix + '_b.png', q2, az=az[1], zoom=1.5, edge=edge, simplify=simplify)
     fig, ax = plt.subplots(1, 2, figsize=(20, 8), facecolor=BG)
     for a, f, t in zip(ax, ('_a.png', '_b.png'), titles):
         a.imshow(plt.imread(tmp_prefix + f)); a.set_axis_off(); a.set_title(t, fontsize=15)

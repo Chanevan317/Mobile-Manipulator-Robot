@@ -452,7 +452,7 @@ def layout_pictures(out, placed):
            'arm': 'SCARA arm (folded)', 'batt': 'Battery (under the top plate)', 'drv': 'Motor drivers, fuses, DC-DC\n(under the top plate)',
            'drive_motor': 'Drive motor (x4)', 'wheel': '152 mm mecanum wheel (x4)', 'frame_2020': 'EasyMech 2020 frame', 'estop': 'E-stop'}
     leg = [(COL['foot_plate'], 'column mount'), (COL['electronics_box'], 'electronics box'), (COL['lidar'], 'lidar'),
-           (COL['lidar_bracket'], 'lidar bracket'), (COL['batt'], 'battery'), (COL['drv'], 'drivers'), (COL['tote'], 'tote')]
+           (COL['lidar_bracket'], 'lidar plate + guard'), (COL['batt'], 'battery'), (COL['drv'], 'drivers'), (COL['tote'], 'tote')]
     def pic(name, keys, az, el, ttl, sub, labels):
         items = [(k, parts[k], COL.get(k, (0.6, 0.6, 0.6))) for k in keys if k in parts]
         im, anc, _ = AG.render(items, az, el)

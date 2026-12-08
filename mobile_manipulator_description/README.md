@@ -14,6 +14,7 @@ robot itself. Run them from the repository root, for example `python scripts/rob
 | `urdf/mobile_manipulator_prototype.urdf` | **Prototype layout** (the current design): Isaac Sim, PyBullet, MuJoCo (`compile`), Gazebo. Mesh paths are relative (`../meshes/...`). |
 | `urdf/mobile_manipulator_prototype_ros.urdf` | The same robot for ROS 2 / RViz, with `package://mobile_manipulator_description/...` paths. |
 | `urdf/mobile_manipulator_prototype_mono_arm.urdf` (+ `_ros`) | **One-arm prototype** (the official prototype): the lift column shifted to the right, the carriage facing the centre with one arm on it, the tote on the base. See [One-arm prototype](#one-arm-prototype-prototype_mono_arm). |
+| `urdf/mobile_manipulator_prototype_mono_easymech.urdf` (+ `_ros`) | **EasyMech robot:** the one-arm robot on the bought EasyMech chassis with two corner lidars. See [EasyMech robot](#easymech-robot-prototype_mono_easymech) |
 | `urdf/mobile_manipulator_prototype_mono_ring.urdf` (+ `_ros`) | **Parked:** the earlier one-arm robot whose shoulder was a ring around the lift column. See [Parked: shoulder ring](#parked-shoulder-ring-prototype_mono_ring). |
 | `meshes/visual/` | STL files in metres. Shared by both arms. |
 | `meshes/collision/` | Convex pieces of every part, about 350 per arm. Each one is ready for PhysX. |
@@ -41,6 +42,7 @@ robot itself. Run them from the repository root, for example `python scripts/rob
 | `launch/display.launch.py`, `rviz/display.rviz`, `package.xml`, `CMakeLists.txt` | ROS 2 package: `ros2 launch mobile_manipulator_description display.launch.py` opens RViz with the robot and a slider for every joint |
 | `../scripts/ros/ros_joint_check.py` | ROS 2: checks joint limits, the zero pose and the direction of every joint, through TF |
 | `arm_link_masses.json` | Mass and centre of mass of each arm link |
+| `preview_prototype_mono_easymech.png` | Picture of the EasyMech robot (reaching forward / hand in the tote, seen from the rear) |
 | `preview_prototype_dual.png`, `preview_prototype_mono.png` | Pictures of the two-arm prototype and of the one-arm prototype (two views: reaching forward / hand down in the tote). `generator/render_robot.py` draws any layout from its URDF |
 | `preview_piper_mono.png`, `preview_piper_dual.png` | Pictures only: our body with AgileX PiPER arms instead of the SCARA arms. Mono: one PiPER on a plate on our shoulder ring, so it turns around the column (facing the front / turned 150° toward the tote). Dual: one on each side bracket, each base on a 30° wedge so the arm leans out to its side, away from the lift, each in a different pose (≥ 49 mm from the column and carriage, 136 mm between the arms). PiPER model from agilexrobotics/piper_ros (MIT); not part of this package |
 
@@ -295,6 +297,39 @@ turns that into a roll the wrist can't undo, and a box then goes back on the she
 | Store scene on the 0.45 base with the funnel tote (2026-11-24) | **14 / 14** pickable stations picked, dropped in the tote, picked out and put back **1–6 mm** from where each stood |
 | Angled entry, round products (forced test stations, ±30°) | **4 / 4**, back 1–6 mm from their spots (a bottle may end turned about its own axis) |
 | Store scene on the 0.50 base, old L tote | **14 / 14** pickable stations: picked, dropped in the tote, picked out and put back 1–14 mm from where each stood, nothing else knocked. `shelf_b2_milk_c01` is picked but not put back (the round bottle leans in the tote). Not pickable: `rack_b0_boxedFood_d01` (only a far stop at 0.64 m is free; the jaws missed it), and as on the ring robot `shelf_b1_yogurt_a01`, `shelf_b2_yogurt_c01`, `rack2_b0_cannedFood_h01` (packed run) |
+
+## EasyMech robot (`prototype_mono_easymech`)
+
+The one-arm robot (same arm, mono holder, lift and scene camera as `prototype_mono_arm`) on the **bought EasyMech
+independent-suspension mecanum chassis** (Robu SKU 1363935). The build package (what to order, print and drill) is in
+`../CAD/easymech_build/`.
+
+| | |
+|---|---|
+| Chassis | 2020 frame 550 × 380 mm, top plate 168 mm over the floor, 4 × 152 mm mecanum wheels at (±0.215, ±0.2675); robot 0.58 m wide. Suspension modelled **rigid**; the 2 front shocks are replaced by printed struts on the real robot |
+| Lift column | C-Beam on a 4040 post (252 mm) on an 8 mm aluminium foot plate, front-right; shoulder at x 0.205, **20 mm lower** than on `prototype_mono_arm` (carriage 0.40 m at lift 0) so the hand reaches the tote floor |
+| Tote | simple box behind the arm, inside 383 × 316 × 183 mm, a slanted back board (28°) at the rear; ~19 L usable. Right wall 50 mm in from the frame edge, for the rear lidar |
+| Lidars | two (RPLIDAR A2 size, model not chosen) **centred on the diagonal frame corners** (front-left, rear-right), on printed plates on the top plate, scan plane **206 mm** over the floor. Each sees ~271°, together 100 % of the circle; nothing next to the robot is blind. Each sticks out 40 mm |
+| Lidar guards | a printed roof 5 mm over each lidar on one post, on the side the robot already blocks (no view lost) |
+| Forbidden zones | a box 3 cm round each lidar + guard, floor to 3 cm over the roof (`../scripts/common/keepout.py`). Any arm command that goes deeper into one is not sent (planner, teleop, policies, replay); the planner plans round them with 2 cm more |
+| Electronics box | printed, front-left beside the column (Jetson AGX Orin size), notched round the front-left lidar |
+| Mass | ~26 kg in the URDF (estimates); heaviest wheel ~8.6 kg (front) |
+
+![EasyMech robot](preview_prototype_mono_easymech.png)
+
+Run any mono script on it with `MM_LAYOUT=prototype_mono_easymech` (the lidar viewer and the zone demo use it by default).
+
+**Results:**
+
+| Test | Result |
+|---|---|
+| `urdf_check.py`, self-collision (home, hand in the tote, fold) | clean |
+| Build package checks (`../CAD/easymech_build/checks.txt`) | 35 OK |
+| Store scene pick + place back (2026-12-08, before the lidars, 5 mm furniture margin) | picked **14 / 14**, put back **11 / 14**: chocolate tipped 18° in the tote (no re-grasp from above), boxed cereal fell over when put back, coffee cup 21 mm off its spot |
+| Forbidden-zone demo in Isaac (`keepout_demo_mono.py`, 2026-12-08) | 2 / 2: the arm, commanded into the front-left zone from above and from the side, stopped at the zone's edge and could move away |
+| Lidar view in the store scene (`lidar_view_mono.py`) | both lidars see the whole circle while driving |
+
+Not done yet: the store pick test with the lidars and zones, joint / hold / base tests, teleop and recorded demos.
 
 ## Parked: shoulder ring (`prototype_mono_ring`)
 
