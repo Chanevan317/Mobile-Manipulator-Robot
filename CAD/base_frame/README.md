@@ -3,8 +3,8 @@
 **Question:** will an aluminium extrusion frame with a plywood deck work, given that the lift column stands at the
 front-right corner and not in the middle?
 
-**Short answer:** yes. Use a 2040 frame with cross rails boxing in the column, 12 mm plywood and an aluminium foot
-plate. Strength and stiffness are fine. The real problem is the uneven wheel loads, and they have two cheap fixes:
+**Short answer:** yes. Use a 2040 frame with cross rails boxing in the column, 12 mm plywood, an aluminium foot
+plate and a 4040 post holding the column (see the Build plan). Strength and stiffness are fine. The real problem is the uneven wheel loads, and they have two cheap fixes:
 - **Pivot the rear axle** (a "rocker"), so all four wheels always stay on the floor.
 - **Put the battery at the rear-left**, opposite the column.
 
@@ -89,22 +89,77 @@ From `results.json` → `rocker`; robot about 24 kg, arm stretched out at the to
   - Keep starts and stops at 1 m/s² or less.
   - With the arm folded and the lift down, the robot only tips at about 3.6 m/s².
 
-## Recommended build
+## Build plan (option C, chosen 2026-12-07)
 
-1. **Frame:**
-   - 2040 around the 450 × 450 edge, standing on its 20 mm side (40 mm tall).
-   - 3 cross rails: two along x at y = −0.172 and −0.072 m, and one along y at x = 0.095 m, around the column's motor hole.
-   - Corner brackets at every joint.
-2. **Deck:**
-   - 12 mm birch plywood, screwed into the extrusion slots about every 100 mm.
-   - Cut a 60 × 60 mm hole for the NEMA 23 under the column.
-3. **Column foot:**
-   - A 5 mm aluminium plate (about 120 × 120 mm) on the deck.
-   - Bolt the C-Beam end mount and angle brackets through the plate, the plywood and the cross rails.
-4. **Rear rocker:** the rear wheels' motor brackets on one 2040 beam that pivots on an M8 bolt in the middle of the rear rail.
-5. **Battery** at the rear-left, under the deck.
+**You don't need any cutting or drilling tools.** Every part arrives cut and drilled. Assembly needs only hex keys, a
+screwdriver and a ruler.
 
-Shopping list: [`bom_option_C.csv`](bom_option_C.csv) (option C was chosen by the user on 2026-12-07).
+Everything is in [`build/`](build/). It is made by `mobile_manipulator_description/generator/base_frame_parts.py`,
+which also runs 49 checks on the parts (`build/checks.txt`): every hole sits over a slot, the motor is clear of the
+rails, and so on.
+
+![parts](build/drawing_frame_deck_plate.png)
+
+### Changes from the study (found when placing the real parts)
+
+- **The lift motor isn't centred under the column.** It sits under the lead screw, 12.5 mm to the robot's left. The deck
+  hole (64 × 64 mm) and the two rails beside it are centred on the motor, which leaves 3.8 mm of clearance all round.
+- **The C-Beam's bottom end is 73 mm above the deck.** The motor and end mount below it can't carry the column, so the
+  column is held by a **4040 post** (200 mm tall) pressed against the C-Beam's outer face. It is fixed with 4 small
+  L brackets in the beam's own T-slots. Nothing on the carriage ever reaches that face.
+- **8 mm foot plate (was 5 mm), 4040 post (a 2040 was tried first).** The 2040 post let the carriage lean 2.8 mm sideways
+  under a 10 N push, and the 5 mm plate was overloaded in the rough case. Now the carriage moves 1.7 mm toward the front
+  and 1.4 mm sideways, and the safety factor is at least 3.2 in the rough case and at least 19 in normal use.
+- **The second rear rail sits on the centre line** (R9), ready for the rear rocker's pivot.
+
+### Phase 1: order (nothing here depends on the wheels)
+
+| What | Where to get it | File |
+|---|---|---|
+| 9 × V-slot 2040 + 1 × 4040, **cut to length by the seller** (±0.5 mm, square ends) | an aluminium profile shop or OpenBuilds-style seller; most cut to length for a small fee | `build/cut_list.csv` |
+| Plywood deck, 12 mm birch, 450 × 450 with every hole | a CNC router service (send the DXF; ask for 12 mm birch plywood) | `build/deck_plywood_12mm.dxf`, hole table `build/holes_deck.csv` |
+| Foot plate, 8 mm aluminium (5052 or 6061), 160 × 140 with every hole | a laser or waterjet cutting service | `build/foot_plate_aluminium_8mm.dxf`, `build/holes_plate.csv` |
+| Brackets, T-nuts, screws | any 3D-printer / CNC parts shop | `build/shopping_list.csv` |
+
+- **Use V-slot extrusions** (the same system as the C-Beam). Then one kind of M5 drop-in T-nut fits everything.
+- **The brackets:**
+  - "40-series L bracket" means 40 mm wide, with 2 holes side by side on each leg. Used at every rail joint and on the post foot.
+  - "20-series L bracket" is the small one. 4 of them hold the post to the C-Beam.
+- **The DXF files:**
+  - Millimetres, seen from above, origin at the rear-left corner.
+  - The deck's motor hole has 3 mm corner radii, so a router can cut it.
+  - The bracket holes are slots, so brackets from any maker fit.
+- **Check before cutting** that the frame bottom ends up **188 mm above the floor** (deck top at 240 mm, as in the sim).
+  That height comes from the wheels and motor brackets. If it differs, tell me: the sim's lift heights would move too.
+
+### Phase 2: after the wheels and motors are chosen
+
+These are designed later:
+- The **rear rocker**: a 2040 beam, an 8 mm pivot shaft under rail R9, 2 bearings and a laser-cut pivot plate.
+- The **front motor brackets**, on rails R3 and R4.
+- The **battery holder**, at the rear-left under the deck.
+
+### Assembly (hex keys only)
+
+1. **Lay out the frame** upside down on a flat table, following `cut_list.csv` and the drawing:
+   - R1 and R2 run the full 450 mm across the front and back. Everything else fits between them.
+   - Before closing each joint, **drop the T-nuts into the slots**: 4 per 40-series bracket, plus the deck and plate T-nuts in
+     the top slots. Put a few extra T-nuts in every slot; you can't add them once the deck is on.
+   - Join every rail end with a 40-series L bracket on each side.
+2. **Square it:** the two diagonals must be equal (within 1 mm). Then tighten.
+3. **Deck:** turn the frame over and lay the plywood on top (the motor hole is at the front-right). Slide the T-nuts
+   under the holes and screw the deck down with M5 × 20 screws and washers.
+4. **Foot plate:** place it over the motor hole and screw it through the deck into the rails (M5 × 30).
+5. **Post:** fix 3 × 40-series L brackets to the post's front, back and outer faces, 10 mm above its bottom end. Stand
+   the post on the plate and bolt the brackets down: M5 × 30 into rail R6, and M5 × 35 with nyloc nuts under the deck at
+   the other holes.
+6. **Lift:**
+   - Lower the C-Beam (motor first) through the hole until its **bottom end is 68 mm above the plate**. Cut a scrap of
+     wood or print a 68 mm block to rest it on while you work.
+   - Push the beam's outer face flat against the post.
+   - Fix it with the 4 small L brackets, 2 on each side: one row just above the beam's bottom end and one row at the
+     top of the post.
+7. **Check with a ruler and level:** the C-Beam is upright both ways, and its bottom end sits 73 mm above the deck.
 
 ## Test on the real base
 

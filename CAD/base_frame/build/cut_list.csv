@@ -1,0 +1,11 @@
+part,"profile (V-slot, like the C-Beam)","length (mm), +-0.5, square ends, no tapping"
+R1 front rail,2040,450
+R2 rear rail,2040,450
+R3 left side rail,2040,410
+R4 right side rail,2040,410
+R5 cross rail,2040,410
+"R6 motor box, right",2040,100
+"R7 motor box, left",2040,100
+"R8 rear, right",2040,290
+"R9 rear, centre (rocker)",2040,290
+P1 column post (stands up against the C-Beam),4040,200

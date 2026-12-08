@@ -1,0 +1,16 @@
+what,size (mm),X from the left edge (mm),Y from the rear edge (mm)
+motor cut-out,"square 64 x 64, corners R3",64.5,70.0
+into a rail T-nut,Ø5.5,125.0,130.0
+into a rail T-nut,Ø5.5,125.0,10.0
+into a rail T-nut,Ø5.5,65.0,130.0
+into a rail T-nut,Ø5.5,65.0,10.0
+into a rail T-nut,Ø5.5,15.0,130.0
+into a rail T-nut,Ø5.5,15.0,10.0
+into a rail T-nut,Ø5.5,22.5,28.0
+into a rail T-nut,Ø5.5,22.5,112.0
+post bracket,slot 5.5 x 11 front-back,106.5,40.0
+post bracket,slot 5.5 x 11 front-back,127.0,40.0
+post bracket,slot 5.5 x 11 front-back,106.5,100.0
+post bracket,slot 5.5 x 11 front-back,127.0,100.0
+post bracket,slot 5.5 x 11 left-right,147.0,60.0
+post bracket,slot 5.5 x 11 left-right,147.0,80.0

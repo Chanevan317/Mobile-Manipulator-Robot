@@ -1,0 +1,130 @@
+OK    motor clear of R1 front rail: 21.8 mm (>= 3)
+OK    motor clear of R5 cross rail: 21.8 mm (>= 3)
+OK    motor clear of R6 motor box, right: 3.8 mm (>= 3)
+OK    motor clear of R7 motor box, left: 3.8 mm (>= 3)
+OK    motor clear of R8 rear, right: 41.8 mm (>= 3)
+OK    motor clear of the deck / plate cut-out: 3.8 mm (>= 3)
+OK    motor bottom 205 mm above the floor (frame bottom 188)
+OK    31 deck screw holes all on a rail slot line []
+OK    deck screw washers (10 mm) clear of the foot plate []
+OK    deck holes >= 9 mm from the deck edge []
+OK    plate hole (215.0, -170.0) rail on R1 front rail
+OK    plate hole (215.0, -170.0) 10.0 mm from the plate edge, 28.5 from the cut-out
+OK    plate hole (95.0, -170.0) rail on R5 cross rail
+OK    plate hole (95.0, -170.0) 10.0 mm from the plate edge, 28.5 from the cut-out
+OK    plate hole (215.0, -110.0) rail on R1 front rail
+OK    plate hole (215.0, -110.0) 10.0 mm from the plate edge, 28.0 from the cut-out
+OK    plate hole (95.0, -110.0) rail on R5 cross rail
+OK    plate hole (95.0, -110.0) 10.0 mm from the plate edge, 28.0 from the cut-out
+OK    plate hole (215.0, -60.0) rail on R1 front rail
+OK    plate hole (215.0, -60.0) 10.0 mm from the plate edge, 28.0 from the cut-out
+OK    plate hole (95.0, -60.0) rail on R5 cross rail
+OK    plate hole (95.0, -60.0) 10.0 mm from the plate edge, 28.0 from the cut-out
+OK    plate hole (113.0, -67.5) rail on R7 motor box, left
+OK    plate hole (113.0, -67.5) 22.5 mm from the plate edge, 10.0 from the cut-out
+OK    plate hole (197.0, -67.5) rail on R7 motor box, left
+OK    plate hole (197.0, -67.5) 22.5 mm from the plate edge, 10.0 from the cut-out
+OK    plate hole (125.0, -151.5) slot_x on R6 motor box, right
+OK    plate hole (125.0, -151.5) 40.0 mm from the plate edge, 10.0 from the cut-out
+OK    plate hole (125.0, -172.0) 33.0 mm from the plate edge, 30.5 from the cut-out
+OK    bracket hole (125.0, -172.0) over open space (nut from below)
+OK    plate hole (185.0, -151.5) slot_x on R6 motor box, right
+OK    plate hole (185.0, -151.5) 40.0 mm from the plate edge, 10.0 from the cut-out
+OK    plate hole (185.0, -172.0) 33.0 mm from the plate edge, 30.5 from the cut-out
+OK    bracket hole (185.0, -172.0) over open space (nut from below)
+OK    plate hole (145.0, -192.0) 13.0 mm from the plate edge, 50.5 from the cut-out
+OK    bracket hole (145.0, -192.0) over open space (nut from below)
+OK    plate hole (165.0, -192.0) 13.0 mm from the plate edge, 50.5 from the cut-out
+OK    bracket hole (165.0, -192.0) over open space (nut from below)
+OK    T-nuts at least 12 mm apart: 19.5 mm
+OK    post flat against the C-Beam closed face
+OK    post-to-beam bracket hole at x 125 on a beam slot
+OK    post-to-beam bracket hole at x 185 on a beam slot
+OK    post inner slot line y -152.0 over R6 slot line -151.5
+OK    post overlaps the beam by 135 mm, bracket rows at z 325 / 436
+OK    nothing on the C-Beam carriage passes the closed face (carriage x max 0.5 mm, face 20)
+OK    cable hole x 35..65 between tote and cross rail
+OK    cable hole between rails R8 and R9
+OK    no deck screw at the cable hole
+OK    foot plate inside the deck
+
+beam model of this layout (post foot):
+{
+ "structure_kg": 5.24,
+ "push_10N_x_mm": 1.73,
+ "push_10N_y_mm": 1.4,
+ "carriage_shift_reach_front_mm": [
+  1.11,
+  -0.35,
+  -0.1
+ ],
+ "carriage_shift_reach_right_mm": [
+  1.05,
+  -0.76,
+  -0.1
+ ],
+ "carriage_shift_reach_left_mm": [
+  0.02,
+  0.7,
+  -0.01
+ ],
+ "lightest_wheel_case_battery_centre": [
+  "right",
+  [
+   72.9,
+   112.2,
+   22.3,
+   34.2
+  ]
+ ],
+ "lightest_wheel_case_battery_rear_left": [
+  "front",
+  [
+   73.4,
+   95.7,
+   41.1,
+   31.3
+  ]
+ ],
+ "rough_case_where_mm": {
+  "ply": [
+   145,
+   -194,
+   220
+  ],
+  "ext": [
+   124,
+   -152,
+   220
+  ],
+  "foot": [
+   145,
+   -194,
+   220
+  ],
+  "post": [
+   155,
+   -162,
+   260
+  ],
+  "column": [
+   155,
+   -122,
+   443
+  ]
+ },
+ "rough_case_MPa": {
+  "ply": 5.9,
+  "ext": 16.7,
+  "foot": 33.8,
+  "post": 19.8,
+  "column": 9.7
+ },
+ "rough_case_safety": {
+  "ply": 6.8,
+  "ext": 6.6,
+  "foot": 3.2,
+  "post": 5.6,
+  "column": 11.3
+ }
+}

@@ -1,0 +1,13 @@
+group,item,notes,qty
+frame,"V-slot 2040 + 4040 extrusion, cut to length by the seller","cut_list.csv (10 pieces, 3.11 m of 2040 + 0.2 m of 4040)",10
+frame,"40-series (2040) L bracket, 2 holes per leg",rail joints: 14 joints x 2 (one on each side),28
+frame,M5 x 10 button head screw,all brackets into T-nuts,139
+frame,"M5 drop-in T-nut, V-slot (same as the C-Beam)","brackets, deck, plate, post (+10 %)",184
+deck,"plywood deck, CNC-cut by a service from deck_plywood_12mm.dxf","12 mm birch plywood, 450 x 450, every hole cut",1
+deck,M5 x 20 button head screw + M5 washer,deck into the rails,31
+foot,"foot plate, laser / waterjet cut from foot_plate_aluminium_8mm.dxf","8 mm aluminium, 5052 or 6061",1
+foot,M5 x 30 button head screw + M5 washer,plate + deck into rail T-nuts,10
+foot,M5 x 35 button head screw + washer + M5 nyloc nut,post brackets where no rail is below (nut under the deck),4
+foot,"40-series (2040) L bracket, 2 holes per leg","post to the plate (front, back, outer face)",3
+foot,20-series (2020) L bracket,post to the C-Beam: 2 rows x 2 sides,4
+later,"rear rocker (beam, pivot shaft, bearings, pivot plate), wheel motor brackets, battery mount",design after the wheels / motors are chosen; rail R9 is there for the pivot,0

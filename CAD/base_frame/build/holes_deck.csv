@@ -1,0 +1,48 @@
+what,size (mm),X from the left edge (mm),Y from the rear edge (mm)
+motor cut-out,"square 64 x 64, corners R3",334.5,380.0
+cable hole,Ø30,334.5,275.0
+screw (R1 front rail),Ø6,238.0,440.0
+screw (R1 front rail),Ø6,165.3,440.0
+screw (R1 front rail),Ø6,92.7,440.0
+screw (R1 front rail),Ø6,20.0,440.0
+screw (R2 rear rail),Ø6,430.0,10.0
+screw (R2 rear rail),Ø6,348.0,10.0
+screw (R2 rear rail),Ø6,266.0,10.0
+screw (R2 rear rail),Ø6,184.0,10.0
+screw (R2 rear rail),Ø6,102.0,10.0
+screw (R2 rear rail),Ø6,20.0,10.0
+screw (R3 left side rail),Ø6,10.0,40.0
+screw (R3 left side rail),Ø6,10.0,132.5
+screw (R3 left side rail),Ø6,10.0,225.0
+screw (R3 left side rail),Ø6,10.0,317.5
+screw (R3 left side rail),Ø6,10.0,410.0
+screw (R4 right side rail),Ø6,440.0,40.0
+screw (R4 right side rail),Ø6,440.0,132.5
+screw (R4 right side rail),Ø6,440.0,225.0
+screw (R4 right side rail),Ø6,440.0,317.5
+screw (R4 right side rail),Ø6,440.0,410.0
+screw (R5 cross rail),Ø6,238.0,320.0
+screw (R5 cross rail),Ø6,139.0,320.0
+screw (R5 cross rail),Ø6,40.0,320.0
+"screw (R8 rear, right)",Ø6,376.5,40.0
+"screw (R8 rear, right)",Ø6,376.5,119.3
+"screw (R8 rear, right)",Ø6,376.5,198.7
+"screw (R8 rear, right)",Ø6,376.5,278.0
+"screw (R9 rear, centre (rocker))",Ø6,225.0,40.0
+"screw (R9 rear, centre (rocker))",Ø6,225.0,123.3
+"screw (R9 rear, centre (rocker))",Ø6,225.0,206.7
+"screw (R9 rear, centre (rocker))",Ø6,225.0,290.0
+under the foot plate,Ø6,395.0,440.0
+under the foot plate,Ø6,395.0,320.0
+under the foot plate,Ø6,335.0,440.0
+under the foot plate,Ø6,335.0,320.0
+under the foot plate,Ø6,285.0,440.0
+under the foot plate,Ø6,285.0,320.0
+under the foot plate,Ø6,292.5,338.0
+under the foot plate,Ø6,292.5,422.0
+under a foot-plate slot,slot 6 x 12 front-back,376.5,350.0
+under a foot-plate slot,slot 6 x 12 front-back,397.0,350.0
+under a foot-plate slot,slot 6 x 12 front-back,376.5,410.0
+under a foot-plate slot,slot 6 x 12 front-back,397.0,410.0
+under a foot-plate slot,slot 6 x 12 left-right,417.0,370.0
+under a foot-plate slot,slot 6 x 12 left-right,417.0,390.0
