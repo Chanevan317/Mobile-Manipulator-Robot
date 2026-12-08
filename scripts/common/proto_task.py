@@ -18,6 +18,7 @@ from isaacsim.core.prims import SingleArticulation as Articulation, SingleXFormP
 from isaacsim.core.utils.types import ArticulationAction
 from drives import apply_drives, rate_limit
 import scara_ik as K
+import keepout as KO
 
 CTRL_HZ = 60
 DT = 1.0 / CTRL_HZ
@@ -115,6 +116,10 @@ class Task:
         # q_sent = what the drives got last step (= q_cmd without an offset)
         self.cmd_offset = None; self.q_sent = np.zeros(n)
         self.hold = None           # parked base pose (x, y, yaw) the wheels hold while the arms work (set by drive_to)
+        # forbidden zones (keepout.py: lidars + guards): step_once never sends a command that takes the arm deeper in
+        self.keepout = bool(KO.zones(self.layout)) and 'left_shoulder_pan' in self.idx
+        self.keepout_log = []      # (time s, [(zone, arm point)]) each time a command was held at a zone
+        self._ko_in = False
 
     # ------------------------------------------------------------ low level
     def tick(self):
@@ -144,12 +149,39 @@ class Task:
         if self.hold is not None:
             self.hold_base()
         d = self.driven
+        prev = self.q_cmd[d].copy() if self.keepout else None
         self.q_cmd[d] = rate_limit(self.q_cmd[d], self.q_goal[d], self.vmax[d], DT)
+        if self.keepout:
+            self._keepout_guard(d, prev)
         self.q_sent[:] = self.q_cmd if self.cmd_offset is None else self.q_cmd + self.cmd_offset
         self.robot.apply_action(ArticulationAction(joint_positions=self.q_sent[d], joint_indices=np.array(d)))
         if self.wheel:
             self.robot.apply_action(ArticulationAction(joint_velocities=self.wheel_v, joint_indices=np.array(self.wheel)))
         self.tick(); self.t += DT
+
+    def _ko_q(self, q):
+        i = self.idx
+        out = {k: float(q[i['left_' + k]]) for k in ('shoulder_pan', 'elbow_pan', 'wrist_pan', 'wrist_pitch')}
+        out['lift'] = float(q[i['lift']])
+        if 'left_finger_right' in i:
+            out['jaw'] = float(q[i['left_finger_right']])
+        return out
+
+    def _keepout_guard(self, d, prev):
+        """Forbidden zones: if this step's command takes the arm deeper into a zone than the last one, send the last one
+        again (the arm holds; it may still move out). Reported once per entry."""
+        q_new = self._ko_q(self.q_cmd); dn = KO.depth(self.layout, q_new)
+        if dn <= 0.0:
+            self._ko_in = False
+            return
+        q_old = self.q_cmd.copy(); q_old[d] = prev
+        if dn > KO.depth(self.layout, self._ko_q(q_old)) + 1e-6:
+            self.q_cmd[d] = prev
+            if not self._ko_in:
+                h = KO.hits(self.layout, q_new)
+                self.keepout_log.append((round(self.t, 2), h))
+                print(f'[{self.t:6.1f} s] FORBIDDEN ZONE: command held ({", ".join(f"{p} -> {z}" for z, p in h)})', flush=True)
+            self._ko_in = True
 
     def wait(self, seconds):
         for _ in range(int(seconds * CTRL_HZ)):

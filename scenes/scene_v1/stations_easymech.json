@@ -273,10 +273,10 @@
   },
   "rack2_b0_chocolate_e01": {
    "x": -2.235,
-   "y": 0.762,
+   "y": 0.752,
    "yaw": 90.0,
    "grasp": "top",
-   "reach": 0.46,
+   "reach": 0.47,
    "offset": 0.0,
    "entry": 0,
    "product": "food_processed_chocolate_e01",
@@ -297,7 +297,7 @@
    ],
    "approach": [
     -2.235,
-    0.612
+    0.652
    ]
   },
   "shelf2_b1_ketchup_c01": {

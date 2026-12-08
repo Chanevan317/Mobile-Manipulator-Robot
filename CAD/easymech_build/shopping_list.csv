@@ -12,6 +12,7 @@ column mount,M5 x 10 button head screw,"bracket legs into T-nuts (post, beam)",1
 suspension,"printed strut P4 (PETG, 100 % infill) + 2 x M4 x 25 bolt + nyloc each",replaces each FRONT shock (same 98 mm eye-to-eye),2
 lidar,"lidar (not chosen; RPLIDAR A2 / C1 / S2 size, Ø <= 80 mm)","front-left + rear-right frame corners, scan plane 206 mm",2
 lidar,printed plate P1 (PETG) + 2 x M5 x 16 + 2 T-nuts (above) + 4 x M2.5 / M3 x 10 each,"on the top plate corner, bolted into the side rail",2
+lidar,printed guard P5 (PETG) + 1 x M3 x 50 + 1 M3 heat-set insert each,"roof over the lidar, screwed to the plate",2
 electronics,printed box P2 + lid P3 (PETG) + 4 x M3 x 8 heat-set insert + 4 x M3 x 12,computer + lift driver + USB hub,1
 electronics,"4 x M5 x 12 button head + washer (or 3M Dual Lock tape, no drilling)",box floor into the front / cross rails,4
 electronics,"battery 24 V LiFePO4 ~20 Ah, <= 230 x 140 x 80 (or what the base owner picks)","under the top plate, at the rear",1

@@ -21,6 +21,7 @@ sys.path.append(RP.GENERATOR)          # appended: its module names must not sha
 from urdf_fk import Robot, org             # noqa: E402  (generator modules)
 from lib import union, xf, M               # noqa: E402
 import scara_ik as K                        # noqa: E402
+import keepout as KO                        # noqa: E402
 
 SKIP = {('left_upper_arm', 'left_base'), ('left_upper_arm', 'carriage')}     # the ring sits on these
 HAND = ('left_hand', 'left_finger_right', 'left_finger_left', 'left_tilt', 'left_wrist')
@@ -78,6 +79,7 @@ class Checker:
             if sol:
                 self.local[nm] = union(sol)
         self.bpar = {body(k): body(v) for k, v in self.par.items() if body(k) != body(v)}
+        self.keepout = KO.boxes(layout)       # forbidden zones (lidars + guards): obstacles for the arm + a carried product
 
     @staticmethod
     def q_urdf(q):
@@ -125,6 +127,9 @@ class Checker:
                 pairs.append((nm, b))
         if held is not None:
             pairs += [('HELD', nm) for nm in extra if nm != 'HELD']
+        for nm, c, sz in self.keepout:        # only the arm (and a held product) against the forbidden zones
+            B[nm] = cube(c, sz); bb[nm] = np.array(B[nm].bounding_box())
+            pairs += [(nm, a) for a in armb] + ([(nm, 'HELD')] if held is not None else [])
         bad = []
         for a, b in pairs:
             A, Bx = bb[a], bb[b]

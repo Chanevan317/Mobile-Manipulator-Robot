@@ -6,7 +6,7 @@ chassis, made from the same numbers as the URDF (urdf_build.py EM_*), so the rea
 Writes:
   foot_plate_aluminium_8mm.dxf + holes_foot_plate.csv   laser / waterjet service (8 mm aluminium)
   tote_plywood_6mm.dxf + tote_panels.csv                CNC service (6 mm birch plywood, finger joints, glue only)
-  print/*.stl                                           PETG prints: corner lidar plate (x2), electronics box + lid, 2 front struts
+  print/*.stl                                           PETG prints: corner lidar plate + guard (x2 each), electronics box + lid, 2 front struts
   drawing_*.png, layout_*.png                           drawings and where everything goes (from the URDF)
   shopping_list.csv, checks.txt                         what to buy; the geometry checks of this package
 The README.md next to them is written by hand.
@@ -40,7 +40,7 @@ BEAM_BOT = (U.CB_Z0 + U.EM_DZ) * MM                      # 293: bottom of the be
 MOTOR = dict(x=(176.8, 233.2), y=(-137.7, -81.3), z=(185.0, 261.6))   # NEMA 23 under the beam (urdf column bbox)
 EBOX = dict(x=tuple(v * MM for v in U.EM_EBOX['x']), y=tuple(v * MM for v in U.EM_EBOX['y']), h=U.EM_EBOX['h'] * MM,
             notch=tuple(v * MM for v in U.EM_EBOX['notch']))
-LID = U.EM_LIDAR; LB = U.EM_LIDAR_BRK
+LID = U.EM_LIDAR; LB = U.EM_LIDAR_BRK; LG = U.EM_LIDAR_GUARD
 TOTE = U.EM_TOTE
 PLY = 6.0                                                # tote plywood
 BRK40 = 20.0                                             # 40-series L bracket: bolt 20 mm from the post face (CHECK the bought one)
@@ -200,7 +200,25 @@ def lidar_bracket():
         for rr in np.arange(16.0, 32.01, 0.5):
             cut.append(cyl(1.7, z0 - 1, z1 + 1, lx + rr * math.cos(a), ly + rr * math.sin(a), n=16))
     cut.append(cyl(8.0, z0 - 1, z1 + 1, lx, ly))
+    gx, gy = guard_post_xy()
+    cut.append(cyl(2.1, z1 - 7, z1 + 1, gx, gy, hole=True))          # M3 insert (Ø4.2) for the guard's post
     return b - union(cut)
+
+
+def guard_post_xy():
+    a = math.radians(LG['post_deg'])
+    return LID['x'] * MM + LG['post_rr'] * MM * math.cos(a), LID['y'] * MM + LG['post_rr'] * MM * math.sin(a)
+
+
+def lidar_guard():
+    """Guard over the lidar (front-left one, robot frame mm): a 5 mm roof 5 mm over the lidar's top on one 10 mm post
+    that stands on the plate's tab, toward the electronics box (the rear-right one: toward the tote), where the robot
+    already blocks the lidar's view. One M3 x 50 through the post into the plate's insert; head in the roof."""
+    lx, ly = LID['x'] * MM, LID['y'] * MM; gx, gy = guard_post_xy()
+    (r0, r1), pz = [v * MM for v in LG['roof_z']], LB['plate_z'][1] * MM
+    g = union([cyl(LG['roof_r'] * MM, r0, r1, lx, ly), cyl(LG['post_r'] * MM + 2, r0, r1, gx, gy),
+               cyl(LG['post_r'] * MM, pz, r0 + 0.5, gx, gy)])
+    return g - union([cyl(1.7, pz - 1, r1 + 1, gx, gy, hole=True), cyl(3.0, r1 - 3, r1 + 1, gx, gy, hole=True)])
 
 
 def lshape(x0, x1, y0, y1, nx, ny, z0, z1, d=0.0):
@@ -249,10 +267,10 @@ def strut():
 
 def print_parts():
     tray, lid = ebox()
-    lb = lidar_bracket()
-    placed = {'lidar_bracket': lb + xf(lb, Rz(180)), 'electronics_box': tray, 'electronics_box_lid': lid}
+    lb = lidar_bracket(); lg = lidar_guard()
+    placed = {'lidar_bracket': union([lb, lg, xf(lb, Rz(180)), xf(lg, Rz(180))]), 'electronics_box': tray, 'electronics_box_lid': lid}
     # print orientation: lidar plate flat, box upright, lid upside down
-    bed = {'P1_lidar_plate': lb,
+    bed = {'P1_lidar_plate': lb, 'P5_lidar_guard': xf(lg, Rx(180)),
            'P2_electronics_box': tray,
            'P3_electronics_box_lid': xf(lid, Rx(180)),
            'P4_front_strut': strut()}
@@ -289,12 +307,12 @@ def checks(rows_tote, info):
                     continue                             # the web bolts to the side rail, under the top plate's edge (the
                                                          # right one 3 mm under the foot plate, top plate between)
                 body.append((nm.split('_roller')[0], (v.get('name') or '').split('__')[0], F.xf(R.geom(v.find('geometry')), W0[nm] @ F.org(v)).scale((MM, MM, MM))))
-    lb = lidar_bracket(); worst = set()
+    lb = lidar_bracket() + lidar_guard(); worst = set()
     for brk in (lb, xf(lb, Rz(180))):
         for d_ in itertools.product((-3.0, 0.0, 3.0), repeat=3):
             t_ = brk.translate(d_)
             worst |= {(b, n) for b, n, s_ in body if (t_ ^ s_).volume() > 1e-3}
-    ok(not worst, f'corner lidars + plates >= 3 mm from the chassis, wheels and electronics box{"" if not worst else ": " + str(sorted(worst))}')
+    ok(not worst, f'corner lidar plates + guards >= 3 mm from the chassis, wheels and electronics box{"" if not worst else ": " + str(sorted(worst))}')
     wheel_top = (EM['R'] * 2) * MM
     ok(LID['z0'] * MM - wheel_top >= 15, f'lidar base {LID["z0"] * MM - wheel_top:.0f} mm over the wheel tops')
     ok(abs(LB['plate_z'][1] - LID['z0']) < 1e-6 and abs(LB['plate_z'][0] - EM['TOP']) < 1e-6, 'lidar plate on the top plate, lidar on the plate')
@@ -302,6 +320,13 @@ def checks(rows_tote, info):
     ok(out_ <= 50, f'lidar plate sticks out {out_:.0f} mm past the frame (limit 50)')
     gap_t = (LID['y'] - LID['r']) * MM - (-(TOTE['y'][0] - TOTE['wall'])) * MM
     ok(gap_t >= 5, f'rear-right lidar {gap_t:.0f} mm from the tote wall')
+    gx, gy = guard_post_xy()
+    ok(LG['roof_z'][0] * MM - (LID['z0'] + LID['h']) * MM >= 4, f'guard roof {LG["roof_z"][0] * MM - (LID["z0"] + LID["h"]) * MM:.0f} mm over the lidar top')
+    ok(math.hypot(gx - LID['x'] * MM, gy - LID['y'] * MM) - LG['post_r'] * MM - LID['r'] * MM >= 2, 'guard post clear of the lidar')
+    for bxp in LB['bolts_x']:
+        ok(math.hypot(bxp * MM - gx, LB['bolt_y'] * MM - gy) - LG['post_r'] * MM - 4.5 >= 2, f'plate bolt at x {bxp * MM:.0f} clear of the guard post')
+    tg = (-(TOTE['y'][0] - TOTE['wall']) - LID['y']) * MM                                     # tote wall vs rear guard roof
+    ok(math.hypot(0, tg) >= (LG['roof_r'] * MM + 3), f'rear guard roof {abs(tg) - LG["roof_r"] * MM:.0f} mm from the tote wall')
     for bxp in LB['bolts_x']:
         ok(math.hypot(bxp - LID['x'], LB['bolt_y'] - LID['y']) * MM - 4.5 >= LID['r'] * MM, f'plate bolt at x {bxp * MM:.0f} reachable beside the lidar')
     # electronics box vs foot plate, tote, column
@@ -315,9 +340,11 @@ def checks(rows_tote, info):
     # field of view of the two corner lidars in the scan plane (URDF bodies, lift 0)
     W = R.fk({'lift': 0}); z = W['lidar_front_left_scan'][2, 3]; segs = []
     for nm, l in R.links.items():
-        if nm.startswith('lidar_'):
+        if nm.startswith('lidar_') and not any((v.get('name') or '').startswith('lidar_guard') for v in l.findall('visual')):
             continue
         for v in l.findall('visual'):
+            if nm.startswith('lidar_') and not (v.get('name') or '').startswith('lidar_guard'):
+                continue                                     # the lidars' own bodies, plates; their guard posts DO count
             s = F.xf(R.geom(v.find('geometry')), W[nm] @ F.org(v)); bb = s.bounding_box()
             if bb[2] <= z <= bb[5]:
                 for poly in s.slice(z).to_polygons():
@@ -401,6 +428,7 @@ def layout_pictures(out, placed):
            'lidar': (0.10, 0.75, 0.80), 'lidar_bracket': (0.95, 0.85, 0.30), 'tote': (0.86, 0.74, 0.52),
            'column': (0.80, 0.80, 0.82), 'carriage': (0.55, 0.70, 0.90), 'arm': (0.80, 0.84, 0.90), 'estop': (0.9, 0.1, 0.1)}
     def key(link, vname):
+        if vname == 'lidar_guard': return 'lidar_bracket'   # drawn from the printed plate + guard meshes
         if vname: return vname
         if link.startswith('wheel'): return 'wheel'
         if link in ('column', 'top_beam'): return 'column'
@@ -419,7 +447,7 @@ def layout_pictures(out, placed):
         P, Tr = mesh_arrays(s); parts[k] = [P[Tr]]
     parts = {k: np.vstack(v) for k, v in parts.items()}
     LBL = {'electronics_box': 'Electronics box (print P2 + P3)\ncomputer + lift driver + USB hub', 'foot_plate': 'Foot plate, 8 mm aluminium\n(laser cut)',
-           'post_4040': '4040 post, holds the C-Beam', 'lidar': 'Corner lidar (x2: front-left, rear-right)\nscan plane 206 mm, above the wheels', 'lidar_bracket': 'Lidar plate (print P1, x2)\non the top plate corner',
+           'post_4040': '4040 post, holds the C-Beam', 'lidar': 'Corner lidar (x2: front-left, rear-right)\nscan plane 206 mm, above the wheels', 'lidar_bracket': 'Lidar plate + guard (P1 + P5, x2)\non the top plate corner',
            'tote': 'Tote, 6 mm plywood (CNC)\nslanted back board inside', 'column': 'C-Beam lift column', 'carriage': 'Carriage + scene camera',
            'arm': 'SCARA arm (folded)', 'batt': 'Battery (under the top plate)', 'drv': 'Motor drivers, fuses, DC-DC\n(under the top plate)',
            'drive_motor': 'Drive motor (x4)', 'wheel': '152 mm mecanum wheel (x4)', 'frame_2020': 'EasyMech 2020 frame', 'estop': 'E-stop'}
@@ -462,6 +490,7 @@ def shopping(out, plate_rows, tote_rows):
         ('suspension', 'printed strut P4 (PETG, 100 % infill) + 2 x M4 x 25 bolt + nyloc each', 'replaces each FRONT shock (same 98 mm eye-to-eye)', 2),
         ('lidar', 'lidar (not chosen; RPLIDAR A2 / C1 / S2 size, Ø <= 80 mm)', 'front-left + rear-right frame corners, scan plane 206 mm', 2),
         ('lidar', 'printed plate P1 (PETG) + 2 x M5 x 16 + 2 T-nuts (above) + 4 x M2.5 / M3 x 10 each', 'on the top plate corner, bolted into the side rail', 2),
+        ('lidar', 'printed guard P5 (PETG) + 1 x M3 x 50 + 1 M3 heat-set insert each', 'roof over the lidar, screwed to the plate', 2),
         ('electronics', 'printed box P2 + lid P3 (PETG) + 4 x M3 x 8 heat-set insert + 4 x M3 x 12', 'computer + lift driver + USB hub', 1),
         ('electronics', '4 x M5 x 12 button head + washer (or 3M Dual Lock tape, no drilling)', 'box floor into the front / cross rails', 4),
         ('electronics', 'battery 24 V LiFePO4 ~20 Ah, <= 230 x 140 x 80 (or what the base owner picks)', 'under the top plate, at the rear', 1),

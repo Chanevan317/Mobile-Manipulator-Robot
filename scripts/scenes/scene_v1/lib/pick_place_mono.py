@@ -42,6 +42,9 @@ FURN_MARGIN = float(os.environ.get('P2T_FURN_MARGIN', 0.005))
 CACHE_FILE = os.path.join(os.path.expanduser('~'), '.cache', 'mobile_manipulator',
                           ('pick_to_tote_plans.json' if MP.LAYOUT == 'prototype_mono_arm' else f'pick_to_tote_plans_{MP.LAYOUT}.json')
                           .replace('.json', '.json' if FURN_MARGIN == 0.005 else f'_m{FURN_MARGIN * 1000:.0f}.json'))   # own cache per margin
+if CO.KO.zones(MP.LAYOUT):    # forbidden zones (keepout.py): plans made without / with other zones must not be reused
+    import hashlib
+    CACHE_FILE = CACHE_FILE.replace('.json', '_ko' + hashlib.md5(repr((CO.KO.boxes(MP.LAYOUT))).encode()).hexdigest()[:8] + '.json')
 
 # set by init()
 task = items = watch = st = cams = planner = chk = BL = None

@@ -67,8 +67,8 @@
     <visual name="bottom_plate"><origin xyz="0 0 0.0395" rpy="0 0 0"/><geometry><box size="0.35 0.234 0.003"/></geometry><material name="mat_36"/></visual>
     <visual name="batt"><origin xyz="-0.115 0 0.081" rpy="0 0 0"/><geometry><box size="0.1 0.14 0.08"/></geometry><material name="mat_27"/></visual>
     <visual name="drv"><origin xyz="0.0925 0 0.0585" rpy="0 0 0"/><geometry><box size="0.135 0.18 0.035"/></geometry><material name="mat_27"/></visual>
-    <visual name="electronics_box"><origin xyz="0.1985 0.05 0.2105" rpy="0 0 0"/><geometry><box size="0.147 0.19 0.085"/></geometry><material name="mat_37"/></visual>
-    <visual name="electronics_box__1"><origin xyz="0.1565 0.165 0.2105" rpy="0 0 0"/><geometry><box size="0.063 0.04 0.085"/></geometry><material name="mat_37"/></visual>
+    <visual name="electronics_box"><origin xyz="0.1985 0.0475 0.2105" rpy="0 0 0"/><geometry><box size="0.147 0.185 0.085"/></geometry><material name="mat_37"/></visual>
+    <visual name="electronics_box__1"><origin xyz="0.1565 0.1625 0.2105" rpy="0 0 0"/><geometry><box size="0.063 0.045 0.085"/></geometry><material name="mat_37"/></visual>
     <visual name="suspension"><origin xyz="0.215 0.225 0.076" rpy="0 0 0"/><geometry><box size="0.05 0.03 0.06"/></geometry><material name="mat_00"/></visual>
     <visual name="drive_motor"><origin xyz="0.215 0.14 0.076" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0225" length="0.14"/></geometry><material name="mat_38"/></visual>
     <visual name="suspension__1"><origin xyz="0.18 0.2 0.088" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
@@ -90,8 +90,8 @@
     <visual name="suspension__14"><origin xyz="-0.18 -0.2 0.124" rpy="0 0 0"/><geometry><box size="0.008 0.04 0.012"/></geometry><material name="mat_27"/></visual>
     <visual name="suspension__15"><origin xyz="-0.25 -0.202 0.111" rpy="-0.35 0 0"/><geometry><cylinder radius="0.011" length="0.098"/></geometry><material name="mat_33"/></visual>
     <visual name="foot_plate"><origin xyz="0.2 -0.12 0.172" rpy="0 0 0"/><geometry><box size="0.15 0.14 0.008"/></geometry><material name="mat_00"/></visual>
-    <collision><origin xyz="0.1985 0.05 0.2105" rpy="0 0 0"/><geometry><box size="0.147 0.19 0.085"/></geometry></collision>
-    <collision><origin xyz="0.1565 0.165 0.2105" rpy="0 0 0"/><geometry><box size="0.063 0.04 0.085"/></geometry></collision>
+    <collision><origin xyz="0.1985 0.0475 0.2105" rpy="0 0 0"/><geometry><box size="0.147 0.185 0.085"/></geometry></collision>
+    <collision><origin xyz="0.1565 0.1625 0.2105" rpy="0 0 0"/><geometry><box size="0.063 0.045 0.085"/></geometry></collision>
     <collision><origin xyz="0 0 0.103" rpy="0 0 0"/><geometry><box size="0.55 0.38 0.13"/></geometry></collision>
     <collision><origin xyz="0.215 0.155 0.076" rpy="0 0 0"/><geometry><box size="0.05 0.17 0.06"/></geometry></collision>
     <collision><origin xyz="0.215 -0.155 0.076" rpy="0 0 0"/><geometry><box size="0.05 0.17 0.06"/></geometry></collision>
@@ -609,8 +609,12 @@
     <visual name="lidar"><origin xyz="0 0 0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.038" length="0.041"/></geometry><material name="mat_39"/></visual>
     <visual name="lidar_bracket"><origin xyz="0 0 -0.004" rpy="0 0 0"/><geometry><cylinder radius="0.04" length="0.008"/></geometry><material name="mat_40"/></visual>
     <visual name="lidar_bracket__1"><origin xyz="-0.0575 -0.011 -0.004" rpy="0 0 0"/><geometry><box size="0.045 0.022 0.008"/></geometry><material name="mat_40"/></visual>
+    <visual name="lidar_guard"><origin xyz="0 0 0.0485" rpy="0 0 0"/><geometry><cylinder radius="0.046" length="0.005"/></geometry><material name="mat_40"/></visual>
+    <visual name="lidar_guard__1"><origin xyz="-0.0432259 -0.0157329 0.0485" rpy="0 0 0"/><geometry><cylinder radius="0.007" length="0.005"/></geometry><material name="mat_40"/></visual>
+    <visual name="lidar_guard__2"><origin xyz="-0.0432259 -0.0157329 0.023" rpy="0 0 0"/><geometry><cylinder radius="0.005" length="0.046"/></geometry><material name="mat_40"/></visual>
     <collision><origin xyz="0 0 0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.038" length="0.041"/></geometry></collision>
     <collision><origin xyz="0 0 -0.004" rpy="0 0 0"/><geometry><cylinder radius="0.04" length="0.008"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0485" rpy="0 0 0"/><geometry><cylinder radius="0.046" length="0.005"/></geometry></collision>
   </link>
   <joint name="lidar_front_left_fixed" type="fixed"><parent link="base_link"/><child link="lidar_front_left"/><origin xyz="0.275 0.19 0.176" rpy="0 0 0"/></joint>
   <link name="lidar_front_left_scan">
@@ -622,8 +626,12 @@
     <visual name="lidar__1"><origin xyz="0 0 0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.038" length="0.041"/></geometry><material name="mat_39"/></visual>
     <visual name="lidar_bracket__2"><origin xyz="0 0 -0.004" rpy="0 0 0"/><geometry><cylinder radius="0.04" length="0.008"/></geometry><material name="mat_40"/></visual>
     <visual name="lidar_bracket__3"><origin xyz="-0.0575 -0.011 -0.004" rpy="0 0 0"/><geometry><box size="0.045 0.022 0.008"/></geometry><material name="mat_40"/></visual>
+    <visual name="lidar_guard__3"><origin xyz="0 0 0.0485" rpy="0 0 0"/><geometry><cylinder radius="0.046" length="0.005"/></geometry><material name="mat_40"/></visual>
+    <visual name="lidar_guard__4"><origin xyz="-0.0432259 -0.0157329 0.0485" rpy="0 0 0"/><geometry><cylinder radius="0.007" length="0.005"/></geometry><material name="mat_40"/></visual>
+    <visual name="lidar_guard__5"><origin xyz="-0.0432259 -0.0157329 0.023" rpy="0 0 0"/><geometry><cylinder radius="0.005" length="0.046"/></geometry><material name="mat_40"/></visual>
     <collision><origin xyz="0 0 0.0205" rpy="0 0 0"/><geometry><cylinder radius="0.038" length="0.041"/></geometry></collision>
     <collision><origin xyz="0 0 -0.004" rpy="0 0 0"/><geometry><cylinder radius="0.04" length="0.008"/></geometry></collision>
+    <collision><origin xyz="0 0 0.0485" rpy="0 0 0"/><geometry><cylinder radius="0.046" length="0.005"/></geometry></collision>
   </link>
   <joint name="lidar_rear_right_fixed" type="fixed"><parent link="base_link"/><child link="lidar_rear_right"/><origin xyz="-0.275 -0.19 0.176" rpy="0 0 3.14159"/></joint>
   <link name="lidar_rear_right_scan">
@@ -631,7 +639,7 @@
   </link>
   <joint name="lidar_rear_right_scan_fixed" type="fixed"><parent link="lidar_rear_right"/><child link="lidar_rear_right_scan"/><origin xyz="0 0 0.03" rpy="0 0 0"/></joint>
   <link name="tote">
-    <inertial><origin xyz="-0.145151 0.0225 0.231184" rpy="0 0 0"/><mass value="0.768"/><inertia ixx="0.0107414" ixy="-1.36424e-18" ixz="-0.000341499" iyy="0.0127708" iyz="2.27374e-18" izz="0.0200754"/></inertial>
+    <inertial><origin xyz="-0.144964 0.025 0.231298" rpy="0 0 0"/><mass value="0.756"/><inertia ixx="0.0103368" ixy="9.09495e-19" ixz="-0.000341144" iyy="0.0125835" iyz="-2.72848e-18" izz="0.0195269"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/emtote_tote.stl"/></geometry><material name="mat_29"/></visual>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/emtote_c00.stl"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/emtote_c01.stl"/></geometry></collision>

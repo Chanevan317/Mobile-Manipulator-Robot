@@ -434,7 +434,7 @@ EM = dict(L=0.550, W=0.380, TOP=0.168, TPL=0.003, CLEAR=0.038, BPL=0.003, BOT_W=
 EM_CX = round(EM['L'] / 2 - 0.07, 3)          # 0.205: column / shoulder 70 mm behind the frame's front edge, as on the 0.45 base
 EM_TOTE_DEPTH = 0.190   # m: tote bottom .. rim (user 2026-12-08: 'make the walls taller'; was MH.TOTE_DEPTH 0.12)
 EM_TOTE = MH.base_tote(EM['L'], EM['W'], EM_CX, round(EM['TOP'] + 0.010, 3), simple=True, ramp=(-0.070, 28.0), depth=EM_TOTE_DEPTH,
-                   ys=(-0.138, 0.183))   # right wall moved in 45 mm (outer y -0.145) for the rear-right lidar (2026-12-08)   # plain 4-sided box behind the arm, full length, slanted back board (user 2026-12-08: option 2), on the top plates (10 mm as before)
+                   ys=(-0.133, 0.183))   # right wall moved in 50 mm (outer y -0.140) for the rear-right lidar + its guard (2026-12-08)   # plain 4-sided box behind the arm, full length, slanted back board (user 2026-12-08: option 2), on the top plates (10 mm as before)
 EM_FOOT = dict(t=0.008, x=(EM_CX - 0.080, EM['L'] / 2), y=(-EM['W'] / 2, -0.050))   # 8 mm aluminium plate under the column,
 # 150 x 140, flush with the frame's front / right edges; 3 mm in front of the tote's outer wall (x 0.122)
 EM_DZ = -0.020   # m: column, carriage and arm 20 mm LOWER than prototype_mono_arm (user 2026-12-08): the hand-down TCP at lift 0
@@ -452,13 +452,19 @@ EM_LIDAR = dict(x=0.275, y=0.190, z0=0.176, scan=0.206, r=0.038, h=0.041, m=0.19
 # tote's right wall moved in (EM_TOTE ys) and a corner notch in the electronics box (EM_EBOX notch). A placeholder of
 # RPLIDAR A2 size (dia 76 x 41, 190 g; model not chosen). (Before: low lidars beside the wheels on long printed arms, then
 # pods 35 mm outside the corners; both history.)
-EM_LIDAR_BRK = dict(plate_z=(0.168, 0.176), disc_r=0.040, tab_x=(0.195, 0.240), tab_y=(0.168, 0.190), bolts_x=(0.205, 0.228),
+EM_LIDAR_BRK = dict(plate_z=(0.168, 0.176), disc_r=0.040, tab_x=(0.195, 0.240), tab_y=(0.168, 0.190), bolts_x=(0.205, 0.218),
                     bolt_y=0.180)
+EM_LIDAR_GUARD = dict(roof_z=(0.222, 0.227), roof_r=0.046, post_r=0.005, post_rr=0.046, post_deg=200.0)
+# printed guard over each lidar (user 2026-12-08: "some protection above each lidar"): a 5 mm roof 5 mm over the lidar's top
+# (0.217), on ONE 10 mm post standing on the plate's tab at post_deg (front-left lidar frame; the rear-right one turned 180):
+# that direction looks into the electronics box (front-left) / the tote (rear-right), so the post blocks nothing the robot
+# doesn't already block. Screwed on with one M3 through the post into an insert in the plate. The arm keeps out of a box
+# round lidar + guard (scripts/common/keepout.py).
 # printed lidar plate (easymech_build.py; base-frame numbers for the front-left one): a disc r 40 under the lidar centred on
 # the frame corner + a tab along the side rail with 2 x M5 into the rail's top slot (through the top plate) beside the lidar
 # (reachable with the lidar on). The lidar screws to the disc from below BEFORE the plate goes on. Rear-right: same part
 # turned 180 deg.
-EM_EBOX = dict(x=(0.125, 0.272), y=(-0.045, 0.185), h=0.085, m=1.7, notch=(0.188, 0.145))   # notch: corner x >= / y >= cut out for the front-left lidar + its plate tab   # electronics box on the top plate, front-left beside the
+EM_EBOX = dict(x=(0.125, 0.272), y=(-0.045, 0.185), h=0.085, m=1.7, notch=(0.188, 0.140))   # notch: corner x >= / y >= cut out for the front-left lidar, its plate tab and guard roof   # electronics box on the top plate, front-left beside the
 # column (user 2026-12-08: 'keep compute and so on near the lift'): compute (Jetson AGX Orin dev kit 110 x 110 x 72) + lift
 # stepper driver (120 x 80 x 35) + USB hub, lid on top; ESTIMATE until the parts are chosen. In the arm's reach: collision box
 EM_UNDER = dict(batt=((-0.165, -0.065, -0.07, 0.07, 0.08), 4.0), drv=((0.025, 0.160, -0.09, 0.09, 0.035), 1.0))   # under the top
@@ -560,12 +566,18 @@ def base_easymech_xml():
     disc = (f'0 0 {pzc:.6g}', cy(Bk['disc_r'], pz1 - pz0))
     tab = (f'{sum(Bk["tab_x"])/2 - Ld["x"]:.6g} {sum(Bk["tab_y"])/2 - Ld["y"]:.6g} {pzc:.6g}',
            bx(Bk['tab_x'][1] - Bk['tab_x'][0], Bk['tab_y'][1] - Bk['tab_y'][0], pz1 - pz0))
+    Gd = EM_LIDAR_GUARD; rz0, rz1 = Gd['roof_z']; pa = math.radians(Gd['post_deg'])
+    px, py = Gd['post_rr'] * math.cos(pa), Gd['post_rr'] * math.sin(pa)
+    guard = [(f'0 0 {(rz0 + rz1)/2 - Ld["z0"]:.6g}', cy(Gd['roof_r'], rz1 - rz0)),                         # roof
+             (f'{px:.6g} {py:.6g} {(rz0 + rz1)/2 - Ld["z0"]:.6g}', cy(Gd['post_r'] + 0.002, rz1 - rz0)),     # roof lobe over the post
+             (f'{px:.6g} {py:.6g} {(pz1 + rz0)/2 - Ld["z0"]:.6g}', cy(Gd['post_r'], rz0 - pz1))]             # post
     for nm, sg in (('lidar_front_left', 1), ('lidar_rear_right', -1)):
         lv = vprim(f'0 0 {Ld["h"]/2:.6g}', cy(Ld['r'], Ld['h']), (0.10, 0.10, 0.11, 1), name='lidar')
         lv += vprim(*disc, PETG, name='lidar_bracket') + vprim(*tab, PETG, name='lidar_bracket')
+        lv += ''.join(vprim(xyz, g, PETG, name='lidar_guard') for xyz, g in guard)
         props = [cyl_props(Ld['m'], Ld['r'], Ld['h'], (0, 0, Ld['h'] / 2)), cyl_props(0.04, Bk['disc_r'], pz1 - pz0, (0, 0, pzc))]
         o += f'  <link name="{nm}">\n' + inertial(*combine(props)) + lv + cprim(f'0 0 {Ld["h"]/2:.6g}', cy(Ld['r'], Ld['h'])) + \
-             cprim(*disc) + '  </link>\n'
+             cprim(*disc) + cprim(*guard[0]) + '  </link>\n'
         o += joint(f'{nm}_fixed', 'fixed', 'base_link', nm, f'{sg * Ld["x"]:.6g} {sg * Ld["y"]:.6g} {Ld["z0"]:.6g}',
                    f'0 0 {0 if sg > 0 else math.pi:.6g}')
         o += frame_link(f'{nm}_scan')

@@ -36,7 +36,7 @@ FOOT = dict(back=0.295, front=0.295, side=0.29) if G.LAYOUT == 'prototype_mono_e
 # rear-right, centred on the frame's corners, above the wheels) stick out past the body: FOOT_EXTRA (robot frame u0, u1, v0, v1), so only those
 # corners grow Mono holder:   # (0.25 / 0.26 / 0.25 on the 0.50 base until 2026-11-24)   # robot frame: base 0.50 x 0.50 + bumper (mono holder: the scene camera is
                                                 # inside, x ~0.14; with the ring it reached x 0.341 -> front 0.34)
-FOOT_EXTRA = [(0.235, 0.315, 0.150, 0.230), (-0.315, -0.235, -0.230, -0.150)] if G.LAYOUT == 'prototype_mono_easymech' else []
+FOOT_EXTRA = [(0.229, 0.321, 0.144, 0.236), (-0.321, -0.229, -0.236, -0.144)] if G.LAYOUT == 'prototype_mono_easymech' else []
 MARGIN = 0.02
 TURN_R = max([math.hypot(FOOT['front'], FOOT['side'])] + [math.hypot(max(abs(a), abs(b)), max(abs(c), abs(d)))
               for a, b, c, d in FOOT_EXTRA]) + 0.03     # clearance needed to turn on the spot

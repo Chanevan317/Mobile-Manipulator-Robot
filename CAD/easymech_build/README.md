@@ -19,8 +19,8 @@ python3 easymech_build.py ../../CAD/easymech_build
 |---|---|---|
 | Foot plate + 4040 post | front-right corner of the top plate; the C-Beam stands on the post | plate: laser / waterjet cut; post: cut to length by the seller |
 | Electronics box (P2 + lid P3) | front-left of the top plate, next to the column; its front-left corner is cut out for the lidar | 3D print, PETG |
-| 2 lidars on plates (P1, print 2) | centred on the front-left and rear-right **corners of the top plate**, above the wheels | plate: 3D print, PETG |
-| Tote with a slanted back board | rear two thirds of the top plate, 45 mm in from the right edge (room for the rear lidar) | 6 mm plywood, CNC cut |
+| 2 lidars on plates (P1) with a guard roof (P5), print 2 each | centred on the front-left and rear-right **corners of the top plate**, above the wheels | plate: 3D print, PETG |
+| Tote with a slanted back board | rear two thirds of the top plate, 50 mm in from the right edge (room for the rear lidar and its guard) | 6 mm plywood, CNC cut |
 | Battery | under the top plate, at the rear | bought (not chosen yet) |
 | Motor drivers, fuses, power converters | under the top plate, in front of the battery | bought with the base |
 | 2 rigid struts (P4) | in place of the 2 **front** shocks | 3D print, PETG |
@@ -36,8 +36,14 @@ lidar sees about **270°**, along both faces of its corner; together they see **
 20 cm (a box on the floor) are under the scan plane: a front camera or bumper covers that later.
 
 **Robot size:** 0.58 m wide (wheels). Each lidar plate sticks out 40 mm past its frame corner (the lidar 38 mm).
-Shelf docking is almost the same as without lidars: one stop is 2 cm farther away. The tote is 335 mm wide outside (was
+Shelf docking is almost the same as without lidars: one stop is 3 cm farther away. The tote is 330 mm wide outside (was
 380), about 19 L usable (was 22).
+
+**Lidar guard and forbidden zone:** a printed roof (P5) sits 5 mm over each lidar, on one post on the side that faces the
+robot (that direction is already blocked by the box or the tote, so the post costs no view). The arm is not allowed near
+the lidars: the software keeps it out of a box 3 cm round each lidar and its guard, from the floor to 3 cm over the roof.
+The planner plans round these boxes, and any command that would move the arm into one (planner, teleop or a trained
+policy) is not sent: the arm stops (`scripts/common/keepout.py`).
 
 ## 2. Check before you order
 
@@ -70,6 +76,7 @@ The full list with quantities is in `shopping_list.csv`.
 | File | What | Size (mm) | Notes |
 |---|---|---|---|
 | `P1_lidar_plate.stl` | corner lidar plate, **print 2** | 120 × 80 × 8 | flat, 30 % infill |
+| `P5_lidar_guard.stl` | lidar guard roof + post, **print 2** | 96 × 92 × 51 | roof down as exported, 30 % infill |
 | `P2_electronics_box.stl` | electronics box | 147 × 230 × 82 | open side up, 15 % infill |
 | `P3_electronics_box_lid.stl` | lid | 147 × 230 × 6 | top face down |
 | `P4_front_strut.stl` | front strut, print 2 | 112 × 14 × 8 | flat, **100 % infill** |
@@ -110,14 +117,16 @@ The full list with quantities is in `shopping_list.csv`.
    screws can't be reached once the plate is on). Lay one plate on the **front-left** corner of the top plate and the
    other, turned round, on the **rear-right** corner, the lidar centred on the corner. Drill the top plate through the
    plate's 2 holes (5.5 mm) and bolt with 2 × M5 × 16 each into the side-rail T-nuts. Check the lidar is level, and point
-   its cable exit toward the chassis.
+   its cable exit toward the chassis. Then put the guard (P5) on: press an M3 heat-set insert into the plate's small
+   hole beside the lidar, stand the guard's post on it and screw it down with an M3 × 50 through the roof. The roof must
+   not touch the lidar (5 mm gap).
 8. **Under the top plate.** Battery at the rear, drivers / fuses / converters in front of it (`layout_2`).
 9. **Electronics box.** Press 5 M3 heat-set inserts into the corner posts. Put the box front-left, next to the column,
    and bolt its floor (4 × M5 × 12 into the rail T-nuts, or Dual Lock). The cable openings face the column and the
    front. Lid: 5 × M3 × 12. Its cut-out corner goes round the front-left lidar.
 10. **Tote.** Glue the panels (finger joints, tape while it dries), then glue the 2 ribs against the side walls at the
     back and the back board on top of them. Stick 4 rubber feet (10 mm) underneath, and put it on the top plate
-    behind the column, flush with the left edge (its right wall then sits 45 mm in from the right edge, beside the
+    behind the column, flush with the left edge (its right wall then sits 50 mm in from the right edge, beside the
     rear lidar), with Dual Lock.
 11. **Cables to the carriage.** Run power, USB and the servo bus in a drag chain (10 × 20 mm) from the box up the
     column to the carriage. Its brackets are made once the carriage is assembled.
