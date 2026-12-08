@@ -1,9 +1,12 @@
-# Policy comparison on scene_v0 (2026-12-04 .. 12-06)
+# Policy comparison on scene_v0 (2026-12-04 .. 12-08)
 
 **Short answer:** ACT for the whole move is the best here (30 / 30, and 20 / 20 outside the trained range, fastest).
 SmolVLA is as good but much heavier. PocketDP3 is perfect inside the trained range but stalls outside it. Starting
 with IK and handing over to a policy did not help; IK + ACT was the worst (12 / 30).
 ACT does just as well without the depth picture (30 / 30, 20 / 20), so depth is not needed on this simple scene.
+**Robot not at the same spot + real-camera depth noise (2026-12-07 .. 08):** the old models drop to 16 / 30 (no depth)
+and 7 / 30 (with depth). Retrained on demos with the robot moved, every ACT version scores 27-28 / 30, with or without
+depth, and better than our own planner (22 / 30). See "Robot moved + depth noise".
 
 **Question:** which way of controlling the arm picks the milk carton best: a learned policy for the whole move, or our
 own IK for the first part with a learned policy for the grasp? Policies tried: ACT, PocketDP3 and SmolVLA.
@@ -150,6 +153,51 @@ see in a colour picture, so the depth picture adds nothing here. Without it, tra
 glass / shiny products or poor light, which this test does not have. (The SmolVLA depth check was not run: 6 h of
 training for the same likely answer.)
 
+## Robot moved + depth noise (2026-12-07 .. 08)
+
+**Question:** after driving up to a shelf, the robot never stands at exactly the same spot. Does ACT still work, and
+does depth help then, now with the noise of a real depth camera?
+
+**Test:** the same 30 milk placements as the normal test (seed 1000), but the robot is put up to **+-5 cm and +-5 deg**
+from its spot in every trial. Every depth picture the policies see carries **Gemini 2 noise** (`depth_noise.py`: grain,
+wobble, steps, edge bands, shadows, holes, dark / shiny pixels), in training and in the test.
+
+**New data:** 260 planner tries with the robot moved the same way (`run_base.sh`, seed 2); **207 kept** (66,410 frames).
+The other 53 were out of the planner's reach. Same training settings as `act_full` (40k steps, batch 32).
+
+**Depth-aware ACT versions** (new, a LeRobot plugin in `compare_v0/`):
+- `act_rgbd`: the scene colour and depth as **one 4-channel picture** (+ wrist colour).
+- `act_pc`: the scene as a **point cloud** in the robot frame, cut into patches, each patch one token (+ wrist colour).
+
+| Model | Trained on | Success | Failed trials | Training memory / step time |
+|---|---|---|---|---|
+| Planner, camera finds the milk (reference) | | 22 / 30 | 3, 4, 13, 20, 25-28: no IK for the grasp | |
+| Old ACT with depth picture (`act_full`) | robot always at the same spot, clean depth | **7 / 30** | 23 trials | |
+| Old ACT without depth (`act_nodepth`) | the same | **16 / 30** | 14 trials | |
+| **ACT with depth picture** (`act_base`) | robot moved, depth noise | **27 / 30** | 13, 20, 28 | 10.1 GB / 0.34 s |
+| **ACT without depth** (`act_base_nodepth`) | the same | **27 / 30** | 13, 20, 28 | 6.5 GB / 0.23 s |
+| **ACT RGB-D, 4-channel** (`act_rgbd`) | the same | **27 / 30** | 13, 25, 28 | 7.0 GB / 0.23 s |
+| **ACT point cloud** (`act_pc`) | the same | **28 / 30** | 13, 28 | 4.2 GB / 0.15 s |
+
+All four new models end training at the same loss (l1 0.016-0.017). Policy time per trial ~11 s (10.6 s for `act_pc`).
+
+What this means:
+- **Train with the robot moved.** The old models never saw the robot anywhere else, and fail half or more of the time.
+  The old model with the depth picture fails worst: the noisy depth looks nothing like the clean depth it learned on.
+- **Retrained, depth makes almost no difference.** 27, 27, 27 and 28 / 30. One trial is well inside chance on 30
+  trials: this test can't tell the four apart.
+- **The failures are the hardest placements, not a depth problem.** Trials 13 and 28 fail for every model. All the
+  failed trials are ones where our planner found no grasp at all (the milk at the edge of the arm's reach, robot 4-7 cm
+  off). In every failure the hand **knocks the milk onto its side** (tilt 90 deg); no other product falls.
+- **The policies beat the planner again** (27-28 vs 22): the planner gives up when its fixed grasp is out of reach,
+  the policies find another way to the milk.
+- **`act_pc` is the cheapest to train** (4.2 GB, 2.2 x faster per step than with the depth picture) and scored best by one
+  trial. It needs a depth camera and point-cloud code on the robot.
+
+**Recommendation (unchanged):** ACT for the whole move. Record demos with the robot parked a little differently each
+time (as it will be after driving). Depth is still not needed on this scene; with clutter, glass or shiny products the
+point-cloud version (`act_pc`) is the one to try first.
+
 ## Bugs found on the way (and fixed)
 
 1. **PocketDP3 normalizer (0 / 30 -> 30 / 30).** In the planner demos, the wrist pitch and roll hardly move (roll
@@ -197,6 +245,7 @@ leader demos; a faster farthest-point sampling for PocketDP3.
 - Code: `train_pipeline/compare_v0/` (`run_all.sh` = the whole run; `evals_round2.sh`, `evals_round3.sh`,
   `evals_round4_hard.sh`, `evals_round5.sh`, `smolvla_after.sh`, `retrain_pdp3.sh` = the reruns after the fixes and the
   extra tests; `depth_ablation.sh` = ACT without the depth picture, on `data/lerobot/v0cmp_nodepth`: v0cmp_full's
-  data / videos linked, metadata without the depth picture).
+  data / videos linked, metadata without the depth picture; `run_base.sh` = robot-moved data + old / new ACT tests;
+  `run_depth_variants.sh` = `act_rgbd` and `act_pc` on the same data).
 - Results: `train_pipeline/outputs/compare_v0/eval/<name>/results.json` + one picture strip per trial
   (`trial_NN.jpg`: scene camera on top, wrist camera below, every 2 s). Logs in `outputs/compare_v0/logs/`.
