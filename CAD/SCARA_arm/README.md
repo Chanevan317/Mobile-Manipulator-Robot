@@ -4,10 +4,13 @@ One arm. For the two-arm robot, print and buy everything twice. Both arms use th
 
 **Printing?** Go to [Print settings](#print-settings-bambu-lab-a1-pla-pro) and print the fit test first.
 
+**Assembling?** Follow [assembly_guide/README.md](assembly_guide/README.md): pictures of every insert and every step.
+
 ## What's in the folder
 
 | Path | What it is | Opens in |
 |---|---|---|
+| `assembly_guide/` | Step-by-step assembly with pictures: which insert goes where, screws per step | Any Markdown viewer |
 | `print_ready_stl/` | One STL per printed part, laid flat and ready to slice | Any slicer |
 | `assembly_stl/` | The same parts in their assembled positions (they line up when you import them all) | Any CAD program or viewer |
 | `assembly_stl/purchased/` | Servos, 6808 bearings, MGN9 rail and blocks, camera envelope, and every screw, insert and nut, grouped by size | Any CAD program or viewer |
@@ -220,7 +223,7 @@ the top of the roll clamp, and out of the yoke's back wall.
 
 ## Wrist camera (tilt with one bolt)
 
-The camera board screws to the cradle's 4 standoffs (M2 × 12 self-tapping, 28 × 28 mm pattern), lens forward. The
+The camera board screws to the cradle's 4 standoffs (M2 × 8 self-tapping, 28 × 28 mm pattern), lens forward. The
 cradle sits between the two cheeks of the fork on the roll clamp, and **one M3 × 55 bolt** goes through both cheeks
 and the tube on the back of the cradle, with a nyloc nut. Loosen the nut, tilt the camera, tighten: the cheeks clamp
 the tube ends and hold the angle (like a GoPro mount).
