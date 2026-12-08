@@ -410,6 +410,113 @@ CB_PROPS['column'].append(box_props(0.20, (CB_FOOT['t'], CB_FOOT['w'], CB_FOOT['
 MONO_LIFT_MAX = 0.81                                  # mono ring (layout B): its clamp meets the top end mount between 0.815 and 0.820
 
 
+# ---------------------------------------------------------------- DRAFT (2026-12-07): bought EasyMech chassis
+# EasyMech "Independent Suspension Shock Absorber Chassis" (Robu SKU 1363935, rated 60 kg). From Robu's drawing
+# (suspension-chassis-SKETCH, mm) EXACT: overall 580 x 580 with the wheels, 2020 frame 550 (x, driving direction) x 380 (y),
+# wheelbase 430, top surface 168 over the floor, ground clearance 38 (bottom plate), bottom plate 234 wide, linkage span
+# 420, 4 x 152 mm mecanum. Wheel width 45 (EasyMech wheel listing) -> track 580 - 45 = 535. From the assembly guide: top
+# frame + lower frame of 2020 (380 / 310 / 550 / 100 mm pieces; the 310s 70 mm in from the 380's ends -> y +-110), 4
+# parallel linkages + a 98 mm spring shock per wheel, Orange PGM45775 motor + 6902ZZ bearing housing + 10 mm shaft per
+# wheel, two top plates (M4 sliding nuts), bottom plate on M6. ESTIMATED: plate thicknesses, the inner rails' heights,
+# motor size (45 x 140), linkage / shock placement (visual only), every mass. The suspension is RIGID here (drawn, no
+# joint): plan = the 2 front shocks replaced by solid struts; the rear springs are not simulated yet.
+EM = dict(L=0.550, W=0.380, TOP=0.168, TPL=0.003, CLEAR=0.038, BPL=0.003, BOT_W=0.234, BOT_L=0.350, WB=0.430,
+          R=0.076, WW=0.045, TRACK=0.535, NR=15, RR=0.0135, LINK_Y=0.210,
+          M_WHEEL=0.53, M_MOTOR=0.80, M_UNIT=0.40, M_TOP=3.0, M_LOW=1.5, M_BATT=5.0)
+EM_CX = round(EM['L'] / 2 - 0.07, 3)          # 0.205: column / shoulder 70 mm behind the frame's front edge, as on the 0.45 base
+EM_TOTE_DEPTH = 0.190   # m: tote bottom .. rim (user 2026-12-08: 'make the walls taller'; was MH.TOTE_DEPTH 0.12)
+EM_TOTE = MH.base_tote(EM['L'], EM['W'], EM_CX, round(EM['TOP'] + 0.010, 3), simple=True, ramp=(-0.070, 28.0), depth=EM_TOTE_DEPTH)   # plain 4-sided box behind the arm, full length, slanted back board (user 2026-12-08: option 2), on the top plates (10 mm as before)
+EM_FOOT = dict(t=0.008, x=(EM_CX - 0.080, EM['L'] / 2), y=(-EM['W'] / 2, -0.050))   # 8 mm aluminium plate under the column,
+# 150 x 140, flush with the frame's front / right edges; 3 mm in front of the tote's outer wall (x 0.122)
+EM_POST = dict(x0=0.020, a=0.040, z0=EM['TOP'] + 0.008, z1=round(CB_Z0 + 0.135, 4))  # 4040 on the C-Beam's closed face (lift
+# frame x 0.020..0.060), from the foot plate to 135 mm up the beam (base_frame_parts.py: same overlap)
+TOTE_EM = dict(vis=[], col=[])
+
+
+def base_easymech_xml():
+    """The EasyMech chassis as base_body + 4 wheels (15 rollers each); then the one-arm robot (lift_single(em=True))."""
+    o = frame_link('base_link')
+    L, W, top, R = EM['L'], EM['W'], EM['TOP'], EM['R']
+    WX, WY = EM['WB'] / 2, EM['TRACK'] / 2                 # 0.215, 0.2675
+    zt = top - EM['TPL']                                   # top frame's top
+    v = c = ''
+    for sx in (1, -1):                                     # two top plates (front / rear half)
+        v += vprim(f'{sx*L/4:.6g} 0 {top - EM["TPL"]/2:.6g}', bx(L / 2 - 0.001, W, EM['TPL']), (0.20, 0.21, 0.23, 1))
+    rails = [(0, sy * (W / 2 - 0.01), L, 'x') for sy in (1, -1)]                       # top frame: 2 x 550
+    rails += [(sx * x, 0, W - 0.04, 'y') for sx in (1, -1) for x in (L / 2 - 0.01, L / 2 - 0.11)]   # ends + cross (100 in)
+    for x, y, ln, ax in rails:
+        v += vprim(f'{x:.6g} {y:.6g} {zt - 0.01:.6g}', bx(ln, 0.02, 0.02) if ax == 'x' else bx(0.02, ln, 0.02), ALU)
+    zl = EM['CLEAR'] + EM['BPL'] + 0.01                     # lower frame centre (on the bottom plate)
+    low = [(sx * 0.165, 0, W, 'y') for sx in (1, -1)] + [(0, sy * 0.110, 0.310, 'x') for sy in (1, -1)]
+    for x, y, ln, ax in low:
+        v += vprim(f'{x:.6g} {y:.6g} {zl:.6g}', bx(ln, 0.02, 0.02) if ax == 'x' else bx(0.02, ln, 0.02), ALU)
+    hp = (zt - 0.02) - (zl + 0.01)                          # posts between the frames
+    for sx in (1, -1):
+        for sy in (1, -1):
+            v += vprim(f'{sx*0.165:.6g} {sy*0.110:.6g} {zl + 0.01 + hp/2:.6g}', bx(0.02, 0.02, hp), ALU)
+    v += vprim(f'0 0 {EM["CLEAR"] + EM["BPL"]/2:.6g}', bx(EM['BOT_L'], EM['BOT_W'], EM['BPL']), (0.20, 0.21, 0.23, 1))
+    v += vprim(f'0 0 {EM["CLEAR"] + EM["BPL"] + 0.04:.6g}', bx(0.30, 0.20, 0.08), TRIM)   # battery + drivers (ESTIMATE)
+    units = []
+    for sx in (1, -1):
+        for sy in (1, -1):
+            x, y = sx * WX, sy * WY
+            yi = sy * (WY - EM['WW'] / 2)                   # wheel's inner face
+            v += vprim(f'{x:.6g} {yi - sy*0.02:.6g} {R:.6g}', bx(0.05, 0.03, 0.06), ALU)                 # 6902ZZ bearing housing
+            v += vprim(f'{x:.6g} {yi - sy*0.105:.6g} {R:.6g}', cy(0.0225, 0.14), ORANGE, '1.5708 0 0')  # PGM45775 motor
+            for dz in (-0.018, 0.018):                      # parallel linkage (frame side rail -> bearing housing)
+                v += vprim(f'{x - sx*0.035:.6g} {sy*(W/2 + EM["LINK_Y"])/2:.6g} {R + 0.03 + dz:.6g}', bx(0.008, EM['LINK_Y'] - W / 2 + 0.02, 0.012), TRIM)
+            v += vprim(f'{x + sx*0.035:.6g} {sy*(W/2 + 0.012):.6g} {R + 0.035:.6g}', cy(0.011, 0.098), RED, f'{sy*0.35:.6g} 0 0')   # 98 mm shock
+            units.append((x, y, yi))
+    c += cprim(f'0 0 {(EM["CLEAR"] + top)/2:.6g}', bx(L, W, top - EM['CLEAR']))
+    for x, y, yi in units:
+        c += cprim(f'{x:.6g} {yi - (y > 0 and 0.09 or -0.09):.6g} {R:.6g}', bx(0.05, 0.17, 0.06))
+    props = [box_props(EM['M_TOP'], (L, W, 0.023), (0, 0, zt - 0.01)), box_props(EM['M_LOW'], (EM['BOT_L'], EM['BOT_W'], 0.023), (0, 0, zl)),
+             box_props(EM['M_BATT'], (0.30, 0.20, 0.08), (0, 0, EM['CLEAR'] + EM['BPL'] + 0.04))]
+    for x, y, yi in units:
+        props += [cyl_props(EM['M_MOTOR'], 0.0225, 0.14, (x, yi - (0.105 if y > 0 else -0.105), R), axis=1),
+                  box_props(EM['M_UNIT'], (0.05, 0.06, 0.06), (x, yi - (0.02 if y > 0 else -0.02), R + 0.02))]
+    ft = EM_FOOT                                            # our 8 mm foot plate under the column (on the top plates)
+    v += vprim(f'{(ft["x"][0]+ft["x"][1])/2:.6g} {(ft["y"][0]+ft["y"][1])/2:.6g} {top + ft["t"]/2:.6g}',
+               bx(ft['x'][1] - ft['x'][0], ft['y'][1] - ft['y'][0], ft['t']), ALU)
+    c += cprim(f'{(ft["x"][0]+ft["x"][1])/2:.6g} {(ft["y"][0]+ft["y"][1])/2:.6g} {top + ft["t"]/2:.6g}',
+               bx(ft['x'][1] - ft['x'][0], ft['y'][1] - ft['y'][0], ft['t']))
+    fdx, fdy = ft['x'][1] - ft['x'][0], ft['y'][1] - ft['y'][0]
+    props.append(box_props(2700 * fdx * fdy * ft['t'], (fdx, fdy, ft['t']), ((ft['x'][0]+ft['x'][1])/2, (ft['y'][0]+ft['y'][1])/2, top + ft['t'] / 2)))
+    m, com, I = combine(props)
+    o += '  <link name="base_body">\n' + inertial(m, com, I) + v + c + '  </link>\n'
+    o += joint('base_body_fixed', 'fixed', 'base_link', 'base_body', '0 0 0')
+    # mecanum wheels: same roller layout / hand rule as base_xml (X pattern of the ground-contact roller axes)
+    R0, WW, RR, NR = R, EM['WW'], EM['RR'], EM['NR']
+    for nm, x, y, hand in (('wheel_fl', WX, WY, -1), ('wheel_fr', WX, -WY, 1), ('wheel_rl', -WX, WY, 1), ('wheel_rr', -WX, -WY, -1)):
+        hub = vprim('0 0 0', cy(0.05, WW + 0.004), (0.62, 0.66, 0.70, 1), '1.5708 0 0')
+        m, com, I = cyl_props(EM['M_WHEEL'] - NR * 0.012, 0.05, WW, axis=1)
+        o += f'  <link name="{nm}">\n' + inertial(m, com, I) + hub + cprim('0 0 0', cy(0.048, WW), '1.5708 0 0') + '  </link>\n'
+        # PGM45775-19.2K: 256 rpm (26.8 rad/s) no-load-ish; 0.955 N m rated, stall not published -> 3 N m (ESTIMATE)
+        o += joint(f'{nm}_joint', 'continuous', 'base_link', nm, f'{x:.6g} {y:.6g} {R0:.6g}', axis='0 1 0', lim=(-1e9, 1e9, 3.0, 26.8, 0.1, 0.05))
+        for k in range(NR):
+            t = 2 * math.pi * k / NR
+            rad = np.array([math.sin(t), 0, math.cos(t)]); ax = np.array([0, 1.0, 0])
+            c_, s_ = math.cos(math.pi / 4 * hand), math.sin(math.pi / 4 * hand)
+            K = np.array([[0, -rad[2], rad[1]], [rad[2], 0, -rad[0]], [-rad[1], rad[0], 0]])
+            a = (np.eye(3) + s_ * K + (1 - c_) * K @ K) @ ax
+            z = np.array([0, 0, 1.0]); vv = np.cross(z, a); sn = np.linalg.norm(vv); cc = z @ a
+            Kv = np.array([[0, -vv[2], vv[1]], [vv[2], 0, -vv[0]], [-vv[1], vv[0], 0]])
+            Rm = np.eye(3) + Kv + Kv @ Kv * ((1 - cc) / sn ** 2) if sn > 1e-9 else np.eye(3)
+            r_, p_, y_ = rpy_from_R(Rm); pos = (R0 - RR) * rad
+            rn = f'{nm}_roller_{k}'
+            vis = vprim('0 0 0', cy(RR, 0.040), (0.13, 0.16, 0.19, 1))
+            col = cprim('0 0 0', sp(RR)) + cprim('0 0 0.016', sp(RR * 0.85)) + cprim('0 0 -0.016', sp(RR * 0.85))
+            m, com, I = cyl_props(0.012, RR, 0.04)
+            o += f'  <link name="{rn}">\n' + inertial(m, com, I) + vis + col + '  </link>\n'
+            o += joint(f'{rn}_joint', 'continuous', nm, rn, f3(pos), f'{r_:.6g} {p_:.6g} {y_:.6g}', axis='0 0 1',
+                       lim=(-1e9, 1e9, 0.0, 200.0, 0.0005, 0.0))
+    # lidar placeholder (navigation is not ours): inside the frame, between the two frames, at the front
+    o += '  <link name="lidar_link">\n' + inertial(*cyl_props(0.17, 0.035, 0.055)) + vprim('0 0 0', cy(0.035, 0.055), TRIM) + '  </link>\n'
+    o += joint('lidar_fixed', 'fixed', 'base_link', 'lidar_link', f'0.04 0 {(zl + zt - 0.02) / 2:.6g}')
+    o += lift_single(em=True)
+    return o
+
+
 def base_xml(mono=False, side=False, single=False):
     o = frame_link('base_link')
     B = MH.BASE if single else (DH.BASE if not (mono or side) else 0.50)   # one-arm robot 0.45 since 2026-11-24, the dual
@@ -531,16 +638,24 @@ def lift_prototype(mono=False, side=False):
     return o
 
 
-def lift_single():
+def lift_single(em=False):
     """One-arm prototype (mono_holder.py): column at (0, SINGLE_CY) turned SINGLE_YAW, carriage = kit plate + the mono
-    holder, the scene camera mast on the holder's camera arm; the tote on the base behind the arm (MH.BASE_TOTE)."""
-    T_ = MH.BASE_TOTE                                  # the whole-deck L tote with sloped edges (mono_holder.tote_solid)
-    o = '  <link name="tote">\n' + inertial(*TOTE1['inertial']) + ''.join(vis_mesh(f, c) for f, c in TOTE1['vis']) + \
-        ''.join(col_mesh(f) for f in TOTE1['col']) + '  </link>\n'
+    holder, the scene camera mast on the holder's camera arm; the tote on the base behind the arm (MH.BASE_TOTE).
+    em: on the EasyMech chassis (DRAFT): column EM_CX forward, held by the 4040 post on the foot plate, tote EM_TOTE."""
+    TT = TOTE_EM if em else TOTE1                      # the whole-deck L tote with sloped edges (mono_holder.tote_solid)
+    o = '  <link name="tote">\n' + inertial(*TT['inertial']) + ''.join(vis_mesh(f, c) for f, c in TT['vis']) + \
+        ''.join(col_mesh(f) for f in TT['col']) + '  </link>\n'
     o += joint('tote_fixed', 'fixed', 'base_link', 'tote', '0 0 0')
-    CX, CY, yaw = SINGLE_CX, SINGLE_CY, f'0 0 {SINGLE_YAW:.6g}'
-    o += '  <link name="column">\n' + inertial(*combine(CB_PROPS['column'])) + ''.join(vis_mesh(f, c) for f, c in CB_VIS['column']) + CB_FOOT_VIS + \
-         cprim(f'0 0 {CB_L/2:.6g}', bx(0.04, 0.08, CB_L)) + cprim(*CB_BOTTOM_BOX) + cprim(*CB_FOOT_BOX) + '  </link>\n'
+    CX, CY, yaw = (EM_CX if em else SINGLE_CX), SINGLE_CY, f'0 0 {SINGLE_YAW:.6g}'
+    if em:                                             # 4040 post (lift frame: x toward the closed face), base z -> column z
+        P_ = EM_POST; pb = (f'{P_["x0"] + P_["a"]/2:.6g} 0 {(P_["z0"] + P_["z1"]) / 2 - CB_Z0:.6g}', bx(P_['a'], P_['a'], P_['z1'] - P_['z0']))
+        foot_v, foot_c = vprim(*pb, ALU), cprim(*pb)
+        cprops = CB_PROPS['column'][:-1] + [box_props(1.5 * (P_['z1'] - P_['z0']), (P_['a'], P_['a'], P_['z1'] - P_['z0']),
+                                                      (P_['x0'] + P_['a'] / 2, 0, (P_['z0'] + P_['z1']) / 2 - CB_Z0))]   # 4040 ~1.5 kg/m
+    else:
+        foot_v, foot_c, cprops = CB_FOOT_VIS, cprim(*CB_FOOT_BOX), CB_PROPS['column']
+    o += '  <link name="column">\n' + inertial(*combine(cprops)) + ''.join(vis_mesh(f, c) for f, c in CB_VIS['column']) + foot_v + \
+         cprim(f'0 0 {CB_L/2:.6g}', bx(0.04, 0.08, CB_L)) + cprim(*CB_BOTTOM_BOX) + foot_c + '  </link>\n'
     o += joint('column_fixed', 'fixed', 'base_link', 'column', f'{CX} {CY} {CB_Z0:.6g}', yaw)
     o += '  <link name="top_beam">\n' + inertial(*combine(CB_PROPS['top_beam'])) + ''.join(vis_mesh(f, c) for f, c in CB_VIS['top_beam']) + \
          cprim('-0.005 0 0.006', bx(0.05, 0.08, 0.012)) + '  </link>\n'
@@ -562,10 +677,10 @@ SHOLDER = {k: dict(vis=[], col=[], props=[]) for k in ('holder',)}
 TOTE1 = dict(vis=[], col=[])
 
 
-def _tote_links(prefix='mtote_'):
+def _tote_links(prefix='mtote_', t=None, store=None):
     """The one-arm robot's tote (mono_holder.tote_solid, robot frame): visual mesh; collision = floor + slopes and the
     walls as separate convex pieces (a hull over a floor + wall corner would fill the corner)."""
-    t = MH.BASE_TOTE; store = TOTE1
+    t = t or MH.BASE_TOTE; store = TOTE1 if store is None else store
     for f in os.listdir(VIS) + os.listdir(COL):
         if f.startswith(prefix):
             for d in (VIS, COL):
@@ -576,12 +691,21 @@ def _tote_links(prefix='mtote_'):
     floor = ts ^ inner; wall = ts - inner
     V, F = mesh_m(ts); write_stl(os.path.join(VIS, prefix + 'tote.stl'), V, F); TOTE1_['vis'].append((prefix + 'tote', BLUE[:3]))
     k = 0
-    for part, cell in ((floor, 45.0), (wall, 45.0)):
+    if t.get('simple'):   # plain box: floor + 4 walls, one convex box each
+        (x0, x1, y0, y1), z1 = (v * 1000 for v in t['rects'][0]), t['z'][1] * 1000
+        boxes = [box(x0 - w, x1 + w, y0 - w, y1 + w, z0, z0 + w), box(x0 - w, x0, y0 - w, y1 + w, z0, z1),
+                 box(x1, x1 + w, y0 - w, y1 + w, z0, z1), box(x0, x1, y0 - w, y0, z0, z1), box(x0, x1, y1, y1 + w, z0, z1)]
+        if MH.tote_ramp(t) is not None:
+            boxes.append(MH.tote_ramp(t))
+        for hh in boxes:
+            Vc, Fc = mesh_arrays(hh); fn = f'{prefix}c{k:02d}'; k += 1
+            write_stl(os.path.join(COL, fn + '.stl'), Vc * MM, Fc); TOTE1_['col'].append(fn)
+    for part, cell in (() if t.get('simple') else ((floor, 45.0), (wall, 45.0))):
         for hh in convex_pieces(part, cell=cell):
             Vc, Fc = mesh_arrays(hh); fn = f'{prefix}c{k:02d}'; k += 1
             write_stl(os.path.join(COL, fn + '.stl'), Vc * MM, Fc); TOTE1_['col'].append(fn)
     area = sum((r[1] - r[0]) * (r[3] - r[2]) for r in t['rects'])
-    TOTE1_['inertial'] = mass_props(V / MM, F, mass=round(1.05 * area / (0.35 * 0.48) * 1.3, 3))   # sheet + the slope inserts
+    TOTE1_['inertial'] = mass_props(V / MM, F, mass=round(1.05 * area / (0.35 * 0.48) * (1.0 if t.get('simple') else 1.3), 3))   # sheet (+ the slope inserts)
 
 
 def _single_holder_links():
@@ -619,6 +743,7 @@ def _holder_links():
 _holder_links()
 _single_holder_links()
 _tote_links()
+_tote_links('emtote_', EM_TOTE, TOTE_EM)               # DRAFT EasyMech layout: plain box tote behind the arm
 
 
 def _scene_cam_xml(layout, mast_T=None):
@@ -701,6 +826,11 @@ BODY['prototype_mono_ring_side'] = _mono_body(side=True)  # TEST layout (2026-11
 # THE one-arm prototype: mono holder (mono_holder.py); the prototype's own arm, shoulder on the centreline
 BODY['prototype_mono_arm'] = (base_xml(single=True) + arm_xml('left') +
                               joint('left_arm_mount', 'fixed', 'carriage', 'left_base', f'{-MH.ARM_DX * MM:.6g} {MH.ARM_DY * MM:.6g} {ARM_Z}', f'0 0 {math.radians(MH.ARM_YAW):.6g}'))
+
+# DRAFT (2026-12-07): the same one-arm robot on the bought EasyMech chassis (base_easymech_xml); everything above the
+# top plates as on prototype_mono_arm, moved 0.05 forward with the column (EM_CX), same heights (carriage 0.42 at lift 0)
+BODY['prototype_mono_easymech'] = (base_easymech_xml() + arm_xml('left') +
+                                   joint('left_arm_mount', 'fixed', 'carriage', 'left_base', f'{-MH.ARM_DX * MM:.6g} {MH.ARM_DY * MM:.6g} {ARM_Z}', f'0 0 {math.radians(MH.ARM_YAW):.6g}'))
 
 mats = ''.join(f'  <material name="{n}"><color rgba="{f3(k)}"/></material>\n' for k, n in MATS.items())
 xml = ('<?xml version="1.0" encoding="utf-8"?>\n'

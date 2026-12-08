@@ -100,23 +100,44 @@ TOTE_DEPTH = 0.12                 # m: deck top .. rim
 TOTE_SLOPE = 30.0                 # deg: cardboard / plastic on PP or PETG slide from ~20-25 deg
 
 
-def base_tote():
-    e = round(BASE / 2 - 0.007, 3)                    # the walls' inner faces 7 mm inside the deck edge
-    A = (-e, round(ROBOT_X - 0.09, 3), -e, e)
-    B = (A[1], e, 0.06, e)
-    return dict(rects=[A, B], x=(A[0], B[1]), y=(A[2], A[3]), z=(0.256, round(0.256 + TOTE_DEPTH, 3)), wall=0.007)
+def base_tote(base_x=None, base_y=None, robot_x=None, z0=0.256, simple=False, back=None, ramp=None, depth=None):
+    """The L tote for a deck base_x (along x) x base_y, the shoulder robot_x forward, tote bottom z0 (defaults: this
+    robot's 0.45 deck). TOTE_FLAT (traced for ROBOT_X) moves with the shoulder ('flat_dx').
+    simple: a plain 4-sided box with a flat floor, part A only (behind the arm, full width; user 2026-12-08);
+    back: its back wall's inner face x (m; default the deck's back edge); ramp: (x_foot m, deg) a slanted board from the
+    floor at x_foot up toward the back wall, so products that slide back come down to where the hand reaches; depth:
+    tote bottom .. rim (m; default TOTE_DEPTH)."""
+    bx_, by_, rx = base_x or BASE, base_y or BASE, ROBOT_X if robot_x is None else robot_x
+    ex, ey = round(bx_ / 2 - 0.007, 3), round(by_ / 2 - 0.007, 3)   # the walls' inner faces 7 mm inside the deck edge
+    A = (-ex, round(rx - 0.09, 3), -ey, ey)
+    B = (A[1], ex, 0.06, ey)
+    t = dict(rects=[A, B], x=(A[0], B[1]), y=(A[2], A[3]), z=(z0, round(z0 + (depth or TOTE_DEPTH), 3)), wall=0.007)
+    if simple:
+        A = (A[0] if back is None else back,) + A[1:]
+        t = dict(t, rects=[A], x=(A[0], A[1]), simple=True)
+        if ramp:
+            t['ramp'] = ramp
+        return t
+    if abs(rx - ROBOT_X) > 1e-9:
+        t['flat_dx'] = round(rx - ROBOT_X, 4)
+    return t
 
 
-def _flat_cs():
-    return [CS([[(x * 1000, y * 1000) for x, y in P]]).hull().offset(TOTE_FLAT_GROW * 1000, circular_segments=64) for P in TOTE_FLAT]
+def _flat_cs(dx=0.0):
+    return [CS([[((x + dx) * 1000, y * 1000) for x, y in P]]).hull().offset(TOTE_FLAT_GROW * 1000, circular_segments=64) for P in TOTE_FLAT]
 
 
 def tote_floor_z(t, x, y):
     """Floor top (m) at (x, y): flat over TOTE_FLAT, rising at TOTE_SLOPE with the distance from it."""
     import numpy as np
+    if t.get('simple'):
+        f = t['z'][0] + t['wall']
+        if t.get('ramp') and x < t['ramp'][0]:
+            f += (t['ramp'][0] - x) * math.tan(math.radians(t['ramp'][1]))
+        return f
     d = 1e9
     for P in TOTE_FLAT:
-        P = np.array(P); n = len(P); inside = True; dd = 1e9
+        P = np.array(P) + np.array([t.get('flat_dx', 0.0), 0.0]); n = len(P); inside = True; dd = 1e9
         for i in range(n):
             a, b = P[i], P[(i + 1) % n]; e_ = b - a; v = np.array((x, y)) - a
             cr = e_[0] * v[1] - e_[1] * v[0]
@@ -132,17 +153,31 @@ def tote_solid(t):
     w, (z0, z1) = t['wall'] * 1000, (v * 1000 for v in t['z'])
     inner = union([box(r[0] * 1000, r[1] * 1000, r[2] * 1000, r[3] * 1000, z0 + w, z1 + 1) for r in t['rects']])
     outer = union([box(r[0] * 1000 - w, r[1] * 1000 + w, r[2] * 1000 - w, r[3] * 1000 + w, z0, z1) for r in t['rects']])
+    if t.get('simple'):
+        r = tote_ramp(t)
+        return (outer - inner) + r if r is not None else outer - inner
     H = z1 + 1 - (z0 + w); grow = H / math.tan(math.radians(TOTE_SLOPE))
     funnels = [M.hull(c.extrude(0.01).translate((0, 0, z0 + w)) + c.offset(grow, circular_segments=64).extrude(0.01).translate((0, 0, z0 + w + H - 0.01)))
-               for c in _flat_cs()]
+               for c in _flat_cs(t.get('flat_dx', 0.0))]
     return outer - (inner ^ union(funnels))
+
+
+def tote_ramp(t):
+    """The simple box's slanted back board as a solid wedge (mm, robot frame), or None."""
+    if not t.get('ramp'):
+        return None
+    (x0, _, y0, y1), xf_, a = t['rects'][0], t['ramp'][0], math.radians(t['ramp'][1])
+    zf = (t['z'][0] + t['wall']) * 1000; rise = (xf_ - x0) * 1000 * math.tan(a)
+    tri = CS([[(xf_ * 1000, zf), (x0 * 1000, zf + rise), (x0 * 1000, zf)]])   # (x, z), counter-clockwise
+    L = (y1 - y0) * 1000
+    return tri.extrude(L).rotate([90, 0, 0]).translate([0, y1 * 1000, 0])
 
 
 def in_tote(t, x, y, margin=0.0):
     """(x, y) inside the L tote's walls (robot frame), margin further in."""
     w = margin
     return any(r[0] + w < x < r[1] - w and r[2] + w < y < r[3] - w for r in t['rects']) or \
-        (t['rects'][0][1] - w <= x <= t['rects'][0][1] + w and t['rects'][1][2] + w < y < t['rects'][1][3] - w)
+        len(t['rects']) > 1 and (t['rects'][0][1] - w <= x <= t['rects'][0][1] + w and t['rects'][1][2] + w < y < t['rects'][1][3] - w)
 
 
 BASE_TOTE = base_tote()
