@@ -198,6 +198,37 @@ What this means:
 time (as it will be after driving). Depth is still not needed on this scene; with clutter, glass or shiny products the
 point-cloud version (`act_pc`) is the one to try first.
 
+## More trials + hard test, robot moved (2026-12-08, `evals_round6.sh`, `evals_round6c.sh`)
+
+**Question:** the four models above tied at 27-28 / 30. With more trials, does one of them stand out?
+
+**Tests:** the same four models, no retraining. Robot moved up to +-5 cm / +-5 deg, Gemini 2 depth noise, as above.
+1. **100 trials** with new milk placements (seed 3000), the normal range (milk +-3 cm / +-15 deg).
+2. **Hard 30:** milk +-5 cm / +-25 deg (outside the training range) AND the robot moved (seed 2000), + the planner.
+
+| Model | 100 trials | Hard 30 | Training memory / step time |
+|---|---|---|---|
+| Planner, camera finds the milk (reference) | | 20 / 30 | |
+| **ACT point cloud** (`act_pc`) | **90 / 100** | **29 / 30** | 4.2 GB / 0.15 s |
+| ACT without depth (`act_base_nodepth`) | 87 / 100 | 28 / 30 | 6.5 GB / 0.23 s |
+| ACT with depth picture (`act_base`) | 83 / 100 | 28 / 30 | 10.1 GB / 0.34 s |
+| ACT RGB-D, 4-channel (`act_rgbd`) | 83 / 100 | 27 / 30 | 7.0 GB / 0.23 s |
+
+Paired (the same 100 trials for every model):
+- **Point cloud vs depth picture:** 8 trials where only `act_base` fails, 1 where only `act_pc` fails. Unlikely to be
+  chance (sign test p ~ 0.04): **the point cloud is better than the depth picture.**
+- **Point cloud vs no depth:** 5 vs 2 trials: still within chance. **No depth is as good as far as this test can tell.**
+- **The depth picture hurts a little** (83 with depth as a picture or a 4th channel vs 87 without): the noisy depth
+  through an image network trained on photos distracts more than it helps.
+- **Every failure is the same:** the hand knocks the milk onto its side before the jaws close (tilt 90 deg, nothing
+  else knocked). 6 placements fail for all four models, 6 for three: hard placements, not random slips.
+- **Hard test:** every ACT 27-29 / 30 against the planner's 20 (it gives up when its fixed grasp is out of reach).
+
+**Recommendation:** ACT for the whole move; **`act_pc` is the first choice** (best on both tests, the cheapest to
+train), `act_base_nodepth` the fallback when no depth camera / calibration is available (equal within noise, simplest).
+Drop the depth-picture versions. `act_pc` on the real robot needs the scene camera's pose calibrated to the robot
+(hand-eye + the pitch servo angle) and depth aligned to colour (the Gemini 2 does that in hardware).
+
 ## Bugs found on the way (and fixed)
 
 1. **PocketDP3 normalizer (0 / 30 -> 30 / 30).** In the planner demos, the wrist pitch and roll hardly move (roll
