@@ -5,8 +5,8 @@
 The policy type comes from the checkpoint's config.json. Inputs it was trained with are filled from the request:
 observation.state, observation.images.scene / .wrist (RGB), observation.images.scene_depth (common.depth_to_rgb of the
 depth, the same picture the converter made), observation.pointcloud (act_pc: made from the depth + scene picture with
-pointcloud.py and the crop stored in the checkpoint, only when the policy is about to predict). The depth-aware ACT
-variants (act_rgbd, act_pc) come from the act_depth plugin. Protocol: see eval_cmp.py.
+pointcloud.py and the crop stored in the checkpoint, only when the policy is about to predict; every step for
+diffusion_pc). The depth-aware variants (act_rgbd, act_pc, diffusion_pc) come from the act_depth plugin. Protocol: see eval_cmp.py.
 """
 import argparse, json, os, pickle, socket, struct, sys
 
@@ -88,7 +88,8 @@ def main():
                 batch[C.DEPTH_KEY] = torch.from_numpy(im).permute(2, 0, 1).float().div(255.0)[None].to(dev)
             pc_key = getattr(policy.config, 'pc_key', None)
             if pc_key:                                   # the cloud costs ~0.1 s: make it only when the chunk runs out
-                if req.get('reset') or len(getattr(policy, '_action_queue', [])) == 0:
+                # (ACT); Diffusion Policy keeps the last n_obs_steps observations, so it needs one every step
+                if req.get('reset') or hasattr(policy, '_queues') or len(getattr(policy, '_action_queue', [])) == 0:
                     import pointcloud as PC
                     h, w, raw = req['depth']
                     sh, sw, sraw = req['images']['observation.images.scene']

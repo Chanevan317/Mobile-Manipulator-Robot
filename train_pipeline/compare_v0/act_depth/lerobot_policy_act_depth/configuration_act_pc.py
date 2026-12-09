@@ -16,3 +16,10 @@ class ACTPCConfig(ACTConfig):
     pc_local_scale: float = 0.05                  # patch size (m): points inside a patch are divided by this
     # the crop the clouds were made with (pointcloud.cloud), kept here so the policy server makes the same clouds
     pc_crop: dict = field(default_factory=lambda: {"x": [0.05, 0.80], "y": [-0.20, 0.46], "z": [0.69, 1.00]})
+    # ablations (round 7, 2026-12-09): False = the points' colours are not used (x y z only)
+    pc_use_color: bool = True
+
+    def validate_features(self) -> None:
+        """ACT wants a picture or an env state; the point cloud counts too (depth-only ablation: no wrist picture)."""
+        if self.pc_key not in self.input_features:
+            super().validate_features()

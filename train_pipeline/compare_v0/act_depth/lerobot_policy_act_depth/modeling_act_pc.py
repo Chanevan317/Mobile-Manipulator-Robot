@@ -25,6 +25,7 @@ class PatchEncoder(nn.Module):
         self.register_buffer("center", torch.tensor(cfg.pc_center, dtype=torch.float32))
         self.scale, self.local = cfg.pc_scale, cfg.pc_local_scale
         d = cfg.dim_model
+        self.use_color = in_dims > 3
         self.mlp1 = nn.Sequential(nn.Linear(in_dims, 128), nn.LayerNorm(128), nn.GELU(), nn.Linear(128, 256))
         self.mlp2 = nn.Sequential(nn.Linear(512, 512), nn.LayerNorm(512), nn.GELU(), nn.Linear(512, d))
         self.pos = nn.Sequential(nn.Linear(3, 128), nn.GELU(), nn.Linear(128, d))
@@ -38,7 +39,7 @@ class PatchEncoder(nn.Module):
         grp = torch.gather(pc[:, None].expand(-1, self.G, -1, -1), 2,
                            idx[..., None].expand(-1, -1, -1, pc.shape[-1]))  # (B, G, K, C)
         rel = (grp[..., :3] - centers[:, :, None]) / self.local
-        f = self.mlp1(torch.cat([rel, grp[..., 3:]], -1))                     # (B, G, K, 256)
+        f = self.mlp1(torch.cat([rel, grp[..., 3:]], -1) if self.use_color else rel)   # (B, G, K, 256)
         g = f.max(2, keepdim=True).values.expand(-1, -1, self.K, -1)
         tok = self.mlp2(torch.cat([f, g], -1)).max(2).values                  # (B, G, D)
         pos = self.pos((centers - self.center) / self.scale)                  # (B, G, D)
@@ -48,7 +49,7 @@ class PatchEncoder(nn.Module):
 class ACTPC(ACT):
     def __init__(self, config: ACTPCConfig):
         super().__init__(config)
-        self.pc_encoder = PatchEncoder(config)
+        self.pc_encoder = PatchEncoder(config, in_dims=6 if config.pc_use_color else 3)
 
     def forward(self, batch: dict[str, Tensor]):
         """ACT.forward (LeRobot 0.6.1) with the point tokens added to the transformer encoder's input."""
