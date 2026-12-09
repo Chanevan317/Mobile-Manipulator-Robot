@@ -10,6 +10,12 @@ Step 1 of the pipeline, by a person (record_sim.py is the planner's version; bot
     ... --dummy_episode PATH            which episode (default: the first of the newest data/raw set)
     ... --auto                          dummy only: go, teleop, record, save by itself (also --headless), then exit
 
+The policy comparison task (milk alone on one shelf board, pick + lift out; what act_pc was trained / tested on):
+    ... --scene v0 --v0_layout compare --lift_out --product_xy 0.03 --product_yaw 15 --base_xy 0.05 --base_yaw 5 --dr --depth
+    Every "Go to station" then puts the robot at a new spot (arm folded), the milk somewhere new, new lights / floor /
+    camera tilt. Start teleop with the leader in the travel fold, R, pick the milk, lift it out toward the robot and
+    hold it still, N (saved OK at > 15 mm up, > 50 mm out, < 30 deg tilt, nothing knocked), then "Go to station" again.
+
 The window: a "Teleop recording" panel + the scene and wrist camera views (the policy sees exactly these).
     1. choose the product and the task (pick into the tote / place back on its shelf), "Go to station": the robot drives
        there with its arm folded (navigation is scripted, not learned; pick: the products are put back first).
@@ -48,11 +54,26 @@ ap.add_argument('--product_xy', type=float, default=0.0, help='pick: move the pr
 ap.add_argument('--product_yaw', type=float, default=8.0, help='deg, with --product_xy')
 ap.add_argument('--tilt', type=float, default=40.0, help='scene camera pitch, deg')
 ap.add_argument('--jpeg', type=int, default=95)
-ap.add_argument('--depth', action='store_true')
+ap.add_argument('--depth', action='store_true', help='also store the scene depth + the camera pose / K per frame (needed for '
+                'the point-cloud policy act_pc)')
+ap.add_argument('--v0_layout', default='default', choices=('default', 'compare'), help='scene v0 product layout (compare = '
+                'the milk alone on board 1: the policy comparison task, train_pipeline/compare_v0)')
+ap.add_argument('--lift_out', action='store_true', help='scene v0: episode = pick + lift the product out of the shelf and '
+                'hold it (no tote, no fold at the end; the policy comparison task). Saved OK when the product is > 15 mm up, '
+                '> 50 mm out, < 30 deg tilted and nothing else moved. "Go to station" then puts everything back')
+ap.add_argument('--base_xy', type=float, default=0.0, help='scene v0: the robot put up to this far (m, x and y) from its '
+                'spot at every "Go to station" (as after driving; the policies need it)')
+ap.add_argument('--base_yaw', type=float, default=0.0, help='deg, with --base_xy')
+ap.add_argument('--dr', action='store_true', help='scene v0: domain randomisation at every "Go to station" (lights, floor, '
+                'scene camera tilt +-3 deg, the other products), as record_sim.py --dr')
+ap.add_argument('--seed', type=int, default=None, help='random draws (default: a new seed every run; each episode stores its '
+                'draws)')
 args = ap.parse_args()
 DUMMY = args.leader == 'dummy'
 if (args.auto or args.headless) and not DUMMY:
     ap.error('--auto / --headless only with --leader dummy (a person needs the window)')
+if args.scene != 'v0' and (args.lift_out or args.base_xy or args.base_yaw or args.dr or args.v0_layout != 'default'):
+    ap.error('--v0_layout / --lift_out / --base_xy / --base_yaw / --dr need --scene v0')
 args.name = args.name or ('teleop_dummy' if DUMMY else 'teleop_v1')
 
 # the leader first: no point loading the scene when it isn't there
@@ -80,10 +101,12 @@ import stations_mono as ST                                                    # 
 import scene_robot as R                                                  # noqa: E402
 if args.scene == 'v0':
     import shelf_v0 as V0
+    V0.use_layout(args.v0_layout)
     st = V0.stations()
 else:
     st = ST.load()
 app = R.start_app(args.headless)
+import random                                                            # noqa: E402
 import numpy as np                                                       # noqa: E402
 import cameras as CAM                                                    # noqa: E402
 import mono_poses as MP                                                  # noqa: E402
@@ -97,11 +120,18 @@ task, items, watch = (R.load(app, args.headless, fill=0.0, build=V0.build, home=
                       else R.load(app, args.headless))
 if not task.cams:
     sys.exit('no cameras (MM_CAMERAS=0?): the recorder needs them')
-PP.init(task, items, watch, st, tilt=args.tilt, headless=args.headless, out=None,
+PP.init(task, items, watch, st, tilt=args.tilt, headless=args.headless, out=None, lift_out=args.lift_out,
         **(dict(scene=V0, fixed=True) if args.scene == 'v0' else {}))
 if args.scene == 'v0':
     PP.ROBOT['at'] = 'home'
 SCM.bind(task, items, PP)
+rng = random.Random(args.seed)
+import perception_v0 as PV                                               # noqa: E402  (scene camera K / pose)
+K_SCENE = PV.intrinsics()
+DRS = None
+if args.dr:
+    import domain_rand as DR                                             # noqa: E402
+    DRS = DR.DomainRand(task, items, PP)
 if DUMMY:
     leader = LA.Leader(bus=LA.ReplayBus(D['actions'], C.FPS, CAL,
                                         lambda: 0.0 if CLOCK['t0'] is None else task.t - CLOCK['t0']), calib=CAL)
@@ -116,11 +146,13 @@ SYNC_TOL = math.radians(2)
 FOLD_TOL = math.radians(8)
 
 S = dict(mode='idle', deg=None, cmd=None, sid=None, kind='pick', name=None, keys=set(), req=None, p0=None,
-         vmax=None, last=None, msg='', read_err=0)
+         vmax=None, last=None, msg='', read_err=0, extra={})
 READ_LOST = 30                                          # missed leader reads in a row (0.5 s) -> teleop stops, arm holds
 writer = EW.EpisodeWriter(task, items, C.RAW_DIR / args.name, 'leader_dummy' if DUMMY else 'leader', args.tilt,
                           jpeg=args.jpeg, depth=args.depth, keep_failed=True,
-                          frame_extra=lambda: {'leader.deg': [S['deg'][j] for j, *_ in LA.JOINTS]})
+                          frame_extra=lambda: {'leader.deg': [S['deg'][j] for j, *_ in LA.JOINTS],
+                                               **({'observation.scene_cam_pose': PV.camera_pose(task.cams).reshape(-1)}
+                                                  if args.depth else {})})
 
 
 def set_arm_goal(cmd):
@@ -181,12 +213,29 @@ def folded():
     return False
 
 
+V0_RESET = args.scene == 'v0' and (args.lift_out or args.base_xy or args.base_yaw or args.dr)
+
+
 def go_to(sid, kind):
     if S['mode'] != 'idle':
         return 'stop teleop first'
-    if not folded():
+    if not V0_RESET and not folded():
         return 'fold the arm first ("Fold arm" or fold it with the leader)'
     name, _ = PP.product_for(sid)
+    ex = {}
+    if V0_RESET and kind == 'pick':                   # a fresh start every episode: robot (new spot), products, scene
+        a = D['attrs'] if DUMMY else None
+        if DUMMY and 'base0' in a:                    # the dummy rebuilds its recorded spot
+            task.home = tuple(float(v) for v in a['base0'])
+            bx, by, byaw = (float(v) for v in a.get('base_jitter', (0.0, 0.0, 0.0)))
+        else:
+            bx, by = (rng.uniform(-args.base_xy, args.base_xy) for _ in range(2))
+            byaw = rng.uniform(-args.base_yaw, args.base_yaw)
+            task.home = (V0.HOME_RAD[0] + bx, V0.HOME_RAD[1] + by, V0.HOME_RAD[2] + math.radians(byaw))
+        PP.reset_robot()                              # teleport there, arm in the travel fold (drops a held product)
+        ex['base_jitter'] = [bx, by, byaw]
+        if args.base_xy or args.base_yaw:
+            print(f'      robot put {bx * 100:+.1f} / {by * 100:+.1f} cm, {byaw:+.1f} deg from its spot', flush=True)
     if kind == 'place':
         inside, _ = SCM.in_tote(name)
         if not inside:
@@ -195,11 +244,14 @@ def go_to(sid, kind):
         n = PP.restore()
         if n:
             print(f'      {n} product(s) put back where they started', flush=True)
+        if DRS:
+            ex.update(DRS.episode(rng, args.tilt))
+            DRS.others(name, rng)
         if args.product_xy > 0 and not DUMMY:
-            import random
-            j = (random.uniform(-args.product_xy, args.product_xy), random.uniform(-args.product_xy, args.product_xy),
-                 math.radians(random.uniform(-args.product_yaw, args.product_yaw)))
+            j = (rng.uniform(-args.product_xy, args.product_xy), rng.uniform(-args.product_xy, args.product_xy),
+                 math.radians(rng.uniform(-args.product_yaw, args.product_yaw)))
             SCM.jitter_product(name, *j)
+            ex['product_jitter'] = [j[0], j[1], math.degrees(j[2])]
             print(f'      {name} moved {j[0] * 100:+.1f} / {j[1] * 100:+.1f} cm, {math.degrees(j[2]):+.1f} deg', flush=True)
     if args.scene == 'v0':                            # the base never moves: every station is here
         PP.ROBOT['at'] = sid
@@ -211,7 +263,7 @@ def go_to(sid, kind):
         task.set_pose({n_: float(v) for n_, v in zip(a['q0_names'], a['q0'])})
         SCM.teleport(name, a['product_pose0'])
         SCM.set_light(float(a.get('light_scale', 1.0)))
-    S.update(sid=sid, kind=kind, name=name)
+    S.update(sid=sid, kind=kind, name=name, extra=ex)
     return f'at {sid}: {PP.label(sid)} ({kind}). "Start teleop" next.'
 
 
@@ -250,15 +302,23 @@ def record():
         return 'already recording'
     watch_ = {**PP.watch, S['name']: items[S['name']]['bodies'][0]}
     S['p0'] = (watch_, R.positions(watch_))
+    for _ in range(12):                               # fresh first image (the renderer smears right after a teleport /
+        task.world.render()                           # light change; as record_sim.py)
     writer.start(S['kind'], S['sid'], S['name'])
     print(f'      recording: {S["kind"]} {S["name"]}', flush=True)
-    return 'RECORDING: do the task, fold the arm, then N = save / X = discard'
+    return ('RECORDING: pick the product, lift it out toward the robot and hold it still, then N = save / X = discard'
+            if args.lift_out else 'RECORDING: do the task, fold the arm, then N = save / X = discard')
 
 
 def check():
     """(ok, text) of the task as it stands now."""
     name = S['name']
-    if S['kind'] == 'pick':
+    if args.lift_out and S['kind'] == 'pick':        # the policy comparison's success (compare_v0/eval_cmp.py)
+        up, out, tl = lifted(name)
+        ok = up > 0.015 and out > 0.05 and tl < 30
+        txt = f'lifted {up * 1000:.0f} mm, {out * 1000:.0f} mm out, tilted {tl:.0f} deg' + ('' if ok else
+                                                                                          ' (needs > 15 mm, > 50 mm, < 30 deg)')
+    elif S['kind'] == 'pick':
         ok, pb = SCM.in_tote(name)
         txt = 'in the tote' if ok else f'NOT in the tote (at {pb[0]:+.2f}, {pb[1]:+.2f}, {pb[2]:.2f} m)'
     else:
@@ -271,22 +331,43 @@ def check():
     moved = {n: d_ for n, d_ in R.knocked(*S['p0']).items() if n != name}
     if moved:
         ok = False; txt += '; knocked: ' + ', '.join(f'{n} {d_ * 1000:.0f} mm' for n, d_ in moved.items())
-    if not folded():
+    if not args.lift_out and not folded():
         txt += ' (arm not folded at the end)'
     return ok, txt
+
+
+def lifted(name):
+    """(up m, out toward the robot m, tilt deg) of the product vs where it stood at R (lift-out episodes)."""
+    from isaacsim.core.prims import SingleXFormPrim
+    watch_, p0 = S['p0']
+    p0b = task.to_base(p0[name]); pb = task.to_base(R.positions({name: watch_[name]})[name])
+    w, x, y, z = SingleXFormPrim(watch_[name]).get_world_pose()[1]
+    return pb[2] - p0b[2], p0b[0] - pb[0], math.degrees(math.acos(max(-1.0, min(1.0, 1 - 2 * (x * x + y * y)))))
 
 
 def save():
     if not writer.active:
         return 'not recording'
     ok, txt = check()
-    extra = dict(leader_calibration=leader.cal['name'], leader_calibration_date=leader.cal['date'], light_scale=1.0)
+    extra = dict(leader_calibration=leader.cal['name'], leader_calibration_date=leader.cal['date'], light_scale=1.0,
+                 **S['extra'])
+    if args.lift_out and S['kind'] == 'pick':
+        extra['task'] = C.lift_out_text(product_label(S['name']))
+        extra['handover_frame'] = -1                  # no IK handover in a person's demo
+    if args.depth:
+        extra['scene_K'] = K_SCENE
     if S['kind'] == 'place':
         extra['goal_pose'] = np.array([np.concatenate([p, q]) for p, q in PP.START[S['name']]])
     if DUMMY:
         extra['dummy_source'] = str(args.dummy_episode or ep)
     path = writer.stop(ok, txt, extra)
     return f'saved {path.name}: {"OK" if ok else "FAILED"}, {txt}'
+
+
+def product_label(name):
+    """'milk' etc. for the task text (as record_sim.py)."""
+    key = name.replace('food_', '')
+    return PP.NAMES.get(items[key]['pkg'] if key in items else name, 'product')
 
 
 def discard():
@@ -385,7 +466,11 @@ def show():
     rec = f'   RECORDING {writer.frames() / C.FPS:5.1f} s' if writer.active else ''
     live = ''
     if S['name'] and S['p0'] is not None and writer.active:
-        live = '   product in the tote: ' + ('yes' if SCM.in_tote(S['name'])[0] else 'no') if S['kind'] == 'pick' else ''
+        if args.lift_out and S['kind'] == 'pick':
+            up, out, tl = lifted(S['name'])
+            live = f'   product: up {up * 1000:.0f} mm, out {out * 1000:.0f} mm, tilt {tl:.0f} deg'
+        else:
+            live = '   product in the tote: ' + ('yes' if SCM.in_tote(S['name'])[0] else 'no') if S['kind'] == 'pick' else ''
     lead = ''
     if S['mode'] != 'idle' and S['deg'] is not None:   # the leader's angles (* = past the follower limit, clamped)
         cells = []

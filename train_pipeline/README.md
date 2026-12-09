@@ -191,6 +191,24 @@ A "Teleop recording" panel and the scene and wrist camera views (what the policy
 4. **Stop teleop** (the arm holds its pose), choose the next product. Driving needs the arm folded. **Fold arm** is a
    straight move to the fold that does not check for collisions, so bring the hand clear of the furniture first.
 
+**Demos for the point-cloud ACT (`act_pc`).** This is the task from the policy comparison
+(`compare_v0/REPORT.md`): the milk alone on one shelf board, pick it and lift it out.
+
+```bash
+OMNI_KIT_ACCEPT_EULA=YES python train_pipeline/record/teleop_sim.py --scene v0 --v0_layout compare --lift_out \
+    --product_xy 0.03 --product_yaw 15 --base_xy 0.05 --base_yaw 5 --dr --depth --name v0cmp_teleop
+```
+
+- Every **Go to station** starts a fresh episode. The robot is put up to 5 cm / 5 deg from its spot (as after
+  driving), with the arm folded. The milk moves up to 3 cm / 15 deg. The lights, the floor and the camera tilt change.
+- Put the leader in the travel fold, **Start teleop**, then **R**. Pick the milk, lift it out toward the robot and
+  **hold it still**, then **N**. There is no fold at the end.
+- The episode is saved OK when the milk is more than 15 mm up, more than 50 mm out, tilted less than 30 deg, and
+  nothing else moved. The panel shows these numbers live while you record.
+- Then **Stop teleop** and **Go to station** again. The milk in the hand is put back by itself.
+- Convert for `act_pc` the same way as the planner demos:
+  `python train_pipeline/convert/to_lerobot.py --raw v0cmp_teleop --out v0cmp_teleop_pc --pointcloud --cameras wrist --depth_noise`
+
 The recorded action is the leader's pose limited to the real servo speeds, the same rule as the planner's. Each
 frame also stores the leader's own angles (`leader.deg`; training doesn't use it). Leader and planner recordings go
 in separate sets (the converter refuses to mix them).
