@@ -16,7 +16,9 @@ import argparse, json, math, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 ap = argparse.ArgumentParser()
-ap.add_argument('--urdf', default=RP.urdf('prototype'))
+ap.add_argument('--urdf', default=None, help='default: the --layout URDF')
+ap.add_argument('--layout', default='prototype', choices=('prototype', 'prototype_dual_easymech'),
+                help='robot: the dual robot on the 0.45 base, or on the EasyMech chassis (DRAFT; stations_dual_easymech.json)')
 ap.add_argument('--route', default='home,rack_b0_boxedCereal_l01,rack2_b0_chocolate_e01,shelf2_b1_ketchup_c01,shelf_b1_milk_b01,table_yogurt_a01,home')
 ap.add_argument('--tour', action='store_true')
 ap.add_argument('--list', action='store_true')
@@ -27,6 +29,9 @@ ap.add_argument('--wheels', action='store_true', help='full mecanum robot (rolle
 ap.add_argument('--fill', type=float, default=1.0)
 ap.add_argument('--seed', type=int, default=0)
 args = ap.parse_args()
+args.urdf = args.urdf or RP.urdf(args.layout)
+if args.layout == 'prototype_dual_easymech':     # before any station import: the EasyMech footprint, stations, tote
+    os.environ['MM_DUAL_LAYOUT'] = args.layout; os.environ['MM_LAYOUT'] = 'prototype_mono_easymech'
 import stations_mono as ST                  # no simulator needed for these
 st = ST.load()
 if args.list:
@@ -43,7 +48,7 @@ if names[0] != 'home':
 import scene_robot as R
 app = R.start_app(args.headless)
 import numpy as np
-task, items, watch = R.load(app, args.headless, layout='prototype', fill=args.fill, seed=args.seed, urdf=args.urdf, wheels=args.wheels, physics_hz=args.physics_hz, render_every=args.render_every)
+task, items, watch = R.load(app, args.headless, layout=args.layout, fill=args.fill, seed=args.seed, urdf=args.urdf, wheels=args.wheels, physics_hz=args.physics_hz, render_every=args.render_every)
 p0 = R.positions(watch)
 
 print(f'\nroute: {" -> ".join(names)}', flush=True)

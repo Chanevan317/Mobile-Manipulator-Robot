@@ -223,11 +223,11 @@ def use(layout):
     elif layout == 'prototype_mono_easymech':
         # DRAFT (2026-12-08): the mono holder robot on the EasyMech chassis. The shoulder sits at x 0.205 (0.05 further
         # forward of the base centre than on the 0.45 base) at the same height, so the arm moves are the same relative to
-        # the shoulder. Tote: the plain box (urdf_build EM_TOTE) x -0.268..0.115, y -0.133..0.183, floor z 0.185 (the top
+        # the shoulder. Tote: the plain box (urdf_build EM_TOTE) x -0.268..0.125, y -0.133..0.183, floor z 0.185 (the top
         # plates are 72 mm lower than the old deck), 183 mm to the rim, flat for x >= -0.07, slanted board behind
         STOW = _q(10, 110, 60, 0, 0.20)                  # the mono_arm fold (checked clear with the box tote, offline)
         TOTE_FLAT = (0.005, 0.0)                         # drop spot: 0.20 behind the shoulder, as on prototype_mono_arm
-        TOTE_BOX = (-0.268, 0.115, -0.133, 0.183)       # right wall moved in for the rear-right lidar (2026-12-08)
+        TOTE_BOX = (-0.268, 0.125, -0.133, 0.183)       # right wall moved in for the rear-right lidar (2026-12-08)
         TOTE_RECTS = [TOTE_BOX]
         TOTE_FLOOR, TOTE_RIM = 0.185, 0.183
     elif layout == 'prototype_mono_ring_side':

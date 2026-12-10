@@ -17,7 +17,9 @@ import argparse, math, os, sys
 ap = argparse.ArgumentParser()
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths as RP   # every script folder + repo paths
-ap.add_argument('--urdf', default=RP.urdf('prototype'))
+ap.add_argument('--urdf', default=None, help='default: the --layout URDF')
+ap.add_argument('--layout', default='prototype', choices=('prototype', 'prototype_dual_easymech'),
+                help='robot: the dual robot on the 0.45 base, or on the EasyMech chassis (DRAFT; stations_dual_easymech.json)')
 ap.add_argument('--headless', action='store_true')
 ap.add_argument('--no_grasp', action='store_true')
 ap.add_argument('--only', default='')
@@ -28,6 +30,9 @@ ap.add_argument('--fill', type=float, default=1.0, help='filler-product density 
 ap.add_argument('--seed', type=int, default=0, help='filler layout')
 ap.add_argument('--shot', default='', help='save viewport pictures to PATH_<view>.png after the scene check, then quit')
 args = ap.parse_args()
+args.urdf = args.urdf or RP.urdf(args.layout)
+if args.layout == 'prototype_dual_easymech':     # before any station import: the EasyMech footprint, stations, tote
+    os.environ['MM_DUAL_LAYOUT'] = args.layout; os.environ['MM_LAYOUT'] = 'prototype_mono_easymech'
 
 
 import sim_app                                        # noqa: E402  (window at the screen's resolution, --res)
@@ -44,7 +49,7 @@ import scene as SC
 import grasp_plan_mono as G
 import mono_poses as MP
 
-LAYOUT = 'prototype'
+LAYOUT = args.layout
 task = Task(app, args.urdf, args.headless, fix_base=True, self_collision=not args.no_self_collision, layout=LAYOUT,
             physics_hz=args.physics_hz)
 task.profile, task.settle_mode = 'trap', 'still'

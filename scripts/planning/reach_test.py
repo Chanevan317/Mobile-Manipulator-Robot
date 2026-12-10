@@ -25,7 +25,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 pkg = RP.PKG
 ap = argparse.ArgumentParser()
-ap.add_argument('--layout', default='prototype', choices=('prototype', 'prototype_mono_arm', 'prototype_mono_ring'))
+ap.add_argument('--layout', default='prototype', choices=('prototype', 'prototype_mono_arm', 'prototype_mono_ring', 'prototype_mono_easymech', 'prototype_dual_easymech'))
 ap.add_argument('--tables', default='0.45,0.60,0.75,0.90', help='table heights (m), comma separated; "" for none')
 ap.add_argument('--shelves', default='0.30,0.70,1.10', help='shelf board heights (m); "" for none')
 ap.add_argument('--edge', type=float, default=0.30, help='table front edge, m in front of the base centre')
@@ -54,6 +54,11 @@ if args.layout == 'prototype_mono_arm':          # mono holder: its own L-shaped
     _t = _MH.base_tote(); _w = _t['wall']              # rects = the walls' inner faces; floor = its flat part
     TOTE = dict(x=(_t['x'][0], _t['x'][1]), y=max(abs(_t['y'][0]), _t['y'][1]), floor=_t['z'][0] + _w,
                 inside=lambda x, y: _MH.in_tote(_t, x, y))
+if args.layout.endswith('_easymech'):            # EasyMech drafts: urdf_build EM_TOTE (box behind the column, slanted back board);
+    import mono_holder as _MH                     # the tote floor counted = its flat part (x >= the board's foot)
+    _t = _MH.base_tote(0.55, 0.38, 0.205, 0.178, simple=True, ramp=(-0.070, 28.0), depth=0.190, ys=(-0.133, 0.183))
+    TOTE = dict(x=(_t['x'][0], _t['x'][1]), y=max(abs(_t['y'][0]), _t['y'][1]), floor=_t['z'][0] + _t['wall'],
+                inside=lambda x, y: x >= _t['ramp'][0] and _t['y'][0] <= y <= _t['y'][1])
 if args.open_deck:                                # the whole deck (base_xml: square base, half side B / 2), tote link removed
     _B = 0.45
     TOTE = dict(x=(-_B / 2 + 0.007, _B / 2 - 0.007), y=_B / 2 - 0.007, floor=TOTE['floor'])

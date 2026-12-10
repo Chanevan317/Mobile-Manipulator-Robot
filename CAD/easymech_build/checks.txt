@@ -2,7 +2,7 @@ OK   foot plate hole (265, -120) front rail: inside the plate, head clear of the
 OK   foot plate hole (265, -70) front rail: inside the plate, head clear of the post
 OK   foot plate hole (165, -120) cross rail: inside the plate, head clear of the post
 OK   foot plate hole (165, -70) cross rail: inside the plate, head clear of the post
-OK   foot plate hole (135, -180) right side rail: inside the plate, head clear of the post
+OK   foot plate hole (145, -180) right side rail: inside the plate, head clear of the post
 OK   foot plate hole (165, -172) rear post bracket -> cross rail T-nut: inside the plate, head clear of the post
 OK   foot plate hole (245, -172) front post bracket -> nut + washer under the top plate: inside the plate, head clear of the post
 OK   foot plate hole (165, -152) rear post bracket -> cross rail T-nut: inside the plate, head clear of the post
@@ -32,6 +32,6 @@ OK   no blind spot in front of the robot (x 0.30..1.30, y +-0.60, 1 cm grid): 0 
 INFO lidars: front-left sees 271 deg, rear-right 271 deg; together they cover 100 / 100 / 100 % of a circle round the robot at 0.5 / 1 / 2 m
 OK   P1_lidar_plate fits the A1 bed (256): 120 x 80 x 8
 OK   P5_lidar_guard fits the A1 bed (256): 96 x 92 x 51
-OK   P2_electronics_box fits the A1 bed (256): 147 x 230 x 82
-OK   P3_electronics_box_lid fits the A1 bed (256): 147 x 230 x 6
+OK   P2_electronics_box fits the A1 bed (256): 137 x 230 x 82
+OK   P3_electronics_box_lid fits the A1 bed (256): 137 x 230 x 6
 OK   P4_front_strut fits the A1 bed (256): 112 x 14 x 8

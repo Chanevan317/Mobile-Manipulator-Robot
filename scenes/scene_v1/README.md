@@ -109,6 +109,7 @@ python scripts/scenes/scene_v1/station_menu_dual.py                  # window: d
 python scripts/scenes/scene_v1/drive_stations_dual.py --route home,shelf_b1_milk_b01,home   # driving only
 python scripts/scenes/scene_v1/random_drive_dual.py
 python scripts/scenes/scene_v1/check_scene_dual.py --headless       # pair reach + scene check with the dual robot
+python scripts/scenes/scene_v1/pick_to_tote_dual.py --layout prototype_dual_easymech --headless --all --place   # EasyMech DRAFT
 ```
 
 - **Pair stations** (`stations_dual.py`): two task products on one board, 0.12-0.75 m apart (0.20 before the arm mounts
@@ -132,6 +133,15 @@ python scripts/scenes/scene_v1/check_scene_dual.py --headless       # pair reach
 - **Place back:** the same path backwards. Each hand re-grips its product where it lies now (it slides and drops a little
   after release). Both hands are at one height, so the two boxes may be held a little deeper or shallower than when
   they were dropped. Each hand then goes that much further in or less far into the shelf, so the box lands on its spot.
+- **On the EasyMech chassis (DRAFT, 2026-12-09):** add `--layout prototype_dual_easymech` to any `_dual` script
+  (`MM_DUAL_LAYOUT=prototype_dual_easymech` for `stations_dual.py`, which writes `stations_dual_easymech.json`). It uses
+  the mono EasyMech robot's footprint (wheels, corner lidars) and product spots, so 4 pairs (boxedFood_d01 is not a task
+  product there). The forbidden zones round the lidars guard both arms. The tote is smaller, so **the arms drop one at a
+  time**: the other arm waits beside the robot with its hand level, holding its product. Products lie across the tote in
+  two strips of its flat floor: the one held less deep goes first, into the back strip; the other goes second, into the
+  front strip (`scripts/tasks/dual/lib/tote_em.py`). Place back is the same in reverse, one arm at a time, and each arm
+  re-grips at its own height. Checked offline with the collision meshes; **not yet run in Isaac**. Known weak spot: the
+  second ketchup bottle is let go about 10 cm over the tote floor (lower, the hand would hit the tote's front wall).
 - **Scene camera depth window** (in `pick_to_tote_mono.py`, `pick_to_tote_dual.py`, `station_menu_dual.py`; `cameras.depth_window()`):
   the scene camera's depth image, live, also while a pick runs: red = 0.2 m, through yellow and green, to blue = 2 m and
   beyond; black = no depth (outside the camera's range, as the real Gemini 2 reports). The line under it gives the nearest

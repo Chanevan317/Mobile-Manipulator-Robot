@@ -52,7 +52,7 @@ def foot_holes():
     'slot': 5.5 x 12 along x for a post bracket bolt (into a rail T-nut, or a nut + washer under the top plate)."""
     h = [(RAIL_FRONT_X, -120.0, 'rail', 'front rail'), (RAIL_FRONT_X, -70.0, 'rail', 'front rail'),
          (RAIL_CROSS_X, -120.0, 'rail', 'cross rail'), (RAIL_CROSS_X, -70.0, 'rail', 'cross rail'),
-         (135.0, -RAIL_SIDE_Y, 'rail', 'right side rail')]
+         (FOOT['x'][0] + 10.0, -RAIL_SIDE_Y, 'rail', 'right side rail')]
     for y in (POST['y'][0] + 10, POST['y'][1] - 10):     # 2 bolts per bracket, 10 mm either side of the post's middle
         h.append((POST['x'][0] - BRK40, y, 'slot', 'rear post bracket -> cross rail T-nut'))
         h.append((POST['x'][1] + BRK40, y, 'slot', 'front post bracket -> nut + washer under the top plate'))

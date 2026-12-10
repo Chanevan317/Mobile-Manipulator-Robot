@@ -37,7 +37,7 @@ def _rpy_yaw(o):
     return r[2]
 
 
-LAYOUTS = ('prototype_mono_easymech',)   # layouts with real corner lidars (the others' lidar_link is a placeholder in the base)
+LAYOUTS = ('prototype_mono_easymech', 'prototype_dual_easymech')   # layouts with real corner lidars (the others' lidar_link is a placeholder in the base)
 
 
 @functools.lru_cache(maxsize=None)

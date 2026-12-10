@@ -77,8 +77,8 @@ The full list with quantities is in `shopping_list.csv`.
 |---|---|---|---|
 | `P1_lidar_plate.stl` | corner lidar plate, **print 2** | 120 × 80 × 8 | flat, 30 % infill |
 | `P5_lidar_guard.stl` | lidar guard roof + post, **print 2** | 96 × 92 × 51 | roof down as exported, 30 % infill |
-| `P2_electronics_box.stl` | electronics box | 147 × 230 × 82 | open side up, 15 % infill |
-| `P3_electronics_box_lid.stl` | lid | 147 × 230 × 6 | top face down |
+| `P2_electronics_box.stl` | electronics box | 137 × 230 × 82 | open side up, 15 % infill |
+| `P3_electronics_box_lid.stl` | lid | 137 × 230 × 6 | top face down |
 | `P4_front_strut.stl` | front strut, print 2 | 112 × 14 × 8 | flat, **100 % infill** |
 
 ![foot plate](drawing_foot_plate.png)

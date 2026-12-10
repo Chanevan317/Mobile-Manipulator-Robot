@@ -19,6 +19,8 @@ here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 ap = argparse.ArgumentParser()
 ap.add_argument('--stay', type=float, default=3.0, help='seconds at each station')
+ap.add_argument('--layout', default='prototype', choices=('prototype', 'prototype_dual_easymech'),
+                help='robot: the dual robot on the 0.45 base, or on the EasyMech chassis (DRAFT; stations_dual_easymech.json)')
 ap.add_argument('--count', type=int, default=None, help='stations to visit (default: endless in a window, 10 headless)')
 ap.add_argument('--seed', type=int, default=None, help='random sequence (default: different every run)')
 ap.add_argument('--only', choices=('all', 'task', 'shelves', 'table'), default='all')
@@ -29,6 +31,8 @@ ap.add_argument('--wheels', action='store_true', help='full mecanum robot (rolle
 ap.add_argument('--fill', type=float, default=1.0)
 ap.add_argument('--scene_seed', type=int, default=0, help="the scene's filler layout (as check_scene_mono.py --seed)")
 args = ap.parse_args()
+if args.layout == 'prototype_dual_easymech':     # before any station import: the EasyMech footprint, stations, tote
+    os.environ['MM_DUAL_LAYOUT'] = args.layout; os.environ['MM_LAYOUT'] = 'prototype_mono_easymech'
 count = args.count if args.count is not None else (10 if args.headless else 0)    # 0 = endless
 
 import stations_mono as ST
@@ -44,7 +48,7 @@ print(f'random_drive: {len(pool)} stations ({args.only}, incl. home), stay {args
 
 app = R.start_app(args.headless)
 import numpy as np
-task, items, watch = R.load(app, args.headless, layout='prototype', fill=args.fill, seed=args.scene_seed, wheels=args.wheels, physics_hz=args.physics_hz, render_every=args.render_every)
+task, items, watch = R.load(app, args.headless, layout=args.layout, fill=args.fill, seed=args.scene_seed, wheels=args.wheels, physics_hz=args.physics_hz, render_every=args.render_every)
 p0 = R.positions(watch)
 
 import time

@@ -434,9 +434,11 @@ EM = dict(L=0.550, W=0.380, TOP=0.168, TPL=0.003, CLEAR=0.038, BPL=0.003, BOT_W=
 EM_CX = round(EM['L'] / 2 - 0.07, 3)          # 0.205: column / shoulder 70 mm behind the frame's front edge, as on the 0.45 base
 EM_TOTE_DEPTH = 0.190   # m: tote bottom .. rim (user 2026-12-08: 'make the walls taller'; was MH.TOTE_DEPTH 0.12)
 EM_TOTE = MH.base_tote(EM['L'], EM['W'], EM_CX, round(EM['TOP'] + 0.010, 3), simple=True, ramp=(-0.070, 28.0), depth=EM_TOTE_DEPTH,
-                   ys=(-0.133, 0.183))   # right wall moved in 50 mm (outer y -0.140) for the rear-right lidar + its guard (2026-12-08)   # plain 4-sided box behind the arm, full length, slanted back board (user 2026-12-08: option 2), on the top plates (10 mm as before)
-EM_FOOT = dict(t=0.008, x=(EM_CX - 0.080, EM['L'] / 2), y=(-EM['W'] / 2, -0.050))   # 8 mm aluminium plate under the column,
-# 150 x 140, flush with the frame's front / right edges; 3 mm in front of the tote's outer wall (x 0.122)
+                   ys=(-0.133, 0.183), front=0.125)   # front wall 10 mm forward (user 2026-12-10: x 0.115 -> 0.125, so the dual
+# EasyMech's second round bottle goes down low instead of falling 11 cm; the foot plate + electronics box start at x 0.135)
+# right wall moved in 50 mm (outer y -0.140) for the rear-right lidar + its guard (2026-12-08)   # plain 4-sided box behind the arm, full length, slanted back board (user 2026-12-08: option 2), on the top plates (10 mm as before)
+EM_FOOT = dict(t=0.008, x=(EM_CX - 0.070, EM['L'] / 2), y=(-EM['W'] / 2, -0.050))   # 8 mm aluminium plate under the column,
+# 140 x 140 (150 until 2026-12-10), flush with the frame's front / right edges; 3 mm in front of the tote's outer wall (x 0.132)
 EM_DZ = -0.020   # m: column, carriage and arm 20 mm LOWER than prototype_mono_arm (user 2026-12-08): the hand-down TCP at lift 0
 # was z 0.196, only 11 mm over the tote floor (0.185): flat products in the tote were out of reach. Now 0.176. NEMA 23 ~17 mm
 # over the top plate (was ~37); every reachable height 20 mm lower (scara_ik ARM_GEOM Z0)
@@ -464,14 +466,30 @@ EM_LIDAR_GUARD = dict(roof_z=(0.222, 0.227), roof_r=0.046, post_r=0.005, post_rr
 # the frame corner + a tab along the side rail with 2 x M5 into the rail's top slot (through the top plate) beside the lidar
 # (reachable with the lidar on). The lidar screws to the disc from below BEFORE the plate goes on. Rear-right: same part
 # turned 180 deg.
-EM_EBOX = dict(x=(0.125, 0.272), y=(-0.045, 0.185), h=0.085, m=1.7, notch=(0.188, 0.140))   # notch: corner x >= / y >= cut out for the front-left lidar, its plate tab and guard roof   # electronics box on the top plate, front-left beside the
+EM_EBOX = dict(x=(0.135, 0.272), y=(-0.045, 0.185), h=0.085, m=1.7, notch=(0.188, 0.140))   # notch: corner x >= / y >= cut out for the front-left lidar, its plate tab and guard roof   # electronics box on the top plate, front-left beside the
 # column (user 2026-12-08: 'keep compute and so on near the lift'): compute (Jetson AGX Orin dev kit 110 x 110 x 72) + lift
 # stepper driver (120 x 80 x 35) + USB hub, lid on top; ESTIMATE until the parts are chosen. In the arm's reach: collision box
 EM_UNDER = dict(batt=((-0.165, -0.065, -0.07, 0.07, 0.08), 4.0), drv=((0.025, 0.160, -0.09, 0.09, 0.035), 1.0))   # under the top
 # plate, on the bottom plate: battery 24 V LiFePO4 ~20 Ah (230 x 140 x 80, rear) + 4 drive-motor drivers / fuses / DC-DC (front)
 
 
-def base_easymech_xml():
+# DUAL on the EasyMech (DRAFT 2026-12-09, user: "work on the design of dual on the same base"; chose: column CENTRED at the
+# front (EM_CX, y 0, the dual holder with arms at +-90 / y +-0.15 as on `prototype`), electronics UNDER the top plate, URDF +
+# offline checks only). Same heights as the mono draft (EM_DZ: carriage 0.40 at lift 0), same tote (EM_TOTE) and lidars.
+EMD_FOOT = dict(t=0.008, x=(EM_CX - 0.070, EM['L'] / 2), y=(-0.075, 0.075))   # 8 mm aluminium plate under the centred column,
+# 150 x 150, flush with the frame's front edge; bolts into the front end rail + the cross rail (x 0.165) through the top plate
+EMD_POST_Z1 = 0.395     # m: 4040 post top. The dual holder's front bridge wraps the beam's closed face (carriage x 21..60 mm,
+# bottom at carriage z 1.5 mm = base z 0.4015 at lift 0), right where the post is: the post stops 6.5 mm under it (beam
+# overlap 102 mm; the mono's post overlaps 135)
+EMD_UNDER = dict(        # ESTIMATES (parts not chosen) under the top plate: ((x0, x1, y0, y1, z0, z1), kg). Lower frame:
+    # 2020 rails at x +-0.165 (along y) and y +-0.110 (along x), top z 0.061; bottom plate top z 0.041; top frame from 0.145
+    # (rails), top-plate underside 0.165. Battery across the rear, resting on the y +-0.110 rails (rear = the light wheels)
+    battery=((-0.150, -0.010, -0.115, 0.115, 0.061, 0.141), 4.0),          # 24 V LiFePO4 ~20 Ah, 230 x 140 x 80
+    compute=((0.005, 0.115, -0.098, 0.012, 0.041, 0.113), 1.2),            # Jetson AGX Orin dev kit 110 x 110 x 72 + USB hub
+    drivers=((0.005, 0.150, 0.017, 0.098, 0.041, 0.141), 1.5))             # lift stepper driver + 4 drive-motor drivers, DC-DC, fuses (2 layers)
+
+
+def base_easymech_xml(dual=False):
     """The EasyMech chassis as base_body + 4 wheels (15 rollers each); then the one-arm robot (lift_single(em=True))."""
     o = frame_link('base_link')
     L, W, top, R = EM['L'], EM['W'], EM['TOP'], EM['R']
@@ -494,11 +512,14 @@ def base_easymech_xml():
             v += vprim(f'{sx*0.165:.6g} {sy*0.110:.6g} {zl + 0.01 + hp/2:.6g}', bx(0.02, 0.02, hp), ALU, name='frame_2020')
     v += vprim(f'0 0 {EM["CLEAR"] + EM["BPL"]/2:.6g}', bx(EM['BOT_L'], EM['BOT_W'], EM['BPL']), (0.20, 0.21, 0.23, 1), name='bottom_plate')
     zb = EM['CLEAR'] + EM['BPL']                           # bottom plate top
-    for nm_, ((x0, x1, y0, y1, h), _) in EM_UNDER.items():       # battery + drivers (ESTIMATE)
+    if dual:                                               # dual: everything under the top plate (EMD_UNDER)
+        for nm_, ((x0, x1, y0, y1, z0, z1), _) in EMD_UNDER.items():
+            v += vprim(f'{(x0+x1)/2:.6g} {(y0+y1)/2:.6g} {(z0+z1)/2:.6g}', bx(x1 - x0, y1 - y0, z1 - z0), TRIM, name=nm_)
+    for nm_, ((x0, x1, y0, y1, h), _) in ({} if dual else EM_UNDER).items():       # battery + drivers (ESTIMATE)
         v += vprim(f'{(x0+x1)/2:.6g} {(y0+y1)/2:.6g} {zb + h/2:.6g}', bx(x1 - x0, y1 - y0, h), TRIM, name=nm_)
     e = EM_EBOX                                            # electronics box beside the column (ESTIMATE)
     nx_, ny_ = e['notch']                                  # L-shaped: the front-left corner is cut out for the lidar
-    for (ax0, ax1), (ay0, ay1) in (((e['x'][0], e['x'][1]), (e['y'][0], ny_)), ((e['x'][0], nx_), (ny_, e['y'][1]))):
+    for (ax0, ax1), (ay0, ay1) in (() if dual else (((e['x'][0], e['x'][1]), (e['y'][0], ny_)), ((e['x'][0], nx_), (ny_, e['y'][1])))):
         ebc = (f'{(ax0+ax1)/2:.6g} {(ay0+ay1)/2:.6g} {top + e["h"]/2:.6g}', bx(ax1 - ax0, ay1 - ay0, e['h']))
         v += vprim(*ebc, (0.16, 0.17, 0.19, 1), name='electronics_box'); c += cprim(*ebc)
     units = []
@@ -515,15 +536,19 @@ def base_easymech_xml():
     c += cprim(f'0 0 {(EM["CLEAR"] + top)/2:.6g}', bx(L, W, top - EM['CLEAR']))
     for x, y, yi in units:
         c += cprim(f'{x:.6g} {yi - (y > 0 and 0.09 or -0.09):.6g} {R:.6g}', bx(0.05, 0.17, 0.06))
-    props = [box_props(EM['M_TOP'], (L, W, 0.023), (0, 0, zt - 0.01)), box_props(EM['M_LOW'], (EM['BOT_L'], EM['BOT_W'], 0.023), (0, 0, zl)),
-             *[box_props(m_, (x1 - x0, y1 - y0, h), ((x0+x1)/2, (y0+y1)/2, EM['CLEAR'] + EM['BPL'] + h/2))
-               for (x0, x1, y0, y1, h), m_ in EM_UNDER.values()],
-             box_props(EM_EBOX['m'], (EM_EBOX['x'][1] - EM_EBOX['x'][0], EM_EBOX['y'][1] - EM_EBOX['y'][0], EM_EBOX['h']),
-                       (sum(EM_EBOX['x']) / 2, sum(EM_EBOX['y']) / 2, top + EM_EBOX['h'] / 2))]
+    props = [box_props(EM['M_TOP'], (L, W, 0.023), (0, 0, zt - 0.01)), box_props(EM['M_LOW'], (EM['BOT_L'], EM['BOT_W'], 0.023), (0, 0, zl))]
+    if dual:
+        props += [box_props(m_, (x1 - x0, y1 - y0, z1 - z0), ((x0+x1)/2, (y0+y1)/2, (z0+z1)/2))
+                  for (x0, x1, y0, y1, z0, z1), m_ in EMD_UNDER.values()]
+    else:
+        props += [*[box_props(m_, (x1 - x0, y1 - y0, h), ((x0+x1)/2, (y0+y1)/2, EM['CLEAR'] + EM['BPL'] + h/2))
+                    for (x0, x1, y0, y1, h), m_ in EM_UNDER.values()],
+                  box_props(EM_EBOX['m'], (EM_EBOX['x'][1] - EM_EBOX['x'][0], EM_EBOX['y'][1] - EM_EBOX['y'][0], EM_EBOX['h']),
+                            (sum(EM_EBOX['x']) / 2, sum(EM_EBOX['y']) / 2, top + EM_EBOX['h'] / 2))]
     for x, y, yi in units:
         props += [cyl_props(EM['M_MOTOR'], 0.0225, 0.14, (x, yi - (0.105 if y > 0 else -0.105), R), axis=1),
                   box_props(EM['M_UNIT'], (0.05, 0.06, 0.06), (x, yi - (0.02 if y > 0 else -0.02), R + 0.02))]
-    ft = EM_FOOT                                            # our 8 mm foot plate under the column (on the top plates)
+    ft = EMD_FOOT if dual else EM_FOOT                      # our 8 mm foot plate under the column (on the top plates)
     v += vprim(f'{(ft["x"][0]+ft["x"][1])/2:.6g} {(ft["y"][0]+ft["y"][1])/2:.6g} {top + ft["t"]/2:.6g}',
                bx(ft['x'][1] - ft['x'][0], ft['y'][1] - ft['y'][0], ft['t']), ALU, name='foot_plate')
     c += cprim(f'{(ft["x"][0]+ft["x"][1])/2:.6g} {(ft["y"][0]+ft["y"][1])/2:.6g} {top + ft["t"]/2:.6g}',
@@ -582,7 +607,7 @@ def base_easymech_xml():
                    f'0 0 {0 if sg > 0 else math.pi:.6g}')
         o += frame_link(f'{nm}_scan')
         o += joint(f'{nm}_scan_fixed', 'fixed', nm, f'{nm}_scan', f'0 0 {Ld["scan"] - Ld["z0"]:.6g}')
-    o += lift_single(em=True)
+    o += lift_dual_em() if dual else lift_single(em=True)
     return o
 
 
@@ -740,6 +765,39 @@ def lift_single(em=False):
     o += joint('lift', 'prismatic', 'base_link', 'carriage', f'{CX} {CY} {0.42 + BZ - CB_Z0:.6g}', yaw, axis='0 0 1',
                lim=(MH.LIFT_MIN, CB_TRAVEL, 300.0, LIFT_SPEED, 50.0, 5.0))
     o += SCENE_XML['prototype_mono_arm']
+    return o
+
+
+def lift_dual_em():
+    """DUAL on the EasyMech (DRAFT 2026-12-09): the dual robot's lift (lift_prototype: column turned so its open face looks
+    back at the tote, kit carriage + the printed dual holder, scene camera on the holder's front bridge) at (EM_CX, 0),
+    EM_DZ lower, held by a 4040 post on the beam's closed (front) face up to EMD_POST_Z1, on the foot plate EMD_FOOT;
+    the mono draft's box tote EM_TOTE."""
+    o = '  <link name="tote">\n' + inertial(*TOTE_EM['inertial']) + ''.join(vis_mesh(f, c) for f, c in TOTE_EM['vis']) + \
+        ''.join(col_mesh(f) for f in TOTE_EM['col']) + '  </link>\n'
+    o += joint('tote_fixed', 'fixed', 'base_link', 'tote', '0 0 0')
+    CX, CY = EM_CX, 0.0
+    BZ = CB_Z0 + EM_DZ
+    P_ = dict(EM_POST, z1=EMD_POST_Z1)
+    pb = (f'{P_["x0"] + P_["a"]/2:.6g} 0 {(P_["z0"] + P_["z1"]) / 2 - BZ:.6g}', bx(P_['a'], P_['a'], P_['z1'] - P_['z0']))
+    cprops = CB_PROPS['column'][:-1] + [box_props(1.5 * (P_['z1'] - P_['z0']), (P_['a'], P_['a'], P_['z1'] - P_['z0']),
+                                                  (P_['x0'] + P_['a'] / 2, 0, (P_['z0'] + P_['z1']) / 2 - BZ))]
+    o += '  <link name="column">\n' + inertial(*combine(cprops)) + ''.join(vis_mesh(f, c) for f, c in CB_VIS['column']) + \
+         vprim(*pb, ALU, name='post_4040') + cprim(f'0 0 {CB_L/2:.6g}', bx(0.04, 0.08, CB_L)) + cprim(*CB_BOTTOM_BOX) + cprim(*pb) + '  </link>\n'
+    o += joint('column_fixed', 'fixed', 'base_link', 'column', f'{CX} {CY} {BZ:.6g}')
+    o += '  <link name="top_beam">\n' + inertial(*combine(CB_PROPS['top_beam'])) + ''.join(vis_mesh(f, c) for f, c in CB_VIS['top_beam']) + \
+         cprim('-0.005 0 0.006', bx(0.05, 0.08, 0.012)) + '  </link>\n'
+    o += joint('top_beam_fixed', 'fixed', 'base_link', 'top_beam', f'{CX} {CY} {BZ + CB_L:.6g}')
+    o += '  <link name="estop">\n' + inertial(*cyl_props(0.03, 0.022, 0.02)) + vprim('0 0 0', cy(0.022, 0.02), RED) + '  </link>\n'
+    o += joint('estop_fixed', 'fixed', 'top_beam', 'estop', '-0.005 0 0.022')
+    o += SCENE_XML['prototype']
+    cv = ''.join(vis_mesh(f, c) for f, c in CB_VIS['carriage']) + ''.join(vis_mesh(f, c) for f, c in HOLDER['vis'])
+    cc_ = cprim(f'{CB_PX:.6g} 0 {CB_PZ:.6g}', bx(0.006, 0.125, 0.125)) + ''.join(col_mesh(f) for f in HOLDER['col'])
+    for sy in (1, -1):
+        cc_ += cprim(f'{CB_WX:.6g} {sy*CB_WY:.6g} {CB_PZ:.6g}', bx(CB_WDX, CB_WDY, 0.125))
+    o += '  <link name="carriage">\n' + inertial(*combine(list(CB_PROPS['carriage']) + HOLDER['props'])) + cv + cc_ + '  </link>\n'
+    o += joint('lift', 'prismatic', 'base_link', 'carriage', f'{CX} {CY} {0.42 + EM_DZ:.6g}', axis='0 0 1',
+               lim=(0.0, CB_TRAVEL, 300.0, LIFT_SPEED, 50.0, 5.0))
     return o
 
 
@@ -901,6 +959,11 @@ BODY['prototype_mono_arm'] = (base_xml(single=True) + arm_xml('left') +
 # top plates as on prototype_mono_arm, moved 0.05 forward with the column (EM_CX), 20 mm lower (EM_DZ: carriage 0.40 at lift 0)
 BODY['prototype_mono_easymech'] = (base_easymech_xml() + arm_xml('left') +
                                    joint('left_arm_mount', 'fixed', 'carriage', 'left_base', f'{-MH.ARM_DX * MM:.6g} {MH.ARM_DY * MM:.6g} {ARM_Z}', f'0 0 {math.radians(MH.ARM_YAW):.6g}'))
+
+# DRAFT (2026-12-09): the two-arm robot on the EasyMech chassis (column centred, lift_dual_em; arms as on `prototype`)
+BODY['prototype_dual_easymech'] = base_easymech_xml(dual=True) + ARMS + ''.join(
+    joint(f'{side}_arm_mount', 'fixed', 'carriage', f'{side}_base', f'0 {sy*PROTO_ARM_Y} {ARM_Z}', f'0 0 {sy*PROTO_YAW:.6g}')
+    for side, sy in (('left', 1), ('right', -1)))
 
 mats = ''.join(f'  <material name="{n}"><color rgba="{f3(k)}"/></material>\n' for k, n in MATS.items())
 xml = ('<?xml version="1.0" encoding="utf-8"?>\n'

@@ -21,15 +21,21 @@ import grasp_plan_mono as G               # product sizes and grasp geometry (no
 import proto_poses as PPo
 import scara_ik as K
 import pick_place_mono as PM              # restore(), START / MOVABLE bookkeeping, product_for(), NAMES
+import stations_dual as SD                # LAYOUT (MM_DUAL_LAYOUT): 'prototype' or the EasyMech DRAFT
 
 P = math.pi / 2
 READY_GAP = 0.12
 TOTE_DZ = 0.02                            # release this far above the lying product's resting height
 UP = 0.02
 HAND_DROP = 0.215                         # the TCP drops this much when the hand pitches from level to down (scara_ik)
-LAYOUT = 'prototype'
+LAYOUT = SD.LAYOUT
+EM = SD.EASYMECH                          # EasyMech chassis: smaller tote, the arms drop / re-grasp one at a time (tote_em.py)
 TOTE_WALL = 0.376
 TOTE_FLOOR = 0.263
+TOTE_INNER = PPo.TOTE_INNER
+if EM:
+    import tote_em as TE
+    TOTE_WALL, TOTE_FLOOR, TOTE_INNER = TE.RIM, TE.FLOOR, TE.INNER
 SHALLOW_MAX = 0.020                       # a re-grasp may hold a product at most this much shallower than at release                        # tote floor top, base frame                         # tote wall top, base frame (URDF: tote at z 0.256, walls 0.12 high)
 SIDES = ('left', 'right')
 # ASYNC (2026-11-25, user: "as fast as mono ... asynchronous, not waiting for the other arm"): with the mounts at +-90 both
@@ -55,7 +61,7 @@ def init(task_, items_, watch_, st_mono, st_dual):
     global task, items, watch, st
     task, items, watch, st = task_, items_, dict(watch_), st_dual
     PM.init(task_, items_, watch_, st_mono, headless=True, out=None, workers=1)   # restore() / product_for() only
-    K.use('prototype')                    # after PM.init: its (mono) planner switches the shared IK to the mono layout
+    K.use(LAYOUT)                         # after PM.init: its (mono) planner switches the shared IK to the mono layout
     task.profile = 'trap'; task.settle_mode = 'still'
     task.settle_cap = PM.SETTLE_CAP; task.jaw_mode = 'stop'
 
@@ -248,7 +254,7 @@ def pick_pair(pid):
     # the TCP: the hand is out when that tip is 30 mm in front of the board
     front = min(c[s][0] - dims[s][1] / 2 - 0.04 for s in SIDES)
     wq = {s: back_out(s, out[s], el[s], front - (dims[s][1] - 0.03) - 0.03) for s in SIDES}
-    chained = ASYNC and wide_lift <= 0
+    chained = ASYNC and wide_lift <= 0 and not EM
     if ASYNC and not chained:
         task.parallel({s: [('cart', poses[s][2], out[s], el[s]), J(wq[s])] for s in SIDES})
     elif chained:                         # out of the shelf, back out, elbow open, hands down: each arm on its own
@@ -257,6 +263,9 @@ def pick_pair(pid):
     else:
         task.joint_move2(wq['left'], wq['right'])
     trace('backed out', names)
+    if EM:
+        _drop_em(pid, names, dims, gz, S, poses, ready, out, el, jopen, wq, wide_lift, p0)
+        return
     # holding the products, the hands swing out beside the robot and then pitch down there (the box turns from upright to
     # lying, its far end sweeping up to its full length below the TCP; pitching down also drops the TCP by HAND_DROP):
     # beside a low obstacle that all happens above it. Pitching during the swing in over the tote dragged the crate.
@@ -271,7 +280,7 @@ def pick_pair(pid):
         task.joint_move2({**PPo.ELBOW_OPEN['left'], 'wrist_pitch': P}, {**PPo.ELBOW_OPEN['right'], 'wrist_pitch': P})
     trace('hands down', names)
     T = PPo.TOTE2
-    zt = {s: 0.263 + (dims[s][1] - 0.03) + TOTE_DZ for s in SIDES}           # lying: the approach depth is now vertical
+    zt = {s: TOTE_FLOOR + (dims[s][1] - 0.03) + TOTE_DZ for s in SIDES}           # lying: the approach depth is now vertical
     z = max(zt.values())
     # swing in over the tote with the held boxes clear of its walls (top z TOTE_WALL) in ANY orientation: the hand pitches
     # from level to down during the swing, so a box can hang its full length below the TCP (at z + 0.08 they caught
@@ -301,7 +310,7 @@ def pick_pair(pid):
     else:
         task.cart_move2(lo['left'], hi['left'], T['left']['elbow'], lo['right'], hi['right'], T['right']['elbow'])
     task.jaw2(0.0, 0.5)
-    x0, x1, y0, y1 = PPo.TOTE_INNER
+    x0, x1, y0, y1 = TOTE_INNER
     for s in SIDES:
         cb = task.to_base(R.positions(watch)[names[s]])
         task.report(f'{s}: in the tote', f'product at ({cb[0]:+.3f}, {cb[1]:+.3f}, {cb[2]:.3f}) in the base frame',
@@ -311,6 +320,49 @@ def pick_pair(pid):
     CTX.clear()
     CTX.update(pid=pid, names=names, held=held, lo=lo, hi=hi, T=T, poses=poses, ready=ready, out=out, el=el, jopen=jopen,
                wq=wq, wide_lift=wide_lift, fold_lift=fold_lift, lift_hi=lift_hi, gz=gz, dims=dims)
+    moved = {n: d for n, d in R.knocked(watch, p0).items() if n not in names.values()}
+    task.report('nothing else moved', ', '.join(f'{n} {d*1000:.0f} mm' for n, d in moved.items()) or 'none over 10 mm', ok=not moved)
+
+
+def _drop_em(pid, names, dims, gz, S, poses, ready, out, el, jopen, wq, wide_lift, p0):
+    """EasyMech: both hands beside the robot (ELBOW_OPEN, level), then ONE ARM AT A TIME: hand down, over its tote spot
+    (tote_em.plan), down, release, up, back out beside the robot; then fold. The other arm waits beside the robot."""
+    if wide_lift > 0:
+        raise RuntimeError('EasyMech dual: stations with a low obstacle beside the robot are not planned (side_min_z > 0)')
+    g = {s: gz - S['surface'] for s in SIDES}                              # grip height over each product's bottom
+    order, sp = TE.plan(dims, g)
+    task.report('tote plan', ', '.join(f"{s} {'first' if s == order[0] else 'second'} at ({sp[s]['x']:+.3f}, {sp[s]['y']:+.3f})"
+                                       for s in order))
+    task.parallel({s: [J(PPo.ELBOW_OPEN[s])] for s in SIDES})
+    trace('elbow open', names)
+    lo, hi, held, lift_hi = {}, {}, {}, 0.0
+    for s in order:
+        T_ = sp[s]
+        hi[s] = (T_['x'], T_['y'], T_['z_hi'], T_['yaw'], P)
+        lo[s] = (T_['x'], T_['y'], T_['z'], T_['yaw'], P)
+        q_hi = task.ik(s, hi[s], T_['elbow'])
+        lift_hi = max(lift_hi, q_hi['lift'])
+        if q_hi['lift'] > _lift_now():                                      # hands down only this high (the product
+            task.lift_to(q_hi['lift'])                                      # hangs below the hand, beside the tote)
+        task.parallel({s: [J({**PPo.ELBOW_OPEN[s], 'wrist_pitch': P}), J(q_hi)]})
+        task.lift_to(q_hi['lift'])
+        trace(f'{s}: over the tote', names)
+        task.cart_move(s, hi[s], lo[s], T_['elbow'])
+        held[s] = PM.pose_b(items[names[s]]['bodies'][0])                   # product pose in the hand, just before release
+        task.parallel({s: [('jaw', T_['jaw'], 0.8)]})
+        task.wait(0.3)
+        trace(f'{s}: released', names)
+        task.cart_move(s, lo[s], hi[s], T_['elbow'])
+        task.parallel({s: [('jaw', 0.0, 0.5), J({**PPo.ELBOW_OPEN[s], 'wrist_pitch': P}), J(PPo.ELBOW_OPEN[s])]})
+    x0, x1, y0, y1 = TOTE_INNER
+    for s in SIDES:
+        cb = task.to_base(R.positions(watch)[names[s]])
+        task.report(f'{s}: in the tote', f'product at ({cb[0]:+.3f}, {cb[1]:+.3f}, {cb[2]:.3f}) in the base frame',
+                    ok=x0 < cb[0] < x1 and y0 < cb[1] < y1 and cb[2] < TOTE_WALL)
+    fold(0.0)
+    CTX.clear()
+    CTX.update(pid=pid, names=names, held=held, lo=lo, hi=hi, T=None, sp=sp, order=order, poses=poses, ready=ready, out=out,
+               el=el, jopen=jopen, wq=wq, wide_lift=0.0, fold_lift=0.0, lift_hi=lift_hi, gz=gz, dims=dims)
     moved = {n: d for n, d in R.knocked(watch, p0).items() if n not in names.values()}
     task.report('nothing else moved', ', '.join(f'{n} {d*1000:.0f} mm' for n, d in moved.items()) or 'none over 10 mm', ok=not moved)
 
@@ -336,6 +388,68 @@ def _yaw(Rm):
     return math.atan2(Rm[1, 0], Rm[0, 0])
 
 
+def _regrasp_em(C, lo2, names, po, el):
+    """EasyMech: both arms out of the fold to ELBOW_OPEN (hand level), then one at a time, the reverse of the drop order:
+    hand down over its product (its shift since release followed), down, close, up, back out beside the robot (hand
+    level, holding it). Each arm re-grasps at its own height, so the product sits in the hand as it did at the pick.
+    Returns {side: how much deeper in the hand than at the pick (m)}."""
+    sp = C['sp']; deeper, lo3, hi3 = {}, {}, {}
+    for s in SIDES:
+        # a spot near the front wall (released over the rim) keeps the hand over the rim: going lower to follow the
+        # drop put the rail on the wall (Isaac 2026-12-10: stopped 62 mm high, the jaws closed on nothing)
+        z = max(TE.z_min(C['lo'][s][0]), lo2[s][2])          # the planned spot decides (a 1 mm slide must not flip it)
+        if TE.z_min(C['lo'][s][0]) > TE.FLOOR + 0.017:      # released over the rim: never lower than the release
+            z = max(z, C['lo'][s][2])                         # (the only height known clear of the wall and the column)
+        deeper[s] = lo2[s][2] - z
+        if deeper[s] < -0.025:
+            raise RuntimeError(f'{s}: the product lies {-deeper[s] * 1000:.0f} mm under the lowest grip the hand can reach '
+                               f'there (released over the rim, it fell): put it back by hand')
+        if not (K.ik(s, po[s][2][0] + deeper[s], po[s][2][1], po[s][2][2], 0.0, 0.0, elbow=el[s]) and
+                K.ik(s, po[s][1][0] + deeper[s], po[s][1][1], po[s][1][2] + 0.005, 0.0, 0.0, elbow=el[s])):
+            raise RuntimeError(f'{s}: the re-grasped product can not be set down on its spot (held {deeper[s] * 1000:+.0f} mm deeper)')
+        # the drop spot was at the edge of reach (Isaac 2026-12-10: 2-3 mm of slide lost the IK): if the slid grip point
+        # is out of reach, grip up to TE.SLIDE closer to the planned spot (the product lies along y and is 13-19 cm long)
+        x0_, y0_, w0_ = C['lo'][s][0], C['lo'][s][1], C['lo'][s][3]
+        dx_, dy_, dw_ = lo2[s][0] - x0_, lo2[s][1] - y0_, lo2[s][3] - w0_          # the turn eased back too
+        for f in np.linspace(1.0, 0.0, 21):
+            if math.hypot(dx_, dy_) * (1 - f) > TE.SLIDE + 1e-9:
+                break
+            xy = (x0_ + f * dx_, y0_ + f * dy_, w0_ + f * dw_)
+            if all(K.ik(s, xy[0], xy[1], zz, xy[2], P, elbow=sp[s]['elbow']) for zz in (z, C['hi'][s][2])):
+                break
+        else:
+            xy = None
+        if xy is None or not all(K.ik(s, xy[0], xy[1], zz, xy[2], P, elbow=sp[s]['elbow']) for zz in (z, C['hi'][s][2])):
+            raise RuntimeError(f'{s}: the product slid out of reach in the tote '
+                               f'({math.hypot(dx_, dy_) * 1000:.0f} mm from its drop spot)')
+        if math.hypot(xy[0] - lo2[s][0], xy[1] - lo2[s][1]) > 5e-4:
+            task.report(f'{s}: re-grasp moved', f'{math.hypot(xy[0] - lo2[s][0], xy[1] - lo2[s][1]) * 1000:.0f} mm toward '
+                        f'the drop spot (the slid grip point is out of reach)')
+        lo3[s] = (xy[0], xy[1], z, xy[2], P)
+        hi3[s] = (xy[0], xy[1], C['hi'][s][2], xy[2], P)
+    q_hi = {s: task.ik(s, hi3[s], sp[s]['elbow']) for s in SIDES}
+    unfold(lift=max(q['lift'] for q in q_hi.values()))
+    for s in reversed(C['order']):
+        if q_hi[s]['lift'] > _lift_now():
+            task.lift_to(q_hi[s]['lift'])
+        task.set_jaw(s, sp[s]['jaw'])
+        task.parallel({s: [J({**PPo.ELBOW_OPEN[s], 'wrist_pitch': P}), J(q_hi[s])]})
+        task.lift_to(q_hi[s]['lift'])
+        task.cart_move(s, hi3[s], lo3[s], sp[s]['elbow'])
+        trace(f'{s}: down to grip (goal {lo3[s][0]:+.3f}, {lo3[s][1]:+.3f}, {lo3[s][2]:.3f})', names)
+        z0 = R.positions(watch)[names[s]][2]
+        task.parallel({s: [('jaw', 0.0, 1.0)]})
+        task.cart_move(s, lo3[s], hi3[s], sp[s]['elbow'])
+        q = task.robot.get_joint_positions()
+        gap = (q[task.idx[f'{s}_finger_right']] + q[task.idx[f'{s}_finger_left']]) * 1000
+        rise = (R.positions(watch)[names[s]][2] - z0) * 1000
+        task.report(f'{s}: picked from the tote', f'jaw gap {gap:.1f} mm, lifted {rise:.0f} mm',
+                    ok=C['dims'][s][0] * 500 < gap < C['dims'][s][0] * 1000 + 8 and rise > 40)
+        task.parallel({s: [J({**PPo.ELBOW_OPEN[s], 'wrist_pitch': P}), J(PPo.ELBOW_OPEN[s])]})
+        trace(f'{s}: re-grasped', names)
+    return deeper
+
+
 def place_pair():
     """Both arms take their products out of the tote and put them back on their spots on the shelf, at the same time:
     the pick's path backwards. Each re-grasp follows its product's shift since release (position and turn about the
@@ -359,77 +473,85 @@ def place_pair():
                   lo[3] + dyaw, lo[4])
         task.report(f'{s}: in the tote', f'slid {np.hypot(p_now[0] - p_rel[0], p_now[1] - p_rel[1]) * 1000:.0f} mm, turned '
                     f'{math.degrees(dyaw):+.0f} deg, dropped {(p_rel[2] - p_now[2]) * 1000:.0f} mm since release')
-    # one lift: both hands at one height. The products dropped different distances (different thicknesses), so grip at
-    # the lower one's height (the other's jaws just go deeper round it), never with the fingertips (12 mm below the
-    # TCP) closer than 5 mm to the tote floor
-    # Gripped lower than its own resting height, a product sits deeper in the hand and must go further into the shelf;
-    # gripped higher, shallower (at most SHALLOW_MAX: the jaws keep >= 2 cm of it). Lowest shared height first (the best
-    # grip on the lower product), raised until both set-down poses are reachable.
     po, el = C['poses'], C['el']
-    ideal = {s: lo2[s][2] for s in SIDES}
-    zc = deeper = None
-    for z in np.arange(max(TOTE_FLOOR + 0.017, min(ideal.values())), max(ideal.values()) + 1e-6, 0.002):
-        d = {s: ideal[s] - z for s in SIDES}
-        if min(d.values()) < -SHALLOW_MAX:
-            break
-        if all(K.ik(s, po[s][2][0] + d[s], po[s][2][1], po[s][2][2], 0.0, 0.0, elbow=el[s]) and
-               K.ik(s, po[s][1][0] + d[s], po[s][1][1], po[s][1][2] + 0.005, 0.0, 0.0, elbow=el[s]) for s in SIDES):
-            zc, deeper = float(z), d
-            break
-    if zc is None:
-        raise RuntimeError('no shared re-grasp height lets both arms set their products down (they rest '
-                           f'{abs(ideal["left"] - ideal["right"]) * 1000:.0f} mm apart in height)')
-    lo2 = {s: (lo2[s][0], lo2[s][1], zc, lo2[s][3], lo2[s][4]) for s in SIDES}
-    hi2 = {s: (lo2[s][0], lo2[s][1], C['hi'][s][2], lo2[s][3], P) for s in SIDES}
-    el_t = {s: T[s]['elbow'] for s in SIDES}
-    q_hi2 = {s: task.ik(s, hi2[s], el_t[s]) for s in SIDES}
-    if ASYNC:                             # empty hands go in just over the walls, not at the carry height
-        # over BOTH products' tops: each rests at its own height (the shared grip zc is the lower one); a held product's
-        # top sits ~2 cm above the TCP and the fingertips 12 mm below it (at zc + 5 cm the right hand swept the cracker
-        # box, which rested 20 mm higher, out of its place)
-        ze = min(max(max(ideal.values()) + 0.02 + 0.012 + EMPTY_UP, EMPTY_CLEAR), hi2['left'][2])
-        in2 = {s: (lo2[s][0], lo2[s][1], ze, lo2[s][3], P) for s in SIDES}
-        q_in2 = {s: task.ik(s, in2[s], el_t[s]) for s in SIDES}
+    if EM:
+        deeper = _regrasp_em(C, lo2, names, po, el)
     else:
-        in2, q_in2 = hi2, q_hi2
+        # one lift: both hands at one height. The products dropped different distances (different thicknesses), so grip at
+        # the lower one's height (the other's jaws just go deeper round it), never with the fingertips (12 mm below the
+        # TCP) closer than 5 mm to the tote floor
+        # Gripped lower than its own resting height, a product sits deeper in the hand and must go further into the shelf;
+        # gripped higher, shallower (at most SHALLOW_MAX: the jaws keep >= 2 cm of it). Lowest shared height first (the best
+        # grip on the lower product), raised until both set-down poses are reachable.
+        po, el = C['poses'], C['el']
+        ideal = {s: lo2[s][2] for s in SIDES}
+        zc = deeper = None
+        for z in np.arange(max(TOTE_FLOOR + 0.017, min(ideal.values())), max(ideal.values()) + 1e-6, 0.002):
+            d = {s: ideal[s] - z for s in SIDES}
+            if min(d.values()) < -SHALLOW_MAX:
+                break
+            if all(K.ik(s, po[s][2][0] + d[s], po[s][2][1], po[s][2][2], 0.0, 0.0, elbow=el[s]) and
+                   K.ik(s, po[s][1][0] + d[s], po[s][1][1], po[s][1][2] + 0.005, 0.0, 0.0, elbow=el[s]) for s in SIDES):
+                zc, deeper = float(z), d
+                break
+        if zc is None:
+            raise RuntimeError('no shared re-grasp height lets both arms set their products down (they rest '
+                               f'{abs(ideal["left"] - ideal["right"]) * 1000:.0f} mm apart in height)')
+        lo2 = {s: (lo2[s][0], lo2[s][1], zc, lo2[s][3], lo2[s][4]) for s in SIDES}
+        hi2 = {s: (lo2[s][0], lo2[s][1], C['hi'][s][2], lo2[s][3], P) for s in SIDES}
+        el_t = {s: T[s]['elbow'] for s in SIDES}
+        q_hi2 = {s: task.ik(s, hi2[s], el_t[s]) for s in SIDES}
+        if ASYNC:                             # empty hands go in just over the walls, not at the carry height
+            # over BOTH products' tops: each rests at its own height (the shared grip zc is the lower one); a held product's
+            # top sits ~2 cm above the TCP and the fingertips 12 mm below it (at zc + 5 cm the right hand swept the cracker
+            # box, which rested 20 mm higher, out of its place)
+            ze = min(max(max(ideal.values()) + 0.02 + 0.012 + EMPTY_UP, EMPTY_CLEAR), hi2['left'][2])
+            in2 = {s: (lo2[s][0], lo2[s][1], ze, lo2[s][3], P) for s in SIDES}
+            q_in2 = {s: task.ik(s, in2[s], el_t[s]) for s in SIDES}
+        else:
+            in2, q_in2 = hi2, q_hi2
 
-    # out of the fold and over the tote (the pick's way back, forwards): up, elbow-open, hands down beside the robot, in
-    unfold(lift=max(C['fold_lift'], q_in2['left']['lift']), wide=C['wide_lift'])
-    task.set_jaw('left', 0.04); task.set_jaw('right', 0.04)
-    if ASYNC:
-        task.parallel({s: [J({**PPo.ELBOW_OPEN[s], 'wrist_pitch': P}), J(q_in2[s])] for s in SIDES})
-    else:
-        task.joint_move2({**PPo.ELBOW_OPEN['left'], 'wrist_pitch': P}, {**PPo.ELBOW_OPEN['right'], 'wrist_pitch': P})
-        task.joint_move2(q_hi2['left'], q_hi2['right'])
-    task.lift_to(q_in2['left']['lift'])
-    trace('over the tote', names)
-    task.cart_move2(in2['left'], lo2['left'], el_t['left'], in2['right'], lo2['right'], el_t['right'])
-    if ASYNC:
-        task.parallel({s: [('jaw', 0.0, 1.0)] for s in SIDES})
-    else:
-        task.jaw2(0.0, 1.0)
-    z0 = {s: R.positions(watch)[names[s]][2] for s in SIDES}
-    task.cart_move2(lo2['left'], hi2['left'], el_t['left'], lo2['right'], hi2['right'], el_t['right'])
-    pz = R.positions(watch); q = task.robot.get_joint_positions()
-    for s in SIDES:
-        gap = (q[task.idx[f'{s}_finger_right']] + q[task.idx[f'{s}_finger_left']]) * 1000
-        rise = (pz[names[s]][2] - z0[s]) * 1000
-        task.report(f'{s}: picked from the tote', f'jaw gap {gap:.1f} mm, lifted {rise:.0f} mm',
-                    ok=C['dims'][s][0] * 500 < gap < C['dims'][s][0] * 1000 + 8 and rise > 40)
-    trace('re-grasped', names)
+        # out of the fold and over the tote (the pick's way back, forwards): up, elbow-open, hands down beside the robot, in
+        unfold(lift=max(C['fold_lift'], q_in2['left']['lift']), wide=C['wide_lift'])
+        task.set_jaw('left', 0.04); task.set_jaw('right', 0.04)
+        if ASYNC:
+            task.parallel({s: [J({**PPo.ELBOW_OPEN[s], 'wrist_pitch': P}), J(q_in2[s])] for s in SIDES})
+        else:
+            task.joint_move2({**PPo.ELBOW_OPEN['left'], 'wrist_pitch': P}, {**PPo.ELBOW_OPEN['right'], 'wrist_pitch': P})
+            task.joint_move2(q_hi2['left'], q_hi2['right'])
+        task.lift_to(q_in2['left']['lift'])
+        trace('over the tote', names)
+        task.cart_move2(in2['left'], lo2['left'], el_t['left'], in2['right'], lo2['right'], el_t['right'])
+        if ASYNC:
+            task.parallel({s: [('jaw', 0.0, 1.0)] for s in SIDES})
+        else:
+            task.jaw2(0.0, 1.0)
+        z0 = {s: R.positions(watch)[names[s]][2] for s in SIDES}
+        task.cart_move2(lo2['left'], hi2['left'], el_t['left'], lo2['right'], hi2['right'], el_t['right'])
+        pz = R.positions(watch); q = task.robot.get_joint_positions()
+        for s in SIDES:
+            gap = (q[task.idx[f'{s}_finger_right']] + q[task.idx[f'{s}_finger_left']]) * 1000
+            rise = (pz[names[s]][2] - z0[s]) * 1000
+            task.report(f'{s}: picked from the tote', f'jaw gap {gap:.1f} mm, lifted {rise:.0f} mm',
+                        ok=C['dims'][s][0] * 500 < gap < C['dims'][s][0] * 1000 + 8 and rise > 40)
+        trace('re-grasped', names)
 
     # back to the shelf: up, out beside the robot (hands down), hands level, back-out waypoint, down, in, set down
-    task.lift_to(C['lift_hi'])
-    if ASYNC:
-        task.parallel({s: [J({**PPo.ELBOW_OPEN[s], 'wrist_pitch': P}), J(PPo.ELBOW_OPEN[s])] +
-                          ([J(C['wq'][s])] if C['wide_lift'] <= 0 else []) for s in SIDES})
-        if C['wide_lift'] > 0:
-            task.parallel({s: [J(C['wq'][s])] for s in SIDES})
+    if EM:                                # both hands beside the robot, level, holding: the pick's way out, backwards
+        task.lift_to(C['wq']['left']['lift'])                              # (beside the robot: nothing there, side_min_z 0)
+        task.parallel({s: [J(C['wq'][s])] for s in SIDES})
     else:
-        task.joint_move2({**PPo.ELBOW_OPEN['left'], 'wrist_pitch': P}, {**PPo.ELBOW_OPEN['right'], 'wrist_pitch': P})
-        task.joint_move2(PPo.ELBOW_OPEN['left'], PPo.ELBOW_OPEN['right'])
-        trace('beside the robot', names)
-        task.joint_move2(C['wq']['left'], C['wq']['right'])
+        task.lift_to(C['lift_hi'])
+        if ASYNC:
+            task.parallel({s: [J({**PPo.ELBOW_OPEN[s], 'wrist_pitch': P}), J(PPo.ELBOW_OPEN[s])] +
+                              ([J(C['wq'][s])] if C['wide_lift'] <= 0 else []) for s in SIDES})
+            if C['wide_lift'] > 0:
+                task.parallel({s: [J(C['wq'][s])] for s in SIDES})
+        else:
+            task.joint_move2({**PPo.ELBOW_OPEN['left'], 'wrist_pitch': P}, {**PPo.ELBOW_OPEN['right'], 'wrist_pitch': P})
+            task.joint_move2(PPo.ELBOW_OPEN['left'], PPo.ELBOW_OPEN['right'])
+            trace('beside the robot', names)
+            task.joint_move2(C['wq']['left'], C['wq']['right'])
     task.lift_to(C['wq']['left']['lift'])
     q_out = {s: task.ik(s, C['out'][s], C['el'][s]) for s in SIDES}
     task.joint_move2(q_out['left'], q_out['right'])
@@ -500,7 +622,7 @@ def run_place():
 
 
 def reset_robot():
-    task.set_pose({**R.stow_joints('prototype'), **R._home_joints(task)})
+    task.set_pose({**R.stow_joints(LAYOUT), **R._home_joints(task)})
     R._place_home(task)
     ROBOT['at'] = 'home'
     task.wait(0.5)

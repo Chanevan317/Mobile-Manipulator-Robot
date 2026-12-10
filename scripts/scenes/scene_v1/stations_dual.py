@@ -2,6 +2,9 @@
 the right arm the other, at the same time (user 2026-11-20: "always showcase dual working in parallel").
 
     python scripts/scenes/scene_v1/stations_dual.py        # no simulator needed; writes scenes/scene_v1/stations_dual.json
+    MM_DUAL_LAYOUT=prototype_dual_easymech python scripts/scenes/scene_v1/stations_dual.py   # the EasyMech DRAFT ->
+                                                           # stations_dual_easymech.json (footprint, lidars and product
+                                                           # spots of the mono EasyMech: stations_easymech.json)
 
 Why pairs on one board: both arms ride on ONE carriage, so the two grasps must be at the same height (one lift), and each
 arm reaches only its own half in front (scara_ik 'prototype': 0.10 .. 0.35 m from the centre line, 0.55 .. 0.65 m ahead
@@ -16,18 +19,23 @@ import numpy as np
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 sys.path.insert(0, here)
+LAYOUT = os.environ.get('MM_DUAL_LAYOUT', 'prototype')     # 'prototype' (0.45 base) or 'prototype_dual_easymech' (DRAFT)
+EASYMECH = LAYOUT == 'prototype_dual_easymech'
+if EASYMECH:                                # the same chassis as the mono EasyMech: its footprint (wheels, corner lidars),
+    os.environ['MM_LAYOUT'] = 'prototype_mono_easymech'   # its stations (product spots) and FRONT_MIN; set before the imports
 import stations_mono as SM
 import assets as SA
 import scene as SC
 import grasp_plan_mono as G                 # dims, side_poses, grip_heights (geometry only; the IK is done here per arm)
 import scara_ik as K
 
-LAYOUT = 'prototype'
-OUT = os.path.join(RP.scene_dir('scene_v1'), 'stations_dual.json')
+OUT = os.path.join(RP.scene_dir('scene_v1'), 'stations_dual_easymech.json' if EASYMECH else 'stations_dual.json')
 GAP = (0.12, 0.75)                          # m between the two products' centres (0.20 until the mounts turned to +-90, 2026-11-25)
 DZ = 0.02                                   # lift after grasping (as the mono stations)
 HUB = SM.HUB
 SIDE_ENV = (-0.075, 0.225, 0.25, 0.47)        # base frame (x0, x1, |y| from, |y| to): where a hand goes in the elbow-open pose
+if EASYMECH:
+    SIDE_ENV = (-0.025, 0.275, 0.25, 0.47)    # shoulders 0.05 further forward (x 0.205)
 SIDE_CLEAR = 0.06                           # wide moves keep the TCP this far above a low obstacle there (the hand's bottom)                                # the aisle middle (scene_robot.leg labels it)
 
 

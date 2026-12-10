@@ -15,6 +15,7 @@ robot itself. Run them from the repository root, for example `python scripts/rob
 | `urdf/mobile_manipulator_prototype_ros.urdf` | The same robot for ROS 2 / RViz, with `package://mobile_manipulator_description/...` paths. |
 | `urdf/mobile_manipulator_prototype_mono_arm.urdf` (+ `_ros`) | **One-arm prototype** (the official prototype): the lift column shifted to the right, the carriage facing the centre with one arm on it, the tote on the base. See [One-arm prototype](#one-arm-prototype-prototype_mono_arm). |
 | `urdf/mobile_manipulator_prototype_mono_easymech.urdf` (+ `_ros`) | **EasyMech robot:** the one-arm robot on the bought EasyMech chassis with two corner lidars. See [EasyMech robot](#easymech-robot-prototype_mono_easymech) |
+| `urdf/mobile_manipulator_prototype_dual_easymech.urdf` (+ `_ros`) | **Dual on the EasyMech (DRAFT):** the two-arm robot (dual holder, arms at ±0.15 m, facing ±90°) on the same EasyMech chassis, tote and corner lidars as the one-arm EasyMech robot. See [Dual on the EasyMech](#dual-on-the-easymech-draft-prototype_dual_easymech). |
 | `urdf/mobile_manipulator_prototype_mono_ring.urdf` (+ `_ros`) | **Parked:** the earlier one-arm robot whose shoulder was a ring around the lift column. See [Parked: shoulder ring](#parked-shoulder-ring-prototype_mono_ring). |
 | `meshes/visual/` | STL files in metres. Shared by both arms. |
 | `meshes/collision/` | Convex pieces of every part, about 350 per arm. Each one is ready for PhysX. |
@@ -43,6 +44,7 @@ robot itself. Run them from the repository root, for example `python scripts/rob
 | `../scripts/ros/ros_joint_check.py` | ROS 2: checks joint limits, the zero pose and the direction of every joint, through TF |
 | `arm_link_masses.json` | Mass and centre of mass of each arm link |
 | `preview_prototype_mono_easymech.png` | Picture of the EasyMech robot (reaching forward / hand in the tote, seen from the rear) |
+| `preview_prototype_dual_easymech.png` | Picture of the dual EasyMech draft (both arms reaching forward / left hand in the tote) |
 | `preview_prototype_dual.png`, `preview_prototype_mono.png` | Pictures of the two-arm prototype and of the one-arm prototype (two views: reaching forward / hand down in the tote). `generator/render_robot.py` draws any layout from its URDF |
 | `preview_piper_mono.png`, `preview_piper_dual.png` | Pictures only: our body with AgileX PiPER arms instead of the SCARA arms. Mono: one PiPER on a plate on our shoulder ring, so it turns around the column (facing the front / turned 150° toward the tote). Dual: one on each side bracket, each base on a 30° wedge so the arm leans out to its side, away from the lift, each in a different pose (≥ 49 mm from the column and carriage, 136 mm between the arms). PiPER model from agilexrobotics/piper_ros (MIT); not part of this package |
 
@@ -330,6 +332,43 @@ Run any mono script on it with `MM_LAYOUT=prototype_mono_easymech` (the lidar vi
 | Lidar view in the store scene (`lidar_view_mono.py`) | both lidars see the whole circle while driving |
 
 Not done yet: the store pick test with the lidars and zones, joint / hold / base tests, teleop and recorded demos.
+
+## Dual on the EasyMech (DRAFT, `prototype_dual_easymech`)
+
+The two-arm robot on the same bought EasyMech chassis. Everything below the carriage is the one-arm EasyMech robot's
+(chassis, column 70 mm behind the frame's front, tote with the slanted back board, two corner lidars with their guards),
+except the electronics: they sit **under the top plate** (battery at the rear, computer and drivers in front), so there
+is no electronics box on top. On the carriage: the dual holder, both arms 0.15 m each side of the column, facing outward
+(±90°), the scene camera on the holder's front bridge.
+
+![Dual EasyMech draft](preview_prototype_dual_easymech.png)
+
+What was checked without Isaac (2026-12-09):
+
+| Check | Result |
+|---|---|
+| `urdf_check.py` | 100 links, 99 joints, no errors |
+| Self-collision (home, lift top, mixed, stow / open / ready at 4 lift heights) | clean |
+| Arm maths (`scara_ik`) vs the URDF | 0.002 mm |
+| Reach (`reach_test.py`) | tables 0.099 m², shelves 0.067 m² (same as the 0.45 dual); tote 53 % of the flat floor (was 39 %) |
+| Weight, worst wheel | about 29 kg; 11.1 kg on one front wheel with both arms reaching forward at the top (0.5 kg each); tips only above about 2.7 m/s² |
+| Fold, open, park, ready poses vs the lidar no-go zones | clear at every lift |
+| Tote drops / re-grasps (`scripts/tasks/dual/lib/tote_em.py`, collision meshes) | 4 pairs × 3 grip heights: clear |
+
+PARK hits the tote walls with the lift at the very bottom (clear from 5 cm up). The scene scripts run it with
+`--layout prototype_dual_easymech` (see `../scenes/scene_v1/README.md`, section 5b).
+
+**Isaac (2026-12-10): 4 / 4 pairs** picked, put in the tote one after the other, taken out again and put back on the
+shelf, every product 1-6 mm from where it stood (`pick_to_tote_dual.py --layout prototype_dual_easymech --all --place`).
+To get there:
+- **The tote's front wall moved 10 mm forward** (inside x 0.115 -> 0.125, for both EasyMech robots). Before, the second
+  of two round bottles had to be let go 11 cm over the floor (the gripper is wider than the room by the wall), and it
+  fell too low to be picked up again. Now every product is let go 2 cm over the floor. The foot plate under the column
+  and the electronics box start 10 mm further forward to make room (foot plate 140 x 140, box 137 long; build package
+  redone, 36 checks OK).
+- When taking a product out of the tote: the first product sits at the very edge of the arm's reach, so a 2-3 mm slide
+  made it unreachable; the hand may now grip up to 10 mm closer to where it was dropped. A hand next to the front wall
+  never goes lower than where it let go (going lower put the gripper on the wall).
 
 ## Parked: shoulder ring (`prototype_mono_ring`)
 

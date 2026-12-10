@@ -24,7 +24,7 @@ import argparse, os, sys, tempfile
 ap = argparse.ArgumentParser()
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', 'common')); import repo_paths as RP   # every script folder + repo paths
-ap.add_argument('--layout', default='both', choices=('both', 'prototype', 'prototype_mono_arm', 'prototype_mono_ring', 'prototype_mono_easymech'))
+ap.add_argument('--layout', default='both', choices=('both', 'prototype', 'prototype_mono_arm', 'prototype_mono_ring', 'prototype_mono_easymech', 'prototype_dual_easymech'))
 ap.add_argument('--paused', action='store_true')
 ap.add_argument('--fix_base', action='store_true')
 ap.add_argument('--self_collision', action='store_true')
@@ -57,7 +57,7 @@ tmp = tempfile.mkdtemp(prefix='mm_view_')
 
 robots = []
 for layout in LAYOUTS:
-    name = 'dual_arm' if layout == 'prototype' else 'mono_arm'
+    name = 'dual_arm' if layout in ('prototype', 'prototype_dual_easymech') else 'mono_arm'
     urdf = urdf_variants.renamed(urdf_variants.layout_urdf(layout), name)
     _, cfg = omni.kit.commands.execute('URDFCreateImportConfig')
     cfg.merge_fixed_joints = False      # keep camera / tcp frames as prims

@@ -3,6 +3,7 @@ pick_to_tote_mono.py; the pair stations come from stations_dual.py (two task pro
 
     OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/scenes/scene_v1/pick_to_tote_dual.py
     ... --pair pair_rack_b0_box_cracker_a01__boxedFood_b01     which pair (default: the first)
+    ... --layout prototype_dual_easymech                         the EasyMech DRAFT (arms drop / re-grasp in turn)
     ... --headless [--all] [--place]                             no window; --all tries every pair, --place puts both
                                                                  products back after each pick (both arms at once)
 
@@ -14,10 +15,14 @@ here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 ap = argparse.ArgumentParser()
 ap.add_argument('--pair', default=None)
+ap.add_argument('--layout', default='prototype', choices=('prototype', 'prototype_dual_easymech'),
+                help='robot: the dual robot on the 0.45 base, or on the EasyMech chassis (DRAFT; stations_dual_easymech.json)')
 ap.add_argument('--headless', action='store_true')
 ap.add_argument('--all', action='store_true')
 ap.add_argument('--place', action='store_true', help='headless: after each pair pick, put both products back on the shelf')
 args = ap.parse_args()
+if args.layout == 'prototype_dual_easymech':     # before any station import: the EasyMech footprint, stations, tote
+    os.environ['MM_DUAL_LAYOUT'] = args.layout; os.environ['MM_LAYOUT'] = 'prototype_mono_easymech'
 
 import stations_mono as SM
 import stations_dual as SD
@@ -30,7 +35,7 @@ import scene_robot as R
 R.ST = SD                                  # legs / home from the dual stations
 app = R.start_app(args.headless)
 import cameras as CAM
-task, items, watch = R.load(app, args.headless, layout='prototype')
+task, items, watch = R.load(app, args.headless, layout=args.layout)
 import pick_place_dual as PD
 PD.init(task, items, watch, st_mono, st)
 

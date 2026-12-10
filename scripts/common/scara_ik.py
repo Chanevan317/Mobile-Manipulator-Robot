@@ -28,14 +28,17 @@ LAYOUTS = {'prototype': {'left': (0.155, 0.15, D(90)), 'right': (0.155, -0.15, -
            'prototype_mono_arm': {'left': (0.155, 0.0, D(90))},    # 0.18 until the base went 0.50 -> 0.45 (2026-11-24)
            # DRAFT (2026-12-07): the same robot on the bought EasyMech chassis (urdf_build EM_CX: 70 mm behind its 550 frame's front)
            'prototype_mono_easymech': {'left': (0.205, 0.0, D(90))},
+           # DRAFT (2026-12-09): the two-arm robot on the EasyMech chassis, column centred at EM_CX (urdf_build lift_dual_em)
+           'prototype_dual_easymech': {'left': (0.205, 0.15, D(90)), 'right': (0.205, -0.15, -D(90))},
            # PARKED (2026-11-23): the shoulder ring around the column (2026-11-10) and its side test (2026-11-18)
            'prototype_mono_ring': {'left': (0.18, 0.0, 0.0)},
            'prototype_mono_ring_side': {'left': (0.0, -0.18, 0.0)}}
-SHOULDER_LIM = {'prototype': D(115), 'prototype_mono_arm': D(115), 'prototype_mono_easymech': D(115), 'prototype_mono_ring': D(170), 'prototype_mono_ring_side': D(170)}   # ring: URDF +-180, plans keep 10 deg margin
-ELBOW_LIM = {'prototype': D(125), 'prototype_mono_arm': D(125), 'prototype_mono_easymech': D(125), 'prototype_mono_ring': D(115), 'prototype_mono_ring_side': D(115)}   # ring: the 'elbow' is the arm base's shoulder servo (+-115)
+SHOULDER_LIM = {'prototype': D(115), 'prototype_mono_arm': D(115), 'prototype_mono_easymech': D(115), 'prototype_dual_easymech': D(115), 'prototype_mono_ring': D(170), 'prototype_mono_ring_side': D(170)}   # ring: URDF +-180, plans keep 10 deg margin
+ELBOW_LIM = {'prototype': D(125), 'prototype_mono_arm': D(125), 'prototype_mono_easymech': D(125), 'prototype_dual_easymech': D(125), 'prototype_mono_ring': D(115), 'prototype_mono_ring_side': D(115)}   # ring: the 'elbow' is the arm base's shoulder servo (+-115)
 # per layout: (L1, Z0). Ring (layout B, 2026-11-13): ring axis -> base shoulder 0.161 m; arm plane carriage z 0.084
 # (prototype 0.0655), so the TCP at lift 0, pitch 0 is 18.5 mm higher. The mono holder uses the prototype's arm plane.
 ARM_GEOM = {'prototype': (0.13, 0.4109), 'prototype_mono_arm': (0.13, 0.4109), 'prototype_mono_easymech': (0.13, 0.4109 - 0.020),   # column 20 mm lower (urdf_build EM_DZ)
+            'prototype_dual_easymech': (0.13, 0.4109 - 0.020),
             'prototype_mono_ring': (0.161, 0.4109 + 0.0185),
             'prototype_mono_ring_side': (0.161, 0.4109 + 0.0185)}
 LAYOUT = 'prototype'
@@ -62,7 +65,7 @@ def urdf_name(layout=None, ros=False):
 LIMITS = {'shoulder_pan': (-D(115), D(115)), 'elbow_pan': (-D(125), D(125)), 'wrist_pan': (-D(122), D(122)),
           'wrist_pitch': (-D(15), D(115)), 'wrist_roll': (-D(120), D(120)), 'lift': (0.0, 0.871)}
 LIFT_MIN = {}                              # per layout, if a layout's lift can't go down to 0 (none now)
-LIFT_MAX = {'prototype': 0.871, 'prototype_mono_arm': 0.871, 'prototype_mono_easymech': 0.871, 'prototype_mono_ring': 0.81, 'prototype_mono_ring_side': 0.81}   # real C-Beam XLarge 1000 mm: 875 mm plate travel - 2 mm stops each end; mono: ring top cap meets the top end mount above 0.815
+LIFT_MAX = {'prototype': 0.871, 'prototype_mono_arm': 0.871, 'prototype_mono_easymech': 0.871, 'prototype_dual_easymech': 0.871, 'prototype_mono_ring': 0.81, 'prototype_mono_ring_side': 0.81}   # real C-Beam XLarge 1000 mm: 875 mm plate travel - 2 mm stops each end; mono: ring top cap meets the top end mount above 0.815
 
 
 def wrap(a):

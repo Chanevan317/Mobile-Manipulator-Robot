@@ -20,8 +20,12 @@ here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 ap = argparse.ArgumentParser()
 ap.add_argument('--physics_hz', type=int, default=240)
+ap.add_argument('--layout', default='prototype', choices=('prototype', 'prototype_dual_easymech'),
+                help='robot: the dual robot on the 0.45 base, or on the EasyMech chassis (DRAFT; stations_dual_easymech.json)')
 ap.add_argument('--render_every', type=int, default=1)
 args = ap.parse_args()
+if args.layout == 'prototype_dual_easymech':     # before any station import: the EasyMech footprint, stations, tote
+    os.environ['MM_DUAL_LAYOUT'] = args.layout; os.environ['MM_LAYOUT'] = 'prototype_mono_easymech'
 
 import stations_mono as SM
 import stations_dual as SD
@@ -36,7 +40,7 @@ from omni.kit.viewport.utility import create_viewport_window
 import cameras as CAM
 import scara_ik as K
 import proto_task as PT
-task, items, watch = R.load(app, False, layout='prototype', physics_hz=args.physics_hz, render_every=args.render_every)
+task, items, watch = R.load(app, False, layout=args.layout, physics_hz=args.physics_hz, render_every=args.render_every)
 import pick_place_dual as PD
 PD.init(task, items, watch, st_mono, st)
 
@@ -56,7 +60,7 @@ for title, cam in (('Scene camera', 'scene'), ('Left wrist camera', 'left_wrist'
 DEPTH_VIEW = CAM.depth_window(task.cams['scene']) if 'scene' in task.cams else None   # scene camera depth (cameras.py)
 
 # ---------------------------------------------------------------- lift on the arrow keys (arms folded only)
-LIFT_RANGE = (0.0, K.LIFT_MAX['prototype'])
+LIFT_RANGE = (0.0, K.LIFT_MAX[args.layout])
 LIFT_V = 0.10 * 0.9
 keys = {'up': False, 'down': False}
 _KI = carb.input.KeyboardInput
