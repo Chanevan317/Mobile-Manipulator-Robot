@@ -26,12 +26,13 @@ class PatchEncoder(nn.Module):
         self.scale, self.local = cfg.pc_scale, cfg.pc_local_scale
         d = cfg.dim_model
         self.use_color = in_dims > 3
+        self.color_flag = in_dims == 7          # modality dropout: r g b (zeroed when off) + a colour-present flag
         self.mlp1 = nn.Sequential(nn.Linear(in_dims, 128), nn.LayerNorm(128), nn.GELU(), nn.Linear(128, 256))
         self.mlp2 = nn.Sequential(nn.Linear(512, 512), nn.LayerNorm(512), nn.GELU(), nn.Linear(512, d))
         self.pos = nn.Sequential(nn.Linear(3, 128), nn.GELU(), nn.Linear(128, d))
 
-    def forward(self, pc: Tensor) -> tuple[Tensor, Tensor]:
-        """pc (B, N, C) -> tokens (G, B, D), position codes (G, B, D)."""
+    def forward(self, pc: Tensor, color_on: Tensor | None = None) -> tuple[Tensor, Tensor]:
+        """pc (B, N, C) -> tokens (G, B, D), position codes (G, B, D). color_on (B,) bool: colour-flag models only."""
         pc = pc.float()
         xyz = pc[..., :3]
         centers = xyz[:, : self.G]                                            # (B, G, 3): FPS order
@@ -39,7 +40,12 @@ class PatchEncoder(nn.Module):
         grp = torch.gather(pc[:, None].expand(-1, self.G, -1, -1), 2,
                            idx[..., None].expand(-1, -1, -1, pc.shape[-1]))  # (B, G, K, C)
         rel = (grp[..., :3] - centers[:, :, None]) / self.local
-        f = self.mlp1(torch.cat([rel, grp[..., 3:]], -1) if self.use_color else rel)   # (B, G, K, 256)
+        if self.color_flag:
+            on = (torch.ones(pc.shape[0], device=pc.device) if color_on is None else color_on.float())[:, None, None, None]
+            x = torch.cat([rel, grp[..., 3:6] * on, on.expand(*rel.shape[:-1], 1)], -1)
+        else:
+            x = torch.cat([rel, grp[..., 3:]], -1) if self.use_color else rel
+        f = self.mlp1(x)                                                      # (B, G, K, 256)
         g = f.max(2, keepdim=True).values.expand(-1, -1, self.K, -1)
         tok = self.mlp2(torch.cat([f, g], -1)).max(2).values                  # (B, G, D)
         pos = self.pos((centers - self.center) / self.scale)                  # (B, G, D)
@@ -49,7 +55,15 @@ class PatchEncoder(nn.Module):
 class ACTPC(ACT):
     def __init__(self, config: ACTPCConfig):
         super().__init__(config)
-        self.pc_encoder = PatchEncoder(config, in_dims=6 if config.pc_use_color else 3)
+        self.pc_encoder = PatchEncoder(config, in_dims=7 if config.drop_color > 0 else 6 if config.pc_use_color else 3)
+        if config.drop_wrist > 0:                                             # stands in for a left-out picture's tokens
+            self.missing_img = nn.Parameter(torch.zeros(config.dim_model))
+
+    def _keep(self, p: float, off: bool, b: int, device) -> Tensor:
+        """(B,) bool: which samples keep this input (random in training, the off_* switch at test time)."""
+        if self.training:
+            return torch.rand(b, device=device) >= p
+        return torch.full((b,), not off, dtype=torch.bool, device=device)
 
     def forward(self, batch: dict[str, Tensor]):
         """ACT.forward (LeRobot 0.6.1) with the point tokens added to the transformer encoder's input."""
@@ -80,13 +94,18 @@ class ACTPC(ACT):
             tokens.append(self.encoder_robot_state_input_proj(batch[OBS_STATE]))
         if cfg.env_state_feature:
             tokens.append(self.encoder_env_state_input_proj(batch[OBS_ENV_STATE]))
+        dev = batch[OBS_STATE].device
+        img_on = self._keep(cfg.drop_wrist, cfg.off_wrist, batch_size, dev) if cfg.drop_wrist > 0 else None
         for img in batch.get(OBS_IMAGES, []):
             feat = self.backbone(img)["feature_map"]
             fpos = self.encoder_cam_feat_pos_embed(feat).to(dtype=feat.dtype)
             feat = self.encoder_img_feat_input_proj(feat)
+            if img_on is not None:                                            # left-out picture -> "missing" tokens
+                feat = torch.where(img_on[:, None, None, None], feat, self.missing_img.to(feat.dtype)[None, :, None, None])
             tokens.extend(list(einops.rearrange(feat, "b c h w -> (h w) b c")))
             pos.extend(list(einops.rearrange(fpos, "b c h w -> (h w) b c")))
-        ptok, ppos = self.pc_encoder(batch[cfg.pc_key])
+        col_on = self._keep(cfg.drop_color, cfg.off_color, batch_size, dev) if cfg.drop_color > 0 else None
+        ptok, ppos = self.pc_encoder(batch[cfg.pc_key], col_on)
         tokens = torch.cat([torch.stack(tokens, 0), ptok.to(tokens[0].dtype)], 0)
         pos = torch.stack(pos, 0)                                             # (S, 1, D): the same for every sample
         pos = torch.cat([pos.expand(-1, batch_size, -1), ppos.to(pos.dtype)], 0)   # point codes differ per sample

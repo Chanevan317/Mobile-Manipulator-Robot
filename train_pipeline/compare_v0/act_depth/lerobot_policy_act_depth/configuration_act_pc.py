@@ -18,6 +18,14 @@ class ACTPCConfig(ACTConfig):
     pc_crop: dict = field(default_factory=lambda: {"x": [0.05, 0.80], "y": [-0.20, 0.46], "z": [0.69, 1.00]})
     # ablations (round 7, 2026-12-09): False = the points' colours are not used (x y z only)
     pc_use_color: bool = True
+    # modality dropout (2026-12-11, act_pc_md): ONE model that works with parts of its input missing. Training leaves
+    # out the pictures (here: the wrist) / the points' colours per sample with these probabilities; a left-out picture
+    # becomes a learned "missing" token, left-out colours are zeroed and a 7th point channel says "colour present".
+    drop_wrist: float = 0.0
+    drop_color: float = 0.0
+    # test time: switch a part off (only for a model trained with the matching drop_* > 0)
+    off_wrist: bool = False
+    off_color: bool = False
 
     def validate_features(self) -> None:
         """ACT wants a picture or an env state; the point cloud counts too (depth-only ablation: no wrist picture)."""

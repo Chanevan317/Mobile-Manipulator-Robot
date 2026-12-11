@@ -44,6 +44,7 @@ def main():
     ap.add_argument('--checkpoint', required=True)
     ap.add_argument('--port', type=int, default=9990)
     ap.add_argument('--n_action_steps', type=int, default=None)
+    ap.add_argument('--set', action='append', default=[], help='KEY=VALUE on the policy config (e.g. off_wrist=true)')
     args = ap.parse_args()
     from lerobot.utils.import_utils import register_third_party_plugins
     register_third_party_plugins()                  # act_rgbd / act_pc (compare_v0/act_depth)
@@ -51,8 +52,16 @@ def main():
     from lerobot.processor import PolicyProcessorPipeline
     typ = json.load(open(os.path.join(args.checkpoint, 'config.json')))['type']
     cls = get_policy_class(typ)
-    kw = dict(n_action_steps=args.n_action_steps) if args.n_action_steps else {}
-    policy = cls.from_pretrained(args.checkpoint, **kw)
+    from lerobot.configs.policies import PreTrainedConfig
+    cfg = PreTrainedConfig.from_pretrained(args.checkpoint)
+    if args.n_action_steps:                         # a keyword to from_pretrained is silently ignored: set it on the config
+        cfg.n_action_steps = args.n_action_steps
+    for kv in args.set:
+        k, v = kv.split('=', 1)
+        if not hasattr(cfg, k): sys.exit(f'--set: the config has no {k}')
+        setattr(cfg, k, json.loads(v.lower()) if v.lower() in ('true', 'false') else type(getattr(cfg, k))(v))
+        print(f'config {k} = {getattr(cfg, k)}', flush=True)
+    policy = cls.from_pretrained(args.checkpoint, config=cfg)
     dev = 'cuda'
     policy.eval().to(dev)
     pre = PolicyProcessorPipeline.from_pretrained(args.checkpoint, config_filename='policy_preprocessor.json')

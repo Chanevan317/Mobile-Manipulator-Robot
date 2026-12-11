@@ -41,6 +41,15 @@ ap.add_argument('--base_xy', type=float, default=0.0, help='m: the robot put up 
 ap.add_argument('--base_yaw', type=float, default=0.0, help='deg: and turned up to this much')
 ap.add_argument('--depth_noise', action='store_true', help='real-camera depth noise (depth_noise.py) on the depth the POLICY '
                 'gets (the planner / IK camera finder keeps the clean depth)')
+ap.add_argument('--layout', default='compare', help="shelf_v0 product layout ('compare_clutter': a product each side "
+                'of the milk on its board)')
+ap.add_argument('--cam_err', default=None, help='"M,DEG": scene camera pose error the POLICY gets (hand-eye calibration '
+                'error): per trial up to M metres and DEG degrees on each axis, in the camera frame')
+ap.add_argument('--push', default=None, help='"M,S": at S s of policy time move the milk M along the board (+-, kept within '
+                '+-4 cm of its spot) and up to M / 2 in / out, +-10 deg, if nothing has touched it yet')
+ap.add_argument('--latency', type=int, default=0, help='apply each action this many control steps (1/30 s) late')
+ap.add_argument('--joint_offset', default=None, help='"DEG,MM": per-trial joint calibration error: arm joints up to DEG, '
+                'lift up to MM (the policy reads state + e and its commands land at action - e)')
 ap.add_argument('--tilt', type=float, default=40.0)
 ap.add_argument('--max_s', type=float, default=None, help='policy time limit (default 30 s full, 25 s ik)')
 ap.add_argument('--port', type=int, default=9990)
@@ -65,7 +74,7 @@ if args.mode != 'planner':
 
 import scene_robot as R                                                  # noqa: E402
 import shelf_v0 as V0                                                    # noqa: E402
-V0.use_layout('compare')
+V0.use_layout(args.layout)
 st = V0.stations()
 SID = 'shelf_b1_milk_b01'
 S0 = dict(st[SID])
@@ -191,6 +200,24 @@ for trial in range(args.first, args.trials):
                      rng.uniform(-args.base_yaw, args.base_yaw)) if (args.base_xy or args.base_yaw) else (0.0, 0.0, 0.0))
     if args.depth_noise:                              # drawn last: the milk / robot spots stay those of the clean tests
         EP['nrng'] = np.random.default_rng([args.seed, trial]); EP['noise'] = DN.episode_params(EP['nrng'])
+    # robustness draws (rigorous tests, 2026-12-10): their own generator, so the milk / robot / noise draws stay the same
+    prng = np.random.default_rng([args.seed, trial, 99])
+    E_CAM = np.eye(4); E_Q = np.zeros(7)
+    if args.cam_err:
+        m_, d_ = (float(v) for v in args.cam_err.split(','))
+        ax = np.radians(prng.uniform(-d_, d_, 3)); cx_, sx_ = np.cos(ax), np.sin(ax)
+        Rx = np.array([[1, 0, 0], [0, cx_[0], -sx_[0]], [0, sx_[0], cx_[0]]])
+        Ry = np.array([[cx_[1], 0, sx_[1]], [0, 1, 0], [-sx_[1], 0, cx_[1]]])
+        Rz = np.array([[cx_[2], -sx_[2], 0], [sx_[2], cx_[2], 0], [0, 0, 1]])
+        E_CAM[:3, :3] = Rz @ Ry @ Rx; E_CAM[:3, 3] = prng.uniform(-m_, m_, 3)
+    if args.joint_offset:
+        d_, mm_ = (float(v) for v in args.joint_offset.split(','))
+        E_Q[0] = prng.uniform(-mm_, mm_) / 1000.0; E_Q[1:6] = np.radians(prng.uniform(-d_, d_, 5))
+    PUSH = None
+    if args.push:
+        m_, t_ = (float(v) for v in args.push.split(','))
+        px = float(np.clip(EP['product'][0] + prng.choice([-1, 1]) * m_, -0.04, 0.04)) - EP['product'][0]
+        PUSH = dict(t=t_, dx=px, dy=float(prng.uniform(-m_ / 2, m_ / 2)), dyaw=math.radians(prng.uniform(-10, 10)))
     task.home = (V0.HOME_RAD[0] + bx, V0.HOME_RAD[1] + by, V0.HOME_RAD[2] + math.radians(byaw))
     st[SID].update(x=S0['x'] + bx, y=S0['y'] + by, yaw=S0['yaw'] + byaw)
     PP.reset_robot()
@@ -198,6 +225,10 @@ for trial in range(args.first, args.trials):
     name = None; t_wall = time.time(); res = dict(trial=trial, product_jitter=[EP['product'][0], EP['product'][1],
                                                                              math.degrees(EP['product'][2])],
                                                    base_jitter=[bx, by, byaw])
+    if args.cam_err:
+        res['cam_err'] = [float(x) for x in E_CAM[:3, 3]] + [float(math.degrees(math.acos(max(-1, min(1, (np.trace(E_CAM[:3, :3]) - 1) / 2)))))]
+    if args.joint_offset:
+        res['joint_offset'] = [float(E_Q[0] * 1000)] + [float(math.degrees(x)) for x in E_Q[1:6]]
     n0 = len(task.results)
     try:
         if args.mode == 'planner':
@@ -219,16 +250,38 @@ for trial in range(args.first, args.trials):
         wt = dict(PP.watch); p0 = R.positions(wt); p0b = task.to_base(p0[name])
         t0 = task.t; k = 0; rise_max = 0.0; ok_since = None; sheet = []
         b0 = task.base_pose(); base0 = [float(b0[0][0]), float(b0[0][1]), float(b0[1])]
+        import collections
+        queue = collections.deque()
         while task.t - t0 < MAX_S:
             fr = CAM.capture(task, task.cams)
             d_mm = np.clip(fr['scene_depth'] * 1000, 0, 65535).astype(np.uint16)
             if args.depth_noise:
                 d_mm = DN.apply(d_mm, EP['noise'], EP['nrng'], fr['scene_rgb'])
             imgs = {key: (*fr[f'{cam}_rgb'].shape[:2], fr[f'{cam}_rgb'].tobytes()) for key, cam in C.CAMERAS.items()}
-            a = ask({'state': [float(x) for x in SCM.state()], 'images': imgs, 'depth': (*d_mm.shape, d_mm.tobytes()),
-                     'cam_pose': [float(x) for x in PV.camera_pose(task.cams).reshape(-1)],
+            q_now = SCM.state()
+            a = ask({'state': [float(x) for x in q_now + E_Q], 'images': imgs, 'depth': (*d_mm.shape, d_mm.tobytes()),
+                     'cam_pose': [float(x) for x in (PV.camera_pose(task.cams) @ E_CAM).reshape(-1)],
                      'K': [float(x) for x in K_SCENE.reshape(-1)], 'base0': base0, 'task': TEXT, 'reset': k == 0})
+            a = a - E_Q                                   # a joint offset: the command lands e away from what it meant
+            if args.latency:
+                if not queue:
+                    queue.extend([np.asarray(q_now, np.float32)] * args.latency)    # hold still until the first action lands
+                queue.append(a); a = queue.popleft()
             SCM.command(a)
+            if PUSH is not None and task.t - t0 >= PUSH['t']:
+                untouched = np.linalg.norm(task.to_base(R.positions({name: PP.watch[name]})[name]) - p0b) < 0.003
+                res['pushed'] = bool(untouched)
+                if untouched:
+                    # jitter_product turns about the RESTING centre r: shift so the turn is about the milk's own centre c
+                    _, rx_, ry_, _ = items[name]['rest']; cw_ = R.positions({name: PP.watch[name]})[name]
+                    cc_, ss_ = math.cos(PUSH['dyaw']), math.sin(PUSH['dyaw']); ux_, uy_ = cw_[0] - rx_, cw_[1] - ry_
+                    SCM.jitter_product(name, PUSH['dx'] + ux_ - (cc_ * ux_ - ss_ * uy_),
+                                       PUSH['dy'] + uy_ - (ss_ * ux_ + cc_ * uy_), PUSH['dyaw'])
+                    for _ in range(2):
+                        task.step_once()
+                    p0b = task.to_base(R.positions({name: PP.watch[name]})[name])
+                    res['push'] = [PUSH['dx'], PUSH['dy'], math.degrees(PUSH['dyaw'])]
+                PUSH = None
             for _ in range(EVERY):
                 task.step_once()
             if k % (2 * C.FPS) == 0:

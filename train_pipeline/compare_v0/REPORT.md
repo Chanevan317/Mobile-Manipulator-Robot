@@ -1,4 +1,4 @@
-# Policy comparison on scene_v0 (2026-12-04 .. 12-08)
+# Policy comparison on scene_v0 (2026-12-04 .. 12-11)
 
 **Short answer:** ACT for the whole move is the best here (30 / 30, and 20 / 20 outside the trained range, fastest).
 SmolVLA is as good but much heavier. PocketDP3 is perfect inside the trained range but stalls outside it. Starting
@@ -7,6 +7,9 @@ ACT does just as well without the depth picture (30 / 30, 20 / 20), so depth is 
 **Robot not at the same spot + real-camera depth noise (2026-12-07 .. 08):** the old models drop to 16 / 30 (no depth)
 and 7 / 30 (with depth). Retrained on demos with the robot moved, every ACT version scores 27-28 / 30, with or without
 depth, and better than our own planner (22 / 30). See "Robot moved + depth noise".
+**Rigorous tests (2026-12-10 .. 11):** with clutter, a pushed milk, camera error and real-robot timing, the point-cloud
+ACT **with colour and the wrist picture (`act_pc`) holds up best** (225 / 350); without the wrist picture it collapses
+(162 / 350). A pushed milk is the weak point of all models. See "Rigorous tests".
 
 **Question:** which way of controlling the arm picks the milk carton best: a learned policy for the whole move, or our
 own IK for the first part with a learned policy for the grasp? Policies tried: ACT, PocketDP3 and SmolVLA.
@@ -229,6 +232,136 @@ train), `act_base_nodepth` the fallback when no depth camera / calibration is av
 Drop the depth-picture versions. `act_pc` on the real robot needs the scene camera's pose calibrated to the robot
 (hand-eye + the pitch servo angle) and depth aligned to colour (the Gemini 2 does that in hardware).
 
+## Challengers to the point-cloud ACT (2026-12-09 .. 10, `run_round7.sh`)
+
+**Question:** is there a policy worth trying against `act_pc`? And which parts of `act_pc` matter?
+
+**New models**, all trained on the same 207 robot-moved demos and tested on the same trials as above (100 normal +
+hard 30, robot moved, depth noise), so every trial can be compared one to one:
+- `dp_color`: LeRobot **Diffusion Policy**, scene + wrist colour pictures, no depth.
+- `dp_pc`: Diffusion Policy with `act_pc`'s point-cloud encoder + wrist colour.
+- `act_pc_xyz`: `act_pc` with the points' **shape only** (x y z, no colour) + wrist colour.
+- `act_pc_depthonly`: `act_pc` with x y z only and **no wrist picture**: the scene's depth is all it sees.
+
+Diffusion: 60k steps, batch 32, 2 observation steps, 64-step plan of which 32 are run, 10 DDIM steps at test time.
+
+| Model | 100 trials | Hard 30 | Training time | Test time per trial |
+|---|---|---|---|---|
+| Planner (reference) | | 20 / 30 | | |
+| ACT point cloud (`act_pc`, round 6) | 90 / 100 | 29 / 30 | 1 h 50 | |
+| **ACT point cloud, x y z only** (`act_pc_xyz`) | **90 / 100** | **30 / 30** | 1 h 47 | 53 s |
+| **ACT point cloud only, no wrist** (`act_pc_depthonly`) | **92 / 100** | 28 / 30 | **34 min** | 47 s |
+| Diffusion + point cloud (`dp_pc`) | 89 / 100 | 28 / 30 | 3 h 37 | 102 s |
+| Diffusion, colour (`dp_color`) | 85 / 100 | 29 / 30 | 4 h 03 | 59 s |
+| ACT without depth (`act_base_nodepth`, round 6) | 87 / 100 | 28 / 30 | 2 h 41 | |
+
+Test time = the whole sim trial (rendering, point cloud, policy); the arm's own move takes ~9 s for every model.
+`dp_pc` is slow because it makes a new point cloud at every step (ACT makes one per 100-step chunk).
+
+Paired against `act_pc` on the 100 trials (trials where only one of the two fails):
+- `act_pc_xyz` 3 vs 3, `act_pc_depthonly` 0 vs 2, `dp_pc` 3 vs 2: **the same as `act_pc`.**
+- `dp_color` 6 vs 1 (p ~ 0.12): probably a little worse, like ACT without depth (5 vs 2). Not proven on 100 trials.
+- Hard 30: every model fails 0-2 trials, no difference can be seen.
+
+What this means:
+- **The points' colour is not needed.** Shape alone did as well (90 / 100, 30 / 30). On the real robot this is easier:
+  no colour-to-depth alignment, and colour changes with the light while shape does not.
+- **The wrist picture was not needed on this task** (92 / 100 without it), and without it training is 3 x faster
+  (34 min). Keep the wrist camera anyway: with clutter, look-alike products or a slipping grip it is the only close view.
+- **Diffusion Policy brings nothing here.** Same success as ACT with the same inputs, but 2 x longer training, and
+  `dp_pc` 2 x slower to run. ACT stays.
+- **Failures are the same as before:** the hand knocks the milk onto its side before the jaws close (tilt 90 deg).
+  5 placements fail for all 8 models and 75 / 100 pass for all 8: the hard placements, not the model, decide most
+  failures. Only `dp_pc` had two other failures: once it stopped in front of the milk without touching it, once it
+  held the milk 22 mm up but never pulled it out; both ran into the 30 s limit (hesitation, a known Diffusion habit).
+
+**Recommendation:** ACT with the point cloud stays the first choice; use **`act_pc_xyz` (shape only + wrist colour)**
+as the default from now on: best on both tests, no colour needed in the cloud, same cost as `act_pc`.
+`act_pc_depthonly` is the cheap option if the wrist camera is ever dropped. Diffusion Policy: not worth it on this task.
+
+## Rigorous tests of the three point-cloud ACT models (2026-12-10 .. 11, `run_rigorous.sh`)
+
+**Question:** round 7 could not tell `act_pc`, `act_pc_xyz` and `act_pc_depthonly` apart. Which one holds up when
+things get harder? No retraining: the same models as round 7, 7 tests x 50 trials each, seed 4000. Every trial has the
+robot moved +-5 cm / +-5 deg and Gemini 2 depth noise, as in round 6 / 7.
+
+| Test | What changes |
+|---|---|
+| base | nothing more (new placements, not the round 7 ones) |
+| clutter | a product on each side of the milk on its board; touching one = fail |
+| camerr | the scene camera pose given to the policy is off by up to 1 cm / 1.5 deg per axis (hand-eye calibration error) |
+| push | the milk is pushed 2.5 cm along the board (+ up to 1.25 cm in / out, +-10 deg) 1 s after the start |
+| realrobot | every action lands 2 control steps (67 ms) late + joint calibration error up to 1 deg (lift 2 mm) |
+| far | milk +-5 cm / +-25 deg and robot +-8 cm / +-8 deg: outside the training range on both |
+| all | clutter + camerr + push + realrobot together |
+
+Every test except `far` uses the same 50 milk / robot placements as `base`, so each trial pairs with its base trial.
+`far` has its own placements, the same for all three models.
+
+**Successes out of 50 (change from base):**
+
+| Test | `act_pc` | `act_pc_xyz` | `act_pc_depthonly` |
+|---|---|---|---|
+| base | 44 | 44 | 45 |
+| clutter | 31 (-13) | 24 (-20) | **3 (-42)** |
+| camerr | 43 (-1) | 40 (-4) | 37 (-8) |
+| push | 19 (-25) | 19 (-25) | 25 (-20) |
+| realrobot | 35 (-9) | **38 (-6)** | **16 (-29)** |
+| far | 34 (-10) | 31 (-13) | 32 (-13) |
+| all | **19 (-25)** | 11 (-33) | 4 (-41) |
+| Total (summary only) | **225 / 350** | 207 / 350 | 162 / 350 |
+
+**Paired against base** (trials that passed in base and failed in the test / the other way round; exact McNemar p):
+
+| Test | `act_pc` | `act_pc_xyz` | `act_pc_depthonly` |
+|---|---|---|---|
+| clutter | 13 / 0 (p 0.0002) | 20 / 0 (p < 0.0001) | 42 / 0 (p < 0.0001) |
+| camerr | 1 / 0 (p 1, no effect) | 4 / 0 (p 0.12) | 8 / 0 (p 0.008) |
+| push | 29 / 4 (p < 0.0001) | 29 / 4 (p < 0.0001) | 24 / 4 (p 0.0002) |
+| realrobot | 9 / 0 (p 0.004) | 7 / 1 (p 0.07) | 29 / 0 (p < 0.0001) |
+| all | 27 / 2 (p < 0.0001) | 33 / 0 (p < 0.0001) | 41 / 0 (p < 0.0001) |
+
+**Paired between the models** (trials only the first passes : only the second passes):
+
+| Test | `act_pc` vs `xyz` | `act_pc` vs `depthonly` | `xyz` vs `depthonly` |
+|---|---|---|---|
+| base | 0 : 0 | 0 : 1 | 0 : 1 |
+| clutter | 12 : 5 (p 0.14) | 30 : 2 (p < 0.0001) | 21 : 0 (p < 0.0001) |
+| camerr | 3 : 0 (p 0.25) | 6 : 0 (p 0.03) | 4 : 1 (p 0.38) |
+| push | 3 : 3 | 4 : 10 (p 0.18) | 4 : 10 (p 0.18) |
+| realrobot | 1 : 4 (p 0.38) | 20 : 1 (p < 0.0001) | 23 : 1 (p < 0.0001) |
+| far | 4 : 1 (p 0.38) | 3 : 1 (p 0.62) | 0 : 1 |
+| all | 14 : 6 (p 0.12) | 19 : 4 (p 0.003) | 8 : 1 (p 0.04) |
+| All tests but base, pooled | **37 : 19 (p 0.02)** | **82 : 18 (p < 0.0001)** | **60 : 14 (p < 0.0001)** |
+
+**Why they fail:** almost always the same way as before: the hand tips the milk over before the jaws close (tilt ~90
+deg). In clutter and all, the hand also knocks the ketchup next to the milk (`act_pc` 19 / 19 clutter failures,
+`depthonly` 46 / 47). Only a handful of other failures: dropped (4), held but not pulled out (12, all in `all`),
+stopped short (11, mostly `depthonly` in realrobot).
+
+What this means:
+- **The wrist camera matters once things get harder.** Without it (`act_pc_depthonly`) the model is as good on the
+  easy test (45 / 50) but collapses with neighbours on the board (3 / 50), with a 67 ms delay and joint error (16 / 50)
+  and with everything together (4 / 50). Round 7's "not needed on this task" was only true for the easy scene.
+- **The points' colour helps a little in clutter.** `act_pc` beats `act_pc_xyz` 12 : 5 in clutter and 14 : 6 in all;
+  pooled over every hard test 37 : 19 (p 0.02). Each test alone is not proven; together it is. The colour probably
+  helps it tell the milk from the ketchup next to it.
+- **Camera calibration error barely matters** for the two models with the wrist camera (-1 / -4): the wrist picture
+  corrects the last centimetres. Without it, -8.
+- **A pushed milk is the weak point of all three** (19-25 / 50). ACT plays a 100-step chunk (3.3 s) without looking
+  again, so a push 1 s in goes unseen until the next chunk, when the hand is already at the old spot. Likely fix
+  without retraining: re-plan every 10-20 steps or use temporal ensembling. Not tested yet.
+- **Far placements:** 31-34 / 50 for all three, no difference between the models. Failures depend on where the robot
+  stands: robot moved toward the shelf by more than ~4 cm passes ~3 / 15, robot further back ~22 / 24. Too close to
+  the shelf is outside what the demos showed.
+- **Real-robot delay + joint error** cost 6-9 trials with the wrist camera. Expect at least that on the real robot.
+
+**Recommendation (changes round 7's):** use **`act_pc` (point cloud with colour + wrist picture)** as the default:
+best total (225 / 350), best in clutter and in all, never clearly worse than `act_pc_xyz`. `act_pc_xyz` stays a close
+second (use it if aligning colour to depth on the real camera is a problem). **Drop `act_pc_depthonly`**: it fails
+with clutter and with real-robot timing. Next: re-plan more often against pushes, then demos with neighbours on the
+board for clutter.
+
 ## Bugs found on the way (and fixed)
 
 1. **PocketDP3 normalizer (0 / 30 -> 30 / 30).** In the planner demos, the wrist pitch and roll hardly move (roll
@@ -277,6 +410,7 @@ leader demos; a faster farthest-point sampling for PocketDP3.
   `evals_round4_hard.sh`, `evals_round5.sh`, `smolvla_after.sh`, `retrain_pdp3.sh` = the reruns after the fixes and the
   extra tests; `depth_ablation.sh` = ACT without the depth picture, on `data/lerobot/v0cmp_nodepth`: v0cmp_full's
   data / videos linked, metadata without the depth picture; `run_base.sh` = robot-moved data + old / new ACT tests;
-  `run_depth_variants.sh` = `act_rgbd` and `act_pc` on the same data).
+  `run_depth_variants.sh` = `act_rgbd` and `act_pc` on the same data; `run_round7.sh` = the round 7 challengers;
+  `run_rigorous.sh` = the rigorous tests, results in `eval/rig_<test>_<model>/`).
 - Results: `train_pipeline/outputs/compare_v0/eval/<name>/results.json` + one picture strip per trial
   (`trial_NN.jpg`: scene camera on top, wrist camera below, every 2 s). Logs in `outputs/compare_v0/logs/`.
