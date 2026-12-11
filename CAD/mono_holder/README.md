@@ -42,6 +42,7 @@ Made by `mobile_manipulator_description/generator/mono_holder.py` (shape, checks
 | # | File | What | Material | Print |
 |---|---|---|---|---|
 | H01 | `H01_holder.stl` | the whole holder, 520 cm³ | **PETG** | on its back (the rear leg and post face on the bed); supports under the bar and the pad |
+| H02 | `H02_board_clip.stl` | clip for the servo board on the post, 36 cm³ | **PETG** | on its back face (the side with the dovetail) down, no supports |
 
 The camera mast for this robot is `../scene_cam/C02_mast_103_mono.stl` (103 mm; the head and cradle are the same as the
 two-arm robot's). `printed_parts.csv` has the size and volume; `fasteners.csv` every screw. `assembly_stl/` has the
@@ -54,6 +55,32 @@ holder in place plus `context/` (the arm base, the camera mast, the kit's plate 
 | M5 × 20 socket head | 4 | arm base (01 + 02) to the pad, from below into the base's M5 × 8 inserts |
 | M5 × 25 socket head + nyloc | 4 | legs through the gantry plate's 5.2 mm holes |
 | M3 × 8 heat-set insert | 4 | bar pocket floor, for the camera mast flange |
+| Cable tie, at least 4.8 mm wide, ~200 mm long | 2 | board clip H02 round the post |
+| M3 × 50 socket head + nyloc (optional) | 2 | board clip H02 straight through the post, instead of or with the cable ties |
+
+## Servo board clip (H02)
+
+The servo board (Waveshare bus servo board on its SO-101 mounting plate) does **not** fit on the arm base's own
+dovetail on this holder: that face looks at the C-Beam with only 17 mm of room, the beam slides past it, and at the
+top of travel the lift's top end mount would hit the board (the lift would lose about 5 cm). H02 holds the board on
+the **back of the post** instead (the post behind the column, where the arm never goes). You don't need to reprint
+anything else.
+
+![board clip](preview_board_clip.png)
+
+- A 10 mm back plate on the post's rear face carries the same **dovetail socket** as the arm base. It is open at the
+  top: slide the plate's peg down into it until it rests on the bottom.
+- The peg is square, so the plate goes in **either way round**:
+  - **standing** (51 mm tall): the USB and power sockets point to the **robot's right**;
+  - **lying** (51 mm wide, as on the arm base): the sockets point **up**.
+  Both are checked clear of the holder, the beam, the top end mount, the camera and the arm.
+- Two side walls hug the post, so the clip can't turn.
+- **Hold it with 2 cable ties**: each goes through a tunnel in the back plate (behind the socket), along the groove on
+  each side wall and round the front of the post. Pull them tight before you slide the board in.
+- **Stronger, optional:** 2 × M3 × 50 + nyloc straight through the post. The two holes in each side wall are the
+  drill guide: clip it on, then drill 3.4 mm through the post from one side.
+- The shoulder's servo cable comes out of the arm base's back slot and runs round the post to the board: about
+  12–15 cm (a 20 cm stock cable fits; not measured on the real parts).
 
 ## Assembly
 
@@ -63,6 +90,8 @@ holder in place plus `context/` (the arm base, the camera mast, the kit's plate 
 3. Hang the holder on the gantry plate (lip on the plate's top edge) and bolt the legs through the plate: 4 × M5 × 25,
    nylocs on the plate's front face.
 4. Set the camera mast's flange in the bar's pocket and screw it down (see `../scene_cam/`).
+5. Put the board clip H02 on the post's back (side walls along the post), its bottom about 15 mm above the leg, and strap it
+   with the 2 cable ties. Slide the servo board's plate into the socket from the top.
 
 ## Checked (no simulator)
 

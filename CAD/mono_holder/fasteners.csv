@@ -1,4 +1,6 @@
 kind,size,length_mm,qty,where
+cable tie,,,2,"board clip round the post (>= 4.8 wide, ~200 long)"
+SHCS+nyloc,M3,50,2,optional: board clip through the post (drill 3.4 mm through the cheek holes)
 insert,M3,8,4,scene camera mast flange (pocket floor)
 SHCS,M5,20,4,"arm base (01 + 02) to the pad, from below into its M5 x 8 inserts"
 SHCS+nyloc,M5,25,4,legs to the gantry plate (its 5.2 mm holes at y +-50)

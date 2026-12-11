@@ -86,6 +86,8 @@ newmtl fasteners_SHCS_M3x35
 Kd 0.080 0.080 0.090
 newmtl fasteners_SHCS_M3x55
 Kd 0.080 0.080 0.090
+newmtl fasteners_SHCS_M3x6
+Kd 0.080 0.080 0.090
 newmtl fasteners_SHCS_M3x8
 Kd 0.080 0.080 0.090
 newmtl fasteners_SHCS_M5x16

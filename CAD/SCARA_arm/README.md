@@ -164,8 +164,9 @@ The A1 calibrates bed leveling, vibration and flow dynamics by itself, but **not
 
 | Item | Per arm | Two arms | Used for |
 |---|---|---|---|
+| M3×6 horn screws (the ones that come with the STS3215 servos) | 24 | 48 | horn (output); pinion to gripper horn; roll horn |
 | Socket-head cap screw M3×8 | 12 | 24 | carrier to MGN9H; pitch housing |
-| Socket-head cap screw M3×10 | 32 | 64 | finger; front plate to housing; horn (output); pinion to gripper horn; roll horn |
+| Socket-head cap screw M3×10 | 8 | 16 | finger; front plate to housing |
 | Socket-head cap screw M3×12 | 6 | 12 | MGN9 rail |
 | Socket-head cap screw M3×20 | 4 | 8 | roll clamp |
 | Socket-head cap screw M3×30 | 10 | 20 | clamshell |
@@ -196,8 +197,9 @@ because it has no bearings.)
    half, pressed in from the split face).
    **Each bolt screws into a brass heat-set insert in the other half** (the larger Ø4.3 hole). Without the insert the
    bolt has nothing to grip. Fit the inserts first (see "Heat-set inserts" below).
-2. **Horn screws (output face only).** The bottom half of the next part fixes to the output horn with 4 × M3×10 from
-   below, on the 9.9 mm square. The top half is not screwed to the idler.
+2. **Horn screws (output face only).** The bottom half of the next part fixes to the output horn with 4 × M3×6 from
+   below, on the 9.9 mm square. These are the horn screws that come with the servo (since 2026-12-10; older
+   prints had deeper holes for M3×10: there the short servo screws don't reach the horn). The top half is not screwed to the idler.
    - Keep each horn's own centre screw in: the bottom hubs, the roll yoke and the gripper pinion have a Ø7.2 recess
      with 3.5 mm of room past the centre boss.
    - The idler bar in each parent top half is anchored at both ends and prints as a 27 mm bridge (no support needed).

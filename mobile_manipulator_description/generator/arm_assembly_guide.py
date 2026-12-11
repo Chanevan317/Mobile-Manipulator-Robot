@@ -418,7 +418,7 @@ def main():
                       'base_top': (0, 0, 120), 'bearing_6808_J1_top': (0, 0, 175)}, -50, 22, pull=40))
     # 2. upper arm onto the shoulder + elbow servo
     made.append(step('step_2_upper_arm', 'Step 2: upper arm (03 + 04) on the shoulder, elbow servo inside',
-                     '04 under the base: its hub up through the bottom bearing onto the output horn, 4 × M3 × 10. Elbow servo into 04 (sockets up). 03 on top: hub into the top bearing (no screws). Then 2 × M3 × 35 + 4 × M3 × 30 from below.',
+                     '04 under the base: its hub up through the bottom bearing onto the output horn, 4 × M3 × 6 (the screws that come with the servo). Elbow servo into 04 (sockets up). 03 on top: hub into the top bearing (no screws). Then 2 × M3 × 35 + 4 × M3 × 30 from below.',
                      {'upper_arm_bottom': (0, 0, -95), 'servo_elbow_STS3215': (0, 0, 30), 'bearing_6808_J2_bottom': (0, 0, -150),
                       'upper_arm_top': (0, 0, 150), 'bearing_6808_J2_top': (0, 0, 205)}, -60, 20,
                      ghost=('base_top', 'base_bottom', 'servo_shoulder_STS3215', 'bearing_6808_J1_bottom', 'bearing_6808_J1_top'), pull=35))
@@ -430,20 +430,20 @@ def main():
                      ghost=('upper_arm_top', 'upper_arm_bottom', 'servo_elbow_STS3215', 'bearing_6808_J2_bottom', 'bearing_6808_J2_top'), pull=35))
     # 4. wrist bracket + pitch housing
     made.append(step('step_4_wrist_bracket_pitch_housing', 'Step 4: wrist bracket (07 + 08) and the pitch housing (09 + 10)',
-                     'Pitch servo + its 2 bearings into 09 / 10, 2 × M2 each side, 2 × M3 × 30 through 10 into 09. Hang the housing under 08: 4 × M3 × 8 down into its M3 × 4 inserts. Then 08 onto the wrist-pan horn (4 × M3 × 10), 07 on top, 2 × M3 × 35.',
+                     'Pitch servo + its 2 bearings into 09 / 10, 2 × M2 each side, 2 × M3 × 30 through 10 into 09. Hang the housing under 08: 4 × M3 × 8 down into its M3 × 4 inserts. Then 08 onto the wrist-pan horn (4 × M3 × 6), 07 on top, 2 × M3 × 35.',
                      {'wrist_bottom': (0, 0, -40), 'wrist_top': (0, 0, 90), 'pitch_housing_horn': (0, -70, -130),
                       'pitch_housing_idler': (0, 70, -130), 'servo_pitch_STS3215': (0, 0, -130),
                       'bearing_6808_pitch_top': (0, -115, -130), 'bearing_6808_pitch_bottom': (0, 115, -130)}, -35, 16,
                      ghost=('forearm_top', 'forearm_bottom', 'servo_wrist_pan_STS3215'), pull=30))
     # 5. tilt fork + roll servo + camera
     made.append(step('step_5_tilt_fork_roll_camera', 'Step 5: tilt fork (11 + 12) with the roll servo, and the camera',
-                     'Roll servo between 11 and 12 (4 × M2 through the fork base first). 12 onto the pitch horn (4 × M3 × 10), 11 into the other bearing. 2 × M3 × 35 + 4 × M3 × 20. Camera on 13 (4 × M2 × 8), one M3 × 55 + nyloc nut.',
+                     'Roll servo between 11 and 12 (4 × M2 through the fork base first). 12 onto the pitch horn (4 × M3 × 6), 11 into the other bearing. 2 × M3 × 35 + 4 × M3 × 20. Camera on 13 (4 × M2 × 8), one M3 × 55 + nyloc nut.',
                      {'tilt_fork_horn': (0, -80, 0), 'tilt_fork_idler': (0, 80, 0), 'servo_roll_STS3215': (0, 0, 0),
                       'camera_cradle': (0, 0, 90), 'wrist_cam_OV_32x32': (45, 0, 110)}, -30, 18,
                      ghost=('pitch_housing_horn', 'pitch_housing_idler', 'servo_pitch_STS3215', 'wrist_bottom', 'wrist_top'), pull=30))
     # 6. gripper
     made.append(step('step_6_gripper', 'Step 6: gripper (14 - 20)',
-                     'Gripper servo into 14 (2 × M2). 14 onto the roll horn (4 × M3 × 10). Pinion 16 on the gripper horn (4 × M3 × 10). Rail on 15 (6 × M3 × 12 + nuts), 15 onto 14 (4 × M3 × 10). Carriers 17 / 18 on the blocks (4 × M3 × 8 each), fingers 19 / 20 on the carriers (2 × M3 × 10 each).',
+                     'Gripper servo into 14 (2 × M2). 14 onto the roll horn (4 × M3 × 6). Pinion 16 on the gripper horn (4 × M3 × 6). Rail on 15 (6 × M3 × 12 + nuts), 15 onto 14 (4 × M3 × 10). Carriers 17 / 18 on the blocks (4 × M3 × 8 each), fingers 19 / 20 on the carriers (2 × M3 × 10 each).',
                      {'roll_yoke_gripper_housing': (0, 0, 0), 'servo_gripper_STS3215': (-60, 0, 0), 'pinion_24T_m1': (40, 0, 0),
                       'gripper_front_plate': (80, 0, 0), 'MGN9_rail_170': (120, 0, 0), 'MGN9H_block_left': (150, 0, 0),
                       'MGN9H_block_right': (150, 0, 0), 'finger_carrier_left': (190, -15, 0), 'finger_carrier_right': (190, 15, 0),

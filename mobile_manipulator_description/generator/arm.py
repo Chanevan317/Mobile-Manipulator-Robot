@@ -11,7 +11,7 @@ import numpy as np
 from lib import M, box, cyl, cone, ring, union, xf, T, Rx, Ry, Rz, basis, mesh_arrays, CS
 from hw import Reg, screw_cut, insert_cut, nut_cut, place, bearing_6808, mgn9_rail, mgn9h_block, SPEC
 import joint
-from joint import P, tongue, fork, pan_link, sweep, mouth_chamfer, FIT, SERVO, HORN_HOLES, SO100, RIM, case_screw, CTR_D, CTR_TOP, OUT_FACE, OUT_CTR
+from joint import P, tongue, fork, pan_link, sweep, mouth_chamfer, FIT, SERVO, HORN_HOLES, SO100, RIM, case_screw, CTR_D, CTR_TOP, OUT_FACE, OUT_CTR, HORN_SCREW, HORN_SEAT
 
 L1, L2 = 130.0, 130.0      # 2026-11-09 (user): was 180 / 150; 130 / 130 lets the stock 20 cm servo cables reach
 X0 = -46.0
@@ -292,9 +292,9 @@ def yoke_part(frame):
     # roll horn screws (from inside the housing, before the gripper servo goes in)
     for (a, b) in HORN_HOLES:                       # horn frame (x_s, y_s) -> R: z = -x_s, y = y_s
         y, z = b, -a
-        seat = 25.6
+        seat = 17.7 + HORN_SEAT                     # M3 x 6 (was x 10 with the seat at 25.6)
         cut.append(screw_cut((seat, y, z), (-1, 0, 0), 'M3', seat - 17.7, cb=34.0 - seat + 0.6))
-        r.add('SHCS', 'M3', (seat, y, z), (-1, 0, 0), 10, 'roll horn')
+        r.add('SHCS', 'M3', (seat, y, z), (-1, 0, 0), HORN_SCREW, 'roll horn')
     # SO-100 case screws into the gripper servo's socket-face holes (-32.8, +-10.25): servo (x, y, z) -> R (.., -y, -x).
     # Driven from behind through the back wall; reach them with the roll turned so the hole clears the roll servo.
     for (xs, ys) in SO100['horn']:
@@ -367,9 +367,9 @@ def pinion_part(frame):
     g = union([gear.translate((0, 0, 74.5)), cyl(10.6, G + 17.7, 74.6), cyl(9.8, G + 17.7, G + 18.4)])
     cut = [cyl(CTR_D / 2, G + 17.6, G + 17.7 + (OUT_CTR - OUT_FACE), hole=True)]   # gripper output nub + centre screw head
     for (a, b) in HORN_HOLES:
-        seat = G + 25.6
+        seat = G + 17.7 + HORN_SEAT                 # M3 x 6 (was x 10 with the seat at G + 25.6)
         cut.append(screw_cut((a, b, seat), (0, 0, -1), 'M3', seat - (G + 17.7), cb=82.5 - seat + 0.5))
-        r.add('SHCS', 'M3', (a, b, seat), (0, 0, -1), 10, 'pinion to gripper horn')
+        r.add('SHCS', 'M3', (a, b, seat), (0, 0, -1), HORN_SCREW, 'pinion to gripper horn')
     g = g - union(cut)
     # modelled along Z; place: Z -> R +X (shaft forward), x_s -> -z
     pf = basis((0, 0, -1), (0, 1, 0), (1, 0, 0))

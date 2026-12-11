@@ -1,6 +1,7 @@
 type,size,length_mm,qty_per_arm,qty_two_arms,used for
+SHCS,M3,6,24,48,horn (output); pinion to gripper horn; roll horn
 SHCS,M3,8,12,24,carrier to MGN9H; pitch housing
-SHCS,M3,10,32,64,finger; front plate to housing; horn (output); pinion to gripper horn; roll horn
+SHCS,M3,10,8,16,finger; front plate to housing
 SHCS,M3,12,6,12,MGN9 rail
 SHCS,M3,20,4,8,roll clamp
 SHCS,M3,30,10,20,clamshell

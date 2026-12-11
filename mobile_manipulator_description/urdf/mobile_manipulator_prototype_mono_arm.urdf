@@ -39,6 +39,7 @@
   <material name="mat_31"><color rgba="0.13 0.16 0.19 1"/></material>
   <material name="mat_32"><color rgba="0.3 0.33 0.37 1"/></material>
   <material name="mat_33"><color rgba="0.85 0.16 0.14 1"/></material>
+  <material name="mat_35"><color rgba="0.1 0.35 0.2 1"/></material>
   <link name="base_link">
     <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="0.001"/><inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08"/></inertial>
   </link>
@@ -604,9 +605,11 @@
   </link>
   <joint name="estop_fixed" type="fixed"><parent link="top_beam"/><child link="estop"/><origin xyz="-0.005 0 0.022" rpy="0 0 0"/></joint>
   <link name="carriage">
-    <inertial><origin xyz="-0.043777 -0.0171093 0.0102891" rpy="0 0 0"/><mass value="0.756047"/><inertia ixx="0.00608681" ixy="-0.000338116" ixz="0.00121996" iyy="0.00574679" iyz="0.00148331" izz="0.0025545"/></inertial>
+    <inertial><origin xyz="-0.0420015 -0.0232008 0.0155695" rpy="0 0 0"/><mass value="0.829843"/><inertia ixx="0.00666781" ixy="-0.000243769" ixz="0.00114018" iyy="0.00604385" iyz="0.00175684" izz="0.00292746"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/cbeam_carriage.stl"/></geometry><material name="mat_32"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/mholder_holder.stl"/></geometry><material name="mat_01"/></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/mholder_board_clip.stl"/></geometry><material name="mat_01"/></visual>
+    <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/mholder_servo_board.stl"/></geometry><material name="mat_35"/></visual>
     <collision><origin xyz="-0.0245 0 -0.0425" rpy="0 0 0"/><geometry><box size="0.006 0.125 0.125"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_holder_c00.stl"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_holder_c01.stl"/></geometry></collision>
@@ -680,6 +683,18 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_holder_c69.stl"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_holder_c70.stl"/></geometry></collision>
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_holder_c71.stl"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_board_clip_c00.stl"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_board_clip_c01.stl"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_board_clip_c02.stl"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_board_clip_c03.stl"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_board_clip_c04.stl"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_board_clip_c05.stl"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_board_clip_c06.stl"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_board_clip_c07.stl"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_servo_board_c00.stl"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_servo_board_c01.stl"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_servo_board_c02.stl"/></geometry></collision>
+    <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/mholder_servo_board_c03.stl"/></geometry></collision>
     <collision><origin xyz="-0.00775 0.05 -0.0425" rpy="0 0 0"/><geometry><box size="0.0165 0.0239954 0.125"/></geometry></collision>
     <collision><origin xyz="-0.00775 -0.05 -0.0425" rpy="0 0 0"/><geometry><box size="0.0165 0.0239954 0.125"/></geometry></collision>
   </link>
@@ -814,7 +829,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/arm_servo_shoulder_STS3215_c.stl"/></geometry></collision>
   </link>
   <link name="left_upper_arm">
-    <inertial><origin xyz="0.0965957 -3.52696e-08 0.00237041" rpy="0 0 0"/><mass value="0.387379"/><inertia ixx="0.000307532" ixy="1.35265e-10" ixz="-4.79911e-06" iyy="0.00119273" iyz="-8.46076e-11" izz="0.00111814"/></inertial>
+    <inertial><origin xyz="0.0968399 -3.53588e-08 0.00245554" rpy="0 0 0"/><mass value="0.386402"/><inertia ixx="0.000306421" ixy="1.31929e-10" ixz="-1.61382e-06" iyy="0.00118248" iyz="-8.57706e-11" izz="0.00110895"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_upper_arm_top.stl"/></geometry><material name="mat_10"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_upper_arm_bottom.stl"/></geometry><material name="mat_11"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_servo_elbow_STS3215.stl"/></geometry><material name="mat_07"/></visual>
@@ -893,7 +908,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/arm_servo_elbow_STS3215_c.stl"/></geometry></collision>
   </link>
   <link name="left_forearm">
-    <inertial><origin xyz="0.0965957 -3.52696e-08 0.00237041" rpy="0 0 0"/><mass value="0.387379"/><inertia ixx="0.000307532" ixy="1.35265e-10" ixz="-4.79911e-06" iyy="0.00119273" iyz="-8.46076e-11" izz="0.00111814"/></inertial>
+    <inertial><origin xyz="0.0968399 -3.53588e-08 0.00245554" rpy="0 0 0"/><mass value="0.386402"/><inertia ixx="0.000306421" ixy="1.31929e-10" ixz="-1.61382e-06" iyy="0.00118248" iyz="-8.57706e-11" izz="0.00110895"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_forearm_top.stl"/></geometry><material name="mat_10"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_forearm_bottom.stl"/></geometry><material name="mat_11"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_servo_wrist_pan_STS3215.stl"/></geometry><material name="mat_07"/></visual>
@@ -972,7 +987,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/arm_servo_wrist_pan_STS3215_c.stl"/></geometry></collision>
   </link>
   <link name="left_wrist">
-    <inertial><origin xyz="0.0356811 -0.00187785 -0.0500185" rpy="0 0 0"/><mass value="0.367279"/><inertia ixx="0.000738338" ixy="2.67921e-06" ixz="8.16226e-05" iyy="0.000816074" iyz="-1.56197e-05" izz="0.000322753"/></inertial>
+    <inertial><origin xyz="0.0357762 -0.00188286 -0.0500685" rpy="0 0 0"/><mass value="0.366302"/><inertia ixx="0.000737992" ixy="2.61358e-06" ixz="8.09684e-05" iyy="0.000814484" iyz="-1.55853e-05" izz="0.000321452"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_wrist_top.stl"/></geometry><material name="mat_12"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_wrist_bottom.stl"/></geometry><material name="mat_13"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_pitch_housing_horn.stl"/></geometry><material name="mat_14"/></visual>
@@ -1043,7 +1058,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/arm_servo_pitch_STS3215_c.stl"/></geometry></collision>
   </link>
   <link name="left_tilt">
-    <inertial><origin xyz="0.0568258 -0.000757995 0.0207537" rpy="0 0 0"/><mass value="0.248451"/><inertia ixx="0.000432717" ixy="-8.8335e-06" ixz="-0.000159708" iyy="0.000658475" iyz="-4.73864e-06" izz="0.000444925"/></inertial>
+    <inertial><origin xyz="0.0570501 -0.000884543 0.0208356" rpy="0 0 0"/><mass value="0.247474"/><inertia ixx="0.000431286" ixy="-1.06202e-05" ixz="-0.000158551" iyy="0.000654835" iyz="-5.39115e-06" izz="0.000440751"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_tilt_fork_horn.stl"/></geometry><material name="mat_16"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_tilt_fork_idler.stl"/></geometry><material name="mat_17"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_camera_cradle.stl"/></geometry><material name="mat_18"/></visual>
@@ -1115,7 +1130,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/arm_wrist_cam_OV_32x32_c.stl"/></geometry></collision>
   </link>
   <link name="left_hand">
-    <inertial><origin xyz="0.0615515 -1.27039e-07 0.0201691" rpy="0 0 0"/><mass value="0.19982"/><inertia ixx="0.000284805" ixy="-2.53556e-10" ixz="-2.59012e-05" iyy="0.000104099" iyz="4.62741e-11" izz="0.000292895"/></inertial>
+    <inertial><origin xyz="0.0615912 -1.28354e-07 0.0203778" rpy="0 0 0"/><mass value="0.197774"/><inertia ixx="0.000283859" ixy="-2.54563e-10" ixz="-2.57412e-05" iyy="0.000102029" iyz="4.09768e-11" izz="0.000291665"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_roll_yoke_gripper_housing.stl"/></geometry><material name="mat_20"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_gripper_front_plate.stl"/></geometry><material name="mat_21"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_pinion_24T_m1.stl"/></geometry><material name="mat_22"/></visual>

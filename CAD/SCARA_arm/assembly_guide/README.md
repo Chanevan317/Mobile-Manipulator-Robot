@@ -41,7 +41,8 @@ plastic around them). A longer insert there can crack the wall.
 | Screw | Per arm | Where |
 |---|---|---|
 | M3 × 8 socket head | 12 | finger carriers on the rail blocks (8), pitch housing under the wrist bracket (4) |
-| M3 × 10 | 32 | servo output horns (4 per joint), pinion, gripper front plate, fingers |
+| M3 × 6 | 24 | servo output horns (4 per joint), roll horn, pinion: the horn screws that come with the servos |
+| M3 × 10 | 8 | gripper front plate, fingers |
 | M3 × 12 | 6 | MGN9 rail onto the front plate (with M3 nuts) |
 | M3 × 20 | 4 | roll clamp |
 | M3 × 30 | 10 | clamshells of the links and the pitch housing |
@@ -119,7 +120,7 @@ Total: 14 × M3×8, 14 × M3×6, 12 × M3×4, 4 × M5×8.
   pose is the servo's middle, and every joint has its full range both ways.
 - Give each servo its bus ID first, before it disappears inside a clamshell, and write the joint name on it.
 - **Which servo face is which:** the face with the two **cable sockets** has the free-turning **idler**. The opposite
-  face is the driven **output horn**. Only the output horn is screwed to the next part (4 × M3×10). The top half of
+  face is the driven **output horn**. Only the output horn is screwed to the next part (4 × M3×6, the servo's own horn screws). The top half of
   the next part sits in a bearing above the idler and is **not** screwed to it. The two bearings hold the joint; the
   servo only turns it.
 - Leave each horn's own centre screw in.
@@ -142,7 +143,7 @@ Total: 14 × M3×8, 14 × M3×6, 12 × M3×4, 4 × M5×8.
 ![step 2](step_2_upper_arm.png)
 
 1. Hold 04 under the base. Push its round hub up through the bottom bearing onto the shoulder's output horn. Fix it
-   with 4 × M3×10 from below.
+   with 4 × M3×6 from below.
 2. Put the elbow servo into 04's far end, **cable sockets up**, and fix it with 2 × M2×6. Press a bearing into the
    bottom of 04's far end.
 3. Put 03 on top: its hub drops into the base's top bearing (**no screws** there). Press the other bearing into 03's
@@ -155,7 +156,7 @@ Total: 14 × M3×8, 14 × M3×6, 12 × M3×4, 4 × M5×8.
 
 ![step 3](step_3_forearm.png)
 
-Exactly like step 2, one joint further out: 06 onto the elbow output horn (4 × M3×10), the wrist-pan servo and
+Exactly like step 2, one joint further out: 06 onto the elbow output horn (4 × M3×6), the wrist-pan servo and
 2 bearings, 05 on top, then 2 × M3×35 + 4 × M3×30 from below.
 
 ### Step 4: wrist bracket (07 + 08) and the pitch housing (09 + 10)
@@ -167,7 +168,7 @@ Exactly like step 2, one joint further out: 06 onto the elbow output horn (4 × 
    - Put the pitch servo between 09 and 10 and fix it with 2 × M2×6 on each side.
    - Close it with 2 × M3×30 through 10 into the M3×6 inserts in 09.
 2. **Hang the housing under 08:** 4 × M3×8 down through 08 into the M3×4 inserts on top of 09 and 10.
-3. 08 onto the wrist-pan output horn: 4 × M3×10 from below.
+3. 08 onto the wrist-pan output horn: 4 × M3×6 from below.
 4. 07 on top (its hub in the forearm's top bearing, no screws), then 2 × M3×35 from below through the fork base.
 
 ### Step 5: tilt fork (11 + 12) with the roll servo, and the camera
@@ -176,7 +177,7 @@ Exactly like step 2, one joint further out: 06 onto the elbow output horn (4 × 
 
 1. Put the roll servo into the clamp between 11 and 12, with its **output facing forward** (sockets toward the fork
    base). Fix it first with 4 × M2×6 through the fork base. They can't be reached once the fork sits on the pitch servo.
-2. 12 onto the pitch servo's output horn: 4 × M3×10.
+2. 12 onto the pitch servo's output horn: 4 × M3×6.
 3. 11's hub goes into the pitch housing's other bearing.
 4. Close it with 2 × M3×35 (fork base) and 4 × M3×20 (roll clamp, into the M3×4 inserts in 11).
 5. **Camera:**
@@ -192,8 +193,8 @@ Exactly like step 2, one joint further out: 06 onto the elbow output horn (4 × 
 
 1. Put the gripper servo into 14 with its **output facing forward**. Fix it with 2 × M2×6 from behind, through the
    yoke's back wall. If you can't reach them later, turn the roll 90° or 180°.
-2. 14 onto the roll servo's output horn: 4 × M3×10.
-3. **Centre the gripper servo**, then fix the pinion 16 on its horn: 4 × M3×10.
+2. 14 onto the roll servo's output horn: 4 × M3×6.
+3. **Centre the gripper servo**, then fix the pinion 16 on its horn: 4 × M3×6.
 4. Fix the MGN9 rail on the front plate 15: 6 × M3×12 with M3 nuts in the nut traps.
 5. 15 onto 14: 4 × M3×10 into the M3×4 inserts on 14's front.
 6. Slide the two blocks onto the rail. **Keep the balls in:** don't let a block run off the rail end without its

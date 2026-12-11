@@ -58,6 +58,11 @@ CTR_D, CTR_TOP = 7.2, 18.45 + 3.5
 # screwed to BOTH faces: the bottom fork drives through the output, the top fork is screwed to the idler.
 OUT_FACE, OUT_NUB = 18.7, 20.2
 OUT_CTR = OUT_NUB + 3.5             # centre-screw recess depth on the output side (3.5 mm past the nub)
+# Horn screws = the M3 x 6 that come with the servos (user, 2026-12-10: "fix the CAD for M3x6"; was M3 x 10, which
+# the user does not have). Same rule as the leader: 2.5 mm of thread in the 2.8 mm horn disc, so the head seat is
+# 3.5 mm over the horn face (the SO-100's horn plates leave 3.4).
+HORN_SCREW, HORN_ENGAGE = 6, 2.5
+HORN_SEAT = HORN_SCREW - HORN_ENGAGE    # head seat above the horn face
 
 _sweep_cache = {}
 
@@ -264,11 +269,11 @@ def fork(sign, F=58.0, reg=None, horn_screws=True, wide=None, cable=True, guides
              box(F, F + bt, -W, W, pz[0], 0.0)]
     s = union(parts)
     cut = [cyl(CTR_D / 2, -OUT_CTR, -OUT_FACE + 0.1, hole=True)]    # output nub + centre-screw head
-    if horn_screws:                                                    # M3 x 10 into the output horn; tip at its inner face
+    if horn_screws:                                                    # M3 x 6 into the output horn (2.5 mm of thread)
         for (x, y) in HORN_HOLES:
-            seat = -(OUT_FACE - 2.8) - 10.0
+            seat = -OUT_FACE - HORN_SEAT
             cut.append(screw_cut((x, y, seat), (0, 0, 1), 'M3', -OUT_FACE - seat, cb=seat - pz[0] + 0.5))
-            if reg is not None: reg.add('SHCS', 'M3', (x, y, seat), (0, 0, 1), 10, 'horn (output)')
+            if reg is not None: reg.add('SHCS', 'M3', (x, y, seat), (0, 0, 1), HORN_SCREW, 'horn (output)')
     for yy in (-22.0, 22.0):
         seat = pz[0] + 3.5
         cut.append(screw_cut((F + bt / 2, yy, seat), (0, 0, 1), 'M3', -seat + 0.2, cb=3.6))

@@ -239,6 +239,63 @@ def holder():
                                 '(scene camera mast); prints on its back (the rear leg / post face), supports under the bar')
 
 
+# ------------------------------------------------------------------ H02 servo board clip on the post ----------------
+# 2026-12-11, user: the arm base's own Waveshare dovetail (base_bottom, back face) points at the C-Beam on this holder
+# (17 mm gap, plate + board + plugs need ~19) and its plugs face up; "holder post", "already printed", plugs to the
+# robot's RIGHT. So: a separate clip on the (printed) post: a back plate on the post's rear face (carriage -y) with the
+# SO-101 Waveshare plate's dovetail socket, the plate turned so its long side stands (51 tall x 42 wide) and the plug
+# edge (on top in the old mount) points along carriage +x = robot right; two cheeks along the post's sides. Held by 2
+# cable ties round the post (tunnels in the back plate + grooves on the cheeks; nothing to drill) and / or 2 x M3 x 50
+# + nyloc straight through the post (the cheek holes are the drill guide).
+POST_PLAY = 0.2
+CLIP = dict(back=10.0, cheek=4.0, zc=70.0, half_h=31.0, tie=(5.5, 2.5), tie_dz=20.0, bolt_y=-60.0, bolt_dz=15.0)
+BOARD_PLATE = dict(w=42.0, h=51.0, t=4.0, depth=15.0, plug=25.0)   # the SO-101 plate turned upright; board + plugs envelope
+
+
+def board_clip():
+    r = Reg(); C = CLIP
+    (x0, x1), (y0, y1), _ = POST['x'], POST['y'], POST['z']
+    xa, xb = x0 - POST_PLAY - C['cheek'], x1 + POST_PLAY + C['cheek']          # outside of the cheeks
+    yb = y0 - C['back']                                                       # rear face (the plate side)
+    za, zb = C['zc'] - C['half_h'], C['zc'] + C['half_h']
+    s = union([box(xa, xb, yb, y0, za, zb),
+               box(xa, x0 - POST_PLAY, yb, y1, za, zb), box(x1 + POST_PLAY, xb, yb, y1, za, zb)])
+    cut = []
+    # dovetail socket (the arm base's profile: 16.3 wide at the face, 18.5 at 4 mm in), open at the top, the plate drops in
+    # and its peg (centred on the plate) rests on the floor; plate centre = zc
+    zs = C['zc'] - 9.25
+    dv = CS([[(-1.0, -8.15), (1.0, -8.15), (2.6, -9.25), (4.0, -9.25), (4.0, 9.25), (2.6, 9.25), (1.0, 8.15), (-1.0, 8.15)]])
+    xc = (xa + xb) / 2
+    cut.append(xf(dv.extrude(zb - zs + 1.0), T(xc, yb, zs) @ np.array([[0, -1, 0, 0], [1, 0, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1.0]])))
+    tw, tt = C['tie']
+    for dz in (-C['tie_dz'], C['tie_dz']):
+        z = C['zc'] + dz
+        cut.append(box(xa - 1, xb + 1, y0 - 2.0 - tt, y0 - 2.0, z - tw / 2, z + tw / 2))            # tunnel behind the socket
+        for xo in (xa, xb):                                                                          # 0.8 mm grooves on the cheeks
+            cut.append(box(xo - 0.8, xo + 0.8, y0 - 2.0 - tt, y1 + 1, z - tw / 2, z + tw / 2))
+        r.add('cable tie', '', (xc, y1, z), (0, 1, 0), None, 'board clip round the post (>= 4.8 wide, ~200 long)')
+    for dz in (-C['bolt_dz'], C['bolt_dz']):
+        p = (xa, C['bolt_y'], C['zc'] + dz)
+        cut.append(screw_cut(p, (1, 0, 0), 'M3', xb - xa + 1.0))
+        r.add('SHCS+nyloc', 'M3', p, (1, 0, 0), 50, 'optional: board clip through the post (drill 3.4 mm through the cheek holes)')
+    s = s - union(cut)
+    PARTS['board_clip'] = dict(solid=s, color=(0.20, 0.55, 0.62), reg=r, material='PETG', print_rot=Rx(90.0),
+                               note='servo board clip on the post: Waveshare SO-101 plate dovetail (plate upright, plugs '
+                                    'to the robot right); 2 cable ties round the post (or 2 x M3 x 50 through it); prints on '
+                                    'its back face (the plate side) down')
+    # the plate + board + plugs (envelope): plate on the rear face, board behind it, plugs out of the +x edge
+    B = BOARD_PLATE; zc = C['zc']
+    plate = box(xc - B['w'] / 2, xc + B['w'] / 2, yb - B['t'], yb, zc - B['h'] / 2, zc + B['h'] / 2)
+    board = box(xc - 17.0, xc + 17.0, yb - B['t'] - B['depth'], yb - B['t'], zc - 20.0, zc + 20.0)
+    plugs = box(xc + 17.0, xc + 17.0 + B['plug'], yb - B['t'] - 12.0, yb - B['t'] - 1.6, zc - 12.0, zc + 12.0)
+    CONTEXT['servo_board'] = union([plate, board, plugs])
+    # the same plate slid in turned 90 deg (the dovetail peg is square): long side across, plugs UP (the old way)
+    plate = box(xc - B['h'] / 2, xc + B['h'] / 2, yb - B['t'], yb, zc - B['w'] / 2, zc + B['w'] / 2)
+    board = box(xc - 20.0, xc + 20.0, yb - B['t'] - B['depth'], yb - B['t'], zc - 17.0, zc + 17.0)
+    plugs = box(xc - 12.0, xc + 12.0, yb - B['t'] - 12.0, yb - B['t'] - 1.6, zc + 17.0, zc + 17.0 + B['plug'])
+    CONTEXT['servo_board_up'] = union([plate, board, plugs])
+
+
 def base_tote_C(lift=0.0):
     """The base tote in the carriage frame at this lift (robot x = carriage y + ROBOT_X, y = -carriage x - ARM_DX,
     z = carriage z + 420 + lift)."""
@@ -261,6 +318,7 @@ def build_all():
     PARTS.clear(); CONTEXT.clear()
     BASE_TOTE = base_tote()
     holder()
+    board_clip()
     CONTEXT['base'] = xf(DH.base_parts(), arm_frame())
     CONTEXT['mast'], CONTEXT['cam_sweep'] = mast_parts()
 
@@ -291,7 +349,18 @@ def check(sweep=True):
         v = (sa ^ sb).volume()
         if v > 1.0 and not (a == 'camera mast' and b == 'holder' and v < 50.0):   # the flange sits in its pocket
             res.append(f'{a} x {b}: {v:.1f} mm3')
-    for k in ('holder',):
+    clip, brd = PARTS['board_clip']['solid'], CONTEXT['servo_board']
+    for nm, e in kit + (('arm base', CONTEXT['base']), ('base tote at lift 0', tt), ('camera mast', CONTEXT['mast']),
+                        ('camera (pitch sweep)', CONTEXT['cam_sweep'])):
+        for what, s_ in (('board clip', clip), ('servo board + plugs', brd), ('servo board, plugs up', CONTEXT['servo_board_up'])):
+            v = (s_ ^ e).volume()
+            if v > 0.5: res.append(f'{what} x {nm}: {v:.1f} mm3')
+    for what, s_ in (('board clip', clip), ('servo board + plugs', brd), ('servo board, plugs up', CONTEXT['servo_board_up'])):
+        v = (s_ ^ h).volume()
+        if v > 0.5: res.append(f'{what} x holder: {v:.1f} mm3')
+    v = (clip ^ brd).volume()
+    if v > 0.5: res.append(f'servo board plate x clip: {v:.1f} mm3')
+    for k in ('holder', 'board_clip'):
         n = len([c for c in PARTS[k]['solid'].decompose() if c.volume() > 1.0])
         if n != 1: res.append(f'{k} is {n} pieces')
     # the mast flange seats on the pocket floor
@@ -389,7 +458,8 @@ def render(path):
     R = Rz(-90.0)
     lift = [(xf(GANTRY, R), (0.80, 0.80, 0.82)), (xf(WHEELS, R), (0.35, 0.35, 0.38)),
             (xf(COLUMN ^ box(-30, 30, -50, 50, -110, 140), R), (0.30, 0.33, 0.37))]
-    ours = [(xf(PARTS['holder']['solid'], R), PARTS['holder']['color'])]
+    ours = [(xf(PARTS['holder']['solid'], R), PARTS['holder']['color']), (xf(PARTS['board_clip']['solid'], R), (0.15, 0.45, 0.52)),
+            (xf(CONTEXT['servo_board'], R), (0.10, 0.35, 0.20))]
     base = [(xf(CONTEXT['base'], R), (0.93, 0.55, 0.20))]
     cam = [(xf(CONTEXT['mast'], R), (0.78, 0.80, 0.83))]
     armp = [(xf(arm_moving(-60.0, 70.0, -10.0, 0.0), R), (0.94, 0.95, 0.96))]

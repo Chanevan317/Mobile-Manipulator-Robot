@@ -757,11 +757,11 @@ def lift_single(em=False):
     o += joint('top_beam_fixed', 'fixed', 'base_link', 'top_beam', f'{CX} {CY} {BZ + CB_L:.6g}', yaw)
     o += '  <link name="estop">\n' + inertial(*cyl_props(0.03, 0.022, 0.02)) + vprim('0 0 0', cy(0.022, 0.02), RED) + '  </link>\n'
     o += joint('estop_fixed', 'fixed', 'top_beam', 'estop', '-0.005 0 0.022')
-    cv = ''.join(vis_mesh(f, c) for f, c in CB_VIS['carriage']) + ''.join(vis_mesh(f, c) for f, c in SHOLDER['holder']['vis'])
-    cc_ = cprim(f'{CB_PX:.6g} 0 {CB_PZ:.6g}', bx(0.006, 0.125, 0.125)) + ''.join(col_mesh(f) for f in SHOLDER['holder']['col'])
+    cv = ''.join(vis_mesh(f, c) for f, c in CB_VIS['carriage']) + ''.join(vis_mesh(f, c) for L_ in SHOLDER.values() for f, c in L_['vis'])
+    cc_ = cprim(f'{CB_PX:.6g} 0 {CB_PZ:.6g}', bx(0.006, 0.125, 0.125)) + ''.join(col_mesh(f) for L_ in SHOLDER.values() for f in L_['col'])
     for sy in (1, -1):
         cc_ += cprim(f'{CB_WX:.6g} {sy*CB_WY:.6g} {CB_PZ:.6g}', bx(CB_WDX, CB_WDY, 0.125))
-    o += '  <link name="carriage">\n' + inertial(*combine(list(CB_PROPS['carriage']) + SHOLDER['holder']['props'])) + cv + cc_ + '  </link>\n'
+    o += '  <link name="carriage">\n' + inertial(*combine(list(CB_PROPS['carriage']) + [q for L_ in SHOLDER.values() for q in L_['props']])) + cv + cc_ + '  </link>\n'
     o += joint('lift', 'prismatic', 'base_link', 'carriage', f'{CX} {CY} {0.42 + BZ - CB_Z0:.6g}', yaw, axis='0 0 1',
                lim=(MH.LIFT_MIN, CB_TRAVEL, 300.0, LIFT_SPEED, 50.0, 5.0))
     o += SCENE_XML['prototype_mono_arm']
@@ -801,7 +801,7 @@ def lift_dual_em():
     return o
 
 
-SHOLDER = {k: dict(vis=[], col=[], props=[]) for k in ('holder',)}
+SHOLDER = {k: dict(vis=[], col=[], props=[]) for k in ('holder', 'board_clip', 'servo_board')}
 TOTE1 = dict(vis=[], col=[])
 
 
@@ -850,6 +850,13 @@ def _single_holder_links():
         for k, h in enumerate(convex_pieces(p['solid'])):
             Vc, Fc = mesh_arrays(h); fn = f'{fname}_c{k:02d}'
             write_stl(os.path.join(COL, fn + '.stl'), Vc * MM, Fc); L_['col'].append(fn)
+    # the Waveshare board on its SO-101 plate in the board clip (envelope with the plugs; plate + board ~45 g)
+    fname = 'mholder_servo_board'; L_ = SHOLDER['servo_board']
+    V, F = mesh_m(MH.CONTEXT['servo_board']); write_stl(os.path.join(VIS, fname + '.stl'), V, F)
+    L_['vis'].append((fname, (0.10, 0.35, 0.20))); L_['props'].append(mass_props(V / MM, F, mass=0.045))
+    for k, h in enumerate(convex_pieces(MH.CONTEXT['servo_board'])):
+        Vc, Fc = mesh_arrays(h); fn = f'{fname}_c{k:02d}'
+        write_stl(os.path.join(COL, fn + '.stl'), Vc * MM, Fc); L_['col'].append(fn)
 
 
 import dual_holder as DH
