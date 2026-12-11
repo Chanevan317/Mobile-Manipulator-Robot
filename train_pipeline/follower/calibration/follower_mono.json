@@ -1,0 +1,47 @@
+{
+ "name": "follower_mono",
+ "date": "2026-12-11",
+ "port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B90149220-if00",
+ "homing_offsets": {
+  "1": 2043,
+  "2": -792,
+  "3": 1955,
+  "4": 18,
+  "5": -1887,
+  "6": 510
+ },
+ "joints": {
+  "shoulder": {
+   "id": 1,
+   "sign": 1,
+   "zero": 2048.0
+  },
+  "elbow": {
+   "id": 2,
+   "sign": 1,
+   "zero": 2048.0
+  },
+  "wrist_pan": {
+   "id": 3,
+   "sign": 1,
+   "zero": 2048.0
+  },
+  "wrist_pitch": {
+   "id": 4,
+   "sign": -1,
+   "zero": 2048.0
+  },
+  "wrist_roll": {
+   "id": 5,
+   "sign": -1,
+   "zero": 2048.0
+  },
+  "gripper": {
+   "id": 6,
+   "sign": -1,
+   "closed": 3089.0,
+   "open_ticks": 2081
+  }
+ },
+ "note": "zero = arm straight as left by the user (2026-12-11); pitch zero = level set by eye (old present 3007); signs from the CAD servo frames + measured pitch (counts up = tip up) and gripper (counts up = closing); gripper ends measured by a load-guarded sweep (closed 2614 / open stop 533 old present)"
+}

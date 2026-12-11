@@ -33,14 +33,14 @@
   },
   "wrist_roll": {
    "id": 5,
-   "zero": 1965.0,
+   "zero": 4094.0,
    "sign": -1
   },
   "gripper": {
    "id": 6,
    "zero": 1096.0,
    "sign": -1,
-   "open_deg": 119.3
+   "open_deg": 38.8
   }
  },
  "ranges_deg": {
@@ -69,5 +69,7 @@
    119.3
   ]
  },
- "note": "2026-12-03: J1 sign flipped (user: shoulder rotation inverted in teleop); wrist_roll zero 7 -> 1965 (level read raw 1933..1997, the old zero was ~175 deg off; range from a roll sweep, raw 1441..2216)"
+ "note": "2026-12-03: J1 sign flipped (user: shoulder rotation inverted in teleop); wrist_roll zero 7 -> 1965 (level read raw 1933..1997, the old zero was ~175 deg off; range from a roll sweep, raw 1441..2216)",
+ "roll_rezeroed": "2026-12-11: roll zero moved to the pose the user set identical to the follower (was 176 deg off); backup leader_mono.json.bak_20261211_roll",
+ "gripper_open_set": "2026-12-11: user chose this leader opening (38.8 deg) as the follower fully open; was 119.3; backup .bak_20261211_grip"
 }

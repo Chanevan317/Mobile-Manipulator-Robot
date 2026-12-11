@@ -25,6 +25,8 @@ TICKS = 4096
 MID = 2048
 MARGIN_DEG = 3.0              # servo position limits this far past the URDF limit (the software clamps at the URDF limit)
 GRIPPER_MAX_M = 0.09          # both jaws, fully open (URDF 2 x 0.045)
+GRIP_OPEN_MARGIN_DEG = 10.0   # open limit this far INSIDE the hard open stop (2026-12-11: the real stop is ~183 deg from
+                              # closed, not 215; a test drove into it). The closed end keeps MARGIN_DEG past closed (grip squeeze).
 PIN_R_MM = 12.0               # arm.PIN_R: 24 T module 1 pinion
 OPEN_DEG_EXPECTED = math.degrees(45.0 / PIN_R_MM)       # 215 deg of servo for 45 mm per jaw
 
@@ -159,7 +161,7 @@ def limits_ticks(cal, j, lim):
     c = cal['joints'][j]
     if lim is None:                                               # gripper: closed .. fully open (+ margin)
         a = c['closed'] - c['sign'] * MARGIN_DEG * ticks_per_deg()
-        b = c['closed'] + c['sign'] * (c['open_ticks'] + MARGIN_DEG * ticks_per_deg())
+        b = c['closed'] + c['sign'] * (c['open_ticks'] - GRIP_OPEN_MARGIN_DEG * ticks_per_deg())   # stay off the open stop
     else:
         a = c['zero'] + c['sign'] * (lim[0] - MARGIN_DEG) * ticks_per_deg()
         b = c['zero'] + c['sign'] * (lim[1] + MARGIN_DEG) * ticks_per_deg()
@@ -203,7 +205,8 @@ class Follower:
             c = self.cal['joints'][j]
             if lim is None:
                 f = min(max(cmd[name] / GRIPPER_MAX_M, 0.0), 1.0)
-                out[sid] = c['closed'] + c['sign'] * f * c['open_ticks']
+                f_open = 1.0 - GRIP_OPEN_MARGIN_DEG * ticks_per_deg() / c['open_ticks']   # usable open end
+                out[sid] = c['closed'] + c['sign'] * min(f, f_open) * c['open_ticks']
             else:
                 d = min(max(math.degrees(cmd[name]), lim[0]), lim[1])
                 out[sid] = c['zero'] + c['sign'] * d * ticks_per_deg()
@@ -281,6 +284,9 @@ def selftest():
                 if not 0 <= g[sid] <= TICKS - 1:
                     raise ValueError(f'{j}: goal {g[sid]:.0f} outside 0..4095 (seam)')
                 got = F.state()[name]
+                if lim is None:                                    # gripper: full open stops at the usable open end
+                    c = F.cal['joints'][j]
+                    v = min(v, GRIPPER_MAX_M * (1 - GRIP_OPEN_MARGIN_DEG * ticks_per_deg() / c['open_ticks']))
                 if abs(got - v) > 1e-3:
                     raise ValueError(f'{j}: commanded {v:.4f}, reads {got:.4f}')
         check('every joint reaches both URDF limits without crossing the seam, inside the servo limits', True)

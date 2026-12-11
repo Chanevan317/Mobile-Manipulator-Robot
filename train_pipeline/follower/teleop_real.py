@@ -40,6 +40,7 @@ ap.add_argument('--torque', type=float, default=50.0)
 ap.add_argument('--gripper_torque', type=float, default=40.0)
 ap.add_argument('--hz', type=float, default=60.0)
 ap.add_argument('--keep_torque', action='store_true')
+ap.add_argument('--min_volt', type=float, default=6.0, help='stop below this supply voltage (7.4 V servos; 5 for a 5 V test supply)')
 args = ap.parse_args()
 if not args.leader_port or not args.follower_port:
     ap.error('give --leader_port and --follower_port (ls -l /dev/serial/by-id/)')
@@ -145,7 +146,7 @@ try:
                 sid = FA.JOINTS[(k // 3) % 6][1]; st = bus.status(sid); t_stat = tick
                 if st['temp'] >= HOT_C:
                     stop_why = f'servo {sid} at {st["temp"]} C'; break
-                if st['volt'] < LOW_V:
+                if st['volt'] < args.min_volt:
                     stop_why = f'supply {st["volt"]:.1f} V at servo {sid}'; break
                 health = f'servo {sid}: {st["temp"]} C, {st["volt"]:.1f} V, load {st["load"]:+.0f} %'
             show(table(lead, cur, now, f'{mode.upper()}  {k / max(tick - t0, 1e-3):3.0f} Hz   ' + health))

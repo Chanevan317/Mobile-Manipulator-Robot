@@ -7,7 +7,7 @@
 Torque stays OFF the whole time: you move the arm by hand. Support the wrist and gripper while you do.
 What it writes INTO THE SERVOS (EEPROM), at the end, after you confirm:
   - Homing_Offset: the zero pose reads 2048 (gripper: the middle of its travel), so no travel crosses the encoder seam
-  - Min / Max_Position_Limit: the URDF limits + 3 deg (the gripper: closed .. fully open + 3 deg): the servo itself
+  - Min / Max_Position_Limit: the URDF limits + 3 deg (the gripper: 3 deg past closed .. 10 deg short of fully open): the servo itself
     refuses goals further than that
 and train_pipeline/follower/calibration/<name>.json (commit it: it belongs to this arm).
 Do NOT run lerobot-calibrate on this arm afterwards: it rewrites the homing offsets (follower_arm notices).
