@@ -111,6 +111,20 @@ def main():
                 else:                                    # not used: the next action comes from the queue
                     pc = np.zeros(policy.config.input_features[pc_key].shape, np.float32)
                 batch[pc_key] = torch.from_numpy(pc)[None].float().to(dev)
+                wkey = getattr(policy.config, 'wpc_key', None)
+                if wkey in feats:                        # wrist RGB-D cloud (Gemini 305), made at the same moments
+                    if req.get('reset') or len(getattr(policy, '_action_queue', [])) == 0:
+                        h, w, raw = req['wrist_depth']
+                        wh, ww, wraw = req['images']['observation.images.wrist']
+                        c = PC.cloud(np.frombuffer(raw, np.uint16).reshape(h, w), np.frombuffer(wraw, np.uint8).reshape(wh, ww, 3),
+                                     np.asarray(req['wrist_K']).reshape(3, 3), np.asarray(req['wrist_cam_pose']).reshape(4, 4),
+                                     req['base0'], crop=policy.config.pc_crop)
+                        if len(c) > PC.PRE:
+                            c = c[np.random.default_rng(n + 1).choice(len(c), PC.PRE, replace=False)]
+                        wpc = PC.fps_batch([c], policy.config.input_features[wkey].shape[0], dev)[0]
+                    else:
+                        wpc = np.zeros(policy.config.input_features[wkey].shape, np.float32)
+                    batch[wkey] = torch.from_numpy(wpc)[None].float().to(dev)
             batch['task'] = [req.get('task', '')]
             act = policy.select_action(pre(batch))
             act = post({'action': act}) if not isinstance(act, dict) else post(act)

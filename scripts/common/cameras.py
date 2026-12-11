@@ -64,6 +64,57 @@ WRIST = dict(link='{side}_wrist_camera_optical', res=RES, assumed=True, hfov=_HF
              model='OV2710 2 MP USB, M12 wide lens (FOV ASSUMED 120 deg H until calibrated)')
 
 
+# Orbbec Gemini 305 on the wrist (2026-12-11, user: "perfect, made for this"; SIM TRIAL, not bought): datasheet v1.0.
+# Passive stereo from the two global-shutter COLOUR cameras (baseline 18 mm), so depth and colour share one origin
+# (datasheet table 4-9-1: colour = depth = (0, 0, 0)); a normal lens -> pinhole. Colour 16:10 94 x 68 deg; depth after
+# D2C 88 x 65 deg (pixels outside it: no depth); Min-Z 40 mm at 848 x 530 with the 256-pixel disparity search ("close
+# range" preset), operating range 4 - 100 cm (ideal 7 - 50). Rendered 640 x 400 (16:10). 42 x 42 x 23 mm, 68 g: the sim
+# keeps the OV2710's mount (same optical frame + 16.5 mm forward) and URDF masses until a cradle is designed.
+# Select with MM_WRIST_CAM=g305 (default ov2710: the recordings / models so far).
+WRIST_G305 = dict(link='{side}_wrist_camera_optical', res=(640, 400), assumed=False, hfov=94.0, depth=(0.04, 1.0),
+                  depth_fov=(88.0, 65.0), forward=0.0165,
+                  model='Orbbec Gemini 305 (passive stereo RGB-D, 94 x 68 deg colour, depth 88 x 65 deg, 0.04 - 1 m)')
+WRIST_OV2710 = WRIST
+WRIST_MODELS = {'ov2710': WRIST_OV2710, 'g305': WRIST_G305}
+WRIST_MODEL = __import__('os').environ.get('MM_WRIST_CAM', 'ov2710')
+WRIST = WRIST_MODELS[WRIST_MODEL]
+
+
+def intrinsics(spec):
+    """3 x 3 pinhole K of a camera spec without a fisheye model (square pixels, centred)."""
+    W, H = spec['res']
+    f = (W / 2) / math.tan(math.radians(spec['hfov'] / 2))
+    return np.array([[f, 0, W / 2], [0, f, H / 2], [0, 0, 1.0]])
+
+
+def depth_fov_mask(spec):
+    """H x W bool: pixels inside the device's depth field of view (spec 'depth_fov'; all True without it)."""
+    W, H = spec['res']
+    m = np.ones((H, W), bool)
+    if 'depth_fov' in spec:
+        K = intrinsics(spec)
+        u = (np.arange(W) + 0.5 - K[0, 2]) / K[0, 0]; v = (np.arange(H) + 0.5 - K[1, 2]) / K[1, 1]
+        tu, tv = (math.tan(math.radians(a / 2)) for a in spec['depth_fov'])
+        m = (np.abs(v)[:, None] <= tv) & (np.abs(u)[None, :] <= tu)
+    return m
+
+
+def pose(cam):
+    """4 x 4 world pose of a camera's optical frame (x right, y down, z forward) = the link the prim hangs under."""
+    import os
+    from isaacsim.core.prims import SingleXFormPrim
+    p, q = SingleXFormPrim(os.path.dirname(cam.prim_path)).get_world_pose()
+    w, x, y, z = [float(v) for v in q]
+    T = np.eye(4)
+    T[:3, :3] = [[1 - 2 * (y * y + z * z), 2 * (x * y - w * z), 2 * (x * z + w * y)],
+                 [2 * (x * y + w * z), 1 - 2 * (x * x + z * z), 2 * (y * z - w * x)],
+                 [2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]]
+    T[:3, 3] = np.asarray(p, float)
+    if cam.prim_path.endswith('/g305'):      # the prim sits 'forward' along the frame's z: the optical centre is there
+        T[:3, 3] += T[:3, 2] * WRIST_G305['forward']
+    return T
+
+
 AUTO_EXPOSURE = dict(tau=3.0)        # adaptation speed (RTX default 0.5 = slow; real webcams settle in ~0.3-1 s)
 
 
@@ -131,7 +182,7 @@ def add(task=None, root=None):
         spec = SCENE if scene else WRIST
         short = 'scene' if scene else fr.GetName().replace('_camera_optical', '')     # 'left_wrist'
         name = short if len(robots) == 1 else f"{robot.strip('/').split('/')[-1]}/{short}"
-        path = f"{fr.GetPath()}/{'oak_rgb' if scene else 'ov2710'}"
+        path = f"{fr.GetPath()}/{'oak_rgb' if scene else ('g305' if WRIST_MODEL == 'g305' else 'ov2710')}"
         cams[name] = make(stage, path, spec, name)
     for n, c in cams.items():
         spec = SCENE if n.endswith('scene') else WRIST
@@ -229,7 +280,7 @@ def _ready(cams):
         a = c.get_rgba()
         if a is None or np.asarray(a).ndim != 3:
             return False
-        if n.endswith('scene'):
+        if n.endswith('scene') or 'depth' in WRIST:
             d = c.get_depth()
             if d is None or np.asarray(d).ndim != 2:
                 return False
@@ -267,7 +318,25 @@ def capture(task, cams, renders=3, max_renders=60, settle=90):
                 lo, hi = SCENE['depth']
                 d[~np.isfinite(d) | (d < lo) | (d > hi)] = 0.0
             out[n.replace('scene', 'scene_depth') if n != 'scene' else 'scene_depth'] = d
+        elif 'depth' in WRIST:                # wrist RGB-D (Gemini 305): '<side>_wrist_depth', m, 0 = no depth
+            d = c.get_depth()
+            if d is None or np.asarray(d).ndim != 2:
+                d = None
+            else:
+                d = np.asarray(d, np.float32).copy()
+                lo, hi = WRIST['depth']
+                d[~np.isfinite(d) | (d < lo) | (d > hi) | ~_wrist_mask()] = 0.0
+            out[f'{n}_depth'] = d
     return out
+
+
+_MASK = {}
+
+
+def _wrist_mask():
+    if 'm' not in _MASK:
+        _MASK['m'] = depth_fov_mask(WRIST)
+    return _MASK['m']
 
 
 def _turbo_lut():

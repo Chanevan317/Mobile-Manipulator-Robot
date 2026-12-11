@@ -71,3 +71,59 @@ def apply(depth_mm, p, rng, rgb=None):
         bad |= odd & (rng.random((H, W)) < p['dark'])
     out[bad] = 0
     return np.clip(np.round(out * 1000.0), 0, 65535).astype(np.uint16)
+
+
+# ---------------------------------------------------------------- wrist: Orbbec Gemini 305 (2026-12-11, sim trial)
+# PASSIVE stereo from the two colour cameras, 18 mm baseline (datasheet v1.0): no IR pattern, so depth needs texture:
+# plain, evenly lit surfaces (a white carton face, the grey board) lose depth; the datasheet's own note: "requires
+# textured or feature-rich objects". Figures used: spatial precision <= 1 % at 50 cm, accuracy +-1.8 % at 50 cm,
+# Min-Z 40 mm (cut by the sim, cameras.WRIST_G305). Same 7 effects as above, with:
+#   grain  sigma 0.010-0.030 /m (x z^2: 2.5-7.5 mm at 0.5 m, 0.1-0.3 mm at 0.1 m)
+#   wobble 0.010-0.030 /m (x z^2; the +-1.8 % accuracy)
+#   steps  1/8-pixel disparity on the 640-wide 94 deg picture with the 18 mm baseline
+#   bland  no depth where the colour picture has no texture: local luminance spread (11 x 11) under 'bland' (per
+#          episode 0.010-0.025 of full scale), lost in patches (about half of the bland area)
+G305 = dict(hfov=94.0, baseline=0.018)
+
+
+def episode_params_g305(rng):
+    return dict(sigma=float(rng.uniform(0.010, 0.030)), wobble=float(rng.uniform(0.010, 0.030)),
+                edge=int(rng.integers(1, 4)), shadow=int(rng.integers(1, 5)), holes=float(rng.uniform(0.002, 0.02)),
+                dark=0.5, bland=float(rng.uniform(0.010, 0.025)))
+
+
+def apply_g305(depth_mm, p, rng, rgb):
+    """Gemini 305 wrist depth: uint16 mm in / out (0 = no depth). rgb (H x W x 3 uint8, same view) is needed: passive
+    stereo depends on the picture's texture."""
+    d = np.asarray(depth_mm)
+    H, W = d.shape
+    z = d.astype(np.float32) / 1000.0
+    valid = z > 0
+    z2 = z * z
+    out = z + rng.standard_normal((H, W)).astype(np.float32) * p['sigma'] * z2
+    out += cv2.resize(rng.standard_normal((9, 15)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC) * p['wobble'] * z2
+    f = (W / 2) / math.tan(math.radians(G305['hfov'] / 2))
+    disp = np.where(valid, f * G305['baseline'] / np.maximum(out, 1e-3), 0)
+    disp = np.round(disp * SUBPIXEL) / SUBPIXEL
+    out = np.where(disp > 0, f * G305['baseline'] / np.maximum(disp, 1e-6), 0).astype(np.float32)
+    bad = ~valid
+    jump = 0.01 + 0.03 * z                                     # closer range than the scene camera: smaller jumps count
+    dx = np.zeros((H, W), np.float32); dx[:, 1:] = z[:, 1:] - z[:, :-1]
+    dy = np.zeros((H, W), np.float32); dy[1:] = z[1:] - z[:-1]
+    edges = ((np.abs(dx) > jump) | (np.abs(dy) > jump)) & valid
+    bad |= (cv2.dilate(edges.astype(np.uint8), np.ones((p['edge'],) * 2, np.uint8)) > 0) if p['edge'] > 1 else edges
+    if p['shadow'] > 0:
+        k = np.zeros((1, 2 * p['shadow'] + 1), np.uint8); k[0, :p['shadow'] + 1] = 1
+        bad |= cv2.dilate((dx > jump).astype(np.uint8), k) > 0
+    blob = cv2.resize(rng.standard_normal((H // 12, W // 12)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
+    bad |= blob > np.quantile(blob, 1 - p['holes'])
+    lum = np.asarray(rgb, np.float32).mean(-1) / 255.0
+    bad |= ((lum < 0.06) | (lum > 0.97)) & (rng.random((H, W)) < p['dark'])
+    # bland: the matcher compares 11 x 11 windows; a window without texture has no match. Lost in PATCHES (the matcher
+    # fills some plain areas from their textured borders, loses others whole), not pixel by pixel: low-frequency noise
+    # decides which half of the bland area goes
+    m = cv2.blur(lum, (11, 11)); spread = np.sqrt(np.maximum(cv2.blur(lum * lum, (11, 11)) - m * m, 0))
+    patch = cv2.resize(rng.standard_normal((H // 20, W // 20)).astype(np.float32), (W, H), interpolation=cv2.INTER_CUBIC)
+    bad |= (spread < p['bland']) & (patch > 0.0)
+    out[bad] = 0
+    return np.clip(np.round(out * 1000.0), 0, 65535).astype(np.uint16)

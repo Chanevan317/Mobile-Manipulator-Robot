@@ -96,6 +96,20 @@ PP.ROBOT['at'] = 'home'
 SCM.bind(task, items, PP)
 DRS = DR.DomainRand(task, items, PP)
 K_SCENE = PV.intrinsics()
+
+
+def wrist_rgbd(fr):
+    """Wrist depth + its camera pose / K for the request (Gemini 305 wrist only; {} with the OV2710). The pose is the
+    sim's true one: on the real robot it comes from the measured joints (so the realrobot joint error would also shift it)."""
+    d = fr.get('left_wrist_depth')
+    if d is None:
+        return {}
+    w_mm = np.clip(d * 1000, 0, 65535).astype(np.uint16)
+    if args.depth_noise:
+        w_mm = DN.apply_g305(w_mm, EP['wnoise'], EP['wnrng'], fr['left_wrist_rgb'])
+    return {'wrist_depth': (*w_mm.shape, w_mm.tobytes()),
+            'wrist_cam_pose': [float(x) for x in CAM.pose(task.cams['left_wrist']).reshape(-1)],
+            'wrist_K': [float(x) for x in CAM.intrinsics(CAM.WRIST).reshape(-1)]}
 EVERY = round(60 / C.FPS)
 
 if server is not None:
@@ -200,6 +214,8 @@ for trial in range(args.first, args.trials):
                      rng.uniform(-args.base_yaw, args.base_yaw)) if (args.base_xy or args.base_yaw) else (0.0, 0.0, 0.0))
     if args.depth_noise:                              # drawn last: the milk / robot spots stay those of the clean tests
         EP['nrng'] = np.random.default_rng([args.seed, trial]); EP['noise'] = DN.episode_params(EP['nrng'])
+        # wrist RGB-D (Gemini 305, MM_WRIST_CAM=g305): its own generator, the scene-camera noise stays the same
+        EP['wnrng'] = np.random.default_rng([args.seed, trial, 1]); EP['wnoise'] = DN.episode_params_g305(EP['wnrng'])
     # robustness draws (rigorous tests, 2026-12-10): their own generator, so the milk / robot / noise draws stay the same
     prng = np.random.default_rng([args.seed, trial, 99])
     E_CAM = np.eye(4); E_Q = np.zeros(7)
@@ -261,7 +277,8 @@ for trial in range(args.first, args.trials):
             q_now = SCM.state()
             a = ask({'state': [float(x) for x in q_now + E_Q], 'images': imgs, 'depth': (*d_mm.shape, d_mm.tobytes()),
                      'cam_pose': [float(x) for x in (PV.camera_pose(task.cams) @ E_CAM).reshape(-1)],
-                     'K': [float(x) for x in K_SCENE.reshape(-1)], 'base0': base0, 'task': TEXT, 'reset': k == 0})
+                     'K': [float(x) for x in K_SCENE.reshape(-1)], 'base0': base0, 'task': TEXT, 'reset': k == 0,
+                     **wrist_rgbd(fr)})
             a = a - E_Q                                   # a joint offset: the command lands e away from what it meant
             if args.latency:
                 if not queue:

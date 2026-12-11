@@ -14,7 +14,7 @@ file,part,qty_per_arm,qty_two_arms,size_mm,volume_cm3,note
 13_camera_cradle.stl,camera_cradle,1,2,19.0 x 36.0 x 40.8,7.5,holds the 32 x 32 OV camera board (4 x M2 on 28 x 28); tilts 0..60 deg on one M3 bolt
 14_roll_yoke_gripper_housing.stl,roll_yoke_gripper_housing,1,2,61.4 x 44.0 x 48.3,39.7,"bolts to the roll servo horn, holds the gripper servo; servo slides in from the front"
 15_gripper_front_plate.stl,gripper_front_plate,1,2,54.4 x 170.0 x 8.0,28.9,closes the gripper housing and carries the 170 mm MGN9 rail
-16_pinion_24T_m1.stl,pinion_24T_m1,1,2,26.0 x 26.0 x 14.8,4.2,24 T module 1 spur pinion on the gripper servo horn
+16_pinion_24T_m1.stl,pinion_24T_m1,1,2,25.6 x 25.6 x 14.8,4.0,24 T module 1 spur pinion on the gripper servo horn
 17_finger_carrier_right.stl,finger_carrier_right,1,2,62.2 x 93.5 x 17.5,14.8,bolts to one MGN9H carriage; its rack meshes with the pinion
 18_finger_carrier_left.stl,finger_carrier_left,1,2,62.0 x 93.5 x 17.5,14.8,bolts to one MGN9H carriage; its rack meshes with the pinion
 19_finger_right.stl,finger_right,1,2,50.0 x 40.0 x 14.0,17.1,"wedge finger, 1.5 mm rubber pad pocket on the grip face"

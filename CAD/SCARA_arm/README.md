@@ -73,7 +73,7 @@ Measured from the CAD model:
 | 13 | `13_camera_cradle.stl` | 19.0 x 36.0 x 40.8 | 7.5 | holds the 32 x 32 OV camera board (4 x M2 on 28 x 28); tilts 0..60 deg on one M3 bolt |
 | 14 | `14_roll_yoke_gripper_housing.stl` | 61.4 x 44.0 x 48.3 | 40.7 | bolts to the roll servo horn, holds the gripper servo; servo slides in from the front (2026-11-13: plastic removed from the gripper servo's cable sockets, cable opening widened: reprint if you printed it before) |
 | 15 | `15_gripper_front_plate.stl` | 54.4 x 170.0 x 8.0 | 28.9 | closes the gripper housing and carries the 170 mm MGN9 rail |
-| 16 | `16_pinion_24T_m1.stl` | 26.0 x 26.0 x 14.8 | 4.6 | 24 T module 1 spur pinion on the gripper servo horn |
+| 16 | `16_pinion_24T_m1.stl` | 25.6 x 25.6 x 14.8 | 4.0 | 24 T module 1 spur pinion on the gripper servo horn; teeth 0.2 mm thinner all round for backlash (2026-12-11) |
 | 17 | `17_finger_carrier_right.stl` | 62.2 x 93.5 x 17.5 | 14.8 | bolts to one MGN9H carriage; its rack meshes with the pinion |
 | 18 | `18_finger_carrier_left.stl` | 62.0 x 93.5 x 17.5 | 14.8 | bolts to one MGN9H carriage; its rack meshes with the pinion |
 | 19 | `19_finger_right.stl` | 50.0 x 40.0 x 14.0 | 17.1 | wedge finger, 1.5 mm rubber pad pocket on the grip face |
@@ -110,7 +110,7 @@ Start from these presets (the A1 ones, **not** "@BBL P1P"), change the values be
 | Setting | Value | Where | Why |
 |---|---|---|---|
 | Nozzle | 0.4 mm | Printer | – |
-| Layer height | 0.20 mm (0.12 mm for `17_pinion_24T_m1`) | Quality (pinion: per-object setting) | Gear teeth need the finer layers |
+| Layer height | 0.20 mm (0.12 mm for `16_pinion_24T_m1`) | Quality (pinion: per-object setting) | Gear teeth need the finer layers |
 | Walls | 4 | Strength → Wall loops | The walls carry the load and hold the inserts |
 | Top / bottom layers | 5 / 5 | Strength → Top/Bottom shell layers | Flat tops and pocket ceilings close properly over 15 % infill |
 | Infill | 15 %, cubic | Strength → Sparse infill | Like the SO-100. Too flexible? Add walls, not infill |

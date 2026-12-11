@@ -26,6 +26,12 @@ class ACTPCConfig(ACTConfig):
     # test time: switch a part off (only for a model trained with the matching drop_* > 0)
     off_wrist: bool = False
     off_color: bool = False
+    # wrist RGB-D (2026-12-11, Gemini 305 sim trial): a second cloud from the wrist camera's depth, same base frame, its own
+    # patch encoder + tokens; used only when the dataset has wpc_key. drop_ / off_wrist_pc as above (colour: shared switch)
+    wpc_key: str = "observation.wrist_pointcloud"
+    wpc_groups: int = 32
+    drop_wrist_pc: float = 0.0
+    off_wrist_pc: bool = False
 
     def validate_features(self) -> None:
         """ACT wants a picture or an env state; the point cloud counts too (depth-only ablation: no wrist picture)."""

@@ -10,7 +10,7 @@
 #   far       milk +-5 cm / +-25 deg AND robot +-8 cm / +-8 deg (beyond the training range on both)
 #   all       clutter + camerr + push + realrobot together
 # Stages leave outputs/compare_v0/stages/<name>.done (run again to continue after a stop). Pause / go on:
-# kill -STOP -<pgid> / kill -CONT -<pgid>.
+# kill -STOP -<pgid> / kill -CONT -<pgid>. Other models: MODELS="act_pc_md" ./run_rigorous.sh
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 P=$PWD/train_pipeline; OUT=$P/outputs/compare_v0
@@ -40,7 +40,7 @@ for t in base clutter camerr push realrobot far all; do
     base) X="";; clutter) X=$CLUT;; camerr) X=$CAM;; push) X=$PUSH;; realrobot) X=$REAL;; far) X=$FAR;;
     all) X="$CLUT $CAM $PUSH $REAL";;
   esac
-  for m in act_pc act_pc_xyz act_pc_depthonly; do
+  for m in ${MODELS:-act_pc act_pc_xyz act_pc_depthonly}; do
     stage rig_${t}_$m ev rig_${t}_$m $m $X
   done
 done

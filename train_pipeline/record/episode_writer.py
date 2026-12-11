@@ -38,6 +38,7 @@ class EpisodeWriter:
         self.state, self.action, self.t, self.extra = [], [], [], {}
         self.img = {k: [] for k in C.CAMERAS}
         self.depth = []
+        self.wdepth, self.wpose = [], []          # wrist RGB-D (cameras.WRIST_G305, MM_WRIST_CAM=g305): depth + camera pose
         self.q0 = t.robot.get_joint_positions().copy()
         self.pose0 = SCM.body_poses(name)
         self.base0 = t.base_pose()
@@ -57,6 +58,11 @@ class EpisodeWriter:
             d = fr.get('scene_depth')
             self.depth.append(np.zeros(fr['scene_rgb'].shape[:2], np.uint16) if d is None
                               else np.clip(d * 1000, 0, 65535).astype(np.uint16))
+        if self.depth_on and 'left_wrist_depth' in fr:
+            d = fr['left_wrist_depth']
+            self.wdepth.append(np.zeros(fr['left_wrist_rgb'].shape[:2], np.uint16) if d is None
+                               else np.clip(d * 1000, 0, 65535).astype(np.uint16))
+            self.wpose.append(CAM.pose(self.task.cams['left_wrist']).reshape(-1))
         if self.frame_extra:
             for k, v in self.frame_extra().items():
                 self.extra.setdefault(k, []).append(np.asarray(v, np.float32))
@@ -90,6 +96,9 @@ class EpisodeWriter:
                     ds[i] = b
             if self.depth_on:
                 f.create_dataset('observation.depth.scene', data=np.stack(self.depth), compression='gzip', compression_opts=4)
+            if self.wdepth:
+                f.create_dataset('observation.depth.wrist', data=np.stack(self.wdepth), compression='gzip', compression_opts=4)
+                f['observation.wrist_cam_pose'] = np.stack(self.wpose)
             for k, v in self.extra.items():
                 f[k] = np.stack(v)
             a = f.attrs
@@ -99,6 +108,9 @@ class EpisodeWriter:
             a['station'] = m['station']; a['product'] = m['product']; a['product_name'] = prod
             a['success'] = bool(success); a['result'] = why
             a['scene_camera'] = CAM.SCENE_MODEL; a['scene_camera_tilt_deg'] = self.tilt
+            a['wrist_camera'] = CAM.WRIST_MODEL
+            if self.wdepth:
+                a['wrist_K'] = CAM.intrinsics(CAM.WRIST)
             # what replay_episode.py needs to rebuild the start: every joint, the base, the product's bodies, the light
             a['q0_names'] = list(self.task.names); a['q0'] = self.q0
             a['base0'] = [float(self.base0[0][0]), float(self.base0[0][1]), float(self.base0[1])]

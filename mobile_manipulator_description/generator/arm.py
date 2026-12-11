@@ -22,6 +22,8 @@ ROLL_X = 85.0                           # roll axis origin forward of the pitch 
 G = 50.0                                # gripper servo shaft forward of the roll origin
 RAIL_Z = 32.0
 PIN_R = 12.0                            # pinion pitch radius (24 T, module 1)
+PIN_CLEAR = 0.20                        # pinion teeth shrunk this much all round: ~0.22 mm gap per flank (2026-12-11:
+                                        # zero backlash jammed the printed gripper once the pinion was screwed tight)
 
 # joint-frame -> part-frame maps
 PITCH_J = basis((0, 0, -1), (1, 0, 0), (0, -1, 0))          # pitch servo frame in T
@@ -363,7 +365,7 @@ def involute_gear(z, mod, pa=20.0, n=6):
 
 def pinion_part(frame):
     r = Reg()
-    gear = involute_gear(24, 1.0).extrude(8.0)                   # z 0..8
+    gear = involute_gear(24, 1.0).offset(-PIN_CLEAR).extrude(8.0)   # z 0..8, teeth thinned by PIN_CLEAR (backlash)
     g = union([gear.translate((0, 0, 74.5)), cyl(10.6, G + 17.7, 74.6), cyl(9.8, G + 17.7, G + 18.4)])
     cut = [cyl(CTR_D / 2, G + 17.6, G + 17.7 + (OUT_CTR - OUT_FACE), hole=True)]   # gripper output nub + centre screw head
     for (a, b) in HORN_HOLES:

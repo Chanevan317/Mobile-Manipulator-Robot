@@ -981,7 +981,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/collision/arm_wrist_cam_OV_32x32_c.stl"/></geometry></collision>
   </link>
   <link name="left_hand">
-    <inertial><origin xyz="0.0615912 -1.28354e-07 0.0203778" rpy="0 0 0"/><mass value="0.197774"/><inertia ixx="0.000283859" ixy="-2.54563e-10" ixz="-2.57412e-05" iyy="0.000102029" iyz="4.09768e-11" izz="0.000291665"/></inertial>
+    <inertial><origin xyz="0.0615747 -1.28478e-07 0.0203976" rpy="0 0 0"/><mass value="0.197582"/><inertia ixx="0.000283753" ixy="-2.54146e-10" ixz="-2.58075e-05" iyy="0.00010188" iyz="4.04744e-11" izz="0.000291596"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_roll_yoke_gripper_housing.stl"/></geometry><material name="mat_20"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_gripper_front_plate.stl"/></geometry><material name="mat_21"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="../meshes/visual/arm_pinion_24T_m1.stl"/></geometry><material name="mat_22"/></visual>

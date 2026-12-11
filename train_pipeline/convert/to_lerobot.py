@@ -12,6 +12,9 @@
                             frame + r g b; compare_v0/pointcloud.py, crop CROP_WIDE; farthest-point sampled on the GPU)
     ... --depth_noise       real-camera depth noise (depth_noise.py, new noise every frame) on the depth picture and the
                             point cloud; the raw recording stays clean
+    ... --wrist_pointcloud  also the WRIST camera's depth (Gemini 305 recordings, MM_WRIST_CAM=g305) as a second cloud ->
+                            observation.wrist_pointcloud (--wrist_points x 6, same base frame + crop; with --depth_noise:
+                            depth_noise.apply_g305, passive stereo)
     ... --cameras wrist     only these pictures (default: all; e.g. the point-cloud ACT needs only the wrist)
 
 Reads train_pipeline/data/raw/<raw>/episode_*.h5 (record/record_sim.py), writes train_pipeline/data/lerobot/<out>/.
@@ -29,6 +32,7 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import common as C                                                       # noqa: E402
 PC_KEY = 'observation.pointcloud'
+WPC_KEY = 'observation.wrist_pointcloud'
 
 
 def decode(b):
@@ -52,6 +56,8 @@ def main():
     ap.add_argument('--depth_noise', action='store_true')
     ap.add_argument('--noise_seed', type=int, default=7)
     ap.add_argument('--points', type=int, default=1024)
+    ap.add_argument('--wrist_pointcloud', action='store_true')
+    ap.add_argument('--wrist_points', type=int, default=512)
     ap.add_argument('--cameras', default=None, help='comma-separated short names (scene, wrist); default all')
     args = ap.parse_args()
 
@@ -82,6 +88,8 @@ def main():
             sources.add(str(a['action_source'])); fpss.add(int(a['fps']))
             for key in cams:
                 shapes.setdefault(key, decode(f[key][0]).shape)
+            if args.wrist_pointcloud and not all(k in f for k in ('observation.depth.wrist', 'observation.wrist_cam_pose')):
+                sys.exit(f'{p.name}: no wrist depth (record with MM_WRIST_CAM=g305 and --depth)')
             if args.pointcloud and not all(k in f for k in ('observation.depth.scene', 'observation.scene_cam_pose')):
                 sys.exit(f'{p.name}: no depth / camera pose (record with --depth)')
             if args.depth:
@@ -114,11 +122,14 @@ def main():
     }
     for key, shp in shapes.items():
         features[key] = {'dtype': 'video', 'shape': shp, 'names': ['height', 'width', 'channel']}
-    if args.pointcloud:
+    if args.pointcloud or args.wrist_pointcloud:
         import torch
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'compare_v0'))
         import pointcloud as PC
-        features[PC_KEY] = {'dtype': 'float32', 'shape': (args.points, 6), 'names': None}
+        if args.pointcloud:
+            features[PC_KEY] = {'dtype': 'float32', 'shape': (args.points, 6), 'names': None}
+        if args.wrist_pointcloud:
+            features[WPC_KEY] = {'dtype': 'float32', 'shape': (args.wrist_points, 6), 'names': None}
         dev = 'cuda' if torch.cuda.is_available() else 'cpu'; prng = np.random.default_rng(0)
     ds = LeRobotDataset.create(repo_id=repo_id, root=out, fps=fps, features=features, robot_type=C.ROBOT_TYPE,
                                streaming_encoding=True, encoder_threads=args.encoder_threads)   # encode while adding frames
@@ -149,12 +160,26 @@ def main():
                                  crop=PC.CROP_WIDE)
                     clouds.append(c[prng.choice(len(c), PC.PRE, replace=False)] if len(c) > PC.PRE else c)
                 pcs = np.concatenate([PC.fps_batch(clouds[k:k + 256], args.points, dev) for k in range(0, len(clouds), 256)])
+            wpcs = None
+            if args.wrist_pointcloud:
+                import depth_noise as DN
+                wK, wcp, wd, b0 = f.attrs['wrist_K'], f['observation.wrist_cam_pose'], f['observation.depth.wrist'], f.attrs['base0']
+                wrng = np.random.default_rng([args.noise_seed, i, 1]); wpar = DN.episode_params_g305(wrng)
+                clouds = []
+                for t in range(t0, n):
+                    rgb = decode(f['observation.images.wrist'][t])
+                    dm = DN.apply_g305(wd[t], wpar, wrng, rgb) if args.depth_noise else wd[t]
+                    c = PC.cloud(dm, rgb, wK, wcp[t], b0, crop=PC.CROP_WIDE)
+                    clouds.append(c[prng.choice(len(c), PC.PRE, replace=False)] if len(c) > PC.PRE else c)
+                wpcs = np.concatenate([PC.fps_batch(clouds[k:k + 256], args.wrist_points, dev) for k in range(0, len(clouds), 256)])
             for t in range(t0, n):
                 fr = {'observation.state': st[t].astype(np.float32), 'action': ac[t].astype(np.float32), 'task': task}
                 for key in cams:
                     fr[key] = decode(f[key][t])
                 if pcs is not None:
                     fr[PC_KEY] = pcs[t - t0].astype(np.float32)
+                if wpcs is not None:
+                    fr[WPC_KEY] = wpcs[t - t0].astype(np.float32)
                 if dep is not None:
                     fr[C.DEPTH_KEY] = C.depth_to_rgb(dep[t] if noisy is None else noisy[t - t0])
                 ds.add_frame(fr)

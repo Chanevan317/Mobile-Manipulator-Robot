@@ -19,9 +19,9 @@ from .modeling_act_rgbd import _forward_with_images
 
 
 class PatchEncoder(nn.Module):
-    def __init__(self, cfg: ACTPCConfig, in_dims: int = 6):
+    def __init__(self, cfg: ACTPCConfig, in_dims: int = 6, groups: int | None = None):
         super().__init__()
-        self.G, self.K = cfg.pc_groups, cfg.pc_group_size
+        self.G, self.K = groups or cfg.pc_groups, cfg.pc_group_size
         self.register_buffer("center", torch.tensor(cfg.pc_center, dtype=torch.float32))
         self.scale, self.local = cfg.pc_scale, cfg.pc_local_scale
         d = cfg.dim_model
@@ -56,6 +56,12 @@ class ACTPC(ACT):
     def __init__(self, config: ACTPCConfig):
         super().__init__(config)
         self.pc_encoder = PatchEncoder(config, in_dims=7 if config.drop_color > 0 else 6 if config.pc_use_color else 3)
+        self.wpc_encoder = None
+        if config.wpc_key in config.input_features:                          # wrist RGB-D cloud: its own patch encoder
+            self.wpc_encoder = PatchEncoder(config, in_dims=self.pc_encoder.mlp1[0].in_features, groups=config.wpc_groups)
+            self.wpc_type = nn.Parameter(torch.zeros(config.dim_model))       # tells its tokens from the scene's
+            if config.drop_wrist_pc > 0:
+                self.missing_wpc = nn.Parameter(torch.zeros(config.dim_model))
         if config.drop_wrist > 0:                                             # stands in for a left-out picture's tokens
             self.missing_img = nn.Parameter(torch.zeros(config.dim_model))
 
@@ -106,6 +112,13 @@ class ACTPC(ACT):
             pos.extend(list(einops.rearrange(fpos, "b c h w -> (h w) b c")))
         col_on = self._keep(cfg.drop_color, cfg.off_color, batch_size, dev) if cfg.drop_color > 0 else None
         ptok, ppos = self.pc_encoder(batch[cfg.pc_key], col_on)
+        if self.wpc_encoder is not None:
+            wtok, wpos = self.wpc_encoder(batch[cfg.wpc_key], col_on)
+            wtok = wtok + self.wpc_type.to(wtok.dtype)
+            if cfg.drop_wrist_pc > 0:
+                w_on = self._keep(cfg.drop_wrist_pc, cfg.off_wrist_pc, batch_size, dev)
+                wtok = torch.where(w_on[None, :, None], wtok, self.missing_wpc.to(wtok.dtype))
+            ptok, ppos = torch.cat([ptok, wtok], 0), torch.cat([ppos, wpos], 0)
         tokens = torch.cat([torch.stack(tokens, 0), ptok.to(tokens[0].dtype)], 0)
         pos = torch.stack(pos, 0)                                             # (S, 1, D): the same for every sample
         pos = torch.cat([pos.expand(-1, batch_size, -1), ppos.to(pos.dtype)], 0)   # point codes differ per sample
