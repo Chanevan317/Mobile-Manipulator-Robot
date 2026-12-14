@@ -1,75 +1,76 @@
 {
- "name": "leader_mono",
- "date": "2026-11-23",
- "port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5A68012416-if00",
- "homing_offsets": {
-  "1": -1725,
-  "2": -2028,
-  "3": 1911,
-  "4": 1154,
-  "5": 1218,
-  "6": -805
- },
- "joints": {
-  "J1": {
-   "id": 1,
-   "zero": 1022.0,
-   "sign": -1
+  "name": "leader_mono",
+  "date": "2026-11-23",
+  "port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5A68012416-if00",
+  "homing_offsets": {
+    "1": -1725,
+    "2": 0,
+    "3": 1911,
+    "4": 1154,
+    "5": 1218,
+    "6": -805
   },
-  "J2": {
-   "id": 2,
-   "zero": 2140.0,
-   "sign": -1
+  "joints": {
+    "J1": {
+      "id": 1,
+      "zero": 1022.0,
+      "sign": -1
+    },
+    "J2": {
+      "id": 2,
+      "zero": 2175.0,
+      "sign": -1
+    },
+    "J3": {
+      "id": 3,
+      "zero": 1109.0,
+      "sign": -1
+    },
+    "wrist_pitch": {
+      "id": 4,
+      "zero": 50.0,
+      "sign": -1
+    },
+    "wrist_roll": {
+      "id": 5,
+      "zero": 4094.0,
+      "sign": -1
+    },
+    "gripper": {
+      "id": 6,
+      "zero": 1096.0,
+      "sign": -1,
+      "open_deg": 38.8
+    }
   },
-  "J3": {
-   "id": 3,
-   "zero": 1109.0,
-   "sign": -1
+  "ranges_deg": {
+    "J1": [
+      -175.6,
+      173.5
+    ],
+    "J2": [
+      -135.2,
+      144.8
+    ],
+    "J3": [
+      -145.3,
+      137.4
+    ],
+    "wrist_pitch": [
+      -44.7,
+      174.2
+    ],
+    "wrist_roll": [
+      -22.1,
+      46.1
+    ],
+    "gripper": [
+      -1.1,
+      119.3
+    ]
   },
-  "wrist_pitch": {
-   "id": 4,
-   "zero": 50.0,
-   "sign": -1
-  },
-  "wrist_roll": {
-   "id": 5,
-   "zero": 4094.0,
-   "sign": -1
-  },
-  "gripper": {
-   "id": 6,
-   "zero": 1096.0,
-   "sign": -1,
-   "open_deg": 38.8
-  }
- },
- "ranges_deg": {
-  "J1": [
-   -175.6,
-   173.5
-  ],
-  "J2": [
-   -135.2,
-   144.8
-  ],
-  "J3": [
-   -145.3,
-   137.4
-  ],
-  "wrist_pitch": [
-   -44.7,
-   174.2
-  ],
-  "wrist_roll": [
-   -22.1,
-   46.1
-  ],
-  "gripper": [
-   -1.1,
-   119.3
-  ]
- },
- "note": "2026-12-03: J1 sign flipped (user: shoulder rotation inverted in teleop); wrist_roll zero 7 -> 1965 (level read raw 1933..1997, the old zero was ~175 deg off; range from a roll sweep, raw 1441..2216)",
- "roll_rezeroed": "2026-12-11: roll zero moved to the pose the user set identical to the follower (was 176 deg off); backup leader_mono.json.bak_20261211_roll",
- "gripper_open_set": "2026-12-11: user chose this leader opening (38.8 deg) as the follower fully open; was 119.3; backup .bak_20261211_grip"
+  "note": "2026-12-03: J1 sign flipped (user: shoulder rotation inverted in teleop); wrist_roll zero 7 -> 1965 (level read raw 1933..1997, the old zero was ~175 deg off; range from a roll sweep, raw 1441..2216)",
+  "roll_rezeroed": "2026-12-11: roll zero moved to the pose the user set identical to the follower (was 176 deg off); backup leader_mono.json.bak_20261211_roll",
+  "gripper_open_set": "2026-12-11: user chose this leader opening (38.8 deg) as the follower fully open; was 119.3; backup .bak_20261211_grip",
+  "J2_replaced": "2026-12-14: elbow servo J2 replaced (id 2 set by hand); zero 2140.0 -> 2175, homing -2028 -> 0, sign kept -1; backup .bak_20261214_J2"
 }

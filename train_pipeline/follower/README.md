@@ -50,3 +50,44 @@ the supply drops under 6 V, or the leader can't be read.
 Options: `--max_speed 90` (faster), `--torque 70` (stronger), `--keep_torque` (keep holding at the end).
 
 Do not run `lerobot-calibrate` on this arm: it rewrites the offsets this calibration set.
+
+## 5. Record demos for a policy (wrist camera)
+
+First test of training on the real arm: a fixed table, the object on the left, put it down on the right. The lift
+stays where it is (the arm's 6 joints only). Plug the wrist camera into the PC and find its name:
+`ls -l /dev/v4l/by-id/` (use the `...-video-index0` one).
+
+```bash
+python train_pipeline/follower/record_real.py --leader_port <leader port> --follower_port <follower port> \
+    --camera /dev/v4l/by-id/<wrist cam> --dataset real_pick_place_v1 --preview
+```
+The arm follows the leader all the time. Keys in the terminal:
+- **Space**: start recording. Put the object on the left and the arm at the same start pose first.
+- **N**: stop and save the episode. **X**: stop and throw it away.
+- **Q**: quit.
+
+Tips:
+- Record about 50 good demos. Move the object a little each time (about 3 cm around its spot), always the same
+  object and the same place spot.
+- Start every demo from the same arm pose, move steadily, and end back at that pose.
+- Keep the light and the table the same as when you will test.
+- Run it again with the same `--dataset` to add more demos later.
+
+## 6. Train
+
+```bash
+DATASET=real_pick_place_v1 JOB=real/act_v1 STEPS=40000 train_pipeline/train/train_act.sh
+```
+About 1.5 hours on this PC.
+
+## 7. Run the policy on the arm
+
+```bash
+python train_pipeline/follower/run_policy_real.py --follower_port <follower port> --camera /dev/v4l/by-id/<wrist cam> \
+    --checkpoint train_pipeline/outputs/real/act_v1/checkpoints/last/pretrained_model --dataset real_pick_place_v1 --preview
+```
+No leader needed. Keys: **H** = go slowly to the demos' start pose, **Space** = start the policy (Space again stops
+and holds), **Q** = quit. Each run stops by itself after 40 s. It has the same speed, torque and stop rules as the
+teleop. Keep a hand near the servo power switch the first few times.
+
+With the 5.4 V test supply, add `--min_volt 5.0` to both scripts.

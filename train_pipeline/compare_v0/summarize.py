@@ -32,6 +32,8 @@ MODELS = {
               '3 h 37; cloud every step (~144 ms / request)', '89 / 100, 28 / 30: no gain over ACT, slow.'),
     'act_base_nodepth': (6, 'ACT (ResNet-18), chunk 100', 'scene RGB, wrist RGB, joints', '40k, 2 h 41, 6.5 GB',
                          '87 / 100, 28 / 30: best without depth (fallback if no depth camera).'),
+    'act_wrist': (15, 'ACT (ResNet-18), chunk 100', 'wrist RGB, joints (no scene camera)', '40k, as act_base_nodepth',
+                  'Not tested yet (run_wrist.sh); rank set after its tests.'),
     'dp_color': (7, 'Diffusion Policy (LeRobot), DDIM 10', 'scene RGB, wrist RGB, joints', '60k b32, 4 h 03',
                  '85 / 100, 29 / 30: not worth the training time.'),
     'act_base': (8, 'ACT (ResNet-18)', 'scene RGB, depth as a picture, wrist RGB, joints', '40k, 10.1 GB, 0.34 s / step',
@@ -86,6 +88,9 @@ RUNS['hardmoved_planner'] = ('r6', 'hardmoved30', 'planner_camera', '')
 for m in ('act_pc', 'act_pc_xyz', 'act_pc_depthonly', 'act_pc_md'):
     for t in ('base', 'clutter', 'camerr', 'push', 'realrobot', 'far', 'all'):
         RUNS[f'rig_{t}_{m}'] = ('rig', t, m, '')
+for m in ('act_wrist', 'act_base_nodepth'):          # run_wrist.sh: no camerr (colour-only models get no camera pose)
+    for t in ('base', 'clutter', 'push', 'realrobot', 'far', 'all'):
+        RUNS[f'rig_{t}_{m}'] = ('rig', t, m, '')
 RUNS['rig_base_act_pc_r10'] = ('replan', 'base', 'act_pc', 'n_action_steps 10')
 RUNS['rig_push_act_pc_r10'] = ('replan', 'push', 'act_pc', 'n_action_steps 10')
 RUNS['rig_push_act_pc_r20'] = ('replan', 'push', 'act_pc', 'n_action_steps 20, stopped after 18 trials')
@@ -118,9 +123,9 @@ for name, (rnd, test, model, setting) in RUNS.items():
                      per_trial=per))
 
 rig = {m: sum(r['success'] for r in runs if r['round'] == 'rig' and r['model'] == m)
-       for m in ('act_pc', 'act_pc_xyz', 'act_pc_md', 'act_pc_depthonly')}
+       for m in ('act_pc', 'act_pc_xyz', 'act_pc_md', 'act_pc_depthonly', 'act_wrist', 'act_base_nodepth')}
 models = [dict(name=k, rank=v[0], type=v[1], inputs=v[2], training=v[3], verdict=v[4],
-               rigorous_total_of_350=rig.get(k)) for k, v in MODELS.items()]
+               rigorous_total=rig.get(k) or None) for k, v in MODELS.items()]
 models.sort(key=lambda m: (m['rank'] == 0, m['rank']))
 
 out = dict(task='scene_v0: pick the milk carton off shelf board 1 and pull it out (up > 15 mm, out > 50 mm, '
