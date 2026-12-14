@@ -1,4 +1,4 @@
-# Policy comparison on scene_v0 (2026-12-04 .. 12-11)
+# Policy comparison on scene_v0 (2026-12-04 .. 12-14)
 
 **Short answer:** ACT for the whole move is the best here (30 / 30, and 20 / 20 outside the trained range, fastest).
 SmolVLA is as good but much heavier. PocketDP3 is perfect inside the trained range but stalls outside it. Starting
@@ -10,6 +10,10 @@ depth, and better than our own planner (22 / 30). See "Robot moved + depth noise
 **Rigorous tests (2026-12-10 .. 11):** with clutter, a pushed milk, camera error and real-robot timing, the point-cloud
 ACT **with colour and the wrist picture (`act_pc`) holds up best** (225 / 350); without the wrist picture it collapses
 (162 / 350). A pushed milk is the weak point of all models. See "Rigorous tests".
+**Re-plan + modality dropout (2026-12-11 .. 12):** predicting more often does not fix the push (and halves the base
+score); training with the wrist / colour sometimes switched off (`act_pc_md`, 181 / 350) helps the push but fails in
+clutter. **`act_pc` stays the best model.** All models ranked: "Ranking of all models"; every number in
+`results_all.json` / `results_all.csv`.
 
 **Question:** which way of controlling the arm picks the milk carton best: a learned policy for the whole move, or our
 own IK for the first part with a learned policy for the grasp? Policies tried: ACT, PocketDP3 and SmolVLA.
@@ -362,6 +366,78 @@ second (use it if aligning colour to depth on the real camera is a problem). **D
 with clutter and with real-robot timing. Next: re-plan more often against pushes, then demos with neighbours on the
 board for clutter.
 
+## Re-plan test (2026-12-11, `run_replan.sh`)
+
+`act_pc` with a new 100-step prediction every 10 steps (0.33 s) instead of playing the whole chunk, on the rigorous
+placements:
+
+| Test | Every 100 steps | Every 10 steps | Every 20 steps |
+|---|---|---|---|
+| push | 19 / 50 | 20 / 50 | 8 / 18 (stopped early) |
+| base | 44 / 50 | **24 / 50** | |
+
+Re-planning does not catch the pushed milk, and it **halves the normal score**: the model switches between slightly
+different plans and the hand hesitates or knocks the milk. Keep the full chunk. Pushes need demos where the milk moves
+and the hand follows it (recovery demos), not more frequent predictions.
+
+## Modality dropout `act_pc_md` (2026-12-11 .. 12, `MODELS=act_pc_md run_rigorous.sh`)
+
+`act_pc` trained so that in 30 % of the samples the wrist picture is blanked and in 30 % the points' colour is
+removed (`drop_wrist` / `drop_color` 0.3; idea: one model that survives a missing wrist camera or bad colour). Same 7
+rigorous tests:
+
+| Test | `act_pc` | `act_pc_md` | Only one succeeded (act_pc : md) |
+|---|---|---|---|
+| base | 44 | 43 | 1 : 0 |
+| clutter | **31** | 3 | 30 : 2 (p < 0.001) |
+| camerr | **43** | 34 | 9 : 0 (p 0.004) |
+| push | 19 | **28** | 4 : 13 (p 0.05) |
+| realrobot | **35** | 19 | 18 : 2 (p < 0.001) |
+| far | 34 | 35 | 3 : 4 |
+| all | 19 | 19 | 8 : 8 |
+| **Total** | **225 / 350** | 181 / 350 | pooled (no base) **72 : 29** |
+
+Dropout made the model lean on the scene cloud alone: it collapses in clutter the same way as `act_pc_depthonly`
+(it hits the ketchup next to the milk) and handles delay / camera error worse. Its one gain is the push (28): with less
+trust in the wrist view it finds a moved milk again more often. Not kept; the off_wrist / off_color test runs were not
+done (no point after this result).
+
+## Ranking of all models (2026-12-14)
+
+The models did not all run the same tests: every round dropped the weaker ones and made the test harder. The rank goes
+by the hardest test a model reached, then by its score there.
+
+| Rank | Model | Type | Inputs | Best evidence | Verdict |
+|---|---|---|---|---|---|
+| **1** | **`act_pc`** | ACT + point-cloud encoder | scene cloud (xyz + colour), wrist RGB, joints | rigorous **225 / 350**; 90 / 100, 29 / 30 | **Use it** |
+| 2 | `act_pc_xyz` | same | cloud without colour, wrist RGB | rigorous 207; 90 / 100, 30 / 30 | Fallback if colour-to-depth alignment is bad on the real camera |
+| 3 | `act_pc_md` | act_pc + modality dropout | as act_pc | rigorous 181 | Best push (28), clutter 3: dropped |
+| 4 | `act_pc_depthonly` | ACT + point-cloud encoder | cloud only, no wrist | 92 / 100, 28 / 30; rigorous 162 | Fine on easy tests only: dropped |
+| 5 | `dp_pc` | Diffusion + point-cloud encoder | as act_pc | 89 / 100, 28 / 30 | No gain, slow (cloud every step) |
+| 6 | `act_base_nodepth` | ACT (ResNet-18) | scene RGB, wrist RGB | 87 / 100, 28 / 30 | Best without a depth camera |
+| 7 | `dp_color` | Diffusion (LeRobot) | scene RGB, wrist RGB | 85 / 100, 29 / 30 | Not worth 4 h training |
+| 8 | `act_base`, `act_rgbd` | ACT, depth as a picture / 4th channel | RGB + depth picture, wrist | 83 / 100, 28 / 27 of 30 | Depth as a picture does not help |
+| 10 | SmolVLA | VLA, 450 M | pictures + text | 30 / 30, 20 / 20 (robot fixed) | 18 x slower; only for spoken / written tasks |
+| 11 | PocketDP3 | 3-D diffusion, 1.7 M | cloud | 30 / 30, 17 / 20 (robot fixed) | Stalls outside the trained range |
+| 12 | IK + PocketDP3 | IK approach, then PDP3 | cloud + milk finder | 29 / 30, 17 / 20 | Same as PDP3, more parts |
+| 13 | old `act_full` / `act_nodepth` | ACT, robot always at one spot | RGB (+ depth picture) | 30 / 30 fixed; **7 / 16 of 30** moved | Overfit to one parking spot |
+| 14 | IK + ACT | IK approach, then ACT | RGB + milk finder | 12 / 30, 14 / 20 | Knocks the milk over |
+
+References (not policies): planner with the true milk position 30 / 30; planner with the camera 30 / 30 (robot fixed),
+22 / 30 (robot moved), 20 / 30 (hard, moved).
+
+Lessons from the whole comparison:
+- **Point cloud + wrist picture + colour is the best mix.** Taking away the wrist picture, the colour, or making the
+  model ready to lose them (dropout) each cost most in clutter and with real-robot timing.
+- **Colour helps, but only where it matters:** same score as xyz-only on the easy tests, 37 : 19 better (p 0.02) over
+  the hard ones (clutter 31 vs 24, all 19 vs 11): it tells the white milk from the red ketchup. On the real robot it
+  needs a good depth-to-colour alignment.
+- **Easy tests can't separate good models** (all ~90 %); clutter and real-robot timing do.
+- **ACT beats Diffusion and SmolVLA here:** as good or better, faster to train and to run (Jetson).
+- **Everyone's weak spots:** a milk pushed during the grasp (~20 / 50) and a milk knocked over (the model freezes:
+  it never saw one). Fix: recovery demos.
+- **Record with the robot at different spots:** models trained at one spot fell to 7-16 / 30 when it moved.
+
 ## Bugs found on the way (and fixed)
 
 1. **PocketDP3 normalizer (0 / 30 -> 30 / 30).** In the planner demos, the wrist pitch and roll hardly move (roll
@@ -379,7 +455,7 @@ board for clutter.
    finder (OWLv2) then could not load, and the first IK + PocketDP3 run failed in every trial before the policy started.
    Not a policy result: it was rerun alone.
 
-## Rating
+## Rating of the first comparison (2026-12-06; replaced by "Ranking of all models" above)
 
 Scores out of 10 for this robot (a Jetson AGX Orin later, real cameras, more products). Success counts the most.
 
@@ -411,6 +487,10 @@ leader demos; a faster farthest-point sampling for PocketDP3.
   extra tests; `depth_ablation.sh` = ACT without the depth picture, on `data/lerobot/v0cmp_nodepth`: v0cmp_full's
   data / videos linked, metadata without the depth picture; `run_base.sh` = robot-moved data + old / new ACT tests;
   `run_depth_variants.sh` = `act_rgbd` and `act_pc` on the same data; `run_round7.sh` = the round 7 challengers;
-  `run_rigorous.sh` = the rigorous tests, results in `eval/rig_<test>_<model>/`).
+  `run_rigorous.sh` = the rigorous tests, results in `eval/rig_<test>_<model>/` (`MODELS=act_pc_md` for the dropout
+  model); `run_replan.sh` = the re-plan test).
+- **All results in one place:** `results_all.json` (models: rank, type, inputs, training, verdict; every test run with
+  its per-trial successes) and `results_all.csv` (one row per test run, opens as a sheet). Rebuild both from the eval
+  folders with `python3 train_pipeline/compare_v0/summarize.py` (from the repo root).
 - Results: `train_pipeline/outputs/compare_v0/eval/<name>/results.json` + one picture strip per trial
   (`trial_NN.jpg`: scene camera on top, wrist camera below, every 2 s). Logs in `outputs/compare_v0/logs/`.
