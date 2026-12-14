@@ -1058,7 +1058,7 @@
     <collision><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://mobile_manipulator_description/meshes/collision/arm_servo_pitch_STS3215_c.stl"/></geometry></collision>
   </link>
   <link name="left_tilt">
-    <inertial><origin xyz="0.0570501 -0.000884543 0.0208356" rpy="0 0 0"/><mass value="0.247474"/><inertia ixx="0.000431286" ixy="-1.06202e-05" ixz="-0.000158551" iyy="0.000654835" iyz="-5.39115e-06" izz="0.000440751"/></inertial>
+    <inertial><origin xyz="0.0569585 -0.000884565 0.0205531" rpy="0 0 0"/><mass value="0.246629"/><inertia ixx="0.000425454" ixy="-1.06209e-05" ixz="-0.000156669" iyy="0.000648426" iyz="-5.39568e-06" izz="0.000440116"/></inertial>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://mobile_manipulator_description/meshes/visual/arm_tilt_fork_horn.stl"/></geometry><material name="mat_16"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://mobile_manipulator_description/meshes/visual/arm_tilt_fork_idler.stl"/></geometry><material name="mat_17"/></visual>
     <visual><origin xyz="0 0 0" rpy="0 0 0"/><geometry><mesh filename="package://mobile_manipulator_description/meshes/visual/arm_camera_cradle.stl"/></geometry><material name="mat_18"/></visual>

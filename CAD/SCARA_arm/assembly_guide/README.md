@@ -42,14 +42,13 @@ plastic around them). A longer insert there can crack the wall.
 |---|---|---|
 | M3 × 8 socket head | 12 | finger carriers on the rail blocks (8), pitch housing under the wrist bracket (4) |
 | M3 × 6 | 24 | servo output horns (4 per joint), roll horn, pinion: the horn screws that come with the servos |
-| M3 × 10 | 8 | gripper front plate, fingers |
+| M3 × 10 | 10 | gripper front plate, fingers, camera tilt (one each side) |
 | M3 × 12 | 6 | MGN9 rail onto the front plate (with M3 nuts) |
 | M3 × 20 | 4 | roll clamp |
 | M3 × 30 | 10 | clamshells of the links and the pitch housing |
 | M3 × 35 | 14 | base clamshell (from the top), fork bases |
-| M3 × 55 | 1 | camera tilt bolt (with 1 nyloc nut) |
 | M5 × 16 | 4 | arm base onto the holder plate (from below) |
-| M3 nut | 7 | 6 for the rail, 1 nyloc for the camera bolt |
+| M3 nut | 8 | 6 for the rail, 2 in the camera cradle's tube |
 | M2 × 6 self-tapping | 22 | servo cases (the same screws as the SO-100) |
 | M2 × 8 self-tapping | 4 | camera board |
 
@@ -182,10 +181,11 @@ Exactly like step 2, one joint further out: 06 onto the elbow output horn (4 × 
 4. Close it with 2 × M3×35 (fork base) and 4 × M3×20 (roll clamp, into the M3×4 inserts in 11).
 5. **Camera:**
    - Screw the board onto the cradle 13 with 4 × M2×8, lens forward.
-   - Put the cradle between the two cheeks and push the M3×55 bolt through the cheeks and the cradle tube. Add the
-     nyloc nut.
+   - Push an M3 nut into each of the 2 slots at the ends of the cradle's tube (from behind; they sit snug).
+   - Put the cradle between the two cheeks. From each side, one M3×10 through the cheek into its nut (the head sits in
+     the small recess on the cheek).
    - Set the tilt to about 35° down (then the point between the fingertips is in the middle of the picture). Tighten
-     the nut just enough to hold that angle.
+     both bolts a little at a time, just enough to hold that angle.
 
 ### Step 6: gripper (14 to 20)
 

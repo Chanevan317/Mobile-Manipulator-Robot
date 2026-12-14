@@ -160,24 +160,23 @@ The A1 calibrates bed leveling, vibration and flow dynamics by itself, but **not
   - Heat-set inserts: from a 350-piece "hot melt nut" kit (sizes named thread × length × outside diameter).
     Three M3 lengths (4, 6 and 8 mm, all 5 mm outside) and M5 × 8. See "Heat-set inserts" below for which goes where.
   - M2×6 self-tapping screws: the same ones the SO-100 uses for its servo cases.
-  - M3 nuts: hold the rail; one M3 nyloc nut on the camera tilt bolt.
+  - M3 nuts: hold the rail; 2 in the camera cradle's tube (one per tilt bolt).
 
 | Item | Per arm | Two arms | Used for |
 |---|---|---|---|
 | M3×6 horn screws (the ones that come with the STS3215 servos) | 24 | 48 | horn (output); pinion to gripper horn; roll horn |
 | Socket-head cap screw M3×8 | 12 | 24 | carrier to MGN9H; pitch housing |
-| Socket-head cap screw M3×10 | 8 | 16 | finger; front plate to housing |
+| Socket-head cap screw M3×10 | 10 | 20 | finger; front plate to housing; camera tilt (one per cheek) |
 | Socket-head cap screw M3×12 | 6 | 12 | MGN9 rail |
 | Socket-head cap screw M3×20 | 4 | 8 | roll clamp |
 | Socket-head cap screw M3×30 | 10 | 20 | clamshell |
 | Socket-head cap screw M3×35 | 14 | 28 | clamshell; fork base |
-| Socket-head cap screw M3×55 | 1 | 2 | camera tilt bolt (through both cheeks + the cradle tube, nyloc nut) |
 | Socket-head cap screw M5×16 | 4 | 8 | from under the 8 mm mount plate |
 | Heat-set insert M3×8 (5 mm outside) | 14 | 28 | clamshell (base, upper arm, forearm) |
 | Heat-set insert M3×6 (5 mm outside) | 14 | 28 | clamshell (pitch housing); finger; fork base |
 | Heat-set insert M3×4 (5 mm outside) | 12 | 24 | gripper front plate; roll clamp; to wrist bracket |
 | Heat-set insert M5×8 (7 mm outside) | 4 | 8 | mount plate |
-| Hex nut M3 | 7 | 14 | MGN9 rail (nut trap); camera tilt bolt (nyloc) |
+| Hex nut M3 | 8 | 16 | MGN9 rail (nut trap); camera tilt bolts (slots in the cradle tube) |
 | Self-tapping screw M2×6 | 22 | 44 | gripper servo case (SO-100); roll servo case (SO-100); servo case (SO-100) |
 | Self-tapping screw M2×8 | 4 | 8 | camera board (from the front, into the standoff) |
 
@@ -223,15 +222,17 @@ back (the roll servo's sockets face the tilt-fork base, the gripper servo's face
 yoke and the pinion are driven by the output horn. Their cables leave through a channel behind the sockets: up out of
 the top of the roll clamp, and out of the yoke's back wall.
 
-## Wrist camera (tilt with one bolt)
+## Wrist camera (tilt with two bolts)
 
 The camera board screws to the cradle's 4 standoffs (M2 × 8 self-tapping, 28 × 28 mm pattern), lens forward. The
-cradle sits between the two cheeks of the fork on the roll clamp, and **one M3 × 55 bolt** goes through both cheeks
-and the tube on the back of the cradle, with a nyloc nut. Loosen the nut, tilt the camera, tighten: the cheeks clamp
-the tube ends and hold the angle (like a GoPro mount).
+cradle sits between the two cheeks of the fork on the roll clamp. An M3 nut sits in a slot at each end of the tube on
+the back of the cradle (pushed in from behind), and **one M3 × 10 bolt per side** goes through its cheek into that nut
+(the head sits in a 1 mm recess). Loosen the bolts, tilt the camera, tighten both: the cheeks clamp the tube ends and
+hold the angle (like a GoPro mount). The cradle's back is an upside-down U (no bottom bar), so the camera's cable plug
+comes out below.
 - Tilt range 0° (looking straight ahead) to 60° down. At about **35° down** the TCP between the fingertips is in the
   middle of the image, and the view clears the gripper rail by 9 mm.
-- If it slips, add a washer under the nut or a drop of rubber/PLA glue on the tube ends; don't overtighten (the cheeks
+- If it slips, tighten both sides evenly, or add a drop of rubber/PLA glue on the tube ends; don't overtighten (the cheeks
   flex).
 
 ## Calibration plate (bench tests)

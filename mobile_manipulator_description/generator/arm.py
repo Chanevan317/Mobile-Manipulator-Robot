@@ -202,11 +202,13 @@ def tilt_parts(frame):
             else:
                 cut.append(insert_cut((x, 0.0, z), (0, -1, 0), 'M3', length=4))
                 rr.add('insert', 'M3', (x, 0.0, z), (0, -1, 0), 4, 'roll clamp')
-        # camera tilt bolt through the cheek (one M3 x 55 through both cheeks and the cradle tube, nyloc nut)
+        # camera tilt bolts (2026-12-14, user: the one M3 x 55 through both cheeks was too short for its nyloc): one
+        # M3 x CAM_BOLT_L per cheek, head in a CAM_HEAD_SINK recess on the cheek's outer face, into a nut held in the
+        # cradle tube (camera_parts): each side tightened on its own
         cut.append(xf(cyl(1.7, -30, 30, hole=True), T(CAM_PIVOT[0], 0, CAM_PIVOT[2]) @ Rx(90)))
-        if sign < 0:
-            rr.add('SHCS', 'M3', (CAM_PIVOT[0], CHEEK[1], CAM_PIVOT[2]), (0, -1, 0), 55, 'camera tilt bolt (both cheeks + cradle tube, nyloc nut)')
-            rr.add('nut', 'M3', (CAM_PIVOT[0], -CHEEK[1], CAM_PIVOT[2]), (0, -1, 0), None, 'camera tilt bolt (nyloc)')
+        seat = (CAM_PIVOT[0], ys * (CHEEK[1] - CAM_HEAD_SINK), CAM_PIVOT[2])
+        cut.append(screw_cut(seat, (0, -ys, 0), 'M3', CAM_BOLT_L, cb=CAM_HEAD_SINK + 0.5))
+        rr.add('SHCS', 'M3', seat, (0, -ys, 0), CAM_BOLT_L, 'camera tilt bolt (cheek -> nut in the cradle tube)')
         s = s - union(cut)
         add(nm, s, tw, (0.55, 0.42, 0.75) if sign > 0 else (0.62, 0.50, 0.80), rr,
             note='tilt fork half: hub/prong on the pitch servo + half of the roll-servo clamp; split plane is vertical')
@@ -224,6 +226,12 @@ CAM_TILT_RANGE = (0.0, 60.0)
 CAM_C = (CAM_PIVOT[0] + CAM_P * math.cos(math.radians(CAM_TILT)), 0.0,
          CAM_PIVOT[2] - CAM_P * math.sin(math.radians(CAM_TILT)))   # camera reference: front face of the board, in T
 CHEEK = (20.6, 25.6)            # fork cheek |y| (the tube spans |y| <= 20.4: 0.2 mm each side, closed by the bolt)
+CAM_BOLT_L = 10                 # M3 x 10 per side (2026-12-14; was one M3 x 55 through everything)
+CAM_HEAD_SINK = 1.0             # bolt head sunk this far into the cheek's outer face (head seat at |y| 24.6)
+CAM_NUT = (15.5, 18.4, 5.9)     # nut slot in the cradle tube: |y| from .. to, across flats. M3 nut 5.5 AF x 2.4: 0.2 mm
+                                # per side (printed slots shrink) + 0.5 for the bridge sag on top (prints on its side);
+                                # 2.0 mm of tube end between the nut and the cheek; the bolt tip ends 0.9 mm past the slot
+CAM_TUBE_R = 5.2                # cradle tube radius (4.6 until 2026-12-14: thicker round the bigger nut slot)
 
 
 def cam_frame(tilt=CAM_TILT):
@@ -246,16 +254,24 @@ def camera_parts(frame):
     body = union([box(-12.0, -9.0, -18.0, 18.0, -18.0, 18.0)]
                   + [xf(cyl(2.8, -9.01, -1.6), T(0, sy * 14.0, sz * 14.0) @ Ry(90)) for sy in (-1, 1) for sz in (-1, 1)]
                   + [box(-12.0, -1.6, lo, hi, -18.0, 18.0) for lo, hi in ((17.0, 20.4), (-20.4, -17.0))]
-                  + [xf(cyl(4.6, -20.4, 20.4), T(xp, 0, 0) @ Rx(-90)), box(xp, -11.99, -20.4, 20.4, -3.0, 3.0)])
+                  + [xf(cyl(CAM_TUBE_R, -20.4, 20.4), T(xp, 0, 0) @ Rx(-90)), box(xp, -11.99, -20.4, 20.4, -3.0, 3.0)])
     hcut = [box(-13.0, -8.0, -11.0, 11.0, -11.0, 11.0),                                     # window for the back parts / plug
+            box(-13.0, -8.0, -11.0, 11.0, -19.0, -10.9),     # no bottom bar (2026-12-14, user): inverted U, the plug comes out below
             xf(cyl(1.7, -21, 21, hole=True), T(xp, 0, 0) @ Rx(-90))]                        # tilt bolt
+    # a nut slot near each tube end, pushed in from behind (corners along x, flats facing +-z)
+    n0, n1, af = CAM_NUT
+    hexa = M.cylinder(n1 - n0, af / 2 / math.cos(math.pi / 6), af / 2 / math.cos(math.pi / 6), 6)
+    for sy in (-1, 1):
+        y0 = n0 if sy > 0 else -n1
+        hcut += [xf(hexa, T(xp, y0, 0) @ Rx(-90)), box(xp - 6.0, xp, y0, y0 + (n1 - n0), -af / 2, af / 2)]
+        rc.add('nut', 'M3', (xp, sy * n1, 0.0), (0, -sy, 0), None, 'camera tilt bolt nut (slot in the cradle tube, from behind)')
     for sy in (-1, 1):
         for sz in (-1, 1):
             hcut.append(xf(cyl(0.8, -13.0, -1.0, hole=True), T(0, sy * 14.0, sz * 14.0) @ Ry(90)))
             rc.add('selftap', 'M2', (0.0, sy * 14.0, sz * 14.0), (-1, 0, 0), 8, 'camera board (from the front, into the standoff)')
     body = body - union(hcut)
     add('camera_cradle', xf(body, cam_frame()), frame, (0.35, 0.35, 0.40), reg_xf(rc, cam_frame()),
-        note='holds the 32 x 32 OV camera board (4 x M2 on 28 x 28); tilts 0..60 deg on one M3 bolt')
+        note='holds the 32 x 32 OV camera board (4 x M2 on 28 x 28); tilts 0..60 deg on 2 x M3 x 10 into nuts in its tube')
 
 
 # ------------------------------------------------------------------ roll yoke + gripper housing ----

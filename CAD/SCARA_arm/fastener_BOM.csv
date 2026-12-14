@@ -1,17 +1,16 @@
 type,size,length_mm,qty_per_arm,qty_two_arms,used for
 SHCS,M3,6,24,48,horn (output); pinion to gripper horn; roll horn
 SHCS,M3,8,12,24,carrier to MGN9H; pitch housing
-SHCS,M3,10,8,16,finger; front plate to housing
+SHCS,M3,10,10,20,camera tilt bolt (cheek -> nut in the cradle tube); finger; front plate to housing
 SHCS,M3,12,6,12,MGN9 rail
 SHCS,M3,20,4,8,roll clamp
 SHCS,M3,30,10,20,clamshell
 SHCS,M3,35,14,28,clamshell; fork base
-SHCS,M3,55,1,2,"camera tilt bolt (both cheeks + cradle tube, nyloc nut)"
 SHCS,M5,16,4,8,from under the 8 mm mount plate
 insert,M3,4,12,24,gripper front plate; roll clamp; to wrist bracket
 insert,M3,6,14,28,clamshell; finger; fork base
 insert,M3,8,14,28,clamshell
 insert,M5,8,4,8,mount plate
-nut,M3,,7,14,MGN9 rail (nut trap); camera tilt bolt (nyloc)
+nut,M3,,8,16,"MGN9 rail (nut trap); camera tilt bolt nut (slot in the cradle tube, from behind)"
 selftap,M2,6,22,44,gripper servo case (SO-100); roll servo case (SO-100); servo case (SO-100)
 selftap,M2,8,4,8,"camera board (from the front, into the standoff)"

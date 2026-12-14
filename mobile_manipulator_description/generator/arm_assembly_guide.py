@@ -437,7 +437,7 @@ def main():
                      ghost=('forearm_top', 'forearm_bottom', 'servo_wrist_pan_STS3215'), pull=30))
     # 5. tilt fork + roll servo + camera
     made.append(step('step_5_tilt_fork_roll_camera', 'Step 5: tilt fork (11 + 12) with the roll servo, and the camera',
-                     'Roll servo between 11 and 12 (4 × M2 through the fork base first). 12 onto the pitch horn (4 × M3 × 6), 11 into the other bearing. 2 × M3 × 35 + 4 × M3 × 20. Camera on 13 (4 × M2 × 8), one M3 × 55 + nyloc nut.',
+                     'Roll servo between 11 and 12 (4 × M2 through the fork base first). 12 onto the pitch horn (4 × M3 × 6), 11 into the other bearing. 2 × M3 × 35 + 4 × M3 × 20. Camera on 13 (4 × M2 × 8); 2 M3 nuts into the tube slots, then one M3 × 10 per cheek.',
                      {'tilt_fork_horn': (0, -80, 0), 'tilt_fork_idler': (0, 80, 0), 'servo_roll_STS3215': (0, 0, 0),
                       'camera_cradle': (0, 0, 90), 'wrist_cam_OV_32x32': (45, 0, 110)}, -30, 18,
                      ghost=('pitch_housing_horn', 'pitch_housing_idler', 'servo_pitch_STS3215', 'wrist_bottom', 'wrist_top'), pull=30))
