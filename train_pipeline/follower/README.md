@@ -71,6 +71,10 @@ Tips:
   object and the same place spot.
 - Start every demo from the same arm pose, move steadily, and end back at that pose.
 - Keep the light and the table the same as when you will test.
+- The scripts fix the camera's picture settings each time they start (manual exposure 10 ms, gain 50, white balance
+  4600 K: `CAM_CTRLS` in `real_common.py`), so the colours don't change while the arm moves. If the room is much
+  brighter or darker, change the gain there, then keep it the same for recording and testing.
+- Tilt the camera so the jaws and the object are both in the picture (about 35 deg down; check with `--preview`).
 - Run it again with the same `--dataset` to add more demos later.
 
 ## 6. Train

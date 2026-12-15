@@ -29,12 +29,40 @@ def features():
 
 
 # ------------------------------------------------------------------------------------------------ camera
+# Fixed picture settings (2026-12-14, the wrist "HD USB Camera"; measured on the 640 x 360 picture the policy sees):
+# - 1920 x 1080 MJPG (30 fps), NOT 1280 x 720: the 720p mode is a crop of the middle of the sensor (narrower view, the
+#   jaws at the very bottom edge) and caps the exposure at ~10 ms (60 fps), so it needs more gain = more noise.
+# - manual exposure 20 ms (300 drops the camera to 26 fps), gain 40, gamma 100 (130 looked grey and washed out),
+#   white balance fixed at 4600 K: mean ~93 / 255, noise ~2.5 levels (720p: 3-4), few blown-out pixels.
+# - auto exposure / white balance would change the colours as the arm moves (bad for a policy); the camera came with
+#   gain 90 + brightness -30 (16 % blown out, grainy).
+# Re-tune the gain if the light changes, and keep the SAME values for recording and testing. Applied with v4l2-ctl
+# every time the camera opens (they reset on re-plug).
+CAM_CTRLS = dict(auto_exposure=1, exposure_time_absolute=200, gain=40, white_balance_automatic=0,
+                 white_balance_temperature=4600, brightness=0, contrast=32, saturation=60, gamma=100, sharpness=2,
+                 backlight_compensation=0, power_line_frequency=1, exposure_dynamic_framerate=0)
+CAM_SIZE = (1920, 1080)
+
+
+def apply_ctrls(dev, ctrls=CAM_CTRLS):
+    """Set the camera's picture settings (v4l2-ctl; unknown controls are skipped with a note)."""
+    import subprocess
+    path = f'/dev/video{dev}' if str(dev).isdigit() else dev
+    # order matters: manual modes first, then the values they unlock
+    for k, v in sorted(ctrls.items(), key=lambda kv: kv[0] not in ('auto_exposure', 'white_balance_automatic')):
+        r = subprocess.run(['v4l2-ctl', '-d', path, f'--set-ctrl={k}={v}'], capture_output=True, text=True)
+        if r.returncode:
+            print(f'  camera: could not set {k}={v} ({r.stderr.strip()[:60]})', flush=True)
+
+
 class Camera:
     """A USB (UVC) camera read in a thread; latest() = the newest frame as 360 x 640 x 3 RGB uint8 + its time."""
 
-    def __init__(self, dev, width=1280, height=720, fps=30):
+    def __init__(self, dev, width=CAM_SIZE[0], height=CAM_SIZE[1], fps=30, ctrls=CAM_CTRLS):
         import cv2
         self.cv2 = cv2
+        if ctrls:
+            apply_ctrls(dev, ctrls)
         src = int(dev) if str(dev).isdigit() else dev
         self.cap = cv2.VideoCapture(src, cv2.CAP_V4L2)
         if not self.cap.isOpened():
@@ -42,7 +70,6 @@ class Camera:
         self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
         self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, width); self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
         self.cap.set(cv2.CAP_PROP_FPS, fps)
-        self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
         self.frame, self.t, self.n, self.run = None, 0.0, 0, True
         self.th = threading.Thread(target=self._loop, daemon=True); self.th.start()
         t0 = time.time()
@@ -79,6 +106,44 @@ class Camera:
         self.run = False; self.th.join(timeout=1); self.cap.release()
 
 
+class Window:
+    """A plain picture window with Tkinter (lerobot_env's OpenCV is the headless build: cv2.imshow can't open windows).
+    show(rgb) draws a frame (call it from the main loop); key() = the last key pressed IN THE WINDOW (or None);
+    closed = True once the window's X was clicked."""
+
+    def __init__(self, title='wrist', size=(IMG_W, IMG_H)):
+        import tkinter as tk
+        from PIL import Image, ImageTk
+        self.tk, self.Image, self.ImageTk = tk, Image, ImageTk
+        self.root = tk.Tk(); self.root.title(title)
+        self.label = tk.Label(self.root); self.label.pack()
+        self.size, self.keys, self.closed, self._img = size, [], False, None
+        self.root.bind('<Key>', lambda e: self.keys.append(e.char.lower() if e.char else e.keysym.lower()))
+        self.root.protocol('WM_DELETE_WINDOW', self._close)
+
+    def _close(self):
+        self.closed = True
+
+    def show(self, rgb):
+        if self.closed:
+            return
+        im = self.Image.fromarray(rgb)
+        if im.size != self.size:
+            im = im.resize(self.size)
+        self._img = self.ImageTk.PhotoImage(im)               # keep a reference, or Tk shows nothing
+        self.label.configure(image=self._img)
+        self.root.update()
+
+    def key(self):
+        return self.keys.pop(0) if self.keys else None
+
+    def close(self):
+        try:
+            self.root.destroy()
+        except Exception:
+            pass
+
+
 class Preview:
     """Optional window with the wrist picture (what the policy sees) and a status line."""
 
@@ -86,19 +151,19 @@ class Preview:
         self.on = on
         if on:
             import cv2
-            self.cv2 = cv2; cv2.namedWindow('wrist', cv2.WINDOW_NORMAL); cv2.resizeWindow('wrist', IMG_W, IMG_H)
+            self.cv2, self.win = cv2, Window('wrist')
 
     def show(self, rgb, text, color=(255, 255, 255)):
         if not self.on or rgb is None:
             return
-        im = self.cv2.cvtColor(rgb, self.cv2.COLOR_RGB2BGR).copy()
+        im = rgb.copy()
         self.cv2.putText(im, text, (8, 24), self.cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 0), 3)
-        self.cv2.putText(im, text, (8, 24), self.cv2.FONT_HERSHEY_SIMPLEX, 0.6, color[::-1], 1)
-        self.cv2.imshow('wrist', im); self.cv2.waitKey(1)
+        self.cv2.putText(im, text, (8, 24), self.cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 1)
+        self.win.show(im)
 
     def close(self):
         if self.on:
-            self.cv2.destroyAllWindows()
+            self.win.close()
 
 
 # ------------------------------------------------------------------------------------------------ keys
@@ -106,25 +171,32 @@ class Keys:
     """Single key presses from the terminal without Enter (context manager)."""
 
     def __enter__(self):
-        self.fd = sys.stdin.fileno(); self.old = termios.tcgetattr(self.fd); tty.setcbreak(self.fd)
+        self.tty = sys.stdin.isatty()                # no terminal (started from a script): no keys, Ctrl+C / kill only
+        if self.tty:
+            self.fd = sys.stdin.fileno(); self.old = termios.tcgetattr(self.fd); tty.setcbreak(self.fd)
         return self
 
     def __exit__(self, *a):
-        termios.tcsetattr(self.fd, termios.TCSADRAIN, self.old)
+        if self.tty:
+            termios.tcsetattr(self.fd, termios.TCSADRAIN, self.old)
 
     def get(self):
-        if select.select([sys.stdin], [], [], 0)[0]:
+        if self.tty and select.select([sys.stdin], [], [], 0)[0]:
             return sys.stdin.read(1).lower()
         return None
 
 
 # ------------------------------------------------------------------------------------------------ arm
-def configure(bus, torque=50.0, gripper_torque=40.0):
+PITCH_TORQUE = 90.0     # % (2026-12-14): with the wrist camera on the tilt part, 50 % stalled the pitch at +20 deg below
+                        # level (5.4 V supply); it is the one joint lifting the gripper + camera against gravity
+
+
+def configure(bus, torque=50.0, gripper_torque=40.0, pitch_torque=PITCH_TORQUE):
     """Servo gains + torque limits (teleop_real.py's): LeRobot SO-100 follower gains, the gripper's protections."""
     for j, sid, _, lim in FA.JOINTS:
         bus.write(sid, 'p', 16); bus.write(sid, 'd', 32); bus.write(sid, 'i', 0)
         bus.write(sid, 'accel', 100)
-        pct = gripper_torque if lim is None else torque
+        pct = gripper_torque if lim is None else (max(torque, pitch_torque) if j == 'wrist_pitch' else torque)
         bus.write(sid, 'torque_lim', int(10 * min(max(pct, 5), 100)))
         if lim is None:
             for reg, v in (('prot_current', 250), ('overload', 25)):

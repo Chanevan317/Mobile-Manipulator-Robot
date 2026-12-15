@@ -61,7 +61,7 @@ def configure():
     for j, sid, _, lim in FA.JOINTS:
         bus.write(sid, 'p', 16); bus.write(sid, 'd', 32); bus.write(sid, 'i', 0)       # LeRobot's SO-100 follower gains
         bus.write(sid, 'accel', 100)
-        pct = args.gripper_torque if lim is None else args.torque
+        pct = args.gripper_torque if lim is None else (max(args.torque, 90.0) if j == 'wrist_pitch' else args.torque)   # pitch 90 %: lifts gripper + camera (real_common.PITCH_TORQUE)
         bus.write(sid, 'torque_lim', int(10 * min(max(pct, 5), 100)))
         if lim is None:
             for reg, v in (('prot_current', 250), ('overload', 25)):
