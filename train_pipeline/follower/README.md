@@ -99,7 +99,57 @@ Tips:
 - Tilt the camera so the jaws and the object are both in the picture (about 35 deg down; check with `--preview`).
 - Run it again with the same `--dataset` to add more demos later.
 
-## 5b. Measure the wrist camera's lens (once)
+### Checklist for each recording session
+
+Before:
+- [ ] Servo power on. With a 5 V supply add `--min_volt 5.0` to every command (the scripts stop below 6 V otherwise).
+  The leader has its own 5 V supply, and its USB cable goes straight into the PC (not through a hub).
+- [ ] Ports: `ls -l /dev/serial/by-id/` (follower and leader) and `ls -l /dev/v4l/by-id/` (cameras). Close the
+  Camera app first: it keeps the camera busy.
+- [ ] After any repair or rebuild: `teleop_real.py --dry_run`, then a short teleop. Nothing rubs, no cable pulls.
+- [ ] Same light as the test will have (curtains, lamps; daylight changes over the day). Nobody walking through the
+  scene camera's picture.
+- [ ] Tape marks on the table: the object's spot and the place spot. Same object every time.
+- [ ] `--preview`: the wrist camera sees the jaws and the object; the scene camera sees the object, the place spot and
+  the gripper.
+
+During:
+- [ ] Every demo the same way: arm at the start pose, **Space**, start moving within about a second, move steadily,
+  grasp firmly, place, go back to the start pose, **N**.
+- [ ] Knocked the object over, dropped it, or a jerky move: **X** (a bad demo teaches the bad move).
+- [ ] Move the object about 3 cm around its spot (and turn it a little) between demos.
+- [ ] Every 10-15 demos: a short pause. Watch the servo temperatures in the status line (the scripts stop at 65 C).
+- [ ] After the first 10 demos: run the check (step 5b) once. A problem found then costs 10 demos, not 50.
+
+After: the check (step 5b), then copy the dataset folder somewhere safe (`train_pipeline/data/` is not in git).
+
+## 5b. Check the demos
+
+```bash
+python train_pipeline/follower/check_dataset.py --dataset real_pick_place_v1
+```
+No robot needed. It lists each episode with a problem:
+- **BAD**: drop it. Too short, a jump in the commands, a camera that froze or lost pictures, an arm that never moved.
+- **CHECK**: look at it. It hit the time limit (finished?), the arm was stuck behind the leader for over a second
+  (blocked or too weak), a joint sat at its limit, no grasp seen (the jaws never held the object), a start pose far
+  from the others, the picture much darker or brighter than the rest, the arm standing still more than 3 s at the
+  start or the end.
+
+At the end it prints a command that writes a copy without the BAD episodes (`real_pick_place_v1_clean`; the original
+stays as it is). Train on the copy. Its episodes are numbered again from 0.
+
+To look at a CHECK episode, play it back on the arm (no leader):
+```bash
+python train_pipeline/follower/replay_real.py --follower_port <follower port> --dataset real_pick_place_v1 --episodes 4,9 --rate 0.5
+```
+**H** goes slowly to the episode's start pose, **Space** plays it (again to stop), **N** / **P** next / previous
+episode, **Q** quits. Start with `--rate 0.5` (half speed). After each episode it prints how far the arm was from the
+recorded joints. A few degrees is normal. Much more means the arm is weaker now than while recording (supply, a hot
+servo, a loose part) or something was in the way. Put the object back on its spot first: then the arm should pick it
+again, which shows that the demo and the arm both work. Without the object the gripper closes further than in the
+recording, so its number is large; that is expected.
+
+## 5c. Measure the wrist camera's lens (once)
 
 So the sim's wrist camera looks like the real one (for policies trained or tested in the sim). Print a checkerboard
 of 10 x 7 squares, 25 mm each, and tape it flat on a stiff board. Measure a printed square; if it isn't 25 mm, give
