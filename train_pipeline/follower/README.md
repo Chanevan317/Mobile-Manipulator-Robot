@@ -41,7 +41,8 @@ The torque stays off. Move the leader and watch the GOAL column: each joint shou
 ```bash
 python train_pipeline/follower/teleop_real.py --leader_port <leader port> --follower_port <follower port>
 ```
-The arm first moves slowly (15 deg/s) to the leader's pose, then follows at up to 60 deg/s with half torque.
+The arm first moves slowly (15 deg/s) to the leader's pose, then follows at up to 60 deg/s with half torque
+(the wrist pitch gets 90 %: it lifts the gripper and the wrist camera).
 Ctrl+C stops it. **Hold the wrist before the torque goes off**: the pitch, roll and gripper drop.
 
 It also stops by itself if a joint gets stuck (more than 25 deg behind for 1 s), a servo gets hotter than 65 C,
@@ -50,6 +51,16 @@ the supply drops under 6 V, or the leader can't be read.
 Options: `--max_speed 90` (faster), `--torque 70` (stronger), `--keep_torque` (keep holding at the end).
 
 Do not run `lerobot-calibrate` on this arm: it rewrites the offsets this calibration set.
+
+## 4b. Bench test: a loop of poses (no leader)
+
+```bash
+python train_pipeline/follower/pose_loop.py --follower_port <follower port> --loops 3
+```
+The arm moves through a fixed set of poses (reach left / right, curl, look down, roll) and prints how far each joint
+is from where it should be. Use it to check tracking, droop, servo heat and cables after a change. Clear the space
+around the arm first (the hand reaches about 0.5 m). `--dry_run` only prints the poses; `--speed 30` sets the speed.
+Q or Ctrl+C stops it.
 
 ## 5. Record demos for a policy (wrist camera + scene camera)
 

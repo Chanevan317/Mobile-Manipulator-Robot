@@ -283,7 +283,8 @@ OMNI_KIT_ACCEPT_EULA=YES python train_pipeline/eval/eval_sim.py \
 
 - **Real time:** the recorder runs headless and does not need to keep up with real time; the episode's clock is
   the sim's. Teleop with the leader arm will need about real time; check the frame rate with the cameras on first.
-- **Cameras:** the wrist camera's 120° lens is assumed until the real one is calibrated. Data recorded before that
-  might need recording again.
+- **Cameras:** since 2026-12-15 the sim's wrist camera is the real one (the "HD USB Camera": a normal lens, about 87°
+  wide until it is measured with `follower/calib_camera.py`; then the measured lens is used). Sim data recorded before
+  that used an assumed 120° fisheye (`MM_WRIST_CAM=ov2710` renders it again); the converter won't mix the two.
 - **Sim-to-real gaps:** servo gains are not measured from real servos, the sim gripper is a simple slide, product masses are
   estimates and the products are rigid.
