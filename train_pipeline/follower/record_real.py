@@ -1,7 +1,8 @@
-"""Record REAL demos with the leader -> a LeRobotDataset (wrist camera + 6 joints, 30 fps). Run in lerobot_env.
+"""Record REAL demos with the leader -> a LeRobotDataset (wrist camera [+ scene camera] + 6 joints, 30 fps). Run in
+lerobot_env.
 
     python train_pipeline/follower/record_real.py --leader_port <leader> --follower_port <follower> --camera <wrist cam> \
-        --dataset real_pick_place_v1 --task "pick the cube on the left and place it on the right" --preview
+        [--scene_camera <scene cam>] --dataset real_pick_place_v1 --task "pick the cube on the left and place it on the right" --preview
 
 The arm follows the leader all the time (teleop_real.py's speed / torque limits and stop rules). Keys in the terminal:
     SPACE   start recording an episode (put the object on the left and the arm at its start pose first)
@@ -10,8 +11,11 @@ The arm follows the leader all the time (teleop_real.py's speed / torque limits 
 An episode also stops at --max_s (default 30 s) and waits for N / X.
 
 Saved per frame: observation.state = the follower's measured joints, action = the command sent to the follower (the
-leader pose, clamped + speed-limited: the same "action = command" rule as the sim data), observation.images.wrist.
-Writes train_pipeline/data/lerobot/<dataset>/; run again with the same --dataset to add more episodes.
+leader pose, clamped + speed-limited: the same "action = command" rule as the sim data), observation.images.wrist
+(+ observation.images.scene with --scene_camera).
+Writes train_pipeline/data/lerobot/<dataset>/; run again with the same --dataset (and the same cameras) to add more
+episodes. The scene camera's auto exposure / white balance settle for 2 s at the first session, then stay locked; the
+values go to <dataset>/meta/cameras.json and every later session (and run_policy_real.py --dataset) uses them again.
 Train: DATASET=<dataset> JOB=real/<name> STEPS=40000 train_pipeline/train/train_act.sh
 """
 import argparse, os, sys, time
@@ -28,6 +32,8 @@ ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDe
 ap.add_argument('--leader_port', default=os.environ.get('LEADER_PORT'))
 ap.add_argument('--follower_port', default=os.environ.get('FOLLOWER_PORT'))
 ap.add_argument('--camera', default=os.environ.get('WRIST_CAM'), help='wrist camera: /dev/v4l/by-id/... or an index')
+ap.add_argument('--scene_camera', default=os.environ.get('SCENE_CAM'),
+                help='scene camera on the mast (optional): /dev/v4l/by-id/... or an index')
 ap.add_argument('--dataset', required=True, help='folder name in train_pipeline/data/lerobot/')
 ap.add_argument('--task', default='pick the object on the left and place it on the right')
 ap.add_argument('--max_s', type=float, default=30.0)
@@ -43,6 +49,9 @@ if not (args.leader_port and args.follower_port and args.camera):
     ap.error('give --leader_port, --follower_port and --camera')
 if os.path.realpath(args.leader_port) == os.path.realpath(args.follower_port):
     ap.error('the leader and follower ports are the same device')
+if args.scene_camera and os.path.realpath(str(args.scene_camera)) == os.path.realpath(str(args.camera)):
+    ap.error('--camera and --scene_camera are the same device')
+scene = bool(args.scene_camera)
 
 from lerobot.datasets.lerobot_dataset import LeRobotDataset              # noqa: E402
 root = Path(HERE).parent / 'data' / 'lerobot' / args.dataset
@@ -50,16 +59,29 @@ if (root / 'meta' / 'info.json').exists():
     ds = LeRobotDataset.resume(f'local/{args.dataset}', root=root, image_writer_threads=4)
     if list(ds.meta.features['action']['names']) != RC.NAMES or ds.meta.fps != RC.FPS:
         sys.exit(f'{root} is not a real-arm dataset ({ds.meta.features["action"]["names"]}, {ds.meta.fps} fps)')
+    if (RC.SCENE_KEY in ds.meta.features) != scene:
+        sys.exit(f'{root} was recorded {"WITH" if RC.SCENE_KEY in ds.meta.features else "WITHOUT"} a scene camera: '
+                 f'{"give" if RC.SCENE_KEY in ds.meta.features else "leave out"} --scene_camera, or use a new --dataset')
     print(f'adding to {root}: {ds.meta.total_episodes} episodes already', flush=True)
 else:
-    ds = LeRobotDataset.create(f'local/{args.dataset}', fps=RC.FPS, features=RC.features(), root=root,
+    ds = LeRobotDataset.create(f'local/{args.dataset}', fps=RC.FPS, features=RC.features(scene), root=root,
                                robot_type=RC.ROBOT_TYPE, image_writer_threads=4)
     print(f'new dataset {root}', flush=True)
 
-cam = RC.Camera(args.camera)
+cam = RC.Camera(args.camera, name='wrist camera')
+scam, cam_file = None, root / 'meta' / 'cameras.json'
+if scene:
+    import json
+    saved_ctrls = json.load(open(cam_file)).get('scene') if cam_file.exists() else None
+    if saved_ctrls:
+        print('scene camera: the settings saved with this dataset', flush=True)
+        scam = RC.Camera(args.scene_camera, ctrls=saved_ctrls, name='scene camera')
+    else:
+        scam = RC.Camera(args.scene_camera, ctrls=None, lock_after=2.0, name='scene camera')
+        json.dump({'scene': scam.locked, 'wrist': RC.CAM_CTRLS}, open(cam_file, 'w'), indent=1)
 leader = LA.Leader(port=args.leader_port)
 fol = FA.Follower(port=args.follower_port)
-view = RC.Preview(args.preview)
+view = RC.Preview(args.preview, 2 if scene else 1)
 guard = RC.Guard(fol.bus, args.min_volt)
 dt = 1.0 / (2 * RC.FPS)                              # control at 60 Hz, a frame every 2nd tick
 saved, why = 0, None
@@ -106,11 +128,19 @@ try:
                     why = stop; break
                 img, t_img = cam.latest()
                 if tick - t_img > 0.2:
-                    why = f'camera stalled ({tick - t_img:.1f} s without a frame)'; break
+                    why = f'wrist camera stalled ({tick - t_img:.1f} s without a frame)'; break
+                simg = None
+                if scam:
+                    simg, t_s = scam.latest()
+                    if tick - t_s > 0.2:
+                        why = f'scene camera stalled ({tick - t_s:.1f} s without a frame)'; break
                 if rec:
-                    ds.add_frame({'observation.state': np.array([now[n] for n in RC.NAMES], np.float32),
-                                  'action': np.array([cur[n] for n in RC.NAMES], np.float32),
-                                  RC.WRIST_KEY: img, 'task': args.task})
+                    fr = {'observation.state': np.array([now[n] for n in RC.NAMES], np.float32),
+                          'action': np.array([cur[n] for n in RC.NAMES], np.float32),
+                          RC.WRIST_KEY: img, 'task': args.task}
+                    if scam:
+                        fr[RC.SCENE_KEY] = simg
+                    ds.add_frame(fr)
                     n_fr += 1
                     if n_fr >= args.max_s * RC.FPS:
                         rec = False
@@ -119,7 +149,8 @@ try:
                 if k % 6 == 0:
                     sys.stdout.write(f'\r\033[2K  {state_txt:10s} saved {saved}  {RC.fmt(cur)}  {guard.health}')
                     sys.stdout.flush()
-                    view.show(img, f'{state_txt}  saved {saved}', (255, 60, 60) if rec else (255, 255, 255))
+                    view.show(img, f'{state_txt}  saved {saved}', (255, 60, 60) if rec else (255, 255, 255),
+                              *([simg] if scam else []))
             k += 1
             time.sleep(max(0.0, dt - (time.time() - tick)))
 except KeyboardInterrupt:
@@ -132,3 +163,5 @@ finally:
     ds.finalize()
     print(f'{saved} episodes saved this session; {ds.meta.total_episodes} in {root}')
     cam.close(); view.close(); leader.close(); fol.close()
+    if scam:
+        scam.close()

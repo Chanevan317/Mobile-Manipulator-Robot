@@ -1,6 +1,7 @@
-"""Run a trained policy (ACT) on the REAL follower arm: wrist camera + 6 joints in, joint goals out. Run in lerobot_env.
+"""Run a trained policy (ACT) on the REAL follower arm: wrist camera [+ scene camera] + 6 joints in, joint goals out.
+Run in lerobot_env.
 
-    python train_pipeline/follower/run_policy_real.py --follower_port <follower> --camera <wrist cam> \
+    python train_pipeline/follower/run_policy_real.py --follower_port <follower> --camera <wrist cam> [--scene_camera <scene cam>] \
         --checkpoint train_pipeline/outputs/real/act_v1/checkpoints/last/pretrained_model \
         --dataset real_pick_place_v1 --preview
 
@@ -9,6 +10,8 @@ Keys in the terminal:
     SPACE   start the policy (from where the arm is; H first)       SPACE again = stop + hold
     Q       quit
 Each run also stops after --max_s (default 40 s). No leader needed.
+The cameras the checkpoint was trained with are needed (it says which). With --dataset, the scene camera gets the
+picture settings it had while recording (<dataset>/meta/cameras.json).
 
 Safety, the same as teleop_real.py: every goal clamped to the URDF limits (and the servos' own limits), speed limit
 per joint (--max_speed, default 60 deg/s = the teleop speed of the demos), torque limit (--torque 50 %, gripper 40 %
@@ -28,6 +31,7 @@ import follower_arm as FA                                                 # noqa
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('--follower_port', default=os.environ.get('FOLLOWER_PORT'))
 ap.add_argument('--camera', default=os.environ.get('WRIST_CAM'))
+ap.add_argument('--scene_camera', default=os.environ.get('SCENE_CAM'))
 ap.add_argument('--checkpoint', required=True, help='.../checkpoints/last/pretrained_model')
 ap.add_argument('--dataset', default=None, help='the training dataset (data/lerobot/<name>): its start pose for H')
 ap.add_argument('--task', default='pick the object on the left and place it on the right')
@@ -41,8 +45,8 @@ ap.add_argument('--n_action_steps', type=int, default=None, help='re-plan every 
 ap.add_argument('--preview', action='store_true')
 ap.add_argument('--keep_torque', action='store_true')
 args = ap.parse_args()
-if not (args.follower_port and args.camera):
-    ap.error('give --follower_port and --camera')
+if not args.follower_port:
+    ap.error('give --follower_port')
 
 
 def start_pose(name):
@@ -71,17 +75,24 @@ pre = PolicyProcessorPipeline.from_pretrained(args.checkpoint, config_filename='
 post = PolicyProcessorPipeline.from_pretrained(args.checkpoint, config_filename='policy_postprocessor.json')
 feats = policy.config.input_features
 names = policy.config.output_features['action'].shape[0]
-if set(feats) != {'observation.state', RC.WRIST_KEY} or names != len(RC.NAMES):
-    sys.exit(f'this checkpoint wants {list(feats)} -> {names} actions; the real arm gives observation.state (6) + '
-             f'{RC.WRIST_KEY}')
+cams = {RC.WRIST_KEY: args.camera, RC.SCENE_KEY: args.scene_camera}
+if 'observation.state' not in feats or not set(feats) - {'observation.state'} <= set(cams) or names != len(RC.NAMES):
+    sys.exit(f'this checkpoint wants {list(feats)} -> {names} actions; the real arm gives observation.state (6), '
+             f'{RC.WRIST_KEY} and {RC.SCENE_KEY}')
+need = [k for k in (RC.WRIST_KEY, RC.SCENE_KEY) if k in feats]
+missing = [{RC.WRIST_KEY: '--camera', RC.SCENE_KEY: '--scene_camera'}[k] for k in need if not cams[k]]
+if missing:
+    sys.exit(f'this checkpoint was trained with {", ".join(need)}: give {" and ".join(missing)}')
+print(f'cameras: {", ".join(k.split(".")[-1] for k in need)}', flush=True)
 print(f'policy {typ} on {dev}: chunk {policy.config.chunk_size}, executes {policy.config.n_action_steps}', flush=True)
 home = start_pose(args.dataset) if args.dataset else None
 
 
-def act(now, img):
+def act(now, imgs):
     batch = {'observation.state': torch.tensor([[now[n] for n in RC.NAMES]], dtype=torch.float32, device=dev),
-             RC.WRIST_KEY: torch.from_numpy(img).permute(2, 0, 1).float().div(255.0)[None].to(dev),
              'task': [args.task]}
+    for k, img in imgs.items():
+        batch[k] = torch.from_numpy(img).permute(2, 0, 1).float().div(255.0)[None].to(dev)
     with torch.inference_mode():
         a = policy.select_action(pre(batch))
         a = post({'action': a}) if not isinstance(a, dict) else post(a)
@@ -89,9 +100,23 @@ def act(now, img):
     return dict(zip(RC.NAMES, a.squeeze(0).float().cpu().tolist()))
 
 
-cam = RC.Camera(args.camera)
+camera = {}
+for k in need:
+    if k == RC.WRIST_KEY:
+        camera[k] = RC.Camera(args.camera, name='wrist camera')
+    else:
+        saved_ctrls = None
+        cam_file = Path(HERE).parent / 'data' / 'lerobot' / (args.dataset or '') / 'meta' / 'cameras.json'
+        if args.dataset and cam_file.exists():
+            saved_ctrls = json.load(open(cam_file)).get('scene')
+        if saved_ctrls:
+            print('scene camera: the settings saved with the dataset', flush=True)
+            camera[k] = RC.Camera(args.scene_camera, ctrls=saved_ctrls, name='scene camera')
+        else:
+            print('scene camera: no saved settings (give --dataset): locking its own auto values', flush=True)
+            camera[k] = RC.Camera(args.scene_camera, ctrls=None, lock_after=2.0, name='scene camera')
 fol = FA.Follower(port=args.follower_port)
-view = RC.Preview(args.preview)
+view = RC.Preview(args.preview, len(need))
 guard = RC.Guard(fol.bus, args.min_volt)
 dt = 1.0 / (2 * RC.FPS)
 why = None
@@ -131,18 +156,26 @@ try:
                 stop = guard.check(cur, now, tick)
                 if stop:
                     why = stop; break
-                img, t_img = cam.latest()
-                if tick - t_img > 0.2:
-                    why = f'camera stalled ({tick - t_img:.1f} s without a frame)'; break
+                imgs = {}
+                for kk, c in camera.items():
+                    imgs[kk], t_img = c.latest()
+                    if tick - t_img > 0.2:
+                        why = f'{kk.split(".")[-1]} camera stalled ({tick - t_img:.1f} s without a frame)'; break
+                if why:
+                    break
                 if mode == 'run':
-                    target = RC.clamp(fol, act(now, img))
+                    target = RC.clamp(fol, act(now, imgs))
                 if k % 6 == 0:
                     sys.stdout.write(f'\r\033[2K  {mode.upper():5s} {RC.fmt(cur)}  {guard.health}'); sys.stdout.flush()
-                    view.show(img, f'{mode.upper()}  run {runs}', (60, 255, 60) if mode == 'run' else (255, 255, 255))
+                    pics = [imgs[kk] for kk in need]
+                    view.show(pics[0], f'{mode.upper()}  run {runs}', (60, 255, 60) if mode == 'run' else (255, 255, 255),
+                              *pics[1:])
             k += 1
             time.sleep(max(0.0, dt - (time.time() - tick)))
 except KeyboardInterrupt:
     why = why or 'Ctrl+C'
 finally:
     RC.safe_stop(fol, why, args.keep_torque)
-    cam.close(); view.close(); fol.close()
+    for c in camera.values():
+        c.close()
+    view.close(); fol.close()

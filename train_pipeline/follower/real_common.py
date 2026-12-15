@@ -3,7 +3,8 @@ safety checks (the same rules as teleop_real.py, which keeps its own copy: it is
 
 Real-arm datasets have 6 joints, no lift (the lift is not built; the arm stands at a fixed height):
     shoulder.pos elbow.pos wrist_pan.pos wrist_pitch.pos wrist_roll.pos gripper.pos   (rad; gripper m, 0 .. 0.09)
-and one camera, observation.images.wrist (640 x 360 RGB, as the sim's OV2710), at 30 fps.
+and the wrist camera, observation.images.wrist (640 x 360 RGB), at 30 fps; optionally (2026-12-15) a fixed scene camera
+on the mast, observation.images.scene (640 x 360 RGB).
 """
 import math, os, select, sys, termios, threading, time, tty
 
@@ -14,18 +15,21 @@ import follower_arm as FA                                                 # noqa
 FPS = 30
 NAMES = [n for _, _, n, _ in FA.JOINTS]
 WRIST_KEY = 'observation.images.wrist'
+SCENE_KEY = 'observation.images.scene'
 IMG_W, IMG_H = 640, 360
 ROBOT_TYPE = 'scara_mono_real_arm'
 LAG_DEG, LAG_S, HOT_C = 25.0, 1.0, 65
 GRIP_SPEED = 0.10                                   # m/s (both jaws)
 
 
-def features():
-    return {
-        'observation.state': {'dtype': 'float32', 'shape': (len(NAMES),), 'names': NAMES},
-        'action': {'dtype': 'float32', 'shape': (len(NAMES),), 'names': NAMES},
-        WRIST_KEY: {'dtype': 'video', 'shape': (IMG_H, IMG_W, 3), 'names': ['height', 'width', 'channel']},
-    }
+def features(scene=False):
+    img = {'dtype': 'video', 'shape': (IMG_H, IMG_W, 3), 'names': ['height', 'width', 'channel']}
+    f = {'observation.state': {'dtype': 'float32', 'shape': (len(NAMES),), 'names': NAMES},
+         'action': {'dtype': 'float32', 'shape': (len(NAMES),), 'names': NAMES},
+         WRIST_KEY: dict(img)}
+    if scene:
+        f[SCENE_KEY] = dict(img)
+    return f
 
 
 # ------------------------------------------------------------------------------------------------ camera
@@ -55,10 +59,49 @@ def apply_ctrls(dev, ctrls=CAM_CTRLS):
             print(f'  camera: could not set {k}={v} ({r.stderr.strip()[:60]})', flush=True)
 
 
+# The SCENE camera (any USB camera on the mast, 2026-12-15): its controls are not known in advance, so its own auto
+# exposure / white balance run for a moment, then lock_auto() fixes them at the values they settled on (a fixed camera
+# with auto settings would change the colours as the arm moves through the view). record_real.py saves the locked values
+# in <dataset>/meta/cameras.json; run_policy_real.py --dataset puts the same values back.
+# Control names differ between kernels / cameras: both spellings are tried.
+_AUTO = [('auto_exposure', 1, 'exposure_time_absolute'), ('exposure_auto', 1, 'exposure_absolute'),
+         ('white_balance_automatic', 0, 'white_balance_temperature'),
+         ('white_balance_temperature_auto', 0, 'white_balance_temperature')]
+
+
+def get_ctrls(dev):
+    """All of the camera's current control values {name: int} (v4l2-ctl --list-ctrls)."""
+    import re, subprocess
+    path = f'/dev/video{dev}' if str(dev).isdigit() else dev
+    out = subprocess.run(['v4l2-ctl', '-d', path, '--list-ctrls'], capture_output=True, text=True).stdout
+    return {m.group(1): int(m.group(2)) for m in re.finditer(r'^\s*(\w+)\s+0x\w+ \(\w+\)\s*:.*?value=(-?\d+)', out, re.M)}
+
+
+def lock_auto(dev):
+    """Switch the camera's auto exposure / white balance off at the values they have now. Returns the locked controls
+    ({} if the camera has no such controls: then it is left as it is)."""
+    have = get_ctrls(dev)
+    locked = {}
+    for auto, manual_val, value in _AUTO:
+        if auto in have and value in have and value not in locked:
+            locked[auto] = manual_val; locked[value] = have[value]
+    for k in ('gain', 'brightness', 'contrast', 'saturation', 'gamma', 'sharpness', 'backlight_compensation',
+              'power_line_frequency'):
+        if k in have:
+            locked[k] = have[k]
+    if 'exposure_dynamic_framerate' in have:
+        locked['exposure_dynamic_framerate'] = 0
+    if locked:
+        apply_ctrls(dev, locked)
+    return locked
+
+
 class Camera:
     """A USB (UVC) camera read in a thread; latest() = the newest frame as 360 x 640 x 3 RGB uint8 + its time."""
 
-    def __init__(self, dev, width=CAM_SIZE[0], height=CAM_SIZE[1], fps=30, ctrls=CAM_CTRLS):
+    def __init__(self, dev, width=CAM_SIZE[0], height=CAM_SIZE[1], fps=30, ctrls=CAM_CTRLS, lock_after=0.0, name=''):
+        """ctrls: picture settings applied before opening (None = the camera's own). lock_after > 0: let the camera's
+        auto exposure / white balance settle that many seconds, then lock them (self.locked = the values)."""
         import cv2
         self.cv2 = cv2
         if ctrls:
@@ -78,9 +121,46 @@ class Camera:
                 raise SystemExit(f'camera {dev} gives no frames')
             time.sleep(0.05)
         got = (int(self.cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(self.cap.get(cv2.CAP_PROP_FRAME_HEIGHT)))
-        print(f'camera {dev}: {got[0]} x {got[1]} -> {IMG_W} x {IMG_H}', flush=True)
+        print(f'{name or "camera"} {dev}: {got[0]} x {got[1]} -> {IMG_W} x {IMG_H}', flush=True)
+        self.locked = {}
+        if lock_after > 0:
+            print(f'  letting its auto exposure / white balance settle {lock_after:.0f} s, then locking them ...', flush=True)
+            time.sleep(lock_after)
+            target = self._mean(1.0)                     # brightness the camera's auto mode chose
+            self.locked = lock_auto(dev)
+            self._match_exposure(dev, target)
+            print(f'  locked: {self.locked}' if self.locked else '  (no exposure / white balance controls: left on auto)',
+                  flush=True)
         if abs(got[0] / got[1] - IMG_W / IMG_H) > 0.02:
             print(f'  NOTE: not 16:9, the picture is centre-cropped to 16:9 first', flush=True)
+
+    def _mean(self, secs):
+        """Average brightness (0..255) of the frames over secs."""
+        vals, t0, last = [], time.time(), -1
+        while time.time() - t0 < secs:
+            if self.n != last and self.frame is not None:
+                last = self.n; vals.append(float(self.frame.mean()))
+            time.sleep(0.02)
+        return sum(vals) / max(len(vals), 1)
+
+    def _match_exposure(self, dev, target):
+        """Many UVC cameras report a stale exposure while on auto: after locking, step the exposure until the picture is
+        as bright as auto made it (within 5 %)."""
+        key = next((k for k in ('exposure_time_absolute', 'exposure_absolute') if k in self.locked), None)
+        if key is None or target < 5:
+            return
+        lo, hi = 1, 300                                  # 100 us units: over 30 ms the camera drops below 30 fps
+        for _ in range(8):
+            time.sleep(0.3)
+            now = self._mean(0.4)
+            if abs(now - target) < 0.05 * target or now < 1:
+                break
+            exp = int(max(lo, min(hi, round(self.locked[key] * (target / now)))))
+            if exp == self.locked[key]:
+                break
+            self.locked[key] = exp
+            apply_ctrls(dev, {key: exp})
+        print(f'  brightness auto {target:.0f}, locked {self._mean(0.4):.0f} (exposure {self.locked[key]})', flush=True)
 
     def _fit(self, bgr):
         h, w = bgr.shape[:2]
@@ -145,18 +225,19 @@ class Window:
 
 
 class Preview:
-    """Optional window with the wrist picture (what the policy sees) and a status line."""
+    """Optional window with the camera pictures side by side (what the policy sees) and a status line."""
 
-    def __init__(self, on):
+    def __init__(self, on, n=1):
         self.on = on
         if on:
             import cv2
-            self.cv2, self.win = cv2, Window('wrist')
+            self.cv2, self.win = cv2, Window('wrist' if n == 1 else 'wrist | scene', (IMG_W * n, IMG_H))
 
-    def show(self, rgb, text, color=(255, 255, 255)):
+    def show(self, rgb, text, color=(255, 255, 255), *more):
         if not self.on or rgb is None:
             return
-        im = rgb.copy()
+        import numpy as np
+        im = np.hstack([rgb] + [m if m is not None else np.zeros_like(rgb) for m in more]) if more else rgb.copy()
         self.cv2.putText(im, text, (8, 24), self.cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 0), 3)
         self.cv2.putText(im, text, (8, 24), self.cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 1)
         self.win.show(im)

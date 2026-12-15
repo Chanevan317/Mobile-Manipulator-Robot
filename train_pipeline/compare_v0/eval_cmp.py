@@ -81,6 +81,7 @@ S0 = dict(st[SID])
 app = R.start_app(not args.window)
 import numpy as np                                                       # noqa: E402
 from PIL import Image, ImageDraw                                          # noqa: E402
+os.environ.setdefault('MM_WRIST_CAM', 'ov2710')     # every compare_v0 model was trained with the OV2710 fisheye
 import cameras as CAM                                                    # noqa: E402
 import pick_place_mono as PP                                             # noqa: E402
 import sim_common as SCM                                                 # noqa: E402

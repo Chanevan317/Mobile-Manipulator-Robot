@@ -20,7 +20,7 @@
 Reads train_pipeline/data/raw/<raw>/episode_*.h5 (record/record_sim.py), writes train_pipeline/data/lerobot/<out>/.
 Features: observation.state / action (7, names in common.JOINT_NAMES), observation.images.scene / .wrist (video),
 one language instruction per episode ('task'). Failed episodes (success=False, kept with --keep_failed) are skipped.
-Refuses to mix action sources (planner vs leader) or frame rates in one dataset.
+Refuses to mix action sources (planner vs leader), frame rates or sim wrist cameras (MM_WRIST_CAM) in one dataset.
 """
 import argparse, io, sys
 from pathlib import Path
@@ -75,7 +75,7 @@ def main():
     if out.exists():
         out.rmdir()
 
-    use, sources, fpss, shapes = [], set(), set(), {}
+    use, sources, fpss, wcams, shapes = [], set(), set(), set(), {}
     for p in files:
         with h5py.File(p, 'r') as f:
             a = f.attrs
@@ -86,6 +86,7 @@ def main():
             if list(a['joint_names']) != C.JOINT_NAMES:
                 sys.exit(f'{p.name}: joint names {list(a["joint_names"])} differ from common.JOINT_NAMES')
             sources.add(str(a['action_source'])); fpss.add(int(a['fps']))
+            wcams.add(str(a.get('wrist_camera', 'ov2710')))     # recordings before 2026-12-15 = the OV2710 fisheye
             for key in cams:
                 shapes.setdefault(key, decode(f[key][0]).shape)
             if args.wrist_pointcloud and not all(k in f for k in ('observation.depth.wrist', 'observation.wrist_cam_pose')):
@@ -110,6 +111,8 @@ def main():
         sys.exit(f'{raw} mixes action sources {sorted(sources)}: convert them into separate datasets')
     if len(fpss) > 1:
         sys.exit(f'{raw} mixes frame rates {sorted(fpss)}')
+    if len(wcams) > 1:
+        sys.exit(f'{raw} mixes wrist cameras {sorted(wcams)} (cameras.WRIST_MODEL): convert them into separate datasets')
     fps = fpss.pop()
     print(f'{len(use)} of {len(files)} episode(s), {fps} fps, action source {sources.pop()}, cameras '
           + ', '.join(f'{k.split(".")[-1]} {s[1]}x{s[0]}' for k, s in shapes.items()))

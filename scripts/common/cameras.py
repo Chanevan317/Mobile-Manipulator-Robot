@@ -24,6 +24,11 @@ WRIST: OV2710 2 MP USB board (Evontro, board 'RYS-720P/1080P.S3 2016/07/12', 32 
     no lens; the same board ships with 90 .. 160 deg lenses. ASSUMED until measured: 120 deg horizontal, OpenCV fisheye
     model with k1..k4 = 0 (equidistant). Replace WRIST['fx'] / 'fy' / 'cx' / 'cy' / 'k' with the checkerboard
     calibration of the real camera (cv2.fisheye.calibrate gives exactly these, scaled to 640 x 360).
+    Kept for the recordings / models made with it (MM_WRIST_CAM=ov2710; compare_v0's eval_cmp.py pins it).
+WRIST (default since 2026-12-15): the REAL wrist camera, "HD USB Camera" (WRIST_HDUSB below): a normal (rectilinear)
+    lens, used at 1920 x 1080 (its full 16:9 view; real_common.py scales it to 640 x 360). Width ~87 deg H, a rough
+    figure from a palm-size distance check, until train_pipeline/follower/calib_camera.py has measured it: then
+    the calibration file's focal length, centre and lens distortion are used (OpenCV pinhole model).
 """
 import math
 
@@ -75,14 +80,38 @@ WRIST_G305 = dict(link='{side}_wrist_camera_optical', res=(640, 400), assumed=Fa
                   depth_fov=(88.0, 65.0), forward=0.0165,
                   model='Orbbec Gemini 305 (passive stereo RGB-D, 94 x 68 deg colour, depth 88 x 65 deg, 0.04 - 1 m)')
 WRIST_OV2710 = WRIST
-WRIST_MODELS = {'ov2710': WRIST_OV2710, 'g305': WRIST_G305}
-WRIST_MODEL = __import__('os').environ.get('MM_WRIST_CAM', 'ov2710')
+
+
+def _hdusb():
+    """The real wrist camera: the checkerboard calibration if it exists, else a plain pinhole of the rough width."""
+    import json, os
+    calib = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'train_pipeline', 'follower',
+                         'calibration', 'wrist_camera.json')
+    spec = dict(link='{side}_wrist_camera_optical', res=(640, 360), forward=0.0165)
+    if os.path.exists(calib):
+        c = json.load(open(calib))
+        assert tuple(c['res']) == spec['res'], f'{calib} is for {c["res"]}, the sim renders {spec["res"]}'
+        d = list(c['dist']) + [0.0] * (12 - len(c['dist']))      # OpenCV k1 k2 p1 p2 k3 [k4 k5 k6 s1..s4]
+        spec.update(assumed=False, fx=c['fx'], fy=c['fy'], cx=c['cx'], cy=c['cy'], pinhole=d,
+                    hfov=2 * math.degrees(math.atan(spec['res'][0] / 2 / c['fx'])),
+                    model=f'HD USB Camera (wrist), calibrated {c.get("date", "")} (rms {c.get("rms", 0):.2f} px)')
+    else:
+        spec.update(assumed=True, hfov=87.0, model='HD USB Camera (wrist), normal lens, ~87 deg H (rough, not calibrated)')
+    return spec
+
+
+WRIST_HDUSB = _hdusb()
+WRIST_MODELS = {'hdusb': WRIST_HDUSB, 'ov2710': WRIST_OV2710, 'g305': WRIST_G305}
+WRIST_MODEL = __import__('os').environ.get('MM_WRIST_CAM', 'hdusb')
 WRIST = WRIST_MODELS[WRIST_MODEL]
 
 
 def intrinsics(spec):
-    """3 x 3 pinhole K of a camera spec without a fisheye model (square pixels, centred)."""
+    """3 x 3 pinhole K of a camera spec without a fisheye model (its calibration if it has one, else square pixels,
+    centred)."""
     W, H = spec['res']
+    if 'pinhole' in spec:
+        return np.array([[spec['fx'], 0, spec['cx']], [0, spec['fy'], spec['cy']], [0, 0, 1.0]])
     f = (W / 2) / math.tan(math.radians(spec['hfov'] / 2))
     return np.array([[f, 0, W / 2], [0, f, H / 2], [0, 0, 1.0]])
 
@@ -182,7 +211,7 @@ def add(task=None, root=None):
         spec = SCENE if scene else WRIST
         short = 'scene' if scene else fr.GetName().replace('_camera_optical', '')     # 'left_wrist'
         name = short if len(robots) == 1 else f"{robot.strip('/').split('/')[-1]}/{short}"
-        path = f"{fr.GetPath()}/{'oak_rgb' if scene else ('g305' if WRIST_MODEL == 'g305' else 'ov2710')}"
+        path = f"{fr.GetPath()}/{'oak_rgb' if scene else {'g305': 'g305', 'ov2710': 'ov2710'}.get(WRIST_MODEL, 'hd_usb')}"
         cams[name] = make(stage, path, spec, name)
     for n, c in cams.items():
         spec = SCENE if n.endswith('scene') else WRIST
@@ -205,6 +234,8 @@ def make(stage, path, spec, name):
         c.add_distance_to_image_plane_to_frame()
     if 'k' in spec:
         c.set_opencv_fisheye_properties(cx=spec['cx'], cy=spec['cy'], fx=spec['fx'], fy=spec['fy'], fisheye=spec['k'])
+    elif 'pinhole' in spec:
+        c.set_opencv_pinhole_properties(cx=spec['cx'], cy=spec['cy'], fx=spec['fx'], fy=spec['fy'], pinhole=spec['pinhole'])
     _LIVE.append(c)
     _hook_shutdown()
     return c
