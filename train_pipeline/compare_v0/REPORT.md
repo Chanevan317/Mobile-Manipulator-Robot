@@ -1,4 +1,4 @@
-# Policy comparison on scene_v0 (2026-12-04 .. 12-14)
+# Policy comparison on scene_v0 (2026-12-04 .. 12-15)
 
 **Short answer:** ACT for the whole move is the best here (30 / 30, and 20 / 20 outside the trained range, fastest).
 SmolVLA is as good but much heavier. PocketDP3 is perfect inside the trained range but stalls outside it. Starting
@@ -12,7 +12,11 @@ ACT **with colour and the wrist picture (`act_pc`) holds up best** (225 / 350); 
 (162 / 350). A pushed milk is the weak point of all models. See "Rigorous tests".
 **Re-plan + modality dropout (2026-12-11 .. 12):** predicting more often does not fix the push (and halves the base
 score); training with the wrist / colour sometimes switched off (`act_pc_md`, 181 / 350) helps the push but fails in
-clutter. **`act_pc` stays the best model.** All models ranked: "Ranking of all models"; every number in
+clutter. **`act_pc` stays the best model.**
+**Wrist camera only + no-depth model on the rigorous tests (2026-12-14 .. 15):** ACT from the wrist picture alone fails
+(54 / 300: it drives into the milk). The no-depth ACT (`act_base_nodepth`, scene + wrist pictures) ties with `act_pc`
+(192 vs 182 of 300): much better with a pushed milk (44 vs 19), much worse in clutter (17 vs 31). See "Wrist camera only".
+All models ranked: "Ranking of all models"; every number in
 `results_all.json` / `results_all.csv`.
 
 **Question:** which way of controlling the arm picks the milk carton best: a learned policy for the whole move, or our
@@ -402,19 +406,67 @@ Dropout made the model lean on the scene cloud alone: it collapses in clutter th
 trust in the wrist view it finds a moved milk again more often. Not kept; the off_wrist / off_color test runs were not
 done (no point after this result).
 
-## Ranking of all models (2026-12-14)
+## Wrist camera only, and the no-depth model on the rigorous tests (2026-12-14 .. 15, `run_wrist.sh`)
+
+**Question:** the first real-arm test will have only the wrist camera (no scene camera yet). Can ACT pick the milk
+from the wrist picture alone? And how does the best model without a depth camera (`act_base_nodepth`, never run on
+the rigorous tests) hold up?
+
+`act_wrist` = ACT trained like `act_base_nodepth` (40k steps, 1 h 33, loss 0.085, 3.6 GB) on the same 207 demos, with
+the scene picture removed (`data/lerobot/v0base_wrist`: wrist video + joints only). Both models ran the rigorous tests
+of the previous sections, except `camerr` (these models get no scene camera pose, so a pose error can't affect them):
+6 tests x 50, seed 4000, **the same milk / robot placements as `act_pc`**, so every trial pairs with `act_pc`'s.
+
+**Successes out of 50:**
+
+| Test | `act_wrist` (wrist only) | `act_base_nodepth` (scene + wrist RGB) | `act_pc` (from "Rigorous tests") |
+|---|---|---|---|
+| base | **4** | **46** | 44 |
+| clutter | 7 | 17 | **31** |
+| push | 8 | **44** | 19 |
+| realrobot | 10 | **43** | 35 |
+| far | 8 | 30 | **34** |
+| all | 17 | 12 | **19** |
+| Total of these 6 | **54 / 300** | **192 / 300** | 182 / 300 |
+
+**Paired, `act_base_nodepth` vs `act_pc`** (trials only the first passes : only the second passes, exact McNemar p):
+base 2 : 0, clutter 5 : 19 (p 0.007), **push 25 : 0 (p < 0.0001)**, realrobot 10 : 2 (p 0.04), far 1 : 5 (p 0.22),
+all 8 : 15 (p 0.21). Without base: 49 : 41, a tie overall, with clearly different strengths.
+
+**Wrist camera alone does not work (54 / 300).** It never grasped the milk in base (0 of 46 failures had the milk in
+the jaws): the hand drives into the carton and tips it over (39 of 46 failures), then stands still until the 30 s
+time-out. From one close-up view it can't judge how far the milk is, so it never slows down before contact. Its odd
+`all` score (17, better than its base 4, p 0.004) is not understood; with almost every trial failing, a few changed
+starting conditions (the push, the delayed actions) seem to land it on the milk by chance. **For the real arm: the
+wrist camera alone is not enough; add the scene camera before training a whole-move policy.**
+
+**`act_base_nodepth` is as good as `act_pc` overall, but not in the same places:**
+- **Pushed milk: 44 vs 19.** It loses almost nothing when the milk is moved after the start (base 46 -> 44), while
+  every point-cloud model fell to ~20. The scene picture is read again with every new action chunk; the point-cloud
+  models seem to hold on to where the milk was.
+- **Real-robot timing: 43 vs 35** (p 0.04): late actions and joint error hurt it less.
+- **Clutter: 17 vs 31.** It hits the products next to the milk (25 of its 33 clutter failures touched one): a flat
+  picture does not show how close the neighbours are; the cloud does.
+- **Everything together (`all`): 12 vs 19**, because clutter is part of it.
+- Its failures are almost all the milk tipped over (as for every model).
+
+**What this changes:** `act_pc` stays the pick when products stand close together (shelves); `act_base_nodepth` is the
+better pick when things move and needs no depth camera. A model that is good at both is still missing (ideas: the
+cloud + picture together on the scene, or recovery demos for the push).
+
+## Ranking of all models (2026-12-14, updated 2026-12-15)
 
 The models did not all run the same tests: every round dropped the weaker ones and made the test harder. The rank goes
 by the hardest test a model reached, then by its score there.
 
 | Rank | Model | Type | Inputs | Best evidence | Verdict |
 |---|---|---|---|---|---|
-| **1** | **`act_pc`** | ACT + point-cloud encoder | scene cloud (xyz + colour), wrist RGB, joints | rigorous **225 / 350**; 90 / 100, 29 / 30 | **Use it** |
-| 2 | `act_pc_xyz` | same | cloud without colour, wrist RGB | rigorous 207; 90 / 100, 30 / 30 | Fallback if colour-to-depth alignment is bad on the real camera |
-| 3 | `act_pc_md` | act_pc + modality dropout | as act_pc | rigorous 181 | Best push (28), clutter 3: dropped |
-| 4 | `act_pc_depthonly` | ACT + point-cloud encoder | cloud only, no wrist | 92 / 100, 28 / 30; rigorous 162 | Fine on easy tests only: dropped |
-| 5 | `dp_pc` | Diffusion + point-cloud encoder | as act_pc | 89 / 100, 28 / 30 | No gain, slow (cloud every step) |
-| 6 | `act_base_nodepth` | ACT (ResNet-18) | scene RGB, wrist RGB | 87 / 100, 28 / 30 | Best without a depth camera |
+| **1** | **`act_pc`** | ACT + point-cloud encoder | scene cloud (xyz + colour), wrist RGB, joints | rigorous **225 / 350**; 90 / 100, 29 / 30 | **Use it** where products stand close (clutter 31) |
+| **2** | **`act_base_nodepth`** | ACT (ResNet-18) | scene RGB, wrist RGB | rigorous (6 tests, no camerr) **192 / 300** vs act_pc 182; 87 / 100, 28 / 30 | **Tie with act_pc**: best push (44) and realrobot (43), weak in clutter (17); no depth camera needed |
+| 3 | `act_pc_xyz` | same as act_pc | cloud without colour, wrist RGB | rigorous 207; 90 / 100, 30 / 30 | Fallback if colour-to-depth alignment is bad on the real camera |
+| 4 | `act_pc_md` | act_pc + modality dropout | as act_pc | rigorous 181 | Best push of the cloud models (28), clutter 3: dropped |
+| 5 | `act_pc_depthonly` | ACT + point-cloud encoder | cloud only, no wrist | 92 / 100, 28 / 30; rigorous 162 | Fine on easy tests only: dropped |
+| 6 | `dp_pc` | Diffusion + point-cloud encoder | as act_pc | 89 / 100, 28 / 30 | No gain, slow (cloud every step) |
 | 7 | `dp_color` | Diffusion (LeRobot) | scene RGB, wrist RGB | 85 / 100, 29 / 30 | Not worth 4 h training |
 | 8 | `act_base`, `act_rgbd` | ACT, depth as a picture / 4th channel | RGB + depth picture, wrist | 83 / 100, 28 / 27 of 30 | Depth as a picture does not help |
 | 10 | SmolVLA | VLA, 450 M | pictures + text | 30 / 30, 20 / 20 (robot fixed) | 18 x slower; only for spoken / written tasks |
@@ -422,11 +474,15 @@ by the hardest test a model reached, then by its score there.
 | 12 | IK + PocketDP3 | IK approach, then PDP3 | cloud + milk finder | 29 / 30, 17 / 20 | Same as PDP3, more parts |
 | 13 | old `act_full` / `act_nodepth` | ACT, robot always at one spot | RGB (+ depth picture) | 30 / 30 fixed; **7 / 16 of 30** moved | Overfit to one parking spot |
 | 14 | IK + ACT | IK approach, then ACT | RGB + milk finder | 12 / 30, 14 / 20 | Knocks the milk over |
+| 15 | `act_wrist` | ACT (ResNet-18) | wrist RGB only, no scene camera | rigorous (6 tests) 54 / 300; base 4 / 50 | Drives into the milk and tips it: not usable alone |
 
 References (not policies): planner with the true milk position 30 / 30; planner with the camera 30 / 30 (robot fixed),
 22 / 30 (robot moved), 20 / 30 (hard, moved).
 
 Lessons from the whole comparison:
+- **A scene camera is needed:** the wrist picture alone scores 54 / 300 (it can't judge the distance to the milk).
+- **Cloud or flat picture depends on the job:** the cloud wins in clutter (31 vs 17), the flat scene picture wins when
+  the milk moves (push 44 vs 19) and with real-robot timing (43 vs 35); overall they tie (192 vs 182 of 300).
 - **Point cloud + wrist picture + colour is the best mix.** Taking away the wrist picture, the colour, or making the
   model ready to lose them (dropout) each cost most in clutter and with real-robot timing.
 - **Colour helps, but only where it matters:** same score as xyz-only on the easy tests, 37 : 19 better (p 0.02) over
@@ -434,7 +490,7 @@ Lessons from the whole comparison:
   needs a good depth-to-colour alignment.
 - **Easy tests can't separate good models** (all ~90 %); clutter and real-robot timing do.
 - **ACT beats Diffusion and SmolVLA here:** as good or better, faster to train and to run (Jetson).
-- **Everyone's weak spots:** a milk pushed during the grasp (~20 / 50) and a milk knocked over (the model freezes:
+- **Everyone's weak spots:** a milk pushed during the grasp (~20 / 50 for the cloud models; not for `act_base_nodepth`, 44) and a milk knocked over (the model freezes:
   it never saw one). Fix: recovery demos.
 - **Record with the robot at different spots:** models trained at one spot fell to 7-16 / 30 when it moved.
 
@@ -488,7 +544,8 @@ leader demos; a faster farthest-point sampling for PocketDP3.
   data / videos linked, metadata without the depth picture; `run_base.sh` = robot-moved data + old / new ACT tests;
   `run_depth_variants.sh` = `act_rgbd` and `act_pc` on the same data; `run_round7.sh` = the round 7 challengers;
   `run_rigorous.sh` = the rigorous tests, results in `eval/rig_<test>_<model>/` (`MODELS=act_pc_md` for the dropout
-  model); `run_replan.sh` = the re-plan test).
+  model); `run_replan.sh` = the re-plan test; `run_wrist.sh` = `act_wrist` (wrist camera only, data
+  `data/lerobot/v0base_wrist`) + the rigorous tests of `act_wrist` and `act_base_nodepth`).
 - **All results in one place:** `results_all.json` (models: rank, type, inputs, training, verdict; every test run with
   its per-trial successes) and `results_all.csv` (one row per test run, opens as a sheet). Rebuild both from the eval
   folders with `python3 train_pipeline/compare_v0/summarize.py` (from the repo root).
