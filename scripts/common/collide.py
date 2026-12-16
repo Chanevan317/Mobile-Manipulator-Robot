@@ -2,7 +2,7 @@
 manifold3d, so it runs in env_isaaclab or any env with manifold3d + numpy).
 
     import collide as CO
-    chk = CO.Checker('prototype_mono_arm')
+    chk = CO.Checker('prototype_mono')
     env = CO.boxes_to_base(SC.furniture_boxes(), base_xy, base_yaw)     # world-aligned boxes -> the robot's base frame
     chk.check(q, env, held=CO.held_box(...))      # [(a, b, mm3)] overlaps; q = scara_ik joint dict (+ 'jaw')
     moves = chk.transfer(q0, q1, env, held)       # [q1] if the straight joint move is clear, else [waypoint, q1], else None
@@ -50,7 +50,7 @@ def held_box(centre_tcp, size_tcp, shrink=0.002):
 
 
 class Checker:
-    def __init__(self, layout='prototype_mono_arm'):
+    def __init__(self, layout='prototype_mono'):
         self.layout = layout
         K.use(layout)
         self.R = Robot(RP.PKG, layout)
@@ -235,7 +235,7 @@ def _worker_lift(args):
 class Planner:
     """Checker + a pool of worker processes for the slow case: each tries the move at one lift height (lift there, move,
     lift back) with the full search. Workers start with the 'spawn' method, so it is safe inside an Isaac script."""
-    def __init__(self, layout='prototype_mono_arm', workers=None):
+    def __init__(self, layout='prototype_mono', workers=None):
         import concurrent.futures as cf, multiprocessing as mp
         self.chk = Checker(layout)
         n = workers or max(2, min(8, (os.cpu_count() or 4) // 2))

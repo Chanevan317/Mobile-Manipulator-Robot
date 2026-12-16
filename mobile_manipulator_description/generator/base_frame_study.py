@@ -69,6 +69,8 @@ def pose(shoulder, elbow=0.0, wrist=0.0, pitch=0.0, lift=0.0):
 class FK:
     def __init__(self):
         import urdf_fk
+        # the 0.45-base URDF this study was made with was deleted 2026-12-16: restore it from git to rerun, e.g.
+        # git show c4dca35:mobile_manipulator_description/urdf/mobile_manipulator_prototype_mono_arm.urdf
         self.R = urdf_fk.Robot(os.path.join(HERE, '..'), 'prototype_mono_arm')
         self.inert = {}
         for name, l in self.R.links.items():

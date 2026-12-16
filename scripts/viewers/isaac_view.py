@@ -1,6 +1,6 @@
 """Open Isaac Sim (5.x) with the robot standing on the floor, and do nothing else.
 
-By default both robots stand side by side: the two-arm robot (prototype) and the one-arm robot (prototype_mono_arm,
+By default both robots stand side by side: the two-arm robot (prototype_dual) and the one-arm robot (prototype_mono,
 1.2 m to its left). No motion is commanded: every drive holds its zero pose (arms along their mount heading, lift at
 the bottom, jaws closed, scene camera level). Close the window to quit.
 
@@ -13,7 +13,7 @@ Run from this package folder:
     <isaac-sim>/python.sh scripts/viewers/isaac_view.py
     (this machine: OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python scripts/viewers/isaac_view.py)
 Options:
-    --layout both | prototype | prototype_mono_arm   which robot(s) (default both)
+    --layout both | shells | <layout>   which robot(s) (default both; shells = the two product-shell robots)
     --paused             open with the simulation stopped (press Play in the window to start physics)
     --fix_base           pin each base_link to the world
     --self_collision     robot parts collide with each other (see self_collision.py)
@@ -24,14 +24,15 @@ import argparse, os, sys, tempfile
 ap = argparse.ArgumentParser()
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', 'common')); import repo_paths as RP   # every script folder + repo paths
-ap.add_argument('--layout', default='both', choices=('both', 'prototype', 'prototype_mono_arm', 'prototype_mono_ring', 'prototype_mono_easymech', 'prototype_dual_easymech'))
+ap.add_argument('--layout', default='both', choices=('both', 'shells', 'prototype_mono', 'prototype_dual', 'prototype_mono_shell', 'prototype_dual_shell'))
 ap.add_argument('--paused', action='store_true')
 ap.add_argument('--fix_base', action='store_true')
 ap.add_argument('--self_collision', action='store_true')
 ap.add_argument('--headless', action='store_true')
 ap.add_argument('--duration', type=float, default=0.0, help='stop after S seconds (0 = until the window is closed)')
 args = ap.parse_args()
-LAYOUTS = ['prototype', 'prototype_mono_arm'] if args.layout == 'both' else [args.layout]
+LAYOUTS = (['prototype_dual', 'prototype_mono'] if args.layout == 'both' else
+           ['prototype_dual_shell', 'prototype_mono_shell'] if args.layout == 'shells' else [args.layout])   # shells: both product-shell robots
 OFFSET_Y = 1.2                       # the one-arm robot stands this far to the left (+y) of the two-arm one
 
 from isaacsim import SimulationApp
@@ -57,7 +58,7 @@ tmp = tempfile.mkdtemp(prefix='mm_view_')
 
 robots = []
 for layout in LAYOUTS:
-    name = 'dual_arm' if layout in ('prototype', 'prototype_dual_easymech') else 'mono_arm'
+    name = 'dual_arm' if layout.startswith('prototype_dual') else 'mono_arm'
     urdf = urdf_variants.renamed(urdf_variants.layout_urdf(layout), name)
     _, cfg = omni.kit.commands.execute('URDFCreateImportConfig')
     cfg.merge_fixed_joints = False      # keep camera / tcp frames as prims
@@ -73,7 +74,7 @@ for layout in LAYOUTS:
     # each robot under its own parent Xform that carries its place on the floor (setting the translate on the referenced
     # robot prim itself silently did nothing: its own xform ops win, so both robots spawned in one spot and pushed apart)
     slot = UsdGeom.Xform.Define(stage, Sdf.Path(f'/{name}_slot'))
-    dy = OFFSET_Y if (layout == 'prototype_mono_arm' and len(LAYOUTS) == 2) else 0.0
+    dy = OFFSET_Y if (layout == LAYOUTS[-1] and len(LAYOUTS) == 2) else 0.0   # the second robot (one-arm) to the left
     slot.AddTranslateOp().Set(Gf.Vec3d(0.0, dy, 0.0))
     top = f'/{name}_slot/{name}'
     add_reference_to_stage(usd_path=usd, prim_path=top)

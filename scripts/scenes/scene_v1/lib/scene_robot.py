@@ -28,7 +28,7 @@ def start_app(headless):
 def load(app, headless, fill=1.0, seed=0, urdf=None, wheels=False, layout=None, build=None, home=None, **sim):
     """Robot + scene. Returns (task, items, watch): proto_task.Task, the scene's items, {name: prim path} of the task
     products and the crate (to report anything knocked over). Also tracks the base's largest tilt in task.tilt_max.
-    layout: 'prototype_mono_arm' (default) or 'prototype' / 'prototype_dual_easymech' (the dual-arm robot, both arms in
+    layout: MM_LAYOUT's one-arm robot (default prototype_mono) or 'prototype_dual' (the dual-arm robot, both arms in
     proto_poses.STOW).
     build: another scene's build(stage, **kw) (scene_v0: one shelf); home: (x, y, yaw rad) start pose instead of
     stations.json's 'home' (scene_v0: the fixed base pose)."""
@@ -85,7 +85,7 @@ def _home(task=None):
 
 def stow_joints(layout=None):
     """Joint values of the travel fold: the mono STOW, or both dual arms in proto_poses.STOW."""
-    if layout in ('prototype', 'prototype_dual_easymech'):       # the dual robot (0.45 base or the EasyMech DRAFT)
+    if layout and layout.startswith('prototype_dual'):          # the dual robot
         import proto_poses as PPo
         return {**PPo.full('left', PPo.STOW['left']), **PPo.full('right', PPo.STOW['right'])}
     import mono_poses as MP

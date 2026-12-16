@@ -1,4 +1,4 @@
-"""Build package for the EasyMech draft robot (layout prototype_mono_easymech): the parts we add to the bought EasyMech
+"""Build package for the EasyMech draft robot (layout prototype_mono): the parts we add to the bought EasyMech
 chassis, made from the same numbers as the URDF (urdf_build.py EM_*), so the real robot matches the sim.
 
     python3 easymech_build.py ../../CAD/easymech_build        (about 1 min: imports urdf_build, renders 4 pictures)
@@ -283,7 +283,7 @@ def print_parts():
 # ================================================================== checks
 def checks(rows_tote, info):
     import urdf_fk as F
-    R = F.Robot(os.path.join(HERE, '..'), 'prototype_mono_easymech')
+    R = F.Robot(os.path.join(HERE, '..'), 'prototype_mono')
     lines = []
     def ok(c, txt):
         lines.append(('OK   ' if c else 'FAIL ') + txt)
@@ -421,7 +421,7 @@ def layout_pictures(out, placed):
     _a = sys.argv[:]; sys.argv = [sys.argv[0], os.path.join(HERE, '..', '..', 'CAD', 'SCARA_arm')]
     import arm_assembly_guide as AG
     sys.argv = _a
-    R = F.Robot(os.path.join(HERE, '..'), 'prototype_mono_easymech')
+    R = F.Robot(os.path.join(HERE, '..'), 'prototype_mono')
     W = R.fk({'lift': 0.25, 'left_shoulder_pan': 0.1745, 'left_elbow_pan': 1.9199, 'left_wrist_pan': 1.0472})
     ALU, DARK = (0.72, 0.74, 0.78), (0.30, 0.31, 0.34)
     COL = {'frame_2020': ALU, 'suspension': ALU, 'bottom_plate': DARK, 'top_plate': DARK, 'wheel': (0.25, 0.25, 0.27),

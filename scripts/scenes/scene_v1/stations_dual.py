@@ -2,15 +2,13 @@
 the right arm the other, at the same time (user 2026-11-20: "always showcase dual working in parallel").
 
     python scripts/scenes/scene_v1/stations_dual.py        # no simulator needed; writes scenes/scene_v1/stations_dual.json
-    MM_DUAL_LAYOUT=prototype_dual_easymech python scripts/scenes/scene_v1/stations_dual.py   # the EasyMech DRAFT ->
-                                                           # stations_dual_easymech.json (footprint, lidars and product
-                                                           # spots of the mono EasyMech: stations_easymech.json)
+                                                           # (footprint, lidars and product spots of the mono: stations.json)
 
 Why pairs on one board: both arms ride on ONE carriage, so the two grasps must be at the same height (one lift), and each
-arm reaches only its own half in front (scara_ik 'prototype': 0.10 .. 0.35 m from the centre line, 0.55 .. 0.65 m ahead
+arm reaches only its own half in front (scara_ik 'prototype_dual': 0.10 .. 0.35 m from the centre line, 0.55 .. 0.65 m ahead
 with the hand level), so the two products must be 0.2 .. 0.7 m apart. Side grasps at a COMMON grip height (the lower of
 the two products' usual ones). The mono stations (stations_mono.py) give the task products' positions; this file uses
-their footprint check, approach points and route (the dual base is the same 0.45 x 0.45 since 2026-11-25; it was 0.50 with this 0.45 check).
+their footprint check, approach points and route (both robots are on the EasyMech chassis).
 Checked: kinematics (both arms, approach / grasp / lift poses, joint limits) and the footprint. NOT checked yet: the arms
 against the furniture, the products and each other (the dual pick script's job).
 """
@@ -19,23 +17,23 @@ import numpy as np
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 sys.path.insert(0, here)
-LAYOUT = os.environ.get('MM_DUAL_LAYOUT', 'prototype')     # 'prototype' (0.45 base) or 'prototype_dual_easymech' (DRAFT)
-EASYMECH = LAYOUT == 'prototype_dual_easymech'
-if EASYMECH:                                # the same chassis as the mono EasyMech: its footprint (wheels, corner lidars),
-    os.environ['MM_LAYOUT'] = 'prototype_mono_easymech'   # its stations (product spots) and FRONT_MIN; set before the imports
+LAYOUT = os.environ.get('MM_DUAL_LAYOUT', 'prototype_dual')
+if LAYOUT != 'prototype_dual':              # tote_em.py (the drop spots) is planned for the EasyMech box tote only
+    raise SystemExit(f'stations_dual: {LAYOUT} not planned (only prototype_dual)')
+EASYMECH = True                             # (kept for the callers: the arms drop / re-grasp one at a time, tote_em.py)
+os.environ['MM_LAYOUT'] = 'prototype_mono'  # the same chassis as the mono: its footprint (wheels, corner lidars), its
+                                            # stations (product spots) and FRONT_MIN; set before the imports
 import stations_mono as SM
 import assets as SA
 import scene as SC
 import grasp_plan_mono as G                 # dims, side_poses, grip_heights (geometry only; the IK is done here per arm)
 import scara_ik as K
 
-OUT = os.path.join(RP.scene_dir('scene_v1'), 'stations_dual_easymech.json' if EASYMECH else 'stations_dual.json')
+OUT = os.path.join(RP.scene_dir('scene_v1'), 'stations_dual.json')
 GAP = (0.12, 0.75)                          # m between the two products' centres (0.20 until the mounts turned to +-90, 2026-11-25)
 DZ = 0.02                                   # lift after grasping (as the mono stations)
 HUB = SM.HUB
-SIDE_ENV = (-0.075, 0.225, 0.25, 0.47)        # base frame (x0, x1, |y| from, |y| to): where a hand goes in the elbow-open pose
-if EASYMECH:
-    SIDE_ENV = (-0.025, 0.275, 0.25, 0.47)    # shoulders 0.05 further forward (x 0.205)
+SIDE_ENV = (-0.025, 0.275, 0.25, 0.47)      # base frame (x0, x1, |y| from, |y| to): where a hand goes in the elbow-open pose
 SIDE_CLEAR = 0.06                           # wide moves keep the TCP this far above a low obstacle there (the hand's bottom)                                # the aisle middle (scene_robot.leg labels it)
 
 

@@ -1,4 +1,4 @@
-"""Tote drop spots for the DUAL robot on the EasyMech chassis (DRAFT layout prototype_dual_easymech). No simulator.
+"""Tote drop spots for the DUAL robot on the EasyMech chassis (layout prototype_dual). No simulator.
 
 The EasyMech tote (urdf_build EM_TOTE) is the mono draft's box: inside x -0.268..0.125 (front wall +10 mm 2026-12-10), y -0.133..0.183, floor z 0.185,
 rim z 0.368, and only x >= -0.070 is flat (a slanted board behind). That flat part is 0.185 x 0.316 m, much smaller than

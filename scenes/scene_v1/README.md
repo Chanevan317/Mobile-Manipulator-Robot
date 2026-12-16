@@ -81,6 +81,7 @@ product run. The small **orange** square is the station's turning point.
 
 ```bash
 python scripts/scenes/scene_v1/stations_mono.py              # works out the stations -> stations.json (no simulator; rerun after a layout change)
+MM_LAYOUT=prototype_mono_shell python scripts/scenes/scene_v1/stations_mono.py   # the shell robot -> stations_prototype_mono_shell.json
 python scripts/scenes/scene_v1/drive_stations_mono.py --list                       # names and coordinates
 python scripts/scenes/scene_v1/drive_stations_mono.py --route home,rack_b0_box_cracker_a01,shelf_b1_milk_b01,home
 python scripts/scenes/scene_v1/drive_stations_mono.py --tour                       # every station once (add --headless for no window)
@@ -109,7 +110,7 @@ python scripts/scenes/scene_v1/station_menu_dual.py                  # window: d
 python scripts/scenes/scene_v1/drive_stations_dual.py --route home,shelf_b1_milk_b01,home   # driving only
 python scripts/scenes/scene_v1/random_drive_dual.py
 python scripts/scenes/scene_v1/check_scene_dual.py --headless       # pair reach + scene check with the dual robot
-python scripts/scenes/scene_v1/pick_to_tote_dual.py --layout prototype_dual_easymech --headless --all --place   # EasyMech DRAFT
+python scripts/scenes/scene_v1/pick_to_tote_dual.py --headless --all --place   # every pair, picked and put back
 ```
 
 - **Pair stations** (`stations_dual.py`): two task products on one board, 0.12-0.75 m apart (0.20 before the arm mounts
@@ -133,9 +134,9 @@ python scripts/scenes/scene_v1/pick_to_tote_dual.py --layout prototype_dual_easy
 - **Place back:** the same path backwards. Each hand re-grips its product where it lies now (it slides and drops a little
   after release). Both hands are at one height, so the two boxes may be held a little deeper or shallower than when
   they were dropped. Each hand then goes that much further in or less far into the shelf, so the box lands on its spot.
-- **On the EasyMech chassis (DRAFT, 2026-12-09):** add `--layout prototype_dual_easymech` to any `_dual` script
-  (`MM_DUAL_LAYOUT=prototype_dual_easymech` for `stations_dual.py`, which writes `stations_dual_easymech.json`). It uses
-  the mono EasyMech robot's footprint (wheels, corner lidars) and product spots, so 4 pairs (boxedFood_d01 is not a task
+- **On the EasyMech chassis (the only dual layout, `prototype_dual`, since 2026-12-16; the 0.45-base results above are
+  history):** `stations_dual.py` writes `stations_dual.json`. It uses
+  the mono robot's footprint (wheels, corner lidars) and product spots, so 4 pairs (boxedFood_d01 is not a task
   product there). The forbidden zones round the lidars guard both arms. The tote is smaller, so **the arms drop one at a
   time**: the other arm waits beside the robot with its hand level, holding its product. Products lie across the tote in
   two strips of its flat floor: the one held less deep goes first, into the back strip; the other goes second, into the

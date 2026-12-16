@@ -22,6 +22,6 @@ def nodes(context):
 
 def generate_launch_description():
     return LaunchDescription([
-        DeclareLaunchArgument('layout', default_value='prototype', description='prototype (two arms), prototype_mono_arm (one arm, mono holder) or prototype_mono_ring (parked)'),
+        DeclareLaunchArgument('layout', default_value='prototype_mono', description='prototype_mono (one arm), prototype_dual (two arms) or their _shell versions'),
         OpaqueFunction(function=nodes),
     ])

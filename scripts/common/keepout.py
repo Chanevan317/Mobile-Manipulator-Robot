@@ -8,7 +8,7 @@ Two users:
   - collide.Checker (offline planner): the zones are obstacles for the arm and a carried product, so plans go round them.
 
     import keepout as KO
-    KO.zones('prototype_mono_easymech')     # [(name, (x0, x1, y0, y1, z0, z1))]
+    KO.zones('prototype_mono')     # [(name, (x0, x1, y0, y1, z0, z1))]
     KO.depth(layout, q)                     # 0.0 if the arm is clear, else how deep its worst point is (m)
     KO.hits(layout, q)                      # [(zone, point)] for the points inside
 
@@ -37,7 +37,7 @@ def _rpy_yaw(o):
     return r[2]
 
 
-LAYOUTS = ('prototype_mono_easymech', 'prototype_dual_easymech')   # layouts with real corner lidars (the others' lidar_link is a placeholder in the base)
+LAYOUTS = ('prototype_mono', 'prototype_dual', 'prototype_mono_shell', 'prototype_dual_shell')   # every layout has the corner lidars
 
 
 @functools.lru_cache(maxsize=None)

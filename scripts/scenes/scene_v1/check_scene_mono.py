@@ -20,7 +20,7 @@ import argparse, math, os, sys
 ap = argparse.ArgumentParser()
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths as RP   # every script folder + repo paths
-ap.add_argument('--urdf', default=RP.urdf('prototype_mono_arm'))
+ap.add_argument('--urdf', default=None, help='default: the MM_LAYOUT robot (prototype_mono)')
 ap.add_argument('--headless', action='store_true')
 ap.add_argument('--no_grasp', action='store_true')
 ap.add_argument('--only', default='')
@@ -47,7 +47,8 @@ import scene as SC
 import grasp_plan_mono as G
 import mono_poses as MP
 
-LAYOUT = 'prototype_mono_arm'
+LAYOUT = MP.LAYOUT
+args.urdf = args.urdf or RP.urdf(LAYOUT)
 task = Task(app, args.urdf, args.headless, fix_base=True, self_collision=not args.no_self_collision, layout=LAYOUT,
             physics_hz=args.physics_hz)
 task.profile, task.settle_mode = 'trap', 'still'

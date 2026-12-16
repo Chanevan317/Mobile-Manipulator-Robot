@@ -17,8 +17,8 @@ SCENES = os.path.join(REPO, 'scenes')                           # scene data: sc
 SIMREADY = os.path.join(SCENES, 'assets', 'simready')           # downloaded NVIDIA SimReady assets (git-ignored)
 
 
-def urdf(layout='prototype_mono_arm', ros=False):
-    """Path of the robot URDF for a layout ('prototype_mono_arm' = the official one-arm prototype, 'prototype' = dual)."""
+def urdf(layout='prototype_mono', ros=False):
+    """Path of the robot URDF for a layout (prototype_mono / prototype_dual / their _shell versions)."""
     return os.path.join(URDF_DIR, f'mobile_manipulator_{layout}{"_ros" if ros else ""}.urdf')
 
 

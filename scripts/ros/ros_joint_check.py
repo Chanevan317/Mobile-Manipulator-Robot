@@ -3,7 +3,7 @@
 Starts its own robot_state_publisher with urdf/mobile_manipulator_<layout>_ros.urdf, sends /joint_states, reads TF back.
 Run with ROS 2 sourced and conda deactivated (do NOT run display.launch.py at the same time):
     source /opt/ros/jazzy/setup.bash && source ~/ros2_ws/install/setup.bash
-    python3 scripts/ros/ros_joint_check.py                  # prototype layout
+    python3 scripts/ros/ros_joint_check.py                  # prototype_mono (--layout: the others)
 """
 import math, os, signal, subprocess, tempfile, time, xml.etree.ElementTree as ET
 # own ROS domain, this machine only (2026-11-23): another ROS 2 stack on the network (Nav2, its own robot_state_publisher
@@ -22,7 +22,7 @@ import argparse
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 import scara_ik as K
-_ap = argparse.ArgumentParser(); _ap.add_argument('--layout', default='prototype', choices=('prototype',))
+_ap = argparse.ArgumentParser(); _ap.add_argument('--layout', default='prototype_mono', choices=('prototype_mono', 'prototype_dual', 'prototype_mono_shell', 'prototype_dual_shell'))
 LAYOUT = _ap.parse_args().layout
 K.use(LAYOUT)
 
@@ -80,7 +80,7 @@ D = math.radians
 print('--- limits from /robot_description vs CLAUDE.md section 7')
 table = {'lift': (0, 0.871), 'shoulder_pan': (-D(115), D(115)), 'elbow_pan': (-D(125), D(125)), 'wrist_pan': (-D(122), D(122)),
          'wrist_pitch': (-D(15), D(115)), 'wrist_roll': (-D(120), D(120)), 'finger_right': (0, 0.045), 'finger_left': (0, 0.045)}
-for side in ('left_', 'right_', ''):
+for side in [f'{x}_' for x in K.SHOULDER] + ['']:
     for k, (lo, hi) in table.items():
         n = side + k if k != 'lift' else 'lift'
         if (side == '') != (k == 'lift'): continue
@@ -88,7 +88,7 @@ for side in ('left_', 'right_', ''):
         check(f'limit {n}', abs(a - lo) < 1e-3 and abs(b - hi) < 1e-3, f'[{a:.4f}, {b:.4f}]')
 
 print('--- zero pose')
-for s in ('left', 'right'):
+for s in K.SHOULDER:
     x, y, z = pos({}, f'{s}_tcp')
     ex, ey, ez, _ = K.fk(s, {'shoulder_pan': 0.0, 'elbow_pan': 0.0, 'wrist_pan': 0.0, 'lift': 0.0})
     check(f'{s}_tcp at zero (along its zero heading, level)', math.dist((x, y, z), (ex, ey, ez)) < 0.005,
@@ -99,7 +99,7 @@ def move(q, frame, base_q=None):
     p0 = pos(base_q or {}, frame); p1 = pos({**(base_q or {}), **q}, frame)
     return tuple(b - a for a, b in zip(p0, p1))
 d = move({'lift': 0.3}, 'carriage'); check('lift + -> carriage up 0.3 m', abs(d[2] - 0.3) < 1e-3, f'dz {d[2]:+.4f}')
-for s in ('left', 'right'):
+for s in K.SHOULDER:
     for j in ('shoulder_pan', 'elbow_pan', 'wrist_pan'):
         d = move({f'{s}_{j}': 0.3}, f'{s}_tcp'); a = -K.MOUNT_YAW[s]           # motion in the arm's mount frame
         dy = math.sin(a) * d[0] + math.cos(a) * d[1]

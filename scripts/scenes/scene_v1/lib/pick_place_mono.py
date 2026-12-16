@@ -24,10 +24,7 @@ import smooth_path as SP
 
 P = math.pi / 2
 READY_GAP = 0.12        # m: the hand this far in front of the furniture while the arm unfolds / folds
-STOW_LEFT = {**MP.STOW, 'shoulder_pan': -MP.STOW['shoulder_pan'], 'elbow_pan': -MP.STOW['elbow_pan'],
-             'wrist_pan': -MP.STOW['wrist_pan']}   # ring robot: the travel fold mirrored, clear at lift 0 .. 0.81 (offline check)
-if MP.LAYOUT in ('prototype_mono_arm', 'prototype_mono_easymech'):     # mono holder: the shoulder's +-115 never wraps past the back, one fold for every grasp
-    STOW_LEFT = MP.STOW
+STOW_LEFT = MP.STOW     # the shoulder's +-115 never wraps past the back: one fold for every grasp
 PLAN_SPEED = 0.8        # planned (waypoint) moves run at this fraction of the joint speeds (0.4 until 2026-12-03: the
                         # ring robot's geared ring lagged at full speed; the holder robot's shoulder is a plain STS3215)
 CARRY_SPEED = 0.6       # the place-back swing to the shelf (waypoint plans; 2026-12-03: at 0.8 it knocked the cracker's
@@ -40,7 +37,7 @@ SETTLE_CAP = 1.0        # s: the longest a move waits for the arm to stop (it hu
 # (2026-12-08: the EasyMech cereal place back hit the detailed rack in Isaac on a route the 5 mm boxes called clear)
 FURN_MARGIN = float(os.environ.get('P2T_FURN_MARGIN', 0.005))
 CACHE_FILE = os.path.join(os.path.expanduser('~'), '.cache', 'mobile_manipulator',
-                          ('pick_to_tote_plans.json' if MP.LAYOUT == 'prototype_mono_arm' else f'pick_to_tote_plans_{MP.LAYOUT}.json')
+                          f'pick_to_tote_plans_{MP.LAYOUT}_t{abs(hash((MP.TOTE_BOX, MP.TOTE_FLOOR, MP.TOTE_RIM))) % 10**6:06d}.json'   # own cache per tote
                           .replace('.json', '.json' if FURN_MARGIN == 0.005 else f'_m{FURN_MARGIN * 1000:.0f}.json'))   # own cache per margin
 if CO.KO.zones(MP.LAYOUT):    # forbidden zones (keepout.py): plans made without / with other zones must not be reused
     import hashlib

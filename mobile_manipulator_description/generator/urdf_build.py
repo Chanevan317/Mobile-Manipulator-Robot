@@ -19,14 +19,10 @@ for d in (VIS, COL, os.path.join(OUT, 'urdf')):
 
 MM = 0.001
 RHO_PRINT = 0.80e-3 * (1.24 / 1.27)  # PLA 1.24 vs PETG 1.27 g/cm^3, same effective fill
+RHO_PETG = 0.80e-3                          # same fill assumption as RHO_PRINT
 # prototype layout (see the docstring): column x, arm mount y, arm zero-pose yaw (left; right is mirrored)
 PROTO_CX, PROTO_ARM_Y, PROTO_YAW = 0.18, 0.15, math.radians(90.0)   # mount yaw +-90 since 2026-11-25 (was 135: each arm's
 # blind sector pointed forward-inward, nothing in the centre strip was reachable; dual layout study)
-# SIDE layout test (user, 2026-11-18: "side tote, side lift"): the one-arm robot with the column in the middle of the
-# right side edge and the tote turned lengthwise along the left side. The arm works over the front edge with a ~90 deg
-# swing to the tote (front layout: ~180), and the scene camera sits 0.18 m further back from what it looks at.
-SIDE_CX, SIDE_CY = 0.0, -0.18               # column axis in base_link (front layout: (PROTO_CX, 0))
-SIDE_TOTE = (0.0, 0.075, math.pi / 2)       # tote centre x, y and yaw (0.48 along x, y -0.10 .. 0.25)
 # ONE-ARM PROTOTYPE since 2026-11-23 (user: the ring replaced by the mono HOLDER; front only; "the lift slightly on the
 # side to keep the carriage at center", the carriage facing the side it was shifted from): mono_holder.py. The column
 # stands MH.ARM_DX right of the centre, turned -90 deg (its gantry plate faces the centre); the arm's own shoulder on the
@@ -201,68 +197,6 @@ for lk, fs in fast_groups.items():
 
 INERTIA = {k: combine(v['props']) for k, v in LINKS.items()}
 
-# ---------------------------------------------------------------- mono arm (user 2026-11-10; layout B since 2026-11-13)
-# One arm whose shoulder is a ring around the C-Beam (ring axis = column axis = carriage origin), mono_ring.py: 2 x 6820-2RS
-# bearings, PETG rotor + 72 / 18 T gear, drive STS3215 under the disc. The prototype's own arm base (01 + 02 + its
-# shoulder servo) bolts onto the rotor's shelf, 161 mm out; then one 130 mm link (the forearm part) and the wrist.
-# Joint names stay those of the 3-pan arm: left_shoulder_pan = the RING, left_elbow_pan = the base's SHOULDER servo
-# (0.161 m out), left_wrist_pan 0.13 m further. Links: left_base = fixed ring parts (carriage), left_upper_arm = rotor +
-# tray, left_arm_base = the prototype base (fixed to the rotor), left_forearm = the 130 mm link + wrist-pan servo.
-import mono_ring as MRB
-MONO = dict(ratio=MRB.ZR / MRB.ZP, az=MRB.AZ, l1=MRB.L1)   # gear ratio 4, arm plane (carriage mm), shoulder offset (mm)
-RING_TORQUE = round(0.6 * 1.9 * MRB.ZR / MRB.ZP, 2)   # ring drive servo at a 60 % torque limit (4.56 N m): the PETG gear teeth (mono_ring_strength.py)
-MLINKS = {k: dict(vis=list(v['vis']), col=list(v['col']), props=list(v['props'])) for k, v in LINKS.items()}
-MLINKS['base'] = dict(vis=[], col=[], props=[]); MLINKS['upper_arm'] = dict(vis=[], col=[], props=[])
-RHO_PETG = 0.80e-3                          # same fill assumption as RHO_PRINT
-
-
-def m_add(lk, fname, loc, color, mass=None, rho=None, col=True):
-    V, F = mesh_m(loc)
-    write_stl(os.path.join(VIS, fname + '.stl'), V, F)
-    MLINKS[lk]['vis'].append((fname, color)); MLINKS[lk]['props'].append(mass_props(V / MM, F, mass=mass, rho=rho))
-    if col:
-        for k, h in enumerate(convex_pieces(loc)):
-            Vc, Fc = mesh_arrays(h); fn = f'{fname}_c{k:02d}'
-            write_stl(os.path.join(COL, fn + '.stl'), Vc * MM, Fc); MLINKS[lk]['col'].append(fn)
-
-
-def _mono_links():
-    """mono_ring.py: fixed parts -> left_base, turning parts (rotor, tray) -> left_upper_arm, bearings split."""
-    for f in os.listdir(VIS):                          # old ring meshes (earlier designs) go
-        if f.startswith('mono_'): os.remove(os.path.join(VIS, f))
-    for f in os.listdir(COL):
-        if f.startswith('mono_'): os.remove(os.path.join(COL, f))
-    MRB.build_all()
-    toarm = T(0, 0, -MONO['az'])                       # carriage frame (mm) -> arm frame (z 0 = arm plane)
-    for nm, p in MRB.PARTS.items():
-        lk = 'upper_arm' if p['moving'] else 'base'
-        m_add(lk, 'mono_' + nm, xf(p['solid'], toarm), p['color'], rho=RHO_PETG if p['material'] == 'PETG' else RHO_PRINT)
-    for k in ('bearing_1', 'bearing_2'):               # 6820-2RS ~0.25 kg: inner ring fixed, outer ring + balls turning
-        b = MRB.CONTEXT[k]
-        m_add('base', f'mono_{k}_inner', xf(b['inner'], toarm), (0.72, 0.74, 0.78), mass=0.10, col=False)
-        m_add('upper_arm', f'mono_{k}_outer', xf(union([b['outer'], b['band']]), toarm), (0.72, 0.74, 0.78), mass=0.15, col=False)
-    m_add('base', 'mono_ring_drive_STS3215', xf(MRB.CONTEXT['drive_servo'], toarm), (0.12, 0.12, 0.14), mass=0.055)
-    m_add('base', 'mono_servo_board', xf(MRB.CONTEXT['servo_board'], toarm), (0.10, 0.35, 0.20), mass=0.045)   # plate + Waveshare board
-
-
-def mono_mast_xml(z0=0.066):
-    """Scene camera on the CARRIAGE, always facing forward (user, 2026-11-10: it moves with the lift and sees the front by
-    default). The arm sweeps all the way round the column at the carriage, so the post stands in the socket on the
-    (fixed) clamp ring, inside the cable channel, in front of the beam: x 0.031..0.045 (outside the column's top cap,
-    |x| <= 0.030). Above the arm (nothing of it rises past
-    carriage z ~0.11) a bar carries the camera forward to the prototype's spot: (0.14, 0, 0.19), pitched 0.95 rad down."""
-    # z0: bottom of the post socket (mono_ring.py clamp: 0.066; dual_holder.py front bridge: 0.0275)
-    parts = [((0.014, 0.016, 0.20 - z0), (0.038, 0.0, (z0 + 0.20) / 2)), ((0.119, 0.02, 0.02), (0.0905, 0.0, 0.19))]
-    v = ''.join(vprim(f3(c), bx(*sz), ALU) for sz, c in parts); c_ = ''.join(cprim(f3(c), bx(*sz)) for sz, c in parts)
-    o = '  <link name="camera_mast">\n' + inertial(*combine([box_props(0.06, sz, c) for sz, c in parts])) + v + c_ + '  </link>\n'
-    o += joint('camera_mast_fixed', 'fixed', 'carriage', 'camera_mast', '0 0 0')
-    o += '  <link name="scene_camera">\n' + inertial(*box_props(0.07, (0.03, 0.097, 0.029))) + vprim('0 0 0', bx(0.03, 0.097, 0.029), ORANGE) + \
-         cprim('0 0 0', bx(0.03, 0.097, 0.029)) + '  </link>\n'
-    o += joint('scene_camera_fixed', 'fixed', 'camera_mast', 'scene_camera', '0.14 0 0.19', '0 0.95 0')
-    o += frame_link('scene_camera_optical')
-    o += joint('scene_camera_optical_fixed', 'fixed', 'scene_camera', 'scene_camera_optical', '0.016 0 0', '-1.5708 0 -1.5708')
-    return o
-
 
 # ---------------------------------------------------------------- URDF text helpers
 def f3(v): return ' '.join(f'{x:.6g}' for x in v)
@@ -415,7 +349,6 @@ CB_FOOT_BOX = (f'{CB_FOOT["x0"] + CB_FOOT["t"]/2:.6g} 0 {DECK_TOP - CB_Z0 + CB_F
 CB_FOOT_VIS = (vprim(CB_FOOT_BOX[0], CB_FOOT_BOX[1], ALU) +
                vprim(f'{CB_FOOT["x0"] + CB_FOOT["t"] + 0.02:.6g} 0 {DECK_TOP - CB_Z0 + CB_FOOT["t"]/2:.6g}', bx(0.04, CB_FOOT['w'], CB_FOOT['t']), ALU))
 CB_PROPS['column'].append(box_props(0.20, (CB_FOOT['t'], CB_FOOT['w'], CB_FOOT['h']), (CB_FOOT['x0'] + CB_FOOT['t'] / 2, 0, DECK_TOP - CB_Z0 + CB_FOOT['h'] / 2)))
-MONO_LIFT_MAX = 0.81                                  # mono ring (layout B): its clamp meets the top end mount between 0.815 and 0.820
 
 
 # ---------------------------------------------------------------- DRAFT (2026-12-07): bought EasyMech chassis
@@ -489,8 +422,100 @@ EMD_UNDER = dict(        # ESTIMATES (parts not chosen) under the top plate: ((x
     drivers=((0.005, 0.150, 0.017, 0.098, 0.041, 0.141), 1.5))             # lift stepper driver + 4 drive-motor drivers, DC-DC, fuses (2 layers)
 
 
-def base_easymech_xml(dual=False):
-    """The EasyMech chassis as base_body + 4 wheels (15 rollers each); then the one-arm robot (lift_single(em=True))."""
+# PRODUCT SHELL on the EasyMech (2026-12-16, user: "carry this base design to the other easymech design too"; chose NEW
+# layouts prototype_mono_easymech_shell / prototype_dual_easymech_shell (the drafts above stay as they are) and a RAISED
+# FULL-WIDTH tote). From the MABEL-on-EasyMech experiment (outside the repo): rounded 624 x 624 outline (R = the lidar
+# guard's radius), height bands:
+#   skirt  z 0.045..0.158 (+ 10 mm accent strip to 0.168), 4 mm, wheel windows (arch r 0.070 round each axle, open below);
+#          wheels + rollers reach |x|, |y| 0.292 -> >= 11.6 mm clear (corners closest); suspension travel NOT checked
+#   deck   ring 0.165..0.168 round the EasyMech top plates (13 mm over the wheel tops 0.152)
+#   SLOT   0.168..0.235 open lidar band: lidars CONCENTRIC with the two diagonal rounded corners (guard flush with the
+#          outline), so the ~270 deg each see past the body; inside only a dark inset core (+-0.21) round the foot plate
+#   body   tote floor ON the slot (0.235), full width, rear; front cover (hood) 0.235..0.290 with a hole for the column /
+#          post (the carriage bottom is at 0.295 at lift 0)
+# Electronics: all under the top plate (EMD_UNDER, the dual's), no electronics box (it sat in the slot band). Shell masses
+# ESTIMATED (printed / thin panels). The real panels + their brackets are not designed.
+SH = dict(OUT=0.312, R=0.046, S=0.004, ACC=0.010, SKIRT_Z0=0.045, SLOT_TOP=0.235, CORE=0.210, HOOD_TOP=0.290,
+          HOOD_X0=0.135, WIN_R=0.070, M=dict(skirt=2.0, deck=1.0, accent=0.2, core=1.5, hood=1.5))
+# holes (base x0, x1, y0, y1): hood = column + 4040 post + NEMA 23 footprint (URDF bbox) + 8 mm; core = foot plate + 5 mm
+SH_HOLE = dict(mono=dict(hood=(0.157, 0.253, -0.190, -0.073), core=(0.130, 0.280, -0.195, -0.045)),
+               dual=dict(hood=(0.156, 0.273, -0.048, 0.048), core=(0.130, 0.280, -0.080, 0.080)))
+SH_TOTE = MH.base_tote(EM['L'], EM['W'], EM_CX, SH['SLOT_TOP'], simple=True, ramp=(-0.070, 28.0), depth=EM_TOTE_DEPTH,
+                       back=-0.289, ys=(-0.289, 0.289), front=0.125)   # inner; 7 mm walls -> outer x -0.296..0.132, y +-0.296
+# (the rear corners stay inside the rounded outline: 42 mm from the corner centre, R 46)
+TOTE_SH = dict(vis=[], col=[])
+# RAISED OPEN TOTE on the bare chassis (2026-12-16, user: "keep the easymech + tote of appropriate size but no cover like
+# final prod yet, we need to see inside"; chose the shell's 36 L tote, open): prototype_mono = the bare EasyMech (ebox,
+# lidars on the frame corners, electronics as before) with SH_TOTE on 4 x 2020 posts from the top plate to its bottom
+# (z 0.168 .. 0.235). The rear-right lidar sits under the tote's corner: guard roof 0.227, 8 mm under the tote; its scan
+# plane (0.206) stays open. Posts (x0, x1, y0, y1): >= 17 mm from the rear lidar's guard post, front ones behind the ebox.
+RT_POSTS = [(0.105, 0.125, 0.150, 0.170), (0.105, 0.125, -0.170, -0.150), (-0.210, -0.190, 0.150, 0.170), (-0.210, -0.190, -0.170, -0.150)]
+
+
+def _rrect_cs(x0, x1, y0, y1, r, n=20):
+    """Rounded rectangle (m in, mm out) as a CrossSection; r = radii at the corners (x0y0, x1y0, x1y1, x0y1)."""
+    pts = []
+    for cx, cy_, rr, a0 in ((x0, y0, r[0], 180), (x1, y0, r[1], 270), (x1, y1, r[2], 0), (x0, y1, r[3], 90)):
+        sx = 1 if cx == x0 else -1; sy = 1 if cy_ == y0 else -1
+        if rr <= 0:
+            pts.append((cx * 1000, cy_ * 1000)); continue
+        ox, oy = cx + sx * rr, cy_ + sy * rr
+        for k in range(n + 1):
+            t = math.radians(a0 + 90 * k / n); pts.append(((ox + rr * math.cos(t)) * 1000, (oy + rr * math.sin(t)) * 1000))
+    return CS([pts])
+
+
+def _prism(cs, z0, z1):
+    return M.extrude(cs, (z1 - z0) * 1000).translate((0, 0, z0 * 1000))
+
+
+def _shell_parts(dual):
+    """The product shell (SH) as base_body visual meshes + collision boxes + mass props: (vis xml, col xml, props)."""
+    S_, OUT, R, S, ACC = SH, SH['OUT'], SH['R'], SH['S'], SH['ACC']
+    key = 'dual' if dual else 'mono'; H = SH_HOLE[key]; top = EM['TOP']; ST = S_['SLOT_TOP']
+    R4 = (R,) * 4
+    outline = _rrect_cs(-OUT, OUT, -OUT, OUT, R4)
+    inner = _rrect_cs(-OUT + S, OUT - S, -OUT + S, OUT - S, (R - S,) * 4)
+    plate = CS.square((EM['L'] * 1000 - 2, EM['W'] * 1000), center=True)
+    WX, AX, WR = EM['WB'] / 2, EM['R'], S_['WIN_R']
+    cut = []
+    for cx in (WX, -WX):
+        for sy in (1, -1):
+            yc = sy * (OUT - S / 2)
+            cut.append(xf(cyl(WR * 1000, -15, 15), T(cx * 1000, yc * 1000, AX * 1000) @ Rx(90)))
+            cut.append(box((cx - WR) * 1000, (cx + WR) * 1000, (yc - 0.015) * 1000, (yc + 0.015) * 1000, -10, AX * 1000))
+    def rect(x0, x1, y0, y1):
+        return CS.square(((x1 - x0) * 1000, (y1 - y0) * 1000)).translate((x0 * 1000, y0 * 1000))
+    C = S_['CORE']; hx0, hx1, hy0, hy1 = H['hood']; cx0, cx1, cy0, cy1 = H['core']
+    parts = dict(
+        skirt=(_prism(outline - inner, S_['SKIRT_Z0'], top - ACC) - union(cut), (0.16, 0.17, 0.19)),
+        accent=(_prism(outline - inner, top - ACC, top), (0.00, 0.62, 0.66)),
+        deck=(_prism(outline - plate, top - EM['TPL'], top), (0.10, 0.10, 0.11)),
+        core=(_prism(_rrect_cs(-C, C, -C, C, (0.02,) * 4) - rect(cx0, cx1, cy0, cy1), top, ST), (0.06, 0.06, 0.07)),
+        hood=(_prism(_rrect_cs(S_['HOOD_X0'], OUT, -OUT, OUT, (0, R, R, 0)) - rect(hx0, hx1, hy0, hy1), ST, S_['HOOD_TOP']),
+              (0.95, 0.95, 0.94)))
+    v = ''; props = []
+    for nm, (sol, colr) in parts.items():
+        fname = f'shell_{key}_{nm}'
+        V, F = mesh_m(sol); write_stl(os.path.join(VIS, fname + '.stl'), V, F)
+        v += vis_mesh(fname, colr)
+        props.append(mass_props(V / MM, F, mass=S_['M'][nm]))
+    z0, z1 = S_['SKIRT_Z0'], top
+    boxes = [(-OUT, OUT, OUT - S, OUT, z0, z1), (-OUT, OUT, -OUT, -OUT + S, z0, z1), (OUT - S, OUT, -OUT, OUT, z0, z1),
+             (-OUT, -OUT + S, -OUT, OUT, z0, z1),                                                         # skirt walls
+             (-OUT, OUT, EM['W'] / 2, OUT, top - EM['TPL'], top), (-OUT, OUT, -OUT, -EM['W'] / 2, top - EM['TPL'], top),   # deck ring
+             (-C, cx0, -C, C, top, ST), (cx0, C, cy1, C, top, ST), (cx0, C, -C, cy0, top, ST),            # core round the foot plate
+             (hx1, OUT, -OUT, OUT, ST, S_['HOOD_TOP']), (S_['HOOD_X0'], hx1, hy1, OUT, ST, S_['HOOD_TOP']),
+             (S_['HOOD_X0'], hx1, -OUT, hy0, ST, S_['HOOD_TOP']), (S_['HOOD_X0'], hx0, hy0, hy1, ST, S_['HOOD_TOP'])]   # hood
+    c = ''.join(cprim(f'{(a+b)/2:.6g} {(p+q)/2:.6g} {(r+s)/2:.6g}', bx(b - a, q - p, s - r))
+                for a, b, p, q, r, s in boxes if b - a > 1e-6 and q - p > 1e-6)
+    return v, c, props
+
+
+def base_easymech_xml(dual=False, shell=False, raised=False):
+    """The EasyMech chassis as base_body + 4 wheels (15 rollers each); then the one-arm robot (lift_single(em=True)).
+    shell: the product shell (SH) round it, lidars at the rounded corners, raised full-width tote (SH_TOTE).
+    raised: no shell, but the raised full-width tote (SH_TOTE) on 4 posts (RT_POSTS)."""
     o = frame_link('base_link')
     L, W, top, R = EM['L'], EM['W'], EM['TOP'], EM['R']
     WX, WY = EM['WB'] / 2, EM['TRACK'] / 2                 # 0.215, 0.2675
@@ -512,14 +537,14 @@ def base_easymech_xml(dual=False):
             v += vprim(f'{sx*0.165:.6g} {sy*0.110:.6g} {zl + 0.01 + hp/2:.6g}', bx(0.02, 0.02, hp), ALU, name='frame_2020')
     v += vprim(f'0 0 {EM["CLEAR"] + EM["BPL"]/2:.6g}', bx(EM['BOT_L'], EM['BOT_W'], EM['BPL']), (0.20, 0.21, 0.23, 1), name='bottom_plate')
     zb = EM['CLEAR'] + EM['BPL']                           # bottom plate top
-    if dual:                                               # dual: everything under the top plate (EMD_UNDER)
+    if dual or shell:                                      # dual / shell: everything under the top plate (EMD_UNDER)
         for nm_, ((x0, x1, y0, y1, z0, z1), _) in EMD_UNDER.items():
             v += vprim(f'{(x0+x1)/2:.6g} {(y0+y1)/2:.6g} {(z0+z1)/2:.6g}', bx(x1 - x0, y1 - y0, z1 - z0), TRIM, name=nm_)
-    for nm_, ((x0, x1, y0, y1, h), _) in ({} if dual else EM_UNDER).items():       # battery + drivers (ESTIMATE)
+    for nm_, ((x0, x1, y0, y1, h), _) in ({} if dual or shell else EM_UNDER).items():       # battery + drivers (ESTIMATE)
         v += vprim(f'{(x0+x1)/2:.6g} {(y0+y1)/2:.6g} {zb + h/2:.6g}', bx(x1 - x0, y1 - y0, h), TRIM, name=nm_)
     e = EM_EBOX                                            # electronics box beside the column (ESTIMATE)
     nx_, ny_ = e['notch']                                  # L-shaped: the front-left corner is cut out for the lidar
-    for (ax0, ax1), (ay0, ay1) in (() if dual else (((e['x'][0], e['x'][1]), (e['y'][0], ny_)), ((e['x'][0], nx_), (ny_, e['y'][1])))):
+    for (ax0, ax1), (ay0, ay1) in (() if dual or shell else (((e['x'][0], e['x'][1]), (e['y'][0], ny_)), ((e['x'][0], nx_), (ny_, e['y'][1])))):
         ebc = (f'{(ax0+ax1)/2:.6g} {(ay0+ay1)/2:.6g} {top + e["h"]/2:.6g}', bx(ax1 - ax0, ay1 - ay0, e['h']))
         v += vprim(*ebc, (0.16, 0.17, 0.19, 1), name='electronics_box'); c += cprim(*ebc)
     units = []
@@ -537,7 +562,14 @@ def base_easymech_xml(dual=False):
     for x, y, yi in units:
         c += cprim(f'{x:.6g} {yi - (y > 0 and 0.09 or -0.09):.6g} {R:.6g}', bx(0.05, 0.17, 0.06))
     props = [box_props(EM['M_TOP'], (L, W, 0.023), (0, 0, zt - 0.01)), box_props(EM['M_LOW'], (EM['BOT_L'], EM['BOT_W'], 0.023), (0, 0, zl))]
-    if dual:
+    if shell:
+        sv, sc, sp_ = _shell_parts(dual); v += sv; c += sc; props += sp_
+    if raised:                                             # 2020 posts under the raised tote
+        for x0, x1, y0, y1 in RT_POSTS:
+            pc = (f'{(x0+x1)/2:.6g} {(y0+y1)/2:.6g} {(top + SH["SLOT_TOP"])/2:.6g}', bx(x1 - x0, y1 - y0, SH['SLOT_TOP'] - top))
+            v += vprim(*pc, ALU, name='tote_post'); c += cprim(*pc)
+            props.append(box_props(0.5 * (SH['SLOT_TOP'] - top) + 0.02, (x1 - x0, y1 - y0, SH['SLOT_TOP'] - top), ((x0+x1)/2, (y0+y1)/2, (top + SH['SLOT_TOP'])/2)))
+    if dual or shell:
         props += [box_props(m_, (x1 - x0, y1 - y0, z1 - z0), ((x0+x1)/2, (y0+y1)/2, (z0+z1)/2))
                   for (x0, x1, y0, y1, z0, z1), m_ in EMD_UNDER.values()]
     else:
@@ -598,145 +630,25 @@ def base_easymech_xml(dual=False):
              (f'{px:.6g} {py:.6g} {(pz1 + rz0)/2 - Ld["z0"]:.6g}', cy(Gd['post_r'], rz0 - pz1))]             # post
     for nm, sg in (('lidar_front_left', 1), ('lidar_rear_right', -1)):
         lv = vprim(f'0 0 {Ld["h"]/2:.6g}', cy(Ld['r'], Ld['h']), (0.10, 0.10, 0.11, 1), name='lidar')
-        lv += vprim(*disc, PETG, name='lidar_bracket') + vprim(*tab, PETG, name='lidar_bracket')
+        lv += vprim(*disc, PETG, name='lidar_bracket') + ('' if shell else vprim(*tab, PETG, name='lidar_bracket'))   # shell: disc on the deck ring
         lv += ''.join(vprim(xyz, g, PETG, name='lidar_guard') for xyz, g in guard)
         props = [cyl_props(Ld['m'], Ld['r'], Ld['h'], (0, 0, Ld['h'] / 2)), cyl_props(0.04, Bk['disc_r'], pz1 - pz0, (0, 0, pzc))]
         o += f'  <link name="{nm}">\n' + inertial(*combine(props)) + lv + cprim(f'0 0 {Ld["h"]/2:.6g}', cy(Ld['r'], Ld['h'])) + \
              cprim(*disc) + cprim(*guard[0]) + '  </link>\n'
-        o += joint(f'{nm}_fixed', 'fixed', 'base_link', nm, f'{sg * Ld["x"]:.6g} {sg * Ld["y"]:.6g} {Ld["z0"]:.6g}',
+        lx_, ly_ = ((SH['OUT'] - SH['R'],) * 2) if shell else (Ld['x'], Ld['y'])   # shell: concentric with the rounded corner
+        o += joint(f'{nm}_fixed', 'fixed', 'base_link', nm, f'{sg * lx_:.6g} {sg * ly_:.6g} {Ld["z0"]:.6g}',
                    f'0 0 {0 if sg > 0 else math.pi:.6g}')
         o += frame_link(f'{nm}_scan')
         o += joint(f'{nm}_scan_fixed', 'fixed', nm, f'{nm}_scan', f'0 0 {Ld["scan"] - Ld["z0"]:.6g}')
-    o += lift_dual_em() if dual else lift_single(em=True)
+    o += lift_dual_em(shell) if dual else lift_single(em=True, shell=shell or raised)
     return o
 
 
-def base_xml(mono=False, side=False, single=False):
-    o = frame_link('base_link')
-    B = MH.BASE if single else (DH.BASE if not (mono or side) else 0.50)   # one-arm robot 0.45 since 2026-11-24, the dual
-    # robot DH.BASE (0.45 since 2026-11-25); the parked ring robots keep 0.50
-    r4 = lambda v_: round(v_, 4)
-    h, sb, pc, pr, bm = r4(B / 2), r4(B / 2 - 0.0275), r4(B / 2 - 0.015), r4(B / 2 - 0.025), r4(B / 2 + 0.003)
-    v = vprim('0 0 0.22', bx(B, B, 0.04), SHELL) + vprim('0 0 0.243', bx(B - 0.01, B - 0.01, 0.006), TRIM)
-    v += vprim('0 0 0.08', bx(B, B - 0.11, 0.10), SHELL)
-    for sy in (1, -1):
-        v += vprim(f'0 {sy*sb} 0.08', bx(B - 0.26, 0.055, 0.10), SHELL)
-    for x, y in [(pc, pc), (pc, -pc), (-pc, pc), (-pc, -pc), (-pr, 0.035), (-pr, -0.035)]:
-        v += vprim(f'{x} {y} 0.165', bx(0.015, 0.015, 0.07), ALU)
-    v += vprim(f'{bm} 0 0.07', bx(0.012, B - 0.02, 0.035), RUBBER) + vprim(f'-{bm} 0 0.07', bx(0.012, B - 0.02, 0.035), RUBBER)
-    v += vprim(f'{r4(B / 2 - 0.002)} 0 0.205', bx(0.006, 0.30, 0.008), BLUE)
-    c = cprim('0 0 0.22', bx(B, B, 0.04)) + cprim('0 0 0.08', bx(B, B - 0.11, 0.10))
-    for sy in (1, -1):
-        c += cprim(f'0 {sy*sb} 0.08', bx(B - 0.26, 0.055, 0.10))
-    m, com, I = combine([box_props(14.0, (B, B - 0.11, 0.10), (0, 0, 0.08)), box_props(4.0, (B, B, 0.04), (0, 0, 0.22)),
-                         box_props(1.0, (B - 0.03, B - 0.03, 0.07), (0, 0, 0.165))])
-    o += '  <link name="base_body">\n' + inertial(m, com, I) + v + c + '  </link>\n'
-    o += joint('base_body_fixed', 'fixed', 'base_link', 'base_body', '0 0 0')
-    # mecanum wheels with passive rollers, standard layout: the ground-contact roller axes form an X
-    # around the base centre, so a pure turn has lever arm LX + LY. With +wheel speed = roll forward:
-    #   fl = (vx - vy - (LX+LY) wz) / R    fr = (vx + vy + (LX+LY) wz) / R
-    #   rl = (vx + vy - (LX+LY) wz) / R    rr = (vx - vy + (LX+LY) wz) / R
-    # (hand signs were the other way round before 2026-11-03: sideways moves came out reversed and a
-    #  pure turn only had a lever arm of LY - LX = 5 cm.)
-    R0, W, RR, NR = 0.05, 0.045, 0.011, 9
-    WX, WY = r4(B / 2 - 0.08), r4(B / 2 - 0.028)          # wheel centres (0.17, 0.222 on the 0.50 base)
-    for nm, x, y, hand in (('wheel_fl', WX, WY, -1), ('wheel_fr', WX, -WY, 1), ('wheel_rl', -WX, WY, 1), ('wheel_rr', -WX, -WY, -1)):
-        hub = vprim('0 0 0', cy(0.030, W + 0.006), (0.62, 0.66, 0.70, 1), '1.5708 0 0')
-        m, com, I = cyl_props(0.30, 0.03, W, axis=1)
-        o += f'  <link name="{nm}">\n' + inertial(m, com, I) + hub + cprim('0 0 0', cy(0.028, W), '1.5708 0 0') + '  </link>\n'
-        o += joint(f'{nm}_joint', 'continuous', 'base_link', nm, f'{x} {y} {R0}', axis='0 1 0', lim=(-1e9, 1e9, 6.0, 25.0, 0.1, 0.05))
-        for k in range(NR):
-            t = 2 * math.pi * k / NR
-            rad = np.array([math.sin(t), 0, math.cos(t)]); ax = np.array([0, 1.0, 0])
-            c_, s_ = math.cos(math.pi / 4 * hand), math.sin(math.pi / 4 * hand)
-            K = np.array([[0, -rad[2], rad[1]], [rad[2], 0, -rad[0]], [-rad[1], rad[0], 0]])
-            a = (np.eye(3) + s_ * K + (1 - c_) * K @ K) @ ax
-            z = np.array([0, 0, 1.0]); vv = np.cross(z, a); sn = np.linalg.norm(vv); cc = z @ a
-            Kv = np.array([[0, -vv[2], vv[1]], [vv[2], 0, -vv[0]], [-vv[1], vv[0], 0]])
-            Rm = np.eye(3) + Kv + Kv @ Kv * ((1 - cc) / sn ** 2) if sn > 1e-9 else np.eye(3)
-            r_, p_, y_ = rpy_from_R(Rm); pos = (R0 - RR) * rad
-            rn = f'{nm}_roller_{k}'
-            vis = vprim('0 0 0', cy(RR, 0.040), (0.13, 0.16, 0.19, 1))
-            col = cprim('0 0 0', sp(RR)) + cprim('0 0 0.016', sp(0.0094)) + cprim('0 0 -0.016', sp(0.0094))
-            m, com, I = cyl_props(0.012, RR, 0.04)
-            o += f'  <link name="{rn}">\n' + inertial(m, com, I) + vis + col + '  </link>\n'
-            o += joint(f'{rn}_joint', 'continuous', nm, rn, f3(pos), f'{r_:.6g} {p_:.6g} {y_:.6g}', axis='0 0 1',
-                       lim=(-1e9, 1e9, 0.0, 200.0, 0.0005, 0.0))
-    # lidar
-    o += '  <link name="lidar_link">\n' + inertial(*cyl_props(0.17, 0.035, 0.055)) + vprim('0 0 0', cy(0.035, 0.055), TRIM) + '  </link>\n'
-    o += joint('lidar_fixed', 'fixed', 'base_link', 'lidar_link', '0.04 0 0.165')
-    o += lift_single() if single else lift_prototype(mono, side)
-    return o
-
-
-def tote_link(L, Wt, H, t):
-    """The open tote on the base deck (simple boxes, estimated mass), link origin at its floor's underside centre."""
-    tv = vprim(f'0 0 {t/2}', bx(L, Wt, t), BLUE)
-    for sx in (1, -1): tv += vprim(f'{sx*(L/2-t/2)} 0 {H/2}', bx(t, Wt, H), BLUE)
-    for sy in (1, -1): tv += vprim(f'0 {sy*(Wt/2-t/2)} {H/2}', bx(L - 2 * t, t, H), BLUE)
-    tc = cprim(f'0 0 {t/2}', bx(L, Wt, t)) + ''.join(cprim(f'{sx*(L/2-t/2)} 0 {H/2}', bx(t, Wt, H)) for sx in (1, -1)) + \
-         ''.join(cprim(f'0 {sy*(Wt/2-t/2)} {H/2}', bx(L - 2 * t, t, H)) for sy in (1, -1))
-    return '  <link name="tote">\n' + inertial(*box_props(1.05 * L / 0.35, (L, Wt, H), (0, 0, 0.04))) + tv + tc + '  </link>\n'
-
-
-def lift_prototype(mono=False, side=False):
-    """Prototype: column 0.18 m toward the front (working face), arms right beside it, tote behind it,
-    scene camera on a carriage bracket in front of the column. Compact carriage: gantry plate on the column's rear face + two 8 mm arm brackets."""
-    o = ''
-    CX, CY = (SIDE_CX, SIDE_CY) if side else ((PROTO_CX, 0) if mono else (DH.ROBOT_X, 0))   # dual: column with the base
-    # tote behind the column (x -0.245 .. 0.105), full width
-    L, Wt, H, t = 0.35, 0.48, 0.12, 0.007; TX = -0.07
-    if not mono and not side:     # the dual robot: the box sized to its base (dual_holder.dual_tote, 0.45 since 2026-11-25)
-        T_ = DH.dual_tote(); L, Wt = T_['x'][1] - T_['x'][0] + 2 * t, 2 * T_['y'][1] + 2 * t; TX = (T_['x'][0] + T_['x'][1]) / 2
-        o += tote_link(L, Wt, H, t)
-        o += joint('tote_fixed', 'fixed', 'base_link', 'tote', f'{TX:.6g} 0 0.256')
-    else:
-        o += tote_link(L, Wt, H, t)
-    if side:                      # turned lengthwise along the left side, beside the column
-        o += joint('tote_fixed', 'fixed', 'base_link', 'tote', f'{SIDE_TOTE[0]} {SIDE_TOTE[1]} 0.256', f'0 0 {SIDE_TOTE[2]:.6g}')
-    elif mono:
-        o += joint('tote_fixed', 'fixed', 'base_link', 'tote', f'{TX} 0 0.256')   # the ring robots: the old flat box
-    # Lift (user's hardware): OpenBuilds C-Beam XLarge actuator, 1000 mm, from the kit's STEP (cbeam_import.py ->
-    # cbeam/*.stl, every part as in the kit; the 500 mm beam and lead screw stretched to 1000). NEMA 23 at the BOTTOM,
-    # on 40 mm spacers under the bottom end mount: it goes through a hole in the deck (motor bottom at base z 0.205).
-    # The beam's open 80 mm face (gantry plate, V-wheels) faces the rear (tote): 40 mm along x, 80 along y.
-    # Heights are set by the carriage: carriage origin at base z 0.42 at lift 0 (arm / IK heights unchanged), plate top at
-    # carriage z 0.02, lift 0 = plate LIFT_STOP above the bottom end mount -> beam bottom at base z CB_Z0.
-    o += '  <link name="column">\n' + inertial(*combine(CB_PROPS['column'])) + ''.join(vis_mesh(f, c) for f, c in CB_VIS['column']) + CB_FOOT_VIS + \
-         cprim(f'0 0 {CB_L/2:.6g}', bx(0.04, 0.08, CB_L)) + cprim(*CB_BOTTOM_BOX) + cprim(*CB_FOOT_BOX) + '  </link>\n'
-    o += joint('column_fixed', 'fixed', 'base_link', 'column', f'{CX} {CY} {CB_Z0:.6g}')
-    o += '  <link name="top_beam">\n' + inertial(*combine(CB_PROPS['top_beam'])) + ''.join(vis_mesh(f, c) for f, c in CB_VIS['top_beam']) + \
-         cprim('-0.005 0 0.006', bx(0.05, 0.08, 0.012)) + '  </link>\n'
-    o += joint('top_beam_fixed', 'fixed', 'base_link', 'top_beam', f'{CX} {CY} {CB_Z0 + CB_L:.6g}')
-    o += '  <link name="estop">\n' + inertial(*cyl_props(0.03, 0.022, 0.02)) + vprim('0 0 0', cy(0.022, 0.02), RED) + '  </link>\n'
-    o += joint('estop_fixed', 'fixed', 'top_beam', 'estop', '-0.005 0 0.022')
-    o += SCENE_XML['prototype_mono_ring' if mono else 'prototype']
-    # carriage (origin on the column axis): the kit's gantry plate (125 x 125 x 6, 1.5 mm behind the beam's open face) with
-    # its 4 V-wheels in the beam's V-grooves and the lead-screw nut block, + (two-arm robot) the printed dual-arm holder
-    # (dual_holder.py, since 2026-11-13; was two estimated 8 mm aluminium brackets). The plate's top is at carriage
-    # z 0.02: the arms sweep 0.032 m above it, and an upper arm pointing back over the column would hit a taller one.
-    cv = ''.join(vis_mesh(f, c) for f, c in CB_VIS['carriage'])
-    cc_ = cprim(f'{CB_PX:.6g} 0 {CB_PZ:.6g}', bx(0.006, 0.125, 0.125))
-    for sy in (1, -1):                                                               # V-wheels (beside the beam's sides)
-        cc_ += cprim(f'{CB_WX:.6g} {sy*CB_WY:.6g} {CB_PZ:.6g}', bx(CB_WDX, CB_WDY, 0.125))
-    props = list(CB_PROPS['carriage'])
-    if not mono:                  # the printed dual-arm holder (dual_holder.py): both halves on the carriage
-        cv += ''.join(vis_mesh(f, c) for f, c in HOLDER['vis']); cc_ += ''.join(col_mesh(f) for f in HOLDER['col'])
-        props += HOLDER['props']
-    o += '  <link name="carriage">\n' + inertial(*combine(props)) + cv + cc_ + '  </link>\n'
-    o += joint('lift', 'prismatic', 'base_link', 'carriage', f'{CX} {CY} 0.42', axis='0 0 1',
-               lim=(0.0, MONO_LIFT_MAX if mono else CB_TRAVEL, 300.0, LIFT_SPEED, 50.0, 5.0))
-    if mono:                      # mono: mono_mast_xml() from the ring's clamp socket (added with the arm)
-        return o
-    # scene camera: OAK-D Pro on a pitch servo, on a mast in the dual holder's front bridge (scene_cam.py, SCENE_XML)
-    return o
-
-
-def lift_single(em=False):
+def lift_single(em=False, shell=False):
     """One-arm prototype (mono_holder.py): column at (0, SINGLE_CY) turned SINGLE_YAW, carriage = kit plate + the mono
     holder, the scene camera mast on the holder's camera arm; the tote on the base behind the arm (MH.BASE_TOTE).
     em: on the EasyMech chassis (DRAFT): column EM_CX forward, held by the 4040 post on the foot plate, tote EM_TOTE."""
-    TT = TOTE_EM if em else TOTE1                      # the whole-deck L tote with sloped edges (mono_holder.tote_solid)
+    TT = TOTE_SH if shell else TOTE_EM
     o = '  <link name="tote">\n' + inertial(*TT['inertial']) + ''.join(vis_mesh(f, c) for f, c in TT['vis']) + \
         ''.join(col_mesh(f) for f in TT['col']) + '  </link>\n'
     o += joint('tote_fixed', 'fixed', 'base_link', 'tote', '0 0 0')
@@ -764,17 +676,18 @@ def lift_single(em=False):
     o += '  <link name="carriage">\n' + inertial(*combine(list(CB_PROPS['carriage']) + [q for L_ in SHOLDER.values() for q in L_['props']])) + cv + cc_ + '  </link>\n'
     o += joint('lift', 'prismatic', 'base_link', 'carriage', f'{CX} {CY} {0.42 + BZ - CB_Z0:.6g}', yaw, axis='0 0 1',
                lim=(MH.LIFT_MIN, CB_TRAVEL, 300.0, LIFT_SPEED, 50.0, 5.0))
-    o += SCENE_XML['prototype_mono_arm']
+    o += SCENE_XML['mono']
     return o
 
 
-def lift_dual_em():
+def lift_dual_em(shell=False):
     """DUAL on the EasyMech (DRAFT 2026-12-09): the dual robot's lift (lift_prototype: column turned so its open face looks
     back at the tote, kit carriage + the printed dual holder, scene camera on the holder's front bridge) at (EM_CX, 0),
     EM_DZ lower, held by a 4040 post on the beam's closed (front) face up to EMD_POST_Z1, on the foot plate EMD_FOOT;
     the mono draft's box tote EM_TOTE."""
-    o = '  <link name="tote">\n' + inertial(*TOTE_EM['inertial']) + ''.join(vis_mesh(f, c) for f, c in TOTE_EM['vis']) + \
-        ''.join(col_mesh(f) for f in TOTE_EM['col']) + '  </link>\n'
+    TT = TOTE_SH if shell else TOTE_EM
+    o = '  <link name="tote">\n' + inertial(*TT['inertial']) + ''.join(vis_mesh(f, c) for f, c in TT['vis']) + \
+        ''.join(col_mesh(f) for f in TT['col']) + '  </link>\n'
     o += joint('tote_fixed', 'fixed', 'base_link', 'tote', '0 0 0')
     CX, CY = EM_CX, 0.0
     BZ = CB_Z0 + EM_DZ
@@ -790,7 +703,7 @@ def lift_dual_em():
     o += joint('top_beam_fixed', 'fixed', 'base_link', 'top_beam', f'{CX} {CY} {BZ + CB_L:.6g}')
     o += '  <link name="estop">\n' + inertial(*cyl_props(0.03, 0.022, 0.02)) + vprim('0 0 0', cy(0.022, 0.02), RED) + '  </link>\n'
     o += joint('estop_fixed', 'fixed', 'top_beam', 'estop', '-0.005 0 0.022')
-    o += SCENE_XML['prototype']
+    o += SCENE_XML['dual']
     cv = ''.join(vis_mesh(f, c) for f, c in CB_VIS['carriage']) + ''.join(vis_mesh(f, c) for f, c in HOLDER['vis'])
     cc_ = cprim(f'{CB_PX:.6g} 0 {CB_PZ:.6g}', bx(0.006, 0.125, 0.125)) + ''.join(col_mesh(f) for f in HOLDER['col'])
     for sy in (1, -1):
@@ -877,8 +790,11 @@ def _holder_links():
 
 _holder_links()
 _single_holder_links()
-_tote_links()
 _tote_links('emtote_', EM_TOTE, TOTE_EM)               # DRAFT EasyMech layout: plain box tote behind the arm
+_tote_links('shtote_', SH_TOTE, TOTE_SH)               # EasyMech SHELL layouts: raised full-width tote
+for _f in os.listdir(VIS):
+    if _f.startswith('shell_'):
+        os.remove(os.path.join(VIS, _f))
 
 
 def _scene_cam_xml(layout, mast_T=None):
@@ -932,43 +848,28 @@ for _f in os.listdir(VIS) + os.listdir(COL):
     if _f.startswith('scene_'):
         for _d in (VIS, COL):
             if os.path.exists(os.path.join(_d, _f)): os.remove(os.path.join(_d, _f))
-SCENE_XML = {lay: _scene_cam_xml(lay) for lay in ('prototype', 'prototype_mono_ring')}
-SCENE_XML['prototype_mono_arm'] = _scene_cam_xml('prototype_mono_arm', MH.MAST_T)
-_mono_links()
-MINERTIA = {k: combine(v['props']) for k, v in MLINKS.items()}
+SCENE_XML = {'dual': _scene_cam_xml('prototype'),                       # scene_cam.py variant names: dual holder bridge
+             'mono': _scene_cam_xml('prototype_mono_arm', MH.MAST_T)}  # / mono holder camera arm
 
 ARM_Z = 0.0255 + 0.040        # arm frame origin: 40 mm above the 8 mm mount plate whose top is at carriage z 0.0255
 ARMS = ''.join(arm_xml(side) for side in ('left', 'right'))
 BODY = {}
-for layout in ('prototype',):
-    body = base_xml() + ARMS
-    for side, sy in (('left', 1), ('right', -1)):
-        body += joint(f'{side}_arm_mount', 'fixed', 'carriage', f'{side}_base', f'0 {sy*PROTO_ARM_Y} {ARM_Z}', f'0 0 {sy*PROTO_YAW:.6g}')
-    BODY[layout] = body
-# mono-arm experiment: one arm on the shoulder ring around the column (ring drive: STS3215 x 4:1 gear)
-_ab = ''.join(vis_mesh(fn, c) for fn, c in LINKS['base']['vis']) + ''.join(col_mesh(fn) for fn in LINKS['base']['col'])
-def _mono_body(side=False):
-    return (base_xml(mono=True, side=side) + arm_xml('left', MLINKS, MINERTIA, (-D(180), D(180), RING_TORQUE,
-                               4.7 / MONO['ratio'], 0.05, 0.02), elbow=D(115), l1=MONO['l1']) +   # elbow = the base's shoulder servo: +-115 as on the prototype
-                               '  <link name="left_arm_base">\n' + inertial(*INERTIA['base']) + _ab + '  </link>\n' +
-                               joint('left_arm_base_fixed', 'fixed', 'left_upper_arm', 'left_arm_base', f"{MONO['l1']*MM:.6g} 0 0") +
-                               joint('left_arm_mount', 'fixed', 'carriage', 'left_base', f"0 0 {MONO['az']*MM:.6g}"))
-
-
-# PARKED since 2026-11-23 (the one-arm prototype is the mono holder now): the ring layouts, URDF only
-BODY['prototype_mono_ring'] = _mono_body()
-BODY['prototype_mono_ring_side'] = _mono_body(side=True)  # TEST layout (2026-11-18): column on the right side, tote along the left
-# THE one-arm prototype: mono holder (mono_holder.py); the prototype's own arm, shoulder on the centreline
-BODY['prototype_mono_arm'] = (base_xml(single=True) + arm_xml('left') +
-                              joint('left_arm_mount', 'fixed', 'carriage', 'left_base', f'{-MH.ARM_DX * MM:.6g} {MH.ARM_DY * MM:.6g} {ARM_Z}', f'0 0 {math.radians(MH.ARM_YAW):.6g}'))
-
+# 2026-12-16 (user): the EasyMech chassis is THE base; the old-base layouts (prototype, prototype_mono_arm, the parked
+# ring ones) were deleted (git history has them). Names without 'easymech'.
 # DRAFT (2026-12-07): the same one-arm robot on the bought EasyMech chassis (base_easymech_xml); everything above the
 # top plates as on prototype_mono_arm, moved 0.05 forward with the column (EM_CX), 20 mm lower (EM_DZ: carriage 0.40 at lift 0)
-BODY['prototype_mono_easymech'] = (base_easymech_xml() + arm_xml('left') +
+BODY['prototype_mono'] = (base_easymech_xml(raised=True) + arm_xml('left') +
                                    joint('left_arm_mount', 'fixed', 'carriage', 'left_base', f'{-MH.ARM_DX * MM:.6g} {MH.ARM_DY * MM:.6g} {ARM_Z}', f'0 0 {math.radians(MH.ARM_YAW):.6g}'))
 
 # DRAFT (2026-12-09): the two-arm robot on the EasyMech chassis (column centred, lift_dual_em; arms as on `prototype`)
-BODY['prototype_dual_easymech'] = base_easymech_xml(dual=True) + ARMS + ''.join(
+BODY['prototype_dual'] = base_easymech_xml(dual=True) + ARMS + ''.join(
+    joint(f'{side}_arm_mount', 'fixed', 'carriage', f'{side}_base', f'0 {sy*PROTO_ARM_Y} {ARM_Z}', f'0 0 {sy*PROTO_YAW:.6g}')
+    for side, sy in (('left', 1), ('right', -1)))
+
+# PRODUCT SHELL (2026-12-16): the same two robots inside the shell (SH), lidars at the rounded corners, raised full-width tote
+BODY['prototype_mono_shell'] = (base_easymech_xml(shell=True) + arm_xml('left') +
+                                         joint('left_arm_mount', 'fixed', 'carriage', 'left_base', f'{-MH.ARM_DX * MM:.6g} {MH.ARM_DY * MM:.6g} {ARM_Z}', f'0 0 {math.radians(MH.ARM_YAW):.6g}'))
+BODY['prototype_dual_shell'] = base_easymech_xml(dual=True, shell=True) + ARMS + ''.join(
     joint(f'{side}_arm_mount', 'fixed', 'carriage', f'{side}_base', f'0 {sy*PROTO_ARM_Y} {ARM_Z}', f'0 0 {sy*PROTO_YAW:.6g}')
     for side, sy in (('left', 1), ('right', -1)))
 

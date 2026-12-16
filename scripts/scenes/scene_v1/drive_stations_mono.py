@@ -15,7 +15,7 @@ import argparse, json, math, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 ap = argparse.ArgumentParser()
-ap.add_argument('--urdf', default=RP.urdf('prototype_mono_arm'))
+ap.add_argument('--urdf', default=RP.urdf(os.environ.get('MM_LAYOUT', 'prototype_mono')))
 ap.add_argument('--route', default='home,rack_b0_boxedCereal_l01,rack2_b0_chocolate_e01,shelf2_b1_ketchup_c01,shelf_b1_milk_b01,table_yogurt_a01,home')
 ap.add_argument('--tour', action='store_true')
 ap.add_argument('--list', action='store_true')

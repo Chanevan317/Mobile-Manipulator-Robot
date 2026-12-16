@@ -30,7 +30,7 @@ GRIP_OPEN_MARGIN_DEG = 10.0   # open limit this far INSIDE the hard open stop (2
 PIN_R_MM = 12.0               # arm.PIN_R: 24 T module 1 pinion
 OPEN_DEG_EXPECTED = math.degrees(45.0 / PIN_R_MM)       # 215 deg of servo for 45 mm per jaw
 
-# joint, servo id, command name (train_pipeline/common.py), URDF limits deg (prototype_mono_arm; gripper: None)
+# joint, servo id, command name (train_pipeline/common.py), URDF limits deg (prototype_mono; gripper: None)
 JOINTS = [
     ('shoulder',    1, 'shoulder.pos',    (-115.0, 115.0)),
     ('elbow',       2, 'elbow.pos',       (-125.0, 125.0)),

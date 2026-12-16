@@ -11,8 +11,7 @@ Stations (world frame = the robot's start pose, metres / degrees):
                             shelf2_b1 / b2): the base stops facing the board, with the run's centre product reachable
                             (grasp_plan: side grasp, or from above for short ones)
   table_<product>           one per table task product (the 4 short ones at the table edge)
-Every station is checked against the furniture and walls with the robot's footprint (base 0.50 x 0.50 + the scene
-camera reaching 0.34 m forward, + MARGIN), and gets an APPROACH point nearby with room to turn on the spot (TURN_R
+Every station is checked against the furniture and walls with the robot's footprint (FOOT + FOOT_EXTRA, + MARGIN), and gets an APPROACH point nearby with room to turn on the spot (TURN_R
 clear all round): legs go station -> its approach -> (straight across, turning on the way) -> the next approach ->
 straight in. When the straight line between two approach points is not clear for a turning robot, the leg goes via
 HUB (the middle of the aisle).
@@ -31,19 +30,20 @@ import scene as SC
 import grasp_plan_mono as G
 import scara_ik as K
 
-FOOT = dict(back=0.295, front=0.295, side=0.29) if G.LAYOUT == 'prototype_mono_easymech' else dict(back=0.225, front=0.235, side=0.225)
-# EasyMech DRAFT: 152 mm wheels reach x +-0.291, y +-0.29 (frame 550 x 380); since 2026-12-08 the corner lidars (front-left,
-# rear-right, centred on the frame's corners, above the wheels) stick out past the body: FOOT_EXTRA (robot frame u0, u1, v0, v1), so only those
-# corners grow Mono holder:   # (0.25 / 0.26 / 0.25 on the 0.50 base until 2026-11-24)   # robot frame: base 0.50 x 0.50 + bumper (mono holder: the scene camera is
-                                                # inside, x ~0.14; with the ring it reached x 0.341 -> front 0.34)
-FOOT_EXTRA = [(0.229, 0.321, 0.144, 0.236), (-0.321, -0.229, -0.236, -0.144)] if G.LAYOUT == 'prototype_mono_easymech' else []
+if G.LAYOUT == 'prototype_mono_shell':        # product shell: 624 x 624 rounded outline; the lidars sit inside it
+    FOOT, FOOT_EXTRA = dict(back=0.312, front=0.312, side=0.312), []
+else:
+    # EasyMech: 152 mm wheels reach x +-0.291, y +-0.29 (frame 550 x 380); the corner lidars (front-left, rear-right,
+    # centred on the frame's corners) stick out past the body: FOOT_EXTRA (robot frame u0, u1, v0, v1)
+    FOOT = dict(back=0.296, front=0.295, side=0.296)   # wheels; the raised tote (outer x -0.296, y +-0.296) on the mono
+    FOOT_EXTRA = [(0.229, 0.321, 0.144, 0.236), (-0.321, -0.229, -0.236, -0.144)]
 MARGIN = 0.02
 TURN_R = max([math.hypot(FOOT['front'], FOOT['side'])] + [math.hypot(max(abs(a), abs(b)), max(abs(c), abs(d)))
               for a, b, c, d in FOOT_EXTRA]) + 0.03     # clearance needed to turn on the spot
 HUB = (-1.20, 0.0)
 HOME = (round((SC.ROOM['x0'] + SC.ROOM['x1']) / 2, 3), round((SC.ROOM['y0'] + SC.ROOM['y1']) / 2, 3))   # the middle of the room
                                             # (2026-11-18, user: every script starts the robot there; it was the world origin at the table end)
-OUT = os.environ.get('MM_STATIONS') or os.path.join(RP.scene_dir('scene_v1'), 'stations_easymech.json' if G.LAYOUT == 'prototype_mono_easymech' else 'stations.json')   # MM_STATIONS: a test set
+OUT = os.environ.get('MM_STATIONS') or os.path.join(RP.scene_dir('scene_v1'), {'prototype_mono': 'stations.json'}.get(G.LAYOUT, f'stations_{G.LAYOUT}.json'))   # MM_STATIONS: a test set
 
 
 def obstacles():

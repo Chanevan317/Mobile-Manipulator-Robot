@@ -1,7 +1,7 @@
 import sys; sys.path.insert(0,'.')
 from urdf_fk import *
 from lib import union
-R=Robot(sys.argv[1], sys.argv[3] if len(sys.argv)>3 else 'prototype'); q=json.loads(sys.argv[2])
+R=Robot(sys.argv[1], sys.argv[3] if len(sys.argv)>3 else 'prototype_mono'); q=json.loads(sys.argv[2])
 par={j.find('child').get('link'):j.find('parent').get('link') for j in R.J}
 # links merged by fixed joints count as one body
 fixedc={j.find('child').get('link') for j in R.J if j.get('type')=='fixed'}

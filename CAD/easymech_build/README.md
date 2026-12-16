@@ -1,7 +1,7 @@
 # EasyMech robot: build package
 
 This folder has everything we add to the bought **EasyMech Independent Suspension Shock Absorber Chassis**
-(Robu SKU 1363935) to make the one-arm robot from the sim (`prototype_mono_easymech`). Every size comes from the same
+(Robu SKU 1363935) to make the one-arm robot from the sim (`prototype_mono`). Every size comes from the same
 numbers as the sim model, so the real robot matches the sim.
 
 Make the files again after any change (about 1 minute):

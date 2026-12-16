@@ -12,7 +12,7 @@ it can still move away (out of a zone is always allowed). Prints PASS / FAIL per
 """
 import argparse, math, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
-os.environ.setdefault('MM_LAYOUT', 'prototype_mono_easymech')
+os.environ.setdefault('MM_LAYOUT', 'prototype_mono')
 sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 ap = argparse.ArgumentParser()
 ap.add_argument('--headless', action='store_true')

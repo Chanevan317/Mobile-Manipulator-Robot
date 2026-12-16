@@ -1,6 +1,6 @@
 """The EasyMech robot's two corner lidars in the store scene (scene_v1), rays drawn live, for looking only.
 
-The full wheeled robot (prototype_mono_easymech, mecanum rollers simulated, so its own wheels block rays as on the real
+The full wheeled robot (prototype_mono, mecanum rollers simulated, so its own wheels block rays as on the real
 one) drives a loop of stations with the arm folded. Each lidar casts --rays rays round its scan plane (over the
 floor, from the URDF frames lidar_*_scan, read from the sim every frame) against the
 PhysX collision shapes:
@@ -15,7 +15,7 @@ PhysX collision shapes:
 """
 import argparse, math, os, sys
 here = os.path.dirname(os.path.abspath(__file__))
-os.environ.setdefault('MM_LAYOUT', 'prototype_mono_easymech')      # before stations_mono / mono_poses are imported
+os.environ.setdefault('MM_LAYOUT', 'prototype_mono')      # before stations_mono / mono_poses are imported
 sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 ap = argparse.ArgumentParser()
 ap.add_argument('--route', default='home,rack_b0_boxedCereal_l01,shelf_b1_milk_b01,shelf2_b1_ketchup_c01,table_yogurt_a01,home')

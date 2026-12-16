@@ -12,9 +12,9 @@ so a straight-in grasp cannot reach close to the robot; the shelf task stops wit
 Collision shapes are the URDF collision meshes, so the result matches Isaac Sim's geometry.
 
 Run from the package folder with a Python that has numpy + manifold3d (env_isaaclab):
-    python scripts/planning/reach_test.py                                   # prototype, tables 0.45/0.60/0.75/0.90, shelves 0.30/0.70/1.10
+    python scripts/planning/reach_test.py                                   # prototype_mono, tables 0.45/0.60/0.75/0.90, shelves 0.30/0.70/1.10
     python scripts/planning/reach_test.py --tables 0.75 --shelves "" --step 0.02
-    python scripts/planning/reach_test.py --layout prototype_mono_arm         # the one-arm prototype (mono holder); prototype_mono_ring = the parked ring robot
+    python scripts/planning/reach_test.py --layout prototype_dual             # the two-arm robot (also the _shell versions)
 The tote behind the column is tested too (hand down, TCP 20 mm over its floor); --no_tote skips it.
 Writes reach_test_<layout>.csv and reach_test_<layout>.png next to the package (or --out PREFIX).
 """
@@ -25,7 +25,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 pkg = RP.PKG
 ap = argparse.ArgumentParser()
-ap.add_argument('--layout', default='prototype', choices=('prototype', 'prototype_mono_arm', 'prototype_mono_ring', 'prototype_mono_easymech', 'prototype_dual_easymech'))
+ap.add_argument('--layout', default='prototype_mono', choices=('prototype_mono', 'prototype_dual', 'prototype_mono_shell', 'prototype_dual_shell'))
 ap.add_argument('--tables', default='0.45,0.60,0.75,0.90', help='table heights (m), comma separated; "" for none')
 ap.add_argument('--shelves', default='0.30,0.70,1.10', help='shelf board heights (m); "" for none')
 ap.add_argument('--edge', type=float, default=0.30, help='table front edge, m in front of the base centre')
@@ -47,16 +47,15 @@ from lib import xf, union, box                    # noqa: E402
 import scara_ik as K                              # noqa: E402
 
 K.use(args.layout)
-SIDES = list(K.SHOULDER)                          # ['left', 'right'], or ['left'] for the mono-arm experiment
-TOTE = dict(x=(-0.218, 0.073), y=0.218, floor=0.263)   # dual tote interior / floor top in base_link (dual_holder.dual_tote)
-if args.layout == 'prototype_mono_arm':          # mono holder: its own L-shaped base tote, mono_holder.base_tote()
-    import mono_holder as _MH
-    _t = _MH.base_tote(); _w = _t['wall']              # rects = the walls' inner faces; floor = its flat part
-    TOTE = dict(x=(_t['x'][0], _t['x'][1]), y=max(abs(_t['y'][0]), _t['y'][1]), floor=_t['z'][0] + _w,
-                inside=lambda x, y: _MH.in_tote(_t, x, y))
-if args.layout.endswith('_easymech'):            # EasyMech drafts: urdf_build EM_TOTE (box behind the column, slanted back board);
+SIDES = list(K.SHOULDER)                          # ['left', 'right'], or ['left'] for the one-arm robot
+if args.layout == 'prototype_dual':           # EasyMech box tote: urdf_build EM_TOTE (box behind the column, slanted back board);
     import mono_holder as _MH                     # the tote floor counted = its flat part (x >= the board's foot)
     _t = _MH.base_tote(0.55, 0.38, 0.205, 0.178, simple=True, ramp=(-0.070, 28.0), depth=0.190, ys=(-0.133, 0.183))
+    TOTE = dict(x=(_t['x'][0], _t['x'][1]), y=max(abs(_t['y'][0]), _t['y'][1]), floor=_t['z'][0] + _t['wall'],
+                inside=lambda x, y: x >= _t['ramp'][0] and _t['y'][0] <= y <= _t['y'][1])
+if args.layout != 'prototype_dual':           # raised full-width tote: urdf_build SH_TOTE (mono since 2026-12-16, shells)
+    import mono_holder as _MH
+    _t = _MH.base_tote(0.55, 0.38, 0.205, 0.235, simple=True, ramp=(-0.070, 28.0), depth=0.190, back=-0.289, ys=(-0.289, 0.289), front=0.125)
     TOTE = dict(x=(_t['x'][0], _t['x'][1]), y=max(abs(_t['y'][0]), _t['y'][1]), floor=_t['z'][0] + _t['wall'],
                 inside=lambda x, y: x >= _t['ramp'][0] and _t['y'][0] <= y <= _t['y'][1])
 if args.open_deck:                                # the whole deck (base_xml: square base, half side B / 2), tote link removed

@@ -1,7 +1,7 @@
 """Both arms of the DUAL robot pick two products at the same time into the tote (scene_v1, pair stations of stations_dual.py).
 
     import pick_place_dual as PD
-    PD.init(task, items, watch, st)          # after scene_robot.load(..., layout='prototype')
+    PD.init(task, items, watch, st)          # after scene_robot.load(..., layout='prototype_dual')
     ok, text = PD.run(pair_station)          # drive there, both arms pick, both drop into the tote, fold
 
 Sequence (one shared lift, so every vertical move is shared; arms unfold / fold one at a time, as the dual table task:
@@ -21,7 +21,7 @@ import grasp_plan_mono as G               # product sizes and grasp geometry (no
 import proto_poses as PPo
 import scara_ik as K
 import pick_place_mono as PM              # restore(), START / MOVABLE bookkeeping, product_for(), NAMES
-import stations_dual as SD                # LAYOUT (MM_DUAL_LAYOUT): 'prototype' or the EasyMech DRAFT
+import stations_dual as SD                # LAYOUT (MM_DUAL_LAYOUT): 'prototype_dual'
 
 P = math.pi / 2
 READY_GAP = 0.12

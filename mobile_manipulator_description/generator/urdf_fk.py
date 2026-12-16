@@ -17,7 +17,7 @@ def axrot(ax,a):
     ax=np.asarray(ax)/np.linalg.norm(ax); K=np.array([[0,-ax[2],ax[1]],[ax[2],0,-ax[0]],[-ax[1],ax[0],0]])
     T=np.eye(4); T[:3,:3]=np.eye(3)+math.sin(a)*K+(1-math.cos(a))*K@K; return T
 class Robot:
-    def __init__(s,P,layout='prototype'):
+    def __init__(s,P,layout='prototype_mono'):
         s.P=P; s.r=ET.parse(os.path.join(P,'urdf',f'mobile_manipulator_{layout}.urdf')).getroot()
         s.links={l.get('name'):l for l in s.r.findall('link')}; s.J=s.r.findall('joint')
         s.mats={m_.get('name'):[float(v) for v in m_.find('color').get('rgba').split()] for m_ in s.r.findall('material')}

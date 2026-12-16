@@ -1,12 +1,12 @@
 {
  "note": "scene_v1 robot stations (stations_mono.py); world frame = robot start; yaw deg; approach = turning point",
  "footprint": {
-  "back": 0.225,
-  "front": 0.235,
-  "side": 0.225
+  "back": 0.296,
+  "front": 0.295,
+  "side": 0.296
  },
  "margin": 0.02,
- "turn_r": 0.355,
+ "turn_r": 0.448,
  "hub": [
   -1.2,
   0.0
@@ -26,10 +26,10 @@
   },
   "rack_b0_boxedCereal_l01": {
    "x": -1.224,
-   "y": 0.76,
+   "y": 0.71,
    "yaw": 90.0,
    "grasp": "side",
-   "reach": 0.45,
+   "reach": 0.5,
    "offset": 0.2,
    "entry": 0,
    "product": "food_processed_boxedCereal_l01",
@@ -47,15 +47,15 @@
    ],
    "approach": [
     -1.224,
-    0.71
+    0.61
    ]
   },
   "rack_b0_box_cracker_a01": {
    "x": -0.812,
-   "y": 0.762,
+   "y": 0.712,
    "yaw": 90.0,
    "grasp": "side",
-   "reach": 0.46,
+   "reach": 0.51,
    "offset": 0.2,
    "entry": 0,
    "product": "food_box_cracker_a01",
@@ -73,15 +73,15 @@
    ],
    "approach": [
     -0.812,
-    0.712
+    0.612
    ]
   },
   "rack_b0_boxedFood_b01": {
    "x": -0.4,
-   "y": 0.764,
+   "y": 0.714,
    "yaw": 90.0,
    "grasp": "side",
-   "reach": 0.44,
+   "reach": 0.49,
    "offset": 0.2,
    "entry": 0,
    "product": "food_processed_boxedFood_b01",
@@ -99,15 +99,15 @@
    ],
    "approach": [
     -0.4,
-    0.714
+    0.614
    ]
   },
   "rack_b0_boxedFood_c01": {
    "x": 0.012,
-   "y": 0.757,
+   "y": 0.707,
    "yaw": 90.0,
    "grasp": "side",
-   "reach": 0.45,
+   "reach": 0.5,
    "offset": 0.2,
    "entry": 0,
    "product": "food_processed_boxedFood_c01",
@@ -124,18 +124,11 @@
     "R1-B1-08"
    ],
    "approach": [
-    -0.088,
-    0.707
+    -0.188,
+    0.607
    ]
   },
   "rack_b0_boxedFood_d01": {
-   "x": 0.074,
-   "y": 0.582,
-   "yaw": 90.0,
-   "grasp": "side",
-   "reach": 0.61,
-   "offset": -0.15,
-   "entry": 0,
    "product": "food_processed_boxedFood_d01",
    "board": "rack_b0",
    "surface": 0.761,
@@ -149,17 +142,14 @@
     "R1-B1-09",
     "R1-B1-10"
    ],
-   "approach": [
-    -0.026,
-    0.582
-   ]
+   "note": "NO STATION: not reachable with a clear footprint"
   },
   "shelf_b1_milk_b01": {
    "x": -1.145,
-   "y": -0.829,
+   "y": -0.779,
    "yaw": -90.0,
    "grasp": "side",
-   "reach": 0.41,
+   "reach": 0.46,
    "offset": 0.2,
    "entry": 0,
    "product": "food_processed_milk_b01",
@@ -178,7 +168,7 @@
    ],
    "approach": [
     -1.145,
-    -0.779
+    -0.679
    ]
   },
   "shelf_b1_yogurt_a01": {
@@ -200,10 +190,10 @@
   },
   "shelf_b2_yogurt_c01": {
    "x": -1.145,
-   "y": -0.82,
+   "y": -0.77,
    "yaw": -90.0,
    "grasp": "side",
-   "reach": 0.41,
+   "reach": 0.46,
    "offset": 0.2,
    "entry": 0,
    "product": "food_processed_yogurt_c01",
@@ -222,15 +212,15 @@
    ],
    "approach": [
     -1.145,
-    -0.77
+    -0.67
    ]
   },
   "shelf_b2_milk_c01": {
    "x": -0.455,
-   "y": -0.825,
+   "y": -0.775,
    "yaw": -90.0,
    "grasp": "side",
-   "reach": 0.41,
+   "reach": 0.46,
    "offset": 0.2,
    "entry": 0,
    "product": "food_processed_milk_c01",
@@ -249,15 +239,15 @@
    ],
    "approach": [
     -0.455,
-    -0.775
+    -0.675
    ]
   },
   "rack2_b0_cannedFood_h01": {
    "x": -3.215,
-   "y": 0.787,
+   "y": 0.737,
    "yaw": 90.0,
    "grasp": "top",
-   "reach": 0.39,
+   "reach": 0.44,
    "offset": 0.05,
    "entry": 0,
    "product": "food_processed_cannedFood_h01",
@@ -278,16 +268,16 @@
    ],
    "approach": [
     -3.215,
-    0.737
+    0.637
    ]
   },
   "rack2_b0_chocolate_e01": {
-   "x": -2.185,
-   "y": 0.832,
+   "x": -2.235,
+   "y": 0.752,
    "yaw": 90.0,
    "grasp": "top",
-   "reach": 0.39,
-   "offset": 0.05,
+   "reach": 0.47,
+   "offset": 0.0,
    "entry": 0,
    "product": "food_processed_chocolate_e01",
    "board": "rack2_b0",
@@ -306,16 +296,16 @@
     "R2-B1-10"
    ],
    "approach": [
-    -2.185,
-    0.732
+    -2.235,
+    0.652
    ]
   },
   "shelf2_b1_ketchup_c01": {
    "x": -2.695,
-   "y": -0.822,
+   "y": -0.772,
    "yaw": -90.0,
    "grasp": "side",
-   "reach": 0.41,
+   "reach": 0.46,
    "offset": 0.2,
    "entry": 0,
    "product": "food_processed_ketchup_c01",
@@ -334,15 +324,15 @@
    ],
    "approach": [
     -2.695,
-    -0.772
+    -0.672
    ]
   },
   "shelf2_b1_ketchup_i01": {
    "x": -2.005,
-   "y": -0.822,
+   "y": -0.772,
    "yaw": -90.0,
    "grasp": "side",
-   "reach": 0.41,
+   "reach": 0.46,
    "offset": 0.2,
    "entry": 0,
    "product": "food_processed_ketchup_i01",
@@ -361,15 +351,15 @@
    ],
    "approach": [
     -2.005,
-    -0.772
+    -0.672
    ]
   },
   "shelf2_b2_ketchup_a02": {
    "x": -2.695,
-   "y": -0.822,
+   "y": -0.772,
    "yaw": -90.0,
    "grasp": "side",
-   "reach": 0.42,
+   "reach": 0.47,
    "offset": 0.2,
    "entry": 0,
    "product": "food_condiment_ketchup_a02",
@@ -388,15 +378,15 @@
    ],
    "approach": [
     -2.695,
-    -0.772
+    -0.672
    ]
   },
   "shelf2_b2_ketchup_c01": {
    "x": -2.005,
-   "y": -0.812,
+   "y": -0.762,
    "yaw": -90.0,
    "grasp": "side",
-   "reach": 0.41,
+   "reach": 0.46,
    "offset": 0.2,
    "entry": 0,
    "product": "food_processed_ketchup_c01",
@@ -415,15 +405,15 @@
    ],
    "approach": [
     -2.005,
-    -0.762
+    -0.662
    ]
   },
   "table_cannedFood_h01": {
-   "x": 0.03,
+   "x": -0.02,
    "y": -0.62,
    "yaw": 0.0,
    "grasp": "top",
-   "reach": 0.39,
+   "reach": 0.44,
    "offset": 0.05,
    "entry": 0,
    "product": "food_processed_cannedFood_h01",
@@ -439,17 +429,17 @@
     "T1-02"
    ],
    "approach": [
-    -0.02,
+    -0.12,
     -0.62
    ]
   },
   "table_coffeeCup_b01": {
-   "x": 0.01,
-   "y": -0.89,
+   "x": -0.23,
+   "y": -0.79,
    "yaw": 0.0,
    "grasp": "side",
-   "reach": 0.41,
-   "offset": 0.2,
+   "reach": 0.65,
+   "offset": 0.1,
    "entry": 0,
    "product": "food_beverage_coffeeCup_b01",
    "board": "table",
@@ -464,16 +454,16 @@
     "T1-03"
    ],
    "approach": [
-    -0.04,
+    -0.23,
     -0.69
    ]
   },
   "table_yogurt_a01": {
-   "x": 0.03,
+   "x": -0.02,
    "y": -0.5,
    "yaw": 0.0,
    "grasp": "top",
-   "reach": 0.39,
+   "reach": 0.44,
    "offset": 0.05,
    "entry": 0,
    "product": "food_processed_yogurt_a01",
@@ -489,16 +479,16 @@
     "T1-01"
    ],
    "approach": [
-    -0.02,
+    -0.12,
     -0.5
    ]
   },
   "table_yogurt_c01": {
-   "x": -0.18,
+   "x": -0.23,
    "y": -0.71,
    "yaw": 0.0,
    "grasp": "side",
-   "reach": 0.6,
+   "reach": 0.65,
    "offset": -0.1,
    "entry": 0,
    "product": "food_processed_yogurt_c01",
@@ -514,8 +504,8 @@
     "T1-04"
    ],
    "approach": [
-    -0.18,
-    -0.71
+    -0.23,
+    -0.61
    ]
   }
  }

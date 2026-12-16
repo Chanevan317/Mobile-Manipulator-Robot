@@ -26,7 +26,7 @@ DEFAULT_NAME = 'leader_mono'
 BAUD = 1_000_000
 TICKS = 4096
 
-# leader joint, servo id, follower name (train_pipeline/common.py), follower limits (URDF prototype_mono_arm)
+# leader joint, servo id, follower name (train_pipeline/common.py), follower limits (URDF prototype_mono)
 JOINTS = [
     ('J1',          1, 'shoulder.pos',    (-115.0, 115.0)),
     ('J2',          2, 'elbow.pos',       (-125.0, 125.0)),

@@ -1,4 +1,5 @@
-"""Poses and routes for the prototype-layout tasks (isaac_table_task.py, isaac_shelf_task.py --layout prototype).
+"""Poses of the dual robot (prototype_dual): travel fold STOW, ELBOW_OPEN, ... (used by scene_v1 pick_place_dual).
+First planned for the deleted old-base table / shelf tasks (2026-11-06):
 
 Planned offline on 2026-11-06 with the URDF collision meshes (every arm link against the robot, the other arm and
 the arm's own non-adjacent links, 11 samples per joint-space segment, jaws open 60 mm). Joint-space segments are

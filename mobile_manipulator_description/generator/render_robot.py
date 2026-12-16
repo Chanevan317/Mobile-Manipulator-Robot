@@ -1,6 +1,6 @@
 """Preview image of a robot layout from its URDF (visual meshes and colours), e.g. the mono-arm experiment.
 
-    python3 render_robot.py .. prototype_mono_arm ../preview_prototype_mono.png ['{"lift": 0.3, "left_shoulder_pan": 0.5}']
+    python3 render_robot.py .. prototype_mono ../preview_prototype_mono.png ['{"lift": 0.3, "left_shoulder_pan": 0.5}']
 """
 import sys, json, math
 import numpy as np

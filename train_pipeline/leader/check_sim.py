@@ -41,7 +41,7 @@ from isaacsim.core.utils.viewports import set_camera_view               # noqa: 
 from drives import apply_drives, rate_limit                              # noqa: E402
 import urdf_variants                                                     # noqa: E402
 
-LAYOUT = 'prototype_mono_arm'
+LAYOUT = 'prototype_mono'
 CTRL_HZ = 60
 SYNC_SPEED = 0.3                       # x the joint speeds until the arm has reached the leader's pose (as teleop_sim)
 SYNC_TOL = math.radians(2)

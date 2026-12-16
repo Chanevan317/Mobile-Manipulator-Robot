@@ -20,12 +20,11 @@ here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 ap = argparse.ArgumentParser()
 ap.add_argument('--physics_hz', type=int, default=240)
-ap.add_argument('--layout', default='prototype', choices=('prototype', 'prototype_dual_easymech'),
-                help='robot: the dual robot on the 0.45 base, or on the EasyMech chassis (DRAFT; stations_dual_easymech.json)')
+ap.add_argument('--layout', default='prototype_dual', choices=('prototype_dual',),
+                help='robot: the dual robot (stations_dual.json)')
 ap.add_argument('--render_every', type=int, default=1)
 args = ap.parse_args()
-if args.layout == 'prototype_dual_easymech':     # before any station import: the EasyMech footprint, stations, tote
-    os.environ['MM_DUAL_LAYOUT'] = args.layout; os.environ['MM_LAYOUT'] = 'prototype_mono_easymech'
+os.environ['MM_DUAL_LAYOUT'] = args.layout; os.environ['MM_LAYOUT'] = 'prototype_mono'   # before any station import
 
 import stations_mono as SM
 import stations_dual as SD

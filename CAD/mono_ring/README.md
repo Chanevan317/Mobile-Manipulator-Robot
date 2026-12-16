@@ -2,7 +2,7 @@
 
 > **Parked (2026-11-23).** The one-arm robot now uses the simpler **mono holder** (`../mono_holder/`): the lift
 > column shifted to the side, the carriage facing the centre with the arm's own base on it. These files stay for
-> reference; the robot model keeps this design as the layout `prototype_mono_ring`.
+> reference; the robot model kept this design as the layout `prototype_mono_ring` until 2026-12-16 (deleted; git history has it).
 
 The one-arm robot's shoulder ring on the real C-Beam XLarge lift (layout B, chosen 2026-11-13). It replaces the earlier
 draft with printed ball races and a collar on the arm; that draft is in git history.
@@ -151,7 +151,7 @@ In Isaac Sim (the robot model with this ring):
 
 ## Strength
 
-Isaac Sim's parts are rigid, so the sim can't show a printed part failing. `scripts/robot_tests/isaac_mono_load_test.py`
+Isaac Sim's parts are rigid, so the sim can't show a printed part failing. `scripts/robot_tests/isaac_mono_load_test.py` (deleted 2026-12-16 with the ring layout; in git history)
 records the **loads** through the ring while the arm works with 0 / 0.25 / 0.5 kg in the gripper:
 - arm stretched out, hand level and hand down;
 - the ring swinging 300° at full speed, then a hard stop;

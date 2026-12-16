@@ -1,6 +1,6 @@
 """Will the printed mono holder (H01, mono_holder.py) hold? Offline strength check, no simulator.
 
-Loads come from the URDF (`prototype_mono_arm`: link masses + centres of mass, forward kinematics), over a grid of
+Loads come from the URDF (`prototype_mono`: link masses + centres of mass, forward kinematics), over a grid of
 arm poses (shoulder / elbow / wrist pan / pitch) with a payload at the TCP. Each pose is checked
   static     gravity only
   dynamic    gravity x 1.3 (the lift starting / stopping: the ring robot's Isaac load test gave 1.27) + 3 m/s2 sideways in
@@ -48,7 +48,7 @@ def _inertials(rob):
     return out
 
 
-ROB = Robot(PKG, 'prototype_mono_arm')
+ROB = Robot(PKG, 'prototype_mono')   # same arm + holder as the 0.45-base robot it was first run on (2026-11-25)
 INER = _inertials(ROB)
 
 

@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import scara_ik as K
 import assets as SA
 
-LAYOUT = os.environ.get('MM_LAYOUT', 'prototype_mono_arm')   # MM_LAYOUT=prototype_mono_easymech: the EasyMech DRAFT
+LAYOUT = os.environ.get('MM_LAYOUT', 'prototype_mono')   # MM_LAYOUT=prototype_mono_shell: the product-shell robot
 K.use(LAYOUT)
 SIDE = 'left'                 # the mono arm's joint prefix
 # the hand may enter a shelf this many deg off straight in (user 2026-11-24, "angled entry"). ROUND products only: the
@@ -28,9 +28,8 @@ def entry_max(pkg):
     return ENTRY.get(SA.PRODUCTS[pkg].get('shape', 'box'), 0)
 TOP_H = 0.070
 APPROACH = 0.10               # side: straight-in length; top: height above the grasp
-FRONT_MIN = {'prototype_mono_easymech': 0.315}.get(LAYOUT, 0.255)   # EasyMech: its wheels reach x 0.291 (frame 0.275) + 2 cm;
-                              #              # furniture front at least this far ahead of the base centre: bumper 0.259 + 2 cm (the mono
-                              # holder's scene camera is inside the footprint, x ~0.14; with the ring it reached 0.341 -> 0.36)
+FRONT_MIN = {'prototype_mono_shell': 0.332}.get(LAYOUT, 0.315)   # furniture front at least this far ahead of the base
+                              # centre: EasyMech wheels reach x 0.291 (frame 0.275) + 2 cm; shell outline 0.312 + 2 cm
 
 
 def dims(pkg):
