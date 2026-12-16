@@ -16,3 +16,6 @@ scenes/assets/
 # train_pipeline: recordings, converted datasets and training runs (large; rebuild them with the scripts)
 train_pipeline/data/
 train_pipeline/outputs/
+
+# Isaac Sim import output of the robots/ viewers
+robots/*/usd/

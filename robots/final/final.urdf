@@ -1,0 +1,854 @@
+<robot name="shelf_robot_concept">
+  <material name="mat_00"><color rgba="0.78 0.8 0.83 1" /></material>
+  <material name="mat_01"><color rgba="0.2 0.55 0.62 1" /></material>
+  <material name="mat_02"><color rgba="0.55 0.57 0.6 1" /></material>
+  <material name="mat_03"><color rgba="0.12 0.12 0.14 1" /></material>
+  <material name="mat_04"><color rgba="0.15 0.15 0.17 1" /></material>
+  <material name="mat_05"><color rgba="0.93 0.55 0.2 1" /></material>
+  <material name="mat_06"><color rgba="0.96 0.66 0.3 1" /></material>
+  <material name="mat_07"><color rgba="0.13 0.13 0.15 1" /></material>
+  <material name="mat_08"><color rgba="0.72 0.74 0.78 1" /></material>
+  <material name="mat_09"><color rgba="0.08 0.08 0.09 1" /></material>
+  <material name="mat_10"><color rgba="0.25 0.48 0.8 1" /></material>
+  <material name="mat_11"><color rgba="0.33 0.56 0.86 1" /></material>
+  <material name="mat_12"><color rgba="0.2 0.6 0.55 1" /></material>
+  <material name="mat_13"><color rgba="0.27 0.67 0.6 1" /></material>
+  <material name="mat_14"><color rgba="0.8 0.35 0.35 1" /></material>
+  <material name="mat_15"><color rgba="0.86 0.45 0.42 1" /></material>
+  <material name="mat_16"><color rgba="0.55 0.42 0.75 1" /></material>
+  <material name="mat_17"><color rgba="0.62 0.5 0.8 1" /></material>
+  <material name="mat_18"><color rgba="0.35 0.35 0.4 1" /></material>
+  <material name="mat_19"><color rgba="0.12 0.25 0.2 1" /></material>
+  <material name="mat_20"><color rgba="0.92 0.78 0.25 1" /></material>
+  <material name="mat_21"><color rgba="0.3 0.3 0.34 1" /></material>
+  <material name="mat_22"><color rgba="0.85 0.85 0.88 1" /></material>
+  <material name="mat_23"><color rgba="0.2 0.2 0.22 1" /></material>
+  <material name="mat_24"><color rgba="0.12 0.12 0.13 1" /></material>
+  <material name="mat_25"><color rgba="0.7 0.72 0.76 1" /></material>
+  <material name="mat_27"><color rgba="0.18 0.21 0.25 1" /></material>
+  <material name="mat_28"><color rgba="0.1 0.11 0.12 1" /></material>
+  <material name="mat_29"><color rgba="0.29 0.55 0.8 1" /></material>
+  <material name="mat_30"><color rgba="0.62 0.66 0.7 1" /></material>
+  <material name="mat_31"><color rgba="0.13 0.16 0.19 1" /></material>
+  <material name="mat_32"><color rgba="0.3 0.33 0.37 1" /></material>
+  <material name="mat_33"><color rgba="0.85 0.16 0.14 1" /></material>
+  <material name="mat_35"><color rgba="0.1 0.35 0.2 1" /></material>
+  <material name="mat_36"><color rgba="0.2 0.21 0.23 1" /></material>
+  <material name="mat_37"><color rgba="0.16 0.17 0.19 1" /></material>
+  <material name="mat_38"><color rgba="0.9 0.45 0.12 1" /></material>
+  <material name="mat_39"><color rgba="0.1 0.1 0.11 1" /></material>
+  <material name="mat_40"><color rgba="0.92 0.92 0.95 1" /></material>
+  <link name="base_link">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08" /></inertial>
+  </link>
+  <link name="base_body">
+    <inertial><origin xyz="0.00397232 0.00415243 0.106645" rpy="0 0 0" /><mass value="16.4234" /><inertia ixx="0.268216" ixy="-0.0135309" ixz="-0.048944" iyy="0.515431" iyz="-0.00903851" izz="0.695081" /></inertial>
+    <visual name="top_plate"><origin xyz="0.1375 0 0.1665" rpy="0 0 0" /><geometry><box size="0.274 0.38 0.003" /></geometry><material name="top_plate_black"><color rgba="0.07 0.07 0.08 1" /></material></visual>
+    <visual name="top_plate__1"><origin xyz="-0.1375 0 0.1665" rpy="0 0 0" /><geometry><box size="0.274 0.38 0.003" /></geometry><material name="top_plate_black"><color rgba="0.07 0.07 0.08 1" /></material></visual>
+    <visual name="frame_2020"><origin xyz="0 0.18 0.155" rpy="0 0 0" /><geometry><box size="0.55 0.02 0.02" /></geometry><material name="mat_00" /></visual>
+    <visual name="frame_2020__1"><origin xyz="0 -0.18 0.155" rpy="0 0 0" /><geometry><box size="0.55 0.02 0.02" /></geometry><material name="mat_00" /></visual>
+    <visual name="frame_2020__2"><origin xyz="0.265 0 0.155" rpy="0 0 0" /><geometry><box size="0.02 0.34 0.02" /></geometry><material name="mat_00" /></visual>
+    <visual name="frame_2020__3"><origin xyz="0.165 0 0.155" rpy="0 0 0" /><geometry><box size="0.02 0.34 0.02" /></geometry><material name="mat_00" /></visual>
+    <visual name="frame_2020__4"><origin xyz="-0.265 0 0.155" rpy="0 0 0" /><geometry><box size="0.02 0.34 0.02" /></geometry><material name="mat_00" /></visual>
+    <visual name="frame_2020__5"><origin xyz="-0.165 0 0.155" rpy="0 0 0" /><geometry><box size="0.02 0.34 0.02" /></geometry><material name="mat_00" /></visual>
+    <visual name="frame_2020__6"><origin xyz="0.165 0 0.051" rpy="0 0 0" /><geometry><box size="0.02 0.38 0.02" /></geometry><material name="mat_00" /></visual>
+    <visual name="frame_2020__7"><origin xyz="-0.165 0 0.051" rpy="0 0 0" /><geometry><box size="0.02 0.38 0.02" /></geometry><material name="mat_00" /></visual>
+    <visual name="frame_2020__8"><origin xyz="0 0.11 0.051" rpy="0 0 0" /><geometry><box size="0.31 0.02 0.02" /></geometry><material name="mat_00" /></visual>
+    <visual name="frame_2020__9"><origin xyz="0 -0.11 0.051" rpy="0 0 0" /><geometry><box size="0.31 0.02 0.02" /></geometry><material name="mat_00" /></visual>
+    <visual name="frame_2020__10"><origin xyz="0.165 0.11 0.103" rpy="0 0 0" /><geometry><box size="0.02 0.02 0.084" /></geometry><material name="mat_00" /></visual>
+    <visual name="frame_2020__11"><origin xyz="0.165 -0.11 0.103" rpy="0 0 0" /><geometry><box size="0.02 0.02 0.084" /></geometry><material name="mat_00" /></visual>
+    <visual name="frame_2020__12"><origin xyz="-0.165 0.11 0.103" rpy="0 0 0" /><geometry><box size="0.02 0.02 0.084" /></geometry><material name="mat_00" /></visual>
+    <visual name="frame_2020__13"><origin xyz="-0.165 -0.11 0.103" rpy="0 0 0" /><geometry><box size="0.02 0.02 0.084" /></geometry><material name="mat_00" /></visual>
+    <visual name="bottom_plate"><origin xyz="0 0 0.0395" rpy="0 0 0" /><geometry><box size="0.35 0.234 0.003" /></geometry><material name="mat_36" /></visual>
+    <visual name="batt"><origin xyz="-0.115 0 0.081" rpy="0 0 0" /><geometry><box size="0.1 0.14 0.08" /></geometry><material name="mat_27" /></visual>
+    <visual name="drv"><origin xyz="0.0925 0 0.0585" rpy="0 0 0" /><geometry><box size="0.135 0.18 0.035" /></geometry><material name="mat_27" /></visual>
+    <visual name="suspension"><origin xyz="0.215 0.225 0.076" rpy="0 0 0" /><geometry><box size="0.05 0.03 0.06" /></geometry><material name="mat_00" /></visual>
+    <visual name="drive_motor"><origin xyz="0.215 0.14 0.076" rpy="1.5708 0 0" /><geometry><cylinder radius="0.0225" length="0.14" /></geometry><material name="mat_38" /></visual>
+    <visual name="suspension__1"><origin xyz="0.18 0.2 0.088" rpy="0 0 0" /><geometry><box size="0.008 0.04 0.012" /></geometry><material name="mat_27" /></visual>
+    <visual name="suspension__2"><origin xyz="0.18 0.2 0.124" rpy="0 0 0" /><geometry><box size="0.008 0.04 0.012" /></geometry><material name="mat_27" /></visual>
+    <visual name="suspension__3"><origin xyz="0.25 0.202 0.111" rpy="0.35 0 0" /><geometry><cylinder radius="0.011" length="0.098" /></geometry><material name="mat_33" /></visual>
+    <visual name="suspension__4"><origin xyz="0.215 -0.225 0.076" rpy="0 0 0" /><geometry><box size="0.05 0.03 0.06" /></geometry><material name="mat_00" /></visual>
+    <visual name="drive_motor__1"><origin xyz="0.215 -0.14 0.076" rpy="1.5708 0 0" /><geometry><cylinder radius="0.0225" length="0.14" /></geometry><material name="mat_38" /></visual>
+    <visual name="suspension__5"><origin xyz="0.18 -0.2 0.088" rpy="0 0 0" /><geometry><box size="0.008 0.04 0.012" /></geometry><material name="mat_27" /></visual>
+    <visual name="suspension__6"><origin xyz="0.18 -0.2 0.124" rpy="0 0 0" /><geometry><box size="0.008 0.04 0.012" /></geometry><material name="mat_27" /></visual>
+    <visual name="suspension__7"><origin xyz="0.25 -0.202 0.111" rpy="-0.35 0 0" /><geometry><cylinder radius="0.011" length="0.098" /></geometry><material name="mat_33" /></visual>
+    <visual name="suspension__8"><origin xyz="-0.215 0.225 0.076" rpy="0 0 0" /><geometry><box size="0.05 0.03 0.06" /></geometry><material name="mat_00" /></visual>
+    <visual name="drive_motor__2"><origin xyz="-0.215 0.14 0.076" rpy="1.5708 0 0" /><geometry><cylinder radius="0.0225" length="0.14" /></geometry><material name="mat_38" /></visual>
+    <visual name="suspension__9"><origin xyz="-0.18 0.2 0.088" rpy="0 0 0" /><geometry><box size="0.008 0.04 0.012" /></geometry><material name="mat_27" /></visual>
+    <visual name="suspension__10"><origin xyz="-0.18 0.2 0.124" rpy="0 0 0" /><geometry><box size="0.008 0.04 0.012" /></geometry><material name="mat_27" /></visual>
+    <visual name="suspension__11"><origin xyz="-0.25 0.202 0.111" rpy="0.35 0 0" /><geometry><cylinder radius="0.011" length="0.098" /></geometry><material name="mat_33" /></visual>
+    <visual name="suspension__12"><origin xyz="-0.215 -0.225 0.076" rpy="0 0 0" /><geometry><box size="0.05 0.03 0.06" /></geometry><material name="mat_00" /></visual>
+    <visual name="drive_motor__3"><origin xyz="-0.215 -0.14 0.076" rpy="1.5708 0 0" /><geometry><cylinder radius="0.0225" length="0.14" /></geometry><material name="mat_38" /></visual>
+    <visual name="suspension__13"><origin xyz="-0.18 -0.2 0.088" rpy="0 0 0" /><geometry><box size="0.008 0.04 0.012" /></geometry><material name="mat_27" /></visual>
+    <visual name="suspension__14"><origin xyz="-0.18 -0.2 0.124" rpy="0 0 0" /><geometry><box size="0.008 0.04 0.012" /></geometry><material name="mat_27" /></visual>
+    <visual name="suspension__15"><origin xyz="-0.25 -0.202 0.111" rpy="-0.35 0 0" /><geometry><cylinder radius="0.011" length="0.098" /></geometry><material name="mat_33" /></visual>
+    <collision><origin xyz="0 0 0.103" rpy="0 0 0" /><geometry><box size="0.55 0.38 0.13" /></geometry></collision>
+    <collision><origin xyz="0.215 0.155 0.076" rpy="0 0 0" /><geometry><box size="0.05 0.17 0.06" /></geometry></collision>
+    <collision><origin xyz="0.215 -0.155 0.076" rpy="0 0 0" /><geometry><box size="0.05 0.17 0.06" /></geometry></collision>
+    <collision><origin xyz="-0.215 0.155 0.076" rpy="0 0 0" /><geometry><box size="0.05 0.17 0.06" /></geometry></collision>
+    <collision><origin xyz="-0.215 -0.155 0.076" rpy="0 0 0" /><geometry><box size="0.05 0.17 0.06" /></geometry></collision>
+    </link>
+  <joint name="base_body_fixed" type="fixed"><parent link="base_link" /><child link="base_body" /><origin xyz="0 0 0" rpy="0 0 0" /></joint>
+  <link name="wheel_fl">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.35" /><inertia ixx="0.000277813" ixy="0" ixz="0" iyy="0.0004375" iyz="0" izz="0.000277813" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0" /><geometry><cylinder radius="0.05" length="0.049" /></geometry><material name="mat_30" /></visual>
+    <collision><origin xyz="0 0 0" rpy="1.5708 0 0" /><geometry><cylinder radius="0.048" length="0.045" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_joint" type="continuous"><parent link="base_link" /><child link="wheel_fl" /><origin xyz="0.215 0.2675 0.076" rpy="0 0 0" /><axis xyz="0 1 0" /><limit lower="-1e+09" upper="1e+09" effort="3" velocity="26.8" /><dynamics damping="0.1" friction="0.05" /></joint>
+  <link name="wheel_fl_roller_0">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_0_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_0" /><origin xyz="0 0 0.0625" rpy="-1.5708 0.785398 -0.785398" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_1">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_1_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_1" /><origin xyz="0.025421 0 0.0570966" rpy="-1.9571 0.702299 -0.997183" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_2">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_2_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_2" /><origin xyz="0.0464466 0 0.0418207" rpy="-2.2099 0.492859 -0.927821" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_3">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_3_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_3" /><origin xyz="0.059441 0 0.0193136" rpy="-2.33111 0.220285 -0.504606" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_4">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_4_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_4" /><origin xyz="0.0621576 0 -0.00653303" rpy="-2.35345 -0.0739803 0.177526" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_5">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_5_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_5" /><origin xyz="0.0541266 0 -0.03125" rpy="-2.28452 -0.361367 0.76077" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_6">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_6_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_6" /><origin xyz="0.0367366 0 -0.0505636" rpy="-2.10219 -0.609017 1.00459" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_7">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_7_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_7" /><origin xyz="0.0129945 0 -0.0611342" rpy="-1.77579 -0.763778 0.917176" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_8">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_8_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_8" /><origin xyz="-0.0129945 0 -0.0611342" rpy="-1.36581 -0.763778 0.631528" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_9">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_9_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_9" /><origin xyz="-0.0367366 0 -0.0505636" rpy="-1.03941 -0.609017 0.355842" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_10">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_10_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_10" /><origin xyz="-0.0541266 0 -0.03125" rpy="-0.857072 -0.361367 0.166525" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_11">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_11_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_11" /><origin xyz="-0.0621576 0 -0.00653303" rpy="-0.788145 -0.0739803 0.0307743" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_12">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_12_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_12" /><origin xyz="-0.059441 0 0.0193136" rpy="-0.810479 0.220285 -0.0948115" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_13">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_13_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_13" /><origin xyz="-0.0464466 0 0.0418207" rpy="-0.931697 0.492859 -0.251592" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fl_roller_14">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fl_roller_14_joint" type="continuous"><parent link="wheel_fl" /><child link="wheel_fl_roller_14" /><origin xyz="-0.025421 0 0.0570966" rpy="-1.1845 0.702299 -0.483314" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.35" /><inertia ixx="0.000277813" ixy="0" ixz="0" iyy="0.0004375" iyz="0" izz="0.000277813" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0" /><geometry><cylinder radius="0.05" length="0.049" /></geometry><material name="mat_30" /></visual>
+    <collision><origin xyz="0 0 0" rpy="1.5708 0 0" /><geometry><cylinder radius="0.048" length="0.045" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_joint" type="continuous"><parent link="base_link" /><child link="wheel_fr" /><origin xyz="0.215 -0.2675 0.076" rpy="0 0 0" /><axis xyz="0 1 0" /><limit lower="-1e+09" upper="1e+09" effort="3" velocity="26.8" /><dynamics damping="0.1" friction="0.05" /></joint>
+  <link name="wheel_fr_roller_0">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_0_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_0" /><origin xyz="0 0 0.0625" rpy="-1.5708 -0.785398 0.785398" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_1">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_1_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_1" /><origin xyz="0.025421 0 0.0570966" rpy="-1.1845 -0.702299 0.483314" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_2">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_2_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_2" /><origin xyz="0.0464466 0 0.0418207" rpy="-0.931697 -0.492859 0.251592" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_3">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_3_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_3" /><origin xyz="0.059441 0 0.0193136" rpy="-0.810479 -0.220285 0.0948115" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_4">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_4_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_4" /><origin xyz="0.0621576 0 -0.00653303" rpy="-0.788145 0.0739803 -0.0307743" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_5">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_5_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_5" /><origin xyz="0.0541266 0 -0.03125" rpy="-0.857072 0.361367 -0.166525" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_6">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_6_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_6" /><origin xyz="0.0367366 0 -0.0505636" rpy="-1.03941 0.609017 -0.355842" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_7">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_7_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_7" /><origin xyz="0.0129945 0 -0.0611342" rpy="-1.36581 0.763778 -0.631528" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_8">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_8_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_8" /><origin xyz="-0.0129945 0 -0.0611342" rpy="-1.77579 0.763778 -0.917176" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_9">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_9_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_9" /><origin xyz="-0.0367366 0 -0.0505636" rpy="-2.10219 0.609017 -1.00459" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_10">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_10_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_10" /><origin xyz="-0.0541266 0 -0.03125" rpy="-2.28452 0.361367 -0.76077" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_11">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_11_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_11" /><origin xyz="-0.0621576 0 -0.00653303" rpy="-2.35345 0.0739803 -0.177526" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_12">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_12_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_12" /><origin xyz="-0.059441 0 0.0193136" rpy="-2.33111 -0.220285 0.504606" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_13">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_13_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_13" /><origin xyz="-0.0464466 0 0.0418207" rpy="-2.2099 -0.492859 0.927821" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_fr_roller_14">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_fr_roller_14_joint" type="continuous"><parent link="wheel_fr" /><child link="wheel_fr_roller_14" /><origin xyz="-0.025421 0 0.0570966" rpy="-1.9571 -0.702299 0.997183" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.35" /><inertia ixx="0.000277813" ixy="0" ixz="0" iyy="0.0004375" iyz="0" izz="0.000277813" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0" /><geometry><cylinder radius="0.05" length="0.049" /></geometry><material name="mat_30" /></visual>
+    <collision><origin xyz="0 0 0" rpy="1.5708 0 0" /><geometry><cylinder radius="0.048" length="0.045" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_joint" type="continuous"><parent link="base_link" /><child link="wheel_rl" /><origin xyz="-0.215 0.2675 0.076" rpy="0 0 0" /><axis xyz="0 1 0" /><limit lower="-1e+09" upper="1e+09" effort="3" velocity="26.8" /><dynamics damping="0.1" friction="0.05" /></joint>
+  <link name="wheel_rl_roller_0">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_0_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_0" /><origin xyz="0 0 0.0625" rpy="-1.5708 -0.785398 0.785398" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_1">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_1_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_1" /><origin xyz="0.025421 0 0.0570966" rpy="-1.1845 -0.702299 0.483314" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_2">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_2_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_2" /><origin xyz="0.0464466 0 0.0418207" rpy="-0.931697 -0.492859 0.251592" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_3">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_3_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_3" /><origin xyz="0.059441 0 0.0193136" rpy="-0.810479 -0.220285 0.0948115" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_4">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_4_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_4" /><origin xyz="0.0621576 0 -0.00653303" rpy="-0.788145 0.0739803 -0.0307743" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_5">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_5_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_5" /><origin xyz="0.0541266 0 -0.03125" rpy="-0.857072 0.361367 -0.166525" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_6">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_6_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_6" /><origin xyz="0.0367366 0 -0.0505636" rpy="-1.03941 0.609017 -0.355842" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_7">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_7_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_7" /><origin xyz="0.0129945 0 -0.0611342" rpy="-1.36581 0.763778 -0.631528" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_8">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_8_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_8" /><origin xyz="-0.0129945 0 -0.0611342" rpy="-1.77579 0.763778 -0.917176" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_9">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_9_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_9" /><origin xyz="-0.0367366 0 -0.0505636" rpy="-2.10219 0.609017 -1.00459" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_10">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_10_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_10" /><origin xyz="-0.0541266 0 -0.03125" rpy="-2.28452 0.361367 -0.76077" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_11">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_11_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_11" /><origin xyz="-0.0621576 0 -0.00653303" rpy="-2.35345 0.0739803 -0.177526" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_12">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_12_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_12" /><origin xyz="-0.059441 0 0.0193136" rpy="-2.33111 -0.220285 0.504606" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_13">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_13_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_13" /><origin xyz="-0.0464466 0 0.0418207" rpy="-2.2099 -0.492859 0.927821" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rl_roller_14">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rl_roller_14_joint" type="continuous"><parent link="wheel_rl" /><child link="wheel_rl_roller_14" /><origin xyz="-0.025421 0 0.0570966" rpy="-1.9571 -0.702299 0.997183" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.35" /><inertia ixx="0.000277813" ixy="0" ixz="0" iyy="0.0004375" iyz="0" izz="0.000277813" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0" /><geometry><cylinder radius="0.05" length="0.049" /></geometry><material name="mat_30" /></visual>
+    <collision><origin xyz="0 0 0" rpy="1.5708 0 0" /><geometry><cylinder radius="0.048" length="0.045" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_joint" type="continuous"><parent link="base_link" /><child link="wheel_rr" /><origin xyz="-0.215 -0.2675 0.076" rpy="0 0 0" /><axis xyz="0 1 0" /><limit lower="-1e+09" upper="1e+09" effort="3" velocity="26.8" /><dynamics damping="0.1" friction="0.05" /></joint>
+  <link name="wheel_rr_roller_0">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_0_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_0" /><origin xyz="0 0 0.0625" rpy="-1.5708 0.785398 -0.785398" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_1">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_1_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_1" /><origin xyz="0.025421 0 0.0570966" rpy="-1.9571 0.702299 -0.997183" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_2">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_2_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_2" /><origin xyz="0.0464466 0 0.0418207" rpy="-2.2099 0.492859 -0.927821" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_3">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_3_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_3" /><origin xyz="0.059441 0 0.0193136" rpy="-2.33111 0.220285 -0.504606" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_4">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_4_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_4" /><origin xyz="0.0621576 0 -0.00653303" rpy="-2.35345 -0.0739803 0.177526" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_5">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_5_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_5" /><origin xyz="0.0541266 0 -0.03125" rpy="-2.28452 -0.361367 0.76077" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_6">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_6_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_6" /><origin xyz="0.0367366 0 -0.0505636" rpy="-2.10219 -0.609017 1.00459" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_7">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_7_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_7" /><origin xyz="0.0129945 0 -0.0611342" rpy="-1.77579 -0.763778 0.917176" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_8">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_8_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_8" /><origin xyz="-0.0129945 0 -0.0611342" rpy="-1.36581 -0.763778 0.631528" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_9">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_9_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_9" /><origin xyz="-0.0367366 0 -0.0505636" rpy="-1.03941 -0.609017 0.355842" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_10">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_10_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_10" /><origin xyz="-0.0541266 0 -0.03125" rpy="-0.857072 -0.361367 0.166525" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_11">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_11_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_11" /><origin xyz="-0.0621576 0 -0.00653303" rpy="-0.788145 -0.0739803 0.0307743" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_12">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_12_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_12" /><origin xyz="-0.059441 0 0.0193136" rpy="-0.810479 0.220285 -0.0948115" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_13">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_13_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_13" /><origin xyz="-0.0464466 0 0.0418207" rpy="-0.931697 0.492859 -0.251592" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="wheel_rr_roller_14">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.012" /><inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 0 0" /><geometry><cylinder radius="0.0135" length="0.04" /></geometry><material name="mat_31" /></visual>
+    <collision><origin xyz="0 0 0" rpy="0 0 0" /><geometry><sphere radius="0.0135" /></geometry></collision>
+    <collision><origin xyz="0 0 0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.016" rpy="0 0 0" /><geometry><sphere radius="0.011475" /></geometry></collision>
+  </link>
+  <joint name="wheel_rr_roller_14_joint" type="continuous"><parent link="wheel_rr" /><child link="wheel_rr_roller_14" /><origin xyz="-0.025421 0 0.0570966" rpy="-1.1845 0.702299 -0.483314" /><axis xyz="0 0 1" /><limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" /><dynamics damping="0.0005" friction="0" /></joint>
+  <link name="lidar_front_left">
+    <inertial><origin xyz="0 0 0.0162391" rpy="0 0 0" /><mass value="0.23" /><inertia ixx="0.000131254" ixy="0" ixz="0" iyy="0.000131254" iyz="0" izz="0.00016918" /></inertial>
+    <visual name="lidar"><origin xyz="0 0 0.0205" rpy="0 0 0" /><geometry><cylinder radius="0.038" length="0.041" /></geometry><material name="mat_39" /></visual>
+    <visual name="lidar_bracket"><origin xyz="0 0 -0.004" rpy="0 0 0" /><geometry><cylinder radius="0.04" length="0.008" /></geometry><material name="mat_40" /></visual>
+    <visual name="lidar_bracket__1"><origin xyz="-0.0575 -0.011 -0.004" rpy="0 0 0" /><geometry><box size="0.045 0.022 0.008" /></geometry><material name="mat_40" /></visual>
+    <visual name="lidar_guard"><origin xyz="0 0 0.0485" rpy="0 0 0" /><geometry><cylinder radius="0.046" length="0.005" /></geometry><material name="mat_40" /></visual>
+    <visual name="lidar_guard__1"><origin xyz="-0.0432259 -0.0157329 0.0485" rpy="0 0 0" /><geometry><cylinder radius="0.007" length="0.005" /></geometry><material name="mat_40" /></visual>
+    <visual name="lidar_guard__2"><origin xyz="-0.0432259 -0.0157329 0.023" rpy="0 0 0" /><geometry><cylinder radius="0.005" length="0.046" /></geometry><material name="mat_40" /></visual>
+    <collision><origin xyz="0 0 0.0205" rpy="0 0 0" /><geometry><cylinder radius="0.038" length="0.041" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.004" rpy="0 0 0" /><geometry><cylinder radius="0.04" length="0.008" /></geometry></collision>
+    <collision><origin xyz="0 0 0.0485" rpy="0 0 0" /><geometry><cylinder radius="0.046" length="0.005" /></geometry></collision>
+  </link>
+  <joint name="lidar_front_left_fixed" type="fixed"><parent link="base_link" /><child link="lidar_front_left" /><origin xyz="0.266 0.266 0.176" rpy="0 0 0" /></joint>
+  <link name="lidar_front_left_scan">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08" /></inertial>
+  </link>
+  <joint name="lidar_front_left_scan_fixed" type="fixed"><parent link="lidar_front_left" /><child link="lidar_front_left_scan" /><origin xyz="0 0 0.03" rpy="0 0 0" /></joint>
+  <link name="lidar_rear_right">
+    <inertial><origin xyz="0 0 0.0162391" rpy="0 0 0" /><mass value="0.23" /><inertia ixx="0.000131254" ixy="0" ixz="0" iyy="0.000131254" iyz="0" izz="0.00016918" /></inertial>
+    <visual name="lidar__1"><origin xyz="0 0 0.0205" rpy="0 0 0" /><geometry><cylinder radius="0.038" length="0.041" /></geometry><material name="mat_39" /></visual>
+    <visual name="lidar_bracket__2"><origin xyz="0 0 -0.004" rpy="0 0 0" /><geometry><cylinder radius="0.04" length="0.008" /></geometry><material name="mat_40" /></visual>
+    <visual name="lidar_bracket__3"><origin xyz="-0.0575 -0.011 -0.004" rpy="0 0 0" /><geometry><box size="0.045 0.022 0.008" /></geometry><material name="mat_40" /></visual>
+    <visual name="lidar_guard__3"><origin xyz="0 0 0.0485" rpy="0 0 0" /><geometry><cylinder radius="0.046" length="0.005" /></geometry><material name="mat_40" /></visual>
+    <visual name="lidar_guard__4"><origin xyz="-0.0432259 -0.0157329 0.0485" rpy="0 0 0" /><geometry><cylinder radius="0.007" length="0.005" /></geometry><material name="mat_40" /></visual>
+    <visual name="lidar_guard__5"><origin xyz="-0.0432259 -0.0157329 0.023" rpy="0 0 0" /><geometry><cylinder radius="0.005" length="0.046" /></geometry><material name="mat_40" /></visual>
+    <collision><origin xyz="0 0 0.0205" rpy="0 0 0" /><geometry><cylinder radius="0.038" length="0.041" /></geometry></collision>
+    <collision><origin xyz="0 0 -0.004" rpy="0 0 0" /><geometry><cylinder radius="0.04" length="0.008" /></geometry></collision>
+    <collision><origin xyz="0 0 0.0485" rpy="0 0 0" /><geometry><cylinder radius="0.046" length="0.005" /></geometry></collision>
+  </link>
+  <joint name="lidar_rear_right_fixed" type="fixed"><parent link="base_link" /><child link="lidar_rear_right" /><origin xyz="-0.266 -0.266 0.176" rpy="0 0 3.14159" /></joint>
+  <link name="lidar_rear_right_scan">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0" /><mass value="0.001" /><inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08" /></inertial>
+  </link>
+  <joint name="lidar_rear_right_scan_fixed" type="fixed"><parent link="lidar_rear_right" /><child link="lidar_rear_right_scan" /><origin xyz="0 0 0.03" rpy="0 0 0" /></joint>
+  <link name="deck_ext"><material name="deck_ext_mat"><color rgba="0.07 0.07 0.08 1" /></material><visual name="deck_ext_vis"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="body_meshes/deck_ext.stl" /></geometry><material name="deck_ext_mat" /></visual><collision name="deck_ext_c0"><origin xyz="0.0000 0.2510 0.1665" rpy="0 0 0" /><geometry><box size="0.6240 0.1220 0.0030" /></geometry></collision><collision name="deck_ext_c1"><origin xyz="0.0000 -0.2510 0.1665" rpy="0 0 0" /><geometry><box size="0.6240 0.1220 0.0030" /></geometry></collision><inertial><mass value="1.0" /><origin xyz="0.0000 0.0000 0.1665" rpy="0 0 0" /><inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="deck_ext_fixed" type="fixed"><parent link="base_link" /><child link="deck_ext" /><origin xyz="0 0 0" rpy="0 0 0" /></joint><link name="skirt"><material name="skirt_mat"><color rgba="0.07 0.07 0.08 1" /></material><visual name="skirt_vis"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="body_meshes/skirt.stl" /></geometry><material name="skirt_mat" /></visual><collision name="skirt_c0"><origin xyz="0.0000 0.3100 0.1065" rpy="0 0 0" /><geometry><box size="0.6240 0.0040 0.1230" /></geometry></collision><collision name="skirt_c1"><origin xyz="0.0000 -0.3100 0.1065" rpy="0 0 0" /><geometry><box size="0.6240 0.0040 0.1230" /></geometry></collision><collision name="skirt_c2"><origin xyz="0.3100 0.0000 0.1065" rpy="0 0 0" /><geometry><box size="0.0040 0.6240 0.1230" /></geometry></collision><collision name="skirt_c3"><origin xyz="-0.3100 0.0000 0.1065" rpy="0 0 0" /><geometry><box size="0.0040 0.6240 0.1230" /></geometry></collision><inertial><mass value="2.0" /><origin xyz="0.0000 0.0000 0.1015" rpy="0 0 0" /><inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="skirt_fixed" type="fixed"><parent link="base_link" /><child link="skirt" /><origin xyz="0 0 0" rpy="0 0 0" /></joint><link name="accent"><material name="accent_mat"><color rgba="0.00 0.62 0.66 1" /></material><visual name="accent_vis"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="body_meshes/accent.stl" /></geometry><material name="accent_mat" /></visual><inertial><mass value="0.2" /><origin xyz="0.0000 0.0000 0.1630" rpy="0 0 0" /><inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="accent_fixed" type="fixed"><parent link="base_link" /><child link="accent" /><origin xyz="0 0 0" rpy="0 0 0" /></joint><link name="slot_core"><material name="slot_core_mat"><color rgba="0.04 0.04 0.05 1" /></material><visual name="slot_core_vis"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="body_meshes/slot_core.stl" /></geometry><material name="slot_core_mat" /></visual><collision name="slot_core_c0"><origin xyz="-0.0950 0.0000 0.2015" rpy="0 0 0" /><geometry><box size="0.2300 0.4200 0.0670" /></geometry></collision><collision name="slot_core_c1"><origin xyz="0.1150 0.1425 0.2015" rpy="0 0 0" /><geometry><box size="0.1900 0.1350 0.0670" /></geometry></collision><collision name="slot_core_c2"><origin xyz="0.1150 -0.1425 0.2015" rpy="0 0 0" /><geometry><box size="0.1900 0.1350 0.0670" /></geometry></collision><inertial><mass value="1.5" /><origin xyz="0.0000 0.0000 0.2015" rpy="0 0 0" /><inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="slot_core_fixed" type="fixed"><parent link="base_link" /><child link="slot_core" /><origin xyz="0 0 0" rpy="0 0 0" /></joint><link name="tote"><material name="tote_mat"><color rgba="0.90 0.90 0.89 1" /></material><visual name="tote_vis"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="body_meshes/tote.stl" /></geometry><material name="tote_mat" /></visual><collision name="tote_c0"><origin xyz="-0.1485 0.0000 0.2380" rpy="0 0 0" /><geometry><box size="0.3270 0.6240 0.0060" /></geometry></collision><collision name="tote_c1"><origin xyz="0.0120 0.0000 0.3350" rpy="0 0 0" /><geometry><box size="0.0060 0.6240 0.2000" /></geometry></collision><collision name="tote_c2"><origin xyz="-0.3090 0.0000 0.3350" rpy="0 0 0" /><geometry><box size="0.0060 0.6240 0.2000" /></geometry></collision><collision name="tote_c3"><origin xyz="-0.1485 0.3090 0.3350" rpy="0 0 0" /><geometry><box size="0.3270 0.0060 0.2000" /></geometry></collision><collision name="tote_c4"><origin xyz="-0.1485 -0.3090 0.3350" rpy="0 0 0" /><geometry><box size="0.3270 0.0060 0.2000" /></geometry></collision><inertial><mass value="2.5" /><origin xyz="-0.1485 0.0000 0.3350" rpy="0 0 0" /><inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="tote_fixed" type="fixed"><parent link="base_link" /><child link="tote" /><origin xyz="0 0 0" rpy="0 0 0" /></joint><link name="hood"><material name="hood_mat"><color rgba="0.90 0.90 0.89 1" /></material><visual name="hood_vis"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="body_meshes/hood.stl" /></geometry><material name="hood_mat" /></visual><collision name="hood_c0"><origin xyz="0.2660 0.0000 0.2675" rpy="0 0 0" /><geometry><box size="0.0920 0.6240 0.0650" /></geometry></collision><collision name="hood_c1"><origin xyz="0.1175 0.1935 0.2675" rpy="0 0 0" /><geometry><box size="0.2050 0.2370 0.0650" /></geometry></collision><collision name="hood_c2"><origin xyz="0.1175 -0.1935 0.2675" rpy="0 0 0" /><geometry><box size="0.2050 0.2370 0.0650" /></geometry></collision><inertial><mass value="1.5" /><origin xyz="0.1635 0.0000 0.2675" rpy="0 0 0" /><inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="hood_fixed" type="fixed"><parent link="base_link" /><child link="hood" /><origin xyz="0 0 0" rpy="0 0 0" /></joint><material name="mabel_mat_0"><color rgba="0.90 0.90 0.89 1" /></material>
+  <material name="mabel_mat_1"><color rgba="0.07 0.07 0.08 1" /></material>
+  <material name="mabel_mat_2"><color rgba="0.07 0.07 0.08 1" /></material>
+  <material name="mabel_mat_3"><color rgba="0.07 0.07 0.08 1" /></material>
+  <material name="mabel_mat_4"><color rgba="0.07 0.07 0.08 1" /></material>
+  <material name="mabel_mat_5"><color rgba="0.90 0.90 0.89 1" /></material>
+  <material name="mabel_mat_6"><color rgba="0.90 0.90 0.89 1" /></material>
+  <material name="mabel_mat_7"><color rgba="0.07 0.07 0.08 1" /></material>
+  <material name="mabel_mat_8"><color rgba="0.90 0.90 0.89 1" /></material>
+  <material name="mabel_mat_9"><color rgba="0.07 0.07 0.08 1" /></material>
+  <material name="mabel_mat_10"><color rgba="0.07 0.07 0.08 1" /></material>
+  <material name="mabel_mat_11"><color rgba="0.07 0.07 0.08 1" /></material>
+  <material name="mabel_mat_12"><color rgba="0.90 0.90 0.89 1" /></material>
+  <link name="lift_base">
+    <inertial><origin xyz="-0.034639393 -0.00012947802 0.10809787" rpy="0.14084165 0.0018841296 1.5617015" /><mass value="6.8075727" /><inertia ixx="0.16742899" ixy="0" ixz="0" iyy="0.16224219" iyz="0" izz="0.013195168" /></inertial>
+    <visual><origin xyz="-1.3877788e-17 -2.2497195e-18 1.3877788e-17" rpy="1.1058862e-17 -2.7755576e-17 -2.9346658e-17" /><geometry><mesh filename="mabel_meshes/lift/lift_base_link.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_4" /></visual>
+    <collision><origin xyz="-1.3877788e-17 -2.2497195e-18 1.3877788e-17" rpy="1.1058862e-17 -2.7755576e-17 -2.9346658e-17" /><geometry><mesh filename="mabel_meshes/lift/lift_base_link.stl" scale="0.001 0.001 0.001" /></geometry></collision>
+  </link>
+  <link name="lift_mid">
+    <inertial><origin xyz="1.1710994e-12 -2.097117e-12 0.25" rpy="0 -0 0" /><mass value="2.211716" /><inertia ixx="0.032842493" ixy="0" ixz="0" iyy="0.032842493" iyz="0" izz="0.0013845299" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0" /><geometry><mesh filename="mabel_meshes/lift/lift_mid_link.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_5" /></visual>
+  </link>
+  <link name="lift_top">
+    <inertial><origin xyz="2.714664e-13 3.2966412e-15 0.1393571" rpy="0 -0 1.5707963" /><mass value="5.4980136" /><inertia ixx="0.24651919" ixy="0" ixz="0" iyy="0.24651919" iyz="0" izz="0.0052828458" /></inertial>
+    <visual><origin xyz="0 0 0" rpy="0 -0 0" /><geometry><mesh filename="mabel_meshes/lift/lift_top_link.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_6" /></visual>
+  </link>
+  <link name="body_mount">
+    <inertial><origin xyz="5.9105267e-05 -0.015092891 -0.047821146" rpy="1.0191733 -0.50646945 0.35457418" /><mass value="0.01" /><inertia ixx="0.0035741105" ixy="0" ixz="0" iyy="0.0035256756" iyz="0" izz="0.0032254595" /></inertial>
+    </link>
+  <link name="torso">
+    <inertial><origin xyz="0.0050530103 0.097628617 -0.044603704" rpy="1.5368837 -0.0078410574 -0.093950189" /><mass value="0.01" /><inertia ixx="0.034278941" ixy="0" ixz="0" iyy="0.028676702" iyz="0" izz="0.022475771" /></inertial>
+    </link>
+  <link name="l_arm_mount">
+    <inertial><origin xyz="0.00092058093 0.0018274949 -0.035022636" rpy="1.9946188 -1.298432 -0.31592346" /><mass value="0.697682" /><inertia ixx="0.00086775425" ixy="0" ixz="0" iyy="0.00070530438" iyz="0" izz="0.00054501147" /></inertial>
+    <visual><origin xyz="8.6736174e-19 -6.505213e-19 6.9388939e-18" rpy="0 3.469447e-18 -1.0525434e-16" /><geometry><mesh filename="mabel_meshes/m_arms_left_1_body_to_shoulder.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_9" /></visual>
+    <collision><origin xyz="8.6736174e-19 -6.505213e-19 6.9388939e-18" rpy="0 3.469447e-18 -1.0525434e-16" /><geometry><mesh filename="mabel_meshes/m_arms_left_1_body_to_shoulder.stl" scale="0.001 0.001 0.001" /></geometry></collision>
+  </link>
+  <link name="l_shoulder_1">
+    <inertial><origin xyz="-0.0011466777 0.00011025871 0.048578497" rpy="0.015010369 -0.052732123 0.0003997825" /><mass value="0.732088" /><inertia ixx="0.0010757844" ixy="0" ixz="0" iyy="0.00082958094" iyz="0" izz="0.00061763062" /></inertial>
+    <visual><origin xyz="-2.1684043e-19 2.7105054e-20 6.9388939e-18" rpy="1.7347235e-18 -0 7.1051721e-20" /><geometry><mesh filename="mabel_meshes/m_arms_left_2_shoulder.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_0" /></visual>
+  </link>
+  <link name="l_shoulder_2">
+    <inertial><origin xyz="-0.00034722938 -0.017612826 -0.027176968" rpy="0.24203168 0.0023099241 -0.021949079" /><mass value="0.698691" /><inertia ixx="0.0010942296" ixy="0" ixz="0" iyy="0.00088867713" iyz="0" izz="0.00079540705" /></inertial>
+    <visual><origin xyz="5.4210109e-20 0 3.469447e-18" rpy="-2.7755576e-17 -4.3368087e-19 -1.094541e-18" /><geometry><mesh filename="mabel_meshes/m_arms_left_3_shoulder_to_elbow.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_9" /></visual>
+  </link>
+  <link name="l_shoulder_3">
+    <inertial><origin xyz="-0.00073130413 0.0049936454 0.086680351" rpy="-0.023843879 -0.024491029 -0.14593623" /><mass value="1.46697" /><inertia ixx="0.0047280852" ixy="0" ixz="0" iyy="0.0046624958" iyz="0" izz="0.0012642778" /></inertial>
+    <visual><origin xyz="2.1684043e-19 0 -1.3877788e-17" rpy="0 -0 5.8398619e-19" /><geometry><mesh filename="body_meshes/l_shoulder_3_rounded.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_0" /></visual>
+  </link>
+  <link name="l_elbow">
+    <inertial><origin xyz="0.0031611927 -0.044765735 0.030496717" rpy="1.5038073 0.02015072 -0.073032253" /><mass value="0.943183" /><inertia ixx="0.0016140189" ixy="0" ixz="0" iyy="0.0014265884" iyz="0" izz="0.0010609133" /></inertial>
+    <visual><origin xyz="1.7347235e-18 -6.9388939e-18 6.9388939e-18" rpy="-1.3877788e-17 1.2143064e-17 1.2358375e-17" /><geometry><mesh filename="mabel_meshes/m_arms_left_5_elbow.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_9" /></visual>
+  </link>
+  <link name="l_forearm">
+    <inertial><origin xyz="-0.00070688287 -0.00027560931 0.051771681" rpy="0.18947286 -0.024456567 1.557164" /><mass value="0.837592" /><inertia ixx="0.0012248752" ixy="0" ixz="0" iyy="0.00092446955" iyz="0" izz="0.00089396916" /></inertial>
+    <visual><origin xyz="-4.3368087e-19 -2.1684043e-19 -6.9388939e-18" rpy="3.469447e-18 -0 2.3320193e-17" /><geometry><mesh filename="body_meshes/l_forearm_rounded.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_0" /></visual>
+  </link>
+  <link name="l_wrist">
+    <inertial><origin xyz="-0.0052024156 -0.00040404052 0.033716311" rpy="1.187394 -0.65672704 1.9837586" /><mass value="0.302966" /><inertia ixx="0.00016883191" ixy="0" ixz="0" iyy="0.00016242116" iyz="0" izz="0.00015017384" /></inertial>
+    <visual><origin xyz="1.2143064e-17 5.9089018e-18 0" rpy="-1.9428903e-16 3.3306691e-16 -1.2175632e-16" /><geometry><mesh filename="mabel_meshes/m_arms_left_7_wrist.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_9" /></visual>
+  </link>
+  <link name="l_hand_mount">
+    <inertial><origin xyz="9.5180055e-07 -0.036665736 -0.0097976747" rpy="3.1415566 -0.84784772 -1.5707483" /><mass value="0.318773" /><inertia ixx="0.00037016871" ixy="0" ixz="0" iyy="0.00031218091" iyz="0" izz="0.00020093097" /></inertial>
+    </link>
+  <link name="r_arm_mount">
+    <inertial><origin xyz="-0.00092050288 0.0018274729 0.026677458" rpy="-1.9946126 -1.2984353 -2.8256692" /><mass value="0.69702" /><inertia ixx="0.00086692284" ixy="0" ixz="0" iyy="0.00070463176" iyz="0" izz="0.00054448939" /></inertial>
+    <visual><origin xyz="2.3852448e-18 -6.505213e-18 -6.9388939e-18" rpy="2.3592239e-16 1.110223e-16 1.6413443e-16" /><geometry><mesh filename="mabel_meshes/m_arms_right_1_body_to_shoulder.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_9" /></visual>
+    <collision><origin xyz="2.3852448e-18 -6.505213e-18 -6.9388939e-18" rpy="2.3592239e-16 1.110223e-16 1.6413443e-16" /><geometry><mesh filename="mabel_meshes/m_arms_right_1_body_to_shoulder.stl" scale="0.001 0.001 0.001" /></geometry></collision>
+  </link>
+  <link name="r_shoulder_1">
+    <inertial><origin xyz="0.0011466438 0.00011024107 0.04857799" rpy="0.015012784 0.052729988 -0.00040019826" /><mass value="0.731383" /><inertia ixx="0.0010747227" ixy="0" ixz="0" iyy="0.00082875785" iyz="0" izz="0.00061702434" /></inertial>
+    <visual><origin xyz="0 2.7105054e-20 0" rpy="-1.7347235e-18 6.9388939e-18 -7.9822244e-20" /><geometry><mesh filename="mabel_meshes/m_arms_right_2_shoulder.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_0" /></visual>
+  </link>
+  <link name="r_shoulder_2">
+    <inertial><origin xyz="-0.00034722484 -0.017612584 0.027176837" rpy="-0.24205426 -0.0023104387 -0.021949996" /><mass value="0.698035" /><inertia ixx="0.0010931957" ixy="0" ixz="0" iyy="0.00088783594" iyz="0" izz="0.00079465327" /></inertial>
+    <visual><origin xyz="-5.4210109e-20 -3.469447e-18 0" rpy="2.7755576e-17 -0 -2.7711706e-18" /><geometry><mesh filename="mabel_meshes/m_arms_right_3_shoulder_to_elbow.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_9" /></visual>
+  </link>
+  <link name="r_shoulder_3">
+    <inertial><origin xyz="-0.00073126156 -0.0049937085 0.086681345" rpy="0.023840886 -0.024491244 0.14598677" /><mass value="1.4656" /><inertia ixx="0.0047236506" ixy="0" ixz="0" iyy="0.0046581135" iyz="0" izz="0.0012630927" /></inertial>
+    <visual><origin xyz="1.0842022e-19 -8.6736174e-19 -1.3877788e-17" rpy="0 3.469447e-18 7.4160058e-18" /><geometry><mesh filename="body_meshes/r_shoulder_3_rounded.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_0" /></visual>
+  </link>
+  <link name="r_elbow">
+    <inertial><origin xyz="-0.0031611522 -0.04476586 0.032196804" rpy="1.5038126 -0.020156643 0.073029881" /><mass value="0.942285" /><inertia ixx="0.0016124682" ixy="0" ixz="0" iyy="0.0014252153" iyz="0" izz="0.0010598928" /></inertial>
+    <visual><origin xyz="0 -6.9388939e-18 0" rpy="1.3877788e-17 -7.8062556e-18 2.3949507e-18" /><geometry><mesh filename="mabel_meshes/m_arms_right_5_elbow.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_9" /></visual>
+  </link>
+  <link name="r_forearm">
+    <inertial><origin xyz="-0.00027558112 -0.0007069156 0.051771391" rpy="-0.18955888 -0.024466734 0.013630983" /><mass value="0.836794" /><inertia ixx="0.0012236909" ixy="0" ixz="0" iyy="0.00092357437" iyz="0" izz="0.0008931156" /></inertial>
+    <visual><origin xyz="-2.7105054e-19 0 -6.9388939e-18" rpy="2.7755576e-17 -0 -1.595419e-18" /><geometry><mesh filename="body_meshes/r_forearm_rounded.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_0" /></visual>
+  </link>
+  <link name="r_wrist">
+    <inertial><origin xyz="0.005401 -0.0003930308 0.034032267" rpy="1.7389942 -0.43526972 1.3244859" /><mass value="0.309131" /><inertia ixx="0.00017286144" ixy="0" ixz="0" iyy="0.00016606252" iyz="0" izz="0.00015409259" /></inertial>
+    <visual><origin xyz="1.3010426e-17 2.7647155e-18 -2.0816682e-17" rpy="-8.6736174e-17 4.9960036e-16 -2.989564e-16" /><geometry><mesh filename="mabel_meshes/m_arms_right_7_wrist.stl" scale="0.001 0.001 0.001" /></geometry><material name="mabel_mat_9" /></visual>
+  </link>
+  <link name="r_hand_mount">
+    <inertial><origin xyz="8.56678e-07 0.036666424 -0.0097979071" rpy="3.1462216e-05 -0.84784913 1.5707544" /><mass value="0.318463" /><inertia ixx="0.00036979903" ixy="0" ixz="0" iyy="0.00031187236" iyz="0" izz="0.00020073125" /></inertial>
+    </link>
+  <joint name="lift_lower" type="prismatic">
+    <parent link="lift_base" />
+    <child link="lift_mid" />
+    <origin xyz="0 0 0.17575" rpy="0 -0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.15875" upper="0.15875" effort="50" velocity="5" />
+  </joint>
+  <joint name="lift_upper" type="prismatic">
+    <parent link="lift_mid" />
+    <child link="lift_top" />
+    <origin xyz="0 0 0.16575" rpy="0 -0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.15875" upper="0.15875" effort="50" velocity="5" />
+  </joint>
+  <joint name="body_mount_fixed" type="fixed">
+    <parent link="torso_frame" />
+    <child link="body_mount" />
+    <origin xyz="0 -0.043 0.065" rpy="1.570796 -0 0" />
+  </joint>
+  <joint name="torso" type="fixed">
+    <parent link="body_mount" />
+    <child link="torso" />
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    </joint>
+  <joint name="l_arm_mount_fixed" type="fixed">
+    <parent link="torso" />
+    <child link="l_arm_mount" />
+    <origin xyz="0 0.15 -0.15" rpy="2.9670597 0.0015926536 3.1415927" />
+  </joint>
+  <joint name="left_arm_1" type="revolute">
+    <parent link="l_arm_mount" />
+    <child link="l_shoulder_1" />
+    <origin xyz="0 0 0" rpy="0 -0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.49066" upper="1.39626" effort="50" velocity="5" />
+  </joint>
+  <joint name="left_arm_2" type="revolute">
+    <parent link="l_shoulder_1" />
+    <child link="l_shoulder_2" />
+    <origin xyz="-0.0301 0 0.06" rpy="0 -1.570796 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.174533" upper="3.31612" effort="50" velocity="5" />
+  </joint>
+  <joint name="left_arm_3" type="fixed">
+    <parent link="l_shoulder_2" />
+    <child link="l_shoulder_3" />
+    <origin xyz="0 -0.06625 -0.0301" rpy="-1.570796 -0 3.1415926" />
+    </joint>
+  <joint name="left_arm_4" type="revolute">
+    <parent link="l_shoulder_3" />
+    <child link="l_elbow" />
+    <origin xyz="0.0315 0 0.15375" rpy="0 -1.570796 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.943" upper="1.542" effort="50" velocity="5" />
+  </joint>
+  <joint name="left_arm_5" type="revolute">
+    <parent link="l_elbow" />
+    <child link="l_forearm" />
+    <origin xyz="0 -0.0955 0.0315" rpy="1.570796 -0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="50" velocity="5" />
+  </joint>
+  <joint name="left_arm_6" type="revolute">
+    <parent link="l_forearm" />
+    <child link="l_wrist" />
+    <origin xyz="-0.0375 0 0.1205" rpy="-1.5707967 0.0015926536 -1.5707967" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.785398" upper="0.785398" effort="50" velocity="5" />
+  </joint>
+  <joint name="left_arm_7" type="revolute">
+    <parent link="l_wrist" />
+    <child link="l_hand_mount" />
+    <origin xyz="0.02 0 0.035" rpy="-1.4420286e-17 1.570796 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="50" velocity="5" />
+  </joint>
+  <joint name="r_arm_mount_fixed" type="fixed">
+    <parent link="torso" />
+    <child link="r_arm_mount" />
+    <origin xyz="0 0.14 -0.002" rpy="-0.174533 0 0" />
+  </joint>
+  <joint name="right_arm_1" type="revolute">
+    <parent link="r_arm_mount" />
+    <child link="r_shoulder_1" />
+    <origin xyz="0 0 0.062" rpy="0 -0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.39626" upper="3.49066" effort="50" velocity="5" />
+  </joint>
+  <joint name="right_arm_2" type="revolute">
+    <parent link="r_shoulder_1" />
+    <child link="r_shoulder_2" />
+    <origin xyz="-0.0301 0 0.06" rpy="-0 1.570796 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-3.31612" upper="0.174533" effort="50" velocity="5" />
+  </joint>
+  <joint name="right_arm_3" type="fixed">
+    <parent link="r_shoulder_2" />
+    <child link="r_shoulder_3" />
+    <origin xyz="0 -0.06625 0.0301" rpy="1.5707967 5.3589793e-08 -5.3589793e-08" />
+    </joint>
+  <joint name="right_arm_4" type="revolute">
+    <parent link="r_shoulder_3" />
+    <child link="r_elbow" />
+    <origin xyz="0.033 0 0.15375" rpy="-3.1415926 1.570796 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.67" upper="0.773461" effort="50" velocity="5" />
+  </joint>
+  <joint name="right_arm_5" type="revolute">
+    <parent link="r_elbow" />
+    <child link="r_forearm" />
+    <origin xyz="0 -0.0955 0.0315" rpy="1.570796 1.570796 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="50" velocity="5" />
+  </joint>
+  <joint name="right_arm_6" type="revolute">
+    <parent link="r_forearm" />
+    <child link="r_wrist" />
+    <origin xyz="0 0.0375 0.1205" rpy="-1.5707967 0.0015926536 3.1415927" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.785398" upper="0.785398" effort="50" velocity="5" />
+  </joint>
+  <joint name="right_arm_7" type="revolute">
+    <parent link="r_wrist" />
+    <child link="r_hand_mount" />
+    <origin xyz="-0.02 0 0.035" rpy="-3.141592 1.570796 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="50" velocity="5" />
+  </joint>
+  <joint name="mabel_mount" type="fixed"><parent link="base_link" /><child link="lift_base" /><origin xyz="0.17 0 0.207" rpy="0 0 0" /></joint><link name="torso_frame"><visual name="yaw_actuator"><origin xyz="0 0 0.025" rpy="0 0 0" /><geometry><cylinder radius="0.052" length="0.05" /></geometry><material name="yaw_actuator_m"><color rgba="0.12 0.12 0.13 1" /></material></visual><collision name="yaw_actuator_c"><origin xyz="0 0 0.025" rpy="0 0 0" /><geometry><cylinder radius="0.052" length="0.05" /></geometry></collision><visual name="frame_plate"><origin xyz="0.0000 0.0000 0.0540" rpy="0 0 0" /><geometry><box size="0.1200 0.1400 0.0080" /></geometry><material name="frame_plate_m"><color rgba="0.72 0.74 0.77 1" /></material></visual><collision name="frame_plate_c"><origin xyz="0.0000 0.0000 0.0540" rpy="0 0 0" /><geometry><box size="0.1200 0.1400 0.0080" /></geometry></collision><visual name="frame_post_0"><origin xyz="0.0000 -0.0450 0.1640" rpy="0 0 0" /><geometry><box size="0.0250 0.0250 0.2120" /></geometry><material name="frame_post_0_m"><color rgba="0.72 0.74 0.77 1" /></material></visual><collision name="frame_post_0_c"><origin xyz="0.0000 -0.0450 0.1640" rpy="0 0 0" /><geometry><box size="0.0250 0.0250 0.2120" /></geometry></collision><visual name="frame_post_1"><origin xyz="0.0000 0.0450 0.1640" rpy="0 0 0" /><geometry><box size="0.0250 0.0250 0.2120" /></geometry><material name="frame_post_1_m"><color rgba="0.72 0.74 0.77 1" /></material></visual><collision name="frame_post_1_c"><origin xyz="0.0000 0.0450 0.1640" rpy="0 0 0" /><geometry><box size="0.0250 0.0250 0.2120" /></geometry></collision><visual name="shoulder_bar"><origin xyz="0.0000 0.0000 0.1925" rpy="0 0 0" /><geometry><box size="0.0250 0.1900 0.0250" /></geometry><material name="shoulder_bar_m"><color rgba="0.72 0.74 0.77 1" /></material></visual><collision name="shoulder_bar_c"><origin xyz="0.0000 0.0000 0.1925" rpy="0 0 0" /><geometry><box size="0.0250 0.1900 0.0250" /></geometry></collision><visual name="top_plate"><origin xyz="0.0000 0.0000 0.2740" rpy="0 0 0" /><geometry><box size="0.0800 0.1200 0.0080" /></geometry><material name="top_plate_m"><color rgba="0.72 0.74 0.77 1" /></material></visual><collision name="top_plate_c"><origin xyz="0.0000 0.0000 0.2740" rpy="0 0 0" /><geometry><box size="0.0800 0.1200 0.0080" /></geometry></collision><visual name="electronics_plate"><origin xyz="-0.0338 0.0000 0.1150" rpy="0 0 0" /><geometry><box size="0.0425 0.0700 0.0900" /></geometry><material name="electronics_plate_m"><color rgba="0.12 0.12 0.13 1" /></material></visual><collision name="electronics_plate_c"><origin xyz="-0.0338 0.0000 0.1150" rpy="0 0 0" /><geometry><box size="0.0425 0.0700 0.0900" /></geometry></collision><visual name="neck"><origin xyz="0 0 0.316" rpy="0 0 0" /><geometry><cylinder radius="0.014" length="0.076" /></geometry><material name="neck_m"><color rgba="0.07 0.07 0.08 1" /></material></visual><collision name="neck_c"><origin xyz="0 0 0.316" rpy="0 0 0" /><geometry><cylinder radius="0.014" length="0.076" /></geometry></collision><inertial><mass value="3.3" /><origin xyz="0 0 0.12" rpy="0 0 0" /><inertia ixx="0.03" iyy="0.03" izz="0.01" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="torso_yaw" type="revolute"><parent link="lift_top" /><child link="torso_frame" /><origin xyz="0 0 0.495" rpy="0 0 0" /><axis xyz="0 0 1" /><limit lower="-3.141592653589793" upper="3.141592653589793" effort="60" velocity="2" /></joint><link name="torso_cover"><visual name="torso_waist"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="body_meshes/torso_waist.stl" /></geometry><material name="torso_waist_m"><color rgba="0.07 0.07 0.08 1" /></material></visual><visual name="torso_chest"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="body_meshes/torso_chest.stl" /></geometry><material name="torso_chest_m"><color rgba="0.90 0.90 0.89 1" /></material></visual><visual name="torso_logo"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="body_meshes/torso_logo.stl" /></geometry><material name="torso_logo_m"><color rgba="0.07 0.07 0.08 1" /></material></visual><inertial><mass value="0.6" /><origin xyz="0 0 0.15" rpy="0 0 0" /><inertia ixx="0.005" iyy="0.005" izz="0.003" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="torso_cover_fixed" type="fixed"><parent link="torso_frame" /><child link="torso_cover" /><origin xyz="0 0 0" rpy="0 0 0" /></joint><link name="head_shell"><visual name="head_body"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="body_meshes/head_body.stl" /></geometry><material name="head_body_m"><color rgba="0.90 0.90 0.89 1" /></material></visual><visual name="head_face"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="body_meshes/head_face.stl" /></geometry><material name="head_face_m"><color rgba="0.07 0.07 0.08 1" /></material></visual><visual name="head_lens_0"><origin xyz="0.048 -0.055 0.354" rpy="0 1.5708 0" /><geometry><cylinder radius="0.012" length="0.002" /></geometry><material name="head_lens_0_m"><color rgba="0.02 0.02 0.025 1" /></material></visual><visual name="head_lens_1"><origin xyz="0.048 0.055 0.354" rpy="0 1.5708 0" /><geometry><cylinder radius="0.012" length="0.002" /></geometry><material name="head_lens_1_m"><color rgba="0.02 0.02 0.025 1" /></material></visual><visual name="head_work_light"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="body_meshes/head_work_light.stl" /></geometry><material name="head_work_light_m"><color rgba="1.00 0.97 0.90 1" /></material></visual><visual name="head_status_strip"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="body_meshes/head_status_strip.stl" /></geometry><material name="head_status_strip_m"><color rgba="0.10 0.45 0.95 1" /></material></visual><collision name="head_c"><origin xyz="0 0 0.354" rpy="0 0 0" /><geometry><box size="0.09 0.18 0.064" /></geometry></collision><inertial><mass value="0.30" /><origin xyz="0 0 0.354" rpy="0 0 0" /><inertia ixx="0.001" iyy="0.001" izz="0.001" ixy="0" ixz="0" iyz="0" /></inertial></link><link name="head_tilt"><inertial><mass value="0.001" /><origin xyz="0 0 0" rpy="0 0 0" /><inertia ixx="1e-7" iyy="1e-7" izz="1e-7" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="head_pitch" type="revolute"><parent link="torso_frame" /><child link="head_tilt" /><origin xyz="0 0 0.354" rpy="0 0 0" /><axis xyz="0 1 0" /><limit lower="-0.523599" upper="0.523599" effort="5" velocity="3" /></joint><joint name="head_fixed" type="fixed"><parent link="head_tilt" /><child link="head_shell" /><origin xyz="0 0 -0.354" rpy="0 0 0" /></joint><link name="left_openarm_link7"><visual name="left_openarm_link7_v0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_openarm_link7_link7_0.stl" /></geometry><material name="left_openarm_link7_m0"><color rgba="0.90 0.90 0.89 1" /></material></visual><collision name="left_openarm_link7_c0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_openarm_link7_link7_0.stl" /></geometry></collision><visual name="left_openarm_link7_v1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_openarm_link7_link7_1.stl" /></geometry><material name="left_openarm_link7_m1"><color rgba="0.07 0.07 0.08 1" /></material></visual><collision name="left_openarm_link7_c1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_openarm_link7_link7_1.stl" /></geometry></collision><inertial><mass value="0.35" /><origin xyz="0 0 0.02" rpy="0 0 0" /><inertia ixx="1e-4" iyy="1e-4" izz="1e-4" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="left_openarm_link7_fixed" type="fixed"><parent link="l_hand_mount" /><child link="left_openarm_link7" /><origin xyz="-0.000000 -0.000000 -0.020000" rpy="1.570796 0.000000 0.000000" /></joint><link name="left_gripper_base"><visual name="left_gripper_base_v0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_gripper_base_hand_0.stl" /></geometry><material name="left_gripper_base_m0"><color rgba="0.90 0.90 0.89 1" /></material></visual><collision name="left_gripper_base_c0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_gripper_base_hand_0.stl" /></geometry></collision><visual name="left_gripper_base_v1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_gripper_base_hand_1.stl" /></geometry><material name="left_gripper_base_m1"><color rgba="0.90 0.90 0.89 1" /></material></visual><collision name="left_gripper_base_c1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_gripper_base_hand_1.stl" /></geometry></collision><inertial><mass value="0.25" /><origin xyz="0 0 0.02" rpy="0 0 0" /><inertia ixx="1e-4" iyy="1e-4" izz="1e-4" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="left_gripper_base_fixed" type="fixed"><parent link="left_openarm_link7" /><child link="left_gripper_base" /><origin xyz="0.000000 -0.004500 0.100100" rpy="0.000000 -0.000000 0.000000" /></joint><link name="left_finger_a"><visual name="left_finger_a_v0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_gripper_finger1_finger_0.stl" /></geometry><material name="left_finger_a_m0"><color rgba="0.90 0.90 0.89 1" /></material></visual><collision name="left_finger_a_c0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_gripper_finger1_finger_0.stl" /></geometry></collision><visual name="left_finger_a_v1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_gripper_finger1_finger_1.stl" /></geometry><material name="left_finger_a_m1"><color rgba="0.07 0.07 0.08 1" /></material></visual><collision name="left_finger_a_c1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_gripper_finger1_finger_1.stl" /></geometry></collision><inertial><mass value="0.03" /><origin xyz="0 0 0.02" rpy="0 0 0" /><inertia ixx="1e-4" iyy="1e-4" izz="1e-4" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="left_finger_a" type="prismatic"><parent link="left_gripper_base" /><child link="left_finger_a" /><origin xyz="0.000000 0.000000 0.015000" rpy="0.000000 -0.000000 0.000000" /><axis xyz="0.0 -1.0 0.0" /><limit lower="0" upper="0.044" effort="60" velocity="0.1" /></joint><link name="left_finger_b"><visual name="left_finger_b_v0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_gripper_finger2_finger_0.stl" /></geometry><material name="left_finger_b_m0"><color rgba="0.90 0.90 0.89 1" /></material></visual><collision name="left_finger_b_c0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_gripper_finger2_finger_0.stl" /></geometry></collision><visual name="left_finger_b_v1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_gripper_finger2_finger_1.stl" /></geometry><material name="left_finger_b_m1"><color rgba="0.07 0.07 0.08 1" /></material></visual><collision name="left_finger_b_c1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_left_gripper_finger2_finger_1.stl" /></geometry></collision><inertial><mass value="0.03" /><origin xyz="0 0 0.02" rpy="0 0 0" /><inertia ixx="1e-4" iyy="1e-4" izz="1e-4" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="left_finger_b" type="prismatic"><parent link="left_gripper_base" /><child link="left_finger_b" /><origin xyz="0.000000 0.012000 0.015000" rpy="0.000000 -0.000000 0.000000" /><axis xyz="0.0 1.0 0.0" /><limit lower="0" upper="0.044" effort="60" velocity="0.1" /></joint><link name="right_openarm_link7"><visual name="right_openarm_link7_v0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_openarm_link7_link7_0.stl" /></geometry><material name="right_openarm_link7_m0"><color rgba="0.90 0.90 0.89 1" /></material></visual><collision name="right_openarm_link7_c0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_openarm_link7_link7_0.stl" /></geometry></collision><visual name="right_openarm_link7_v1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_openarm_link7_link7_1.stl" /></geometry><material name="right_openarm_link7_m1"><color rgba="0.07 0.07 0.08 1" /></material></visual><collision name="right_openarm_link7_c1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_openarm_link7_link7_1.stl" /></geometry></collision><inertial><mass value="0.35" /><origin xyz="0 0 0.02" rpy="0 0 0" /><inertia ixx="1e-4" iyy="1e-4" izz="1e-4" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="right_openarm_link7_fixed" type="fixed"><parent link="r_hand_mount" /><child link="right_openarm_link7" /><origin xyz="0.000000 0.000000 -0.020000" rpy="1.570796 -0.000000 3.141590" /></joint><link name="right_gripper_base"><visual name="right_gripper_base_v0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_gripper_base_hand_0.stl" /></geometry><material name="right_gripper_base_m0"><color rgba="0.90 0.90 0.89 1" /></material></visual><collision name="right_gripper_base_c0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_gripper_base_hand_0.stl" /></geometry></collision><visual name="right_gripper_base_v1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_gripper_base_hand_1.stl" /></geometry><material name="right_gripper_base_m1"><color rgba="0.90 0.90 0.89 1" /></material></visual><collision name="right_gripper_base_c1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_gripper_base_hand_1.stl" /></geometry></collision><inertial><mass value="0.25" /><origin xyz="0 0 0.02" rpy="0 0 0" /><inertia ixx="1e-4" iyy="1e-4" izz="1e-4" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="right_gripper_base_fixed" type="fixed"><parent link="right_openarm_link7" /><child link="right_gripper_base" /><origin xyz="0.000000 -0.004500 0.100100" rpy="0.000000 -0.000000 0.000000" /></joint><link name="right_finger_a"><visual name="right_finger_a_v0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_gripper_finger1_finger_0.stl" /></geometry><material name="right_finger_a_m0"><color rgba="0.90 0.90 0.89 1" /></material></visual><collision name="right_finger_a_c0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_gripper_finger1_finger_0.stl" /></geometry></collision><visual name="right_finger_a_v1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_gripper_finger1_finger_1.stl" /></geometry><material name="right_finger_a_m1"><color rgba="0.07 0.07 0.08 1" /></material></visual><collision name="right_finger_a_c1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_gripper_finger1_finger_1.stl" /></geometry></collision><inertial><mass value="0.03" /><origin xyz="0 0 0.02" rpy="0 0 0" /><inertia ixx="1e-4" iyy="1e-4" izz="1e-4" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="right_finger_a" type="prismatic"><parent link="right_gripper_base" /><child link="right_finger_a" /><origin xyz="0.000000 0.000000 0.015000" rpy="0.000000 -0.000000 0.000000" /><axis xyz="0.0 -1.0 0.0" /><limit lower="0" upper="0.044" effort="60" velocity="0.1" /></joint><link name="right_finger_b"><visual name="right_finger_b_v0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_gripper_finger2_finger_0.stl" /></geometry><material name="right_finger_b_m0"><color rgba="0.90 0.90 0.89 1" /></material></visual><collision name="right_finger_b_c0"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_gripper_finger2_finger_0.stl" /></geometry></collision><visual name="right_finger_b_v1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_gripper_finger2_finger_1.stl" /></geometry><material name="right_finger_b_m1"><color rgba="0.07 0.07 0.08 1" /></material></visual><collision name="right_finger_b_c1"><origin xyz="0 0 0" rpy="0 0 0" /><geometry><mesh filename="gripper_meshes/mabel_gripper_v1_right_gripper_finger2_finger_1.stl" /></geometry></collision><inertial><mass value="0.03" /><origin xyz="0 0 0.02" rpy="0 0 0" /><inertia ixx="1e-4" iyy="1e-4" izz="1e-4" ixy="0" ixz="0" iyz="0" /></inertial></link><joint name="right_finger_b" type="prismatic"><parent link="right_gripper_base" /><child link="right_finger_b" /><origin xyz="0.000000 0.012000 0.015000" rpy="0.000000 -0.000000 0.000000" /><axis xyz="0.0 1.0 0.0" /><limit lower="0" upper="0.044" effort="60" velocity="0.1" /></joint></robot>

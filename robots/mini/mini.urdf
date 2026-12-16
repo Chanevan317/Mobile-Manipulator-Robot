@@ -1,0 +1,4445 @@
+<robot name="mini">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
+      <mass value="0.0010" />
+      <inertia ixx="1.667e-08" iyy="1.667e-08" izz="1.667e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="foot_plate">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__foot_plate.stl" />
+      </geometry>
+      <material name="base_link_foot_plate_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <collision name="foot_plate_c">
+      <origin xyz="0.12000 0.00000 0.17200" rpy="0 0 0" />
+      <geometry>
+        <box size="0.11000 0.14000 0.00800" />
+      </geometry>
+    </collision>
+    <visual name="electronics_box">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__electronics_box.stl" />
+      </geometry>
+      <material name="base_link_electronics_box_m">
+        <color rgba="0.95 0.55 0.10 1" />
+      </material>
+    </visual>
+    <visual name="mcu_boards">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__mcu_boards.stl" />
+      </geometry>
+      <material name="base_link_mcu_boards_m">
+        <color rgba="0.05 0.35 0.15 1" />
+      </material>
+    </visual>
+    <visual name="post_4040">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__post_4040.stl" />
+      </geometry>
+      <material name="base_link_post_4040_m">
+        <color rgba="0.20 0.21 0.23 1" />
+      </material>
+    </visual>
+    <collision name="post_4040_c">
+      <origin xyz="0.12000 0.00000 0.28800" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04000 0.04000 0.22400" />
+      </geometry>
+    </collision>
+    <visual name="tote">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__tote.stl" />
+      </geometry>
+      <material name="base_link_tote_m">
+        <color rgba="0.20 0.45 0.80 1" />
+      </material>
+    </visual>
+    <collision name="tote_floor_c">
+      <origin xyz="-0.12000 0.00000 0.23750" rpy="0 0 0" />
+      <geometry>
+        <box size="0.34000 0.58000 0.00500" />
+      </geometry>
+    </collision>
+    <collision name="tote_wx0_c">
+      <origin xyz="-0.28750 0.00000 0.32000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.00500 0.58000 0.17000" />
+      </geometry>
+    </collision>
+    <collision name="tote_wx1_c">
+      <origin xyz="0.04750 0.00000 0.32000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.00500 0.58000 0.17000" />
+      </geometry>
+    </collision>
+    <collision name="tote_wy0_c">
+      <origin xyz="-0.12000 -0.28750 0.32000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.34000 0.00500 0.17000" />
+      </geometry>
+    </collision>
+    <collision name="tote_wy1_c">
+      <origin xyz="-0.12000 0.28750 0.32000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.34000 0.00500 0.17000" />
+      </geometry>
+    </collision>
+    <visual name="tote_post_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__tote_post_0.stl" />
+      </geometry>
+      <material name="base_link_tote_post_0_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <collision name="tote_post_0_c">
+      <origin xyz="-0.20000 0.15000 0.20150" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02000 0.02000 0.06700" />
+      </geometry>
+    </collision>
+    <visual name="tote_post_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__tote_post_1.stl" />
+      </geometry>
+      <material name="base_link_tote_post_1_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <collision name="tote_post_1_c">
+      <origin xyz="-0.20000 -0.15000 0.20150" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02000 0.02000 0.06700" />
+      </geometry>
+    </collision>
+    <visual name="tote_post_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__tote_post_2.stl" />
+      </geometry>
+      <material name="base_link_tote_post_2_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <collision name="tote_post_2_c">
+      <origin xyz="0.02000 0.15000 0.20150" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02000 0.02000 0.06700" />
+      </geometry>
+    </collision>
+    <visual name="tote_post_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__tote_post_3.stl" />
+      </geometry>
+      <material name="base_link_tote_post_3_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <collision name="tote_post_3_c">
+      <origin xyz="0.02000 -0.15000 0.20150" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02000 0.02000 0.06700" />
+      </geometry>
+    </collision>
+    <visual name="drag_chain">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__drag_chain.stl" />
+      </geometry>
+      <material name="base_link_drag_chain_m">
+        <color rgba="0.12 0.12 0.13 1" />
+      </material>
+    </visual>
+    <visual name="chain_fixed_bracket">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__chain_fixed_bracket.stl" />
+      </geometry>
+      <material name="base_link_chain_fixed_bracket_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="cable_to_base">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__cable_to_base.stl" />
+      </geometry>
+      <material name="base_link_cable_to_base_m">
+        <color rgba="0.05 0.05 0.05 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="base_body">
+    <inertial>
+      <origin xyz="-0.00235584 0.00210592 0.100235" rpy="0 0 0" />
+      <mass value="16.4536" />
+      <inertia ixx="0.242634" ixy="-0.00367" ixz="-0.00368198" iyy="0.405212" iyz="-0.000402423" izz="0.602559" />
+    </inertial>
+    <visual name="top_plate__2">
+      <origin xyz="0.1375 0 0.1665" rpy="0 0 0" />
+      <geometry>
+        <box size="0.274 0.38 0.003" />
+      </geometry>
+      <material name="em_mat_26" />
+    </visual>
+    <visual name="top_plate__3">
+      <origin xyz="-0.1375 0 0.1665" rpy="0 0 0" />
+      <geometry>
+        <box size="0.274 0.38 0.003" />
+      </geometry>
+      <material name="em_mat_26" />
+    </visual>
+    <visual name="frame_2020__14">
+      <origin xyz="0 0.18 0.155" rpy="0 0 0" />
+      <geometry>
+        <box size="0.55 0.02 0.02" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="frame_2020__15">
+      <origin xyz="0 -0.18 0.155" rpy="0 0 0" />
+      <geometry>
+        <box size="0.55 0.02 0.02" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="frame_2020__16">
+      <origin xyz="0.265 0 0.155" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.34 0.02" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="frame_2020__17">
+      <origin xyz="0.165 0 0.155" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.34 0.02" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="frame_2020__18">
+      <origin xyz="-0.265 0 0.155" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.34 0.02" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="frame_2020__19">
+      <origin xyz="-0.165 0 0.155" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.34 0.02" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="frame_2020__20">
+      <origin xyz="0.165 0 0.051" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.38 0.02" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="frame_2020__21">
+      <origin xyz="-0.165 0 0.051" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.38 0.02" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="frame_2020__22">
+      <origin xyz="0 0.11 0.051" rpy="0 0 0" />
+      <geometry>
+        <box size="0.31 0.02 0.02" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="frame_2020__23">
+      <origin xyz="0 -0.11 0.051" rpy="0 0 0" />
+      <geometry>
+        <box size="0.31 0.02 0.02" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="frame_2020__24">
+      <origin xyz="0.165 0.11 0.103" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.084" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="frame_2020__25">
+      <origin xyz="0.165 -0.11 0.103" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.084" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="frame_2020__26">
+      <origin xyz="-0.165 0.11 0.103" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.084" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="frame_2020__27">
+      <origin xyz="-0.165 -0.11 0.103" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02 0.02 0.084" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="bottom_plate__1">
+      <origin xyz="0 0 0.0395" rpy="0 0 0" />
+      <geometry>
+        <box size="0.35 0.234 0.003" />
+      </geometry>
+      <material name="em_mat_26" />
+    </visual>
+    <visual name="battery">
+      <origin xyz="-0.08 0 0.101" rpy="0 0 0" />
+      <geometry>
+        <box size="0.14 0.23 0.08" />
+      </geometry>
+      <material name="em_mat_27" />
+    </visual>
+    <visual name="compute">
+      <origin xyz="0.06 -0.043 0.077" rpy="0 0 0" />
+      <geometry>
+        <box size="0.11 0.11 0.072" />
+      </geometry>
+      <material name="em_mat_27" />
+    </visual>
+    <visual name="drivers">
+      <origin xyz="0.0775 0.0575 0.091" rpy="0 0 0" />
+      <geometry>
+        <box size="0.145 0.081 0.1" />
+      </geometry>
+      <material name="em_mat_27" />
+    </visual>
+    <visual name="suspension__16">
+      <origin xyz="0.215 0.225 0.076" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.03 0.06" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="drive_motor__4">
+      <origin xyz="0.215 0.14 0.076" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0225" length="0.14" />
+      </geometry>
+      <material name="em_mat_29" />
+    </visual>
+    <visual name="suspension__17">
+      <origin xyz="0.18 0.2 0.088" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.04 0.012" />
+      </geometry>
+      <material name="em_mat_27" />
+    </visual>
+    <visual name="suspension__18">
+      <origin xyz="0.18 0.2 0.124" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.04 0.012" />
+      </geometry>
+      <material name="em_mat_27" />
+    </visual>
+    <visual name="suspension__19">
+      <origin xyz="0.25 0.202 0.111" rpy="0.35 0 0" />
+      <geometry>
+        <cylinder radius="0.011" length="0.098" />
+      </geometry>
+      <material name="em_mat_30" />
+    </visual>
+    <visual name="suspension__20">
+      <origin xyz="0.215 -0.225 0.076" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.03 0.06" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="drive_motor__5">
+      <origin xyz="0.215 -0.14 0.076" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0225" length="0.14" />
+      </geometry>
+      <material name="em_mat_29" />
+    </visual>
+    <visual name="suspension__21">
+      <origin xyz="0.18 -0.2 0.088" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.04 0.012" />
+      </geometry>
+      <material name="em_mat_27" />
+    </visual>
+    <visual name="suspension__22">
+      <origin xyz="0.18 -0.2 0.124" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.04 0.012" />
+      </geometry>
+      <material name="em_mat_27" />
+    </visual>
+    <visual name="suspension__23">
+      <origin xyz="0.25 -0.202 0.111" rpy="-0.35 0 0" />
+      <geometry>
+        <cylinder radius="0.011" length="0.098" />
+      </geometry>
+      <material name="em_mat_30" />
+    </visual>
+    <visual name="suspension__24">
+      <origin xyz="-0.215 0.225 0.076" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.03 0.06" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="drive_motor__6">
+      <origin xyz="-0.215 0.14 0.076" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0225" length="0.14" />
+      </geometry>
+      <material name="em_mat_29" />
+    </visual>
+    <visual name="suspension__25">
+      <origin xyz="-0.18 0.2 0.088" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.04 0.012" />
+      </geometry>
+      <material name="em_mat_27" />
+    </visual>
+    <visual name="suspension__26">
+      <origin xyz="-0.18 0.2 0.124" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.04 0.012" />
+      </geometry>
+      <material name="em_mat_27" />
+    </visual>
+    <visual name="suspension__27">
+      <origin xyz="-0.25 0.202 0.111" rpy="0.35 0 0" />
+      <geometry>
+        <cylinder radius="0.011" length="0.098" />
+      </geometry>
+      <material name="em_mat_30" />
+    </visual>
+    <visual name="suspension__28">
+      <origin xyz="-0.215 -0.225 0.076" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.03 0.06" />
+      </geometry>
+      <material name="em_mat_00" />
+    </visual>
+    <visual name="drive_motor__7">
+      <origin xyz="-0.215 -0.14 0.076" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.0225" length="0.14" />
+      </geometry>
+      <material name="em_mat_29" />
+    </visual>
+    <visual name="suspension__29">
+      <origin xyz="-0.18 -0.2 0.088" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.04 0.012" />
+      </geometry>
+      <material name="em_mat_27" />
+    </visual>
+    <visual name="suspension__30">
+      <origin xyz="-0.18 -0.2 0.124" rpy="0 0 0" />
+      <geometry>
+        <box size="0.008 0.04 0.012" />
+      </geometry>
+      <material name="em_mat_27" />
+    </visual>
+    <visual name="suspension__31">
+      <origin xyz="-0.25 -0.202 0.111" rpy="-0.35 0 0" />
+      <geometry>
+        <cylinder radius="0.011" length="0.098" />
+      </geometry>
+      <material name="em_mat_30" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.103" rpy="0 0 0" />
+      <geometry>
+        <box size="0.55 0.38 0.13" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.215 0.155 0.076" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.17 0.06" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.215 -0.155 0.076" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.17 0.06" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.215 0.155 0.076" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.17 0.06" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="-0.215 -0.155 0.076" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05 0.17 0.06" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.000277813" ixy="0" ixz="0" iyy="0.0004375" iyz="0" izz="0.000277813" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.049" />
+      </geometry>
+      <material name="em_mat_31" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.048" length="0.045" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_6">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_8">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_10">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_11">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_12">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_13">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fl_roller_14">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.000277813" ixy="0" ixz="0" iyy="0.0004375" iyz="0" izz="0.000277813" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.049" />
+      </geometry>
+      <material name="em_mat_31" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.048" length="0.045" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_6">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_8">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_10">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_11">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_12">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_13">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_fr_roller_14">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.000277813" ixy="0" ixz="0" iyy="0.0004375" iyz="0" izz="0.000277813" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.049" />
+      </geometry>
+      <material name="em_mat_31" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.048" length="0.045" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_6">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_8">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_10">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_11">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_12">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_13">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rl_roller_14">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.35" />
+      <inertia ixx="0.000277813" ixy="0" ixz="0" iyy="0.0004375" iyz="0" izz="0.000277813" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.05" length="0.049" />
+      </geometry>
+      <material name="em_mat_31" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0" />
+      <geometry>
+        <cylinder radius="0.048" length="0.045" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_0">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_2">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_3">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_4">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_5">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_6">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_7">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_8">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_9">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_10">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_11">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_12">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_13">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="wheel_rr_roller_14">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.012" />
+      <inertia ixx="2.14675e-06" ixy="0" ixz="0" iyy="2.14675e-06" iyz="0" izz="1.0935e-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.0135" length="0.04" />
+      </geometry>
+      <material name="em_mat_32" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.0135" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.016" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.011475" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="lidar_front_left">
+    <inertial>
+      <origin xyz="0 0 0.0162391" rpy="0 0 0" />
+      <mass value="0.23" />
+      <inertia ixx="0.000131254" ixy="0" ixz="0" iyy="0.000131254" iyz="0" izz="0.00016918" />
+    </inertial>
+    <visual name="lidar__2">
+      <origin xyz="0 0 0.0205" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.038" length="0.041" />
+      </geometry>
+      <material name="em_mat_33" />
+    </visual>
+    <visual name="lidar_bracket__4">
+      <origin xyz="0 0 -0.004" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.008" />
+      </geometry>
+      <material name="em_mat_34" />
+    </visual>
+    <visual name="lidar_bracket__5">
+      <origin xyz="-0.0575 -0.011 -0.004" rpy="0 0 0" />
+      <geometry>
+        <box size="0.045 0.022 0.008" />
+      </geometry>
+      <material name="em_mat_34" />
+    </visual>
+    <visual name="lidar_guard__6">
+      <origin xyz="0 0 0.0485" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.046" length="0.005" />
+      </geometry>
+      <material name="em_mat_34" />
+    </visual>
+    <visual name="lidar_guard__7">
+      <origin xyz="-0.0432259 -0.0157329 0.0485" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.005" />
+      </geometry>
+      <material name="em_mat_34" />
+    </visual>
+    <visual name="lidar_guard__8">
+      <origin xyz="-0.0432259 -0.0157329 0.023" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.005" length="0.046" />
+      </geometry>
+      <material name="em_mat_34" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0205" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.038" length="0.041" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.004" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.0485" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.046" length="0.005" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="lidar_front_left_scan">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08" />
+    </inertial>
+  </link>
+  <link name="lidar_rear_right">
+    <inertial>
+      <origin xyz="0 0 0.0162391" rpy="0 0 0" />
+      <mass value="0.23" />
+      <inertia ixx="0.000131254" ixy="0" ixz="0" iyy="0.000131254" iyz="0" izz="0.00016918" />
+    </inertial>
+    <visual name="lidar__3">
+      <origin xyz="0 0 0.0205" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.038" length="0.041" />
+      </geometry>
+      <material name="em_mat_33" />
+    </visual>
+    <visual name="lidar_bracket__6">
+      <origin xyz="0 0 -0.004" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.008" />
+      </geometry>
+      <material name="em_mat_34" />
+    </visual>
+    <visual name="lidar_bracket__7">
+      <origin xyz="-0.0575 -0.011 -0.004" rpy="0 0 0" />
+      <geometry>
+        <box size="0.045 0.022 0.008" />
+      </geometry>
+      <material name="em_mat_34" />
+    </visual>
+    <visual name="lidar_guard__9">
+      <origin xyz="0 0 0.0485" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.046" length="0.005" />
+      </geometry>
+      <material name="em_mat_34" />
+    </visual>
+    <visual name="lidar_guard__10">
+      <origin xyz="-0.0432259 -0.0157329 0.0485" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.007" length="0.005" />
+      </geometry>
+      <material name="em_mat_34" />
+    </visual>
+    <visual name="lidar_guard__11">
+      <origin xyz="-0.0432259 -0.0157329 0.023" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.005" length="0.046" />
+      </geometry>
+      <material name="em_mat_34" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0205" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.038" length="0.041" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 -0.004" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.008" />
+      </geometry>
+    </collision>
+    <collision>
+      <origin xyz="0 0 0.0485" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.046" length="0.005" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="lidar_rear_right_scan">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.001" />
+      <inertia ixx="1e-08" ixy="0" ixz="0" iyy="1e-08" iyz="0" izz="1e-08" />
+    </inertial>
+  </link>
+  <material name="em_mat_00">
+    <color rgba="0.78 0.8 0.83 1" />
+  </material>
+  <material name="em_mat_26">
+    <color rgba="0.2 0.21 0.23 1" />
+  </material>
+  <material name="em_mat_27">
+    <color rgba="0.18 0.21 0.25 1" />
+  </material>
+  <material name="em_mat_29">
+    <color rgba="0.9 0.45 0.12 1" />
+  </material>
+  <material name="em_mat_30">
+    <color rgba="0.85 0.16 0.14 1" />
+  </material>
+  <material name="em_mat_31">
+    <color rgba="0.62 0.66 0.7 1" />
+  </material>
+  <material name="em_mat_32">
+    <color rgba="0.13 0.16 0.19 1" />
+  </material>
+  <material name="em_mat_33">
+    <color rgba="0.1 0.1 0.11 1" />
+  </material>
+  <material name="em_mat_34">
+    <color rgba="0.92 0.92 0.95 1" />
+  </material>
+  <joint name="base_body_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="base_body" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <joint name="wheel_fl_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="wheel_fl" />
+    <origin xyz="0.215 0.2675 0.076" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1e+09" upper="1e+09" effort="3" velocity="26.8" />
+    <dynamics damping="0.1" friction="0.05" />
+  </joint>
+  <joint name="wheel_fl_roller_0_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_0" />
+    <origin xyz="0 0 0.0625" rpy="-1.5708 0.785398 -0.785398" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_1_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_1" />
+    <origin xyz="0.025421 0 0.0570966" rpy="-1.9571 0.702299 -0.997183" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_2_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_2" />
+    <origin xyz="0.0464466 0 0.0418207" rpy="-2.2099 0.492859 -0.927821" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_3_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_3" />
+    <origin xyz="0.059441 0 0.0193136" rpy="-2.33111 0.220285 -0.504606" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_4_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_4" />
+    <origin xyz="0.0621576 0 -0.00653303" rpy="-2.35345 -0.0739803 0.177526" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_5_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_5" />
+    <origin xyz="0.0541266 0 -0.03125" rpy="-2.28452 -0.361367 0.76077" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_6_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_6" />
+    <origin xyz="0.0367366 0 -0.0505636" rpy="-2.10219 -0.609017 1.00459" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_7_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_7" />
+    <origin xyz="0.0129945 0 -0.0611342" rpy="-1.77579 -0.763778 0.917176" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_8_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_8" />
+    <origin xyz="-0.0129945 0 -0.0611342" rpy="-1.36581 -0.763778 0.631528" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_9_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_9" />
+    <origin xyz="-0.0367366 0 -0.0505636" rpy="-1.03941 -0.609017 0.355842" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_10_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_10" />
+    <origin xyz="-0.0541266 0 -0.03125" rpy="-0.857072 -0.361367 0.166525" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_11_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_11" />
+    <origin xyz="-0.0621576 0 -0.00653303" rpy="-0.788145 -0.0739803 0.0307743" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_12_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_12" />
+    <origin xyz="-0.059441 0 0.0193136" rpy="-0.810479 0.220285 -0.0948115" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_13_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_13" />
+    <origin xyz="-0.0464466 0 0.0418207" rpy="-0.931697 0.492859 -0.251592" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fl_roller_14_joint" type="continuous">
+    <parent link="wheel_fl" />
+    <child link="wheel_fl_roller_14" />
+    <origin xyz="-0.025421 0 0.0570966" rpy="-1.1845 0.702299 -0.483314" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="wheel_fr" />
+    <origin xyz="0.215 -0.2675 0.076" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1e+09" upper="1e+09" effort="3" velocity="26.8" />
+    <dynamics damping="0.1" friction="0.05" />
+  </joint>
+  <joint name="wheel_fr_roller_0_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_0" />
+    <origin xyz="0 0 0.0625" rpy="-1.5708 -0.785398 0.785398" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_1_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_1" />
+    <origin xyz="0.025421 0 0.0570966" rpy="-1.1845 -0.702299 0.483314" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_2_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_2" />
+    <origin xyz="0.0464466 0 0.0418207" rpy="-0.931697 -0.492859 0.251592" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_3_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_3" />
+    <origin xyz="0.059441 0 0.0193136" rpy="-0.810479 -0.220285 0.0948115" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_4_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_4" />
+    <origin xyz="0.0621576 0 -0.00653303" rpy="-0.788145 0.0739803 -0.0307743" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_5_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_5" />
+    <origin xyz="0.0541266 0 -0.03125" rpy="-0.857072 0.361367 -0.166525" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_6_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_6" />
+    <origin xyz="0.0367366 0 -0.0505636" rpy="-1.03941 0.609017 -0.355842" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_7_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_7" />
+    <origin xyz="0.0129945 0 -0.0611342" rpy="-1.36581 0.763778 -0.631528" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_8_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_8" />
+    <origin xyz="-0.0129945 0 -0.0611342" rpy="-1.77579 0.763778 -0.917176" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_9_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_9" />
+    <origin xyz="-0.0367366 0 -0.0505636" rpy="-2.10219 0.609017 -1.00459" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_10_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_10" />
+    <origin xyz="-0.0541266 0 -0.03125" rpy="-2.28452 0.361367 -0.76077" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_11_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_11" />
+    <origin xyz="-0.0621576 0 -0.00653303" rpy="-2.35345 0.0739803 -0.177526" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_12_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_12" />
+    <origin xyz="-0.059441 0 0.0193136" rpy="-2.33111 -0.220285 0.504606" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_13_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_13" />
+    <origin xyz="-0.0464466 0 0.0418207" rpy="-2.2099 -0.492859 0.927821" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_fr_roller_14_joint" type="continuous">
+    <parent link="wheel_fr" />
+    <child link="wheel_fr_roller_14" />
+    <origin xyz="-0.025421 0 0.0570966" rpy="-1.9571 -0.702299 0.997183" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="wheel_rl" />
+    <origin xyz="-0.215 0.2675 0.076" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1e+09" upper="1e+09" effort="3" velocity="26.8" />
+    <dynamics damping="0.1" friction="0.05" />
+  </joint>
+  <joint name="wheel_rl_roller_0_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_0" />
+    <origin xyz="0 0 0.0625" rpy="-1.5708 -0.785398 0.785398" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_1_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_1" />
+    <origin xyz="0.025421 0 0.0570966" rpy="-1.1845 -0.702299 0.483314" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_2_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_2" />
+    <origin xyz="0.0464466 0 0.0418207" rpy="-0.931697 -0.492859 0.251592" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_3_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_3" />
+    <origin xyz="0.059441 0 0.0193136" rpy="-0.810479 -0.220285 0.0948115" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_4_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_4" />
+    <origin xyz="0.0621576 0 -0.00653303" rpy="-0.788145 0.0739803 -0.0307743" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_5_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_5" />
+    <origin xyz="0.0541266 0 -0.03125" rpy="-0.857072 0.361367 -0.166525" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_6_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_6" />
+    <origin xyz="0.0367366 0 -0.0505636" rpy="-1.03941 0.609017 -0.355842" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_7_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_7" />
+    <origin xyz="0.0129945 0 -0.0611342" rpy="-1.36581 0.763778 -0.631528" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_8_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_8" />
+    <origin xyz="-0.0129945 0 -0.0611342" rpy="-1.77579 0.763778 -0.917176" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_9_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_9" />
+    <origin xyz="-0.0367366 0 -0.0505636" rpy="-2.10219 0.609017 -1.00459" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_10_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_10" />
+    <origin xyz="-0.0541266 0 -0.03125" rpy="-2.28452 0.361367 -0.76077" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_11_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_11" />
+    <origin xyz="-0.0621576 0 -0.00653303" rpy="-2.35345 0.0739803 -0.177526" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_12_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_12" />
+    <origin xyz="-0.059441 0 0.0193136" rpy="-2.33111 -0.220285 0.504606" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_13_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_13" />
+    <origin xyz="-0.0464466 0 0.0418207" rpy="-2.2099 -0.492859 0.927821" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rl_roller_14_joint" type="continuous">
+    <parent link="wheel_rl" />
+    <child link="wheel_rl_roller_14" />
+    <origin xyz="-0.025421 0 0.0570966" rpy="-1.9571 -0.702299 0.997183" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="wheel_rr" />
+    <origin xyz="-0.215 -0.2675 0.076" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1e+09" upper="1e+09" effort="3" velocity="26.8" />
+    <dynamics damping="0.1" friction="0.05" />
+  </joint>
+  <joint name="wheel_rr_roller_0_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_0" />
+    <origin xyz="0 0 0.0625" rpy="-1.5708 0.785398 -0.785398" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_1_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_1" />
+    <origin xyz="0.025421 0 0.0570966" rpy="-1.9571 0.702299 -0.997183" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_2_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_2" />
+    <origin xyz="0.0464466 0 0.0418207" rpy="-2.2099 0.492859 -0.927821" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_3_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_3" />
+    <origin xyz="0.059441 0 0.0193136" rpy="-2.33111 0.220285 -0.504606" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_4_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_4" />
+    <origin xyz="0.0621576 0 -0.00653303" rpy="-2.35345 -0.0739803 0.177526" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_5_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_5" />
+    <origin xyz="0.0541266 0 -0.03125" rpy="-2.28452 -0.361367 0.76077" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_6_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_6" />
+    <origin xyz="0.0367366 0 -0.0505636" rpy="-2.10219 -0.609017 1.00459" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_7_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_7" />
+    <origin xyz="0.0129945 0 -0.0611342" rpy="-1.77579 -0.763778 0.917176" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_8_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_8" />
+    <origin xyz="-0.0129945 0 -0.0611342" rpy="-1.36581 -0.763778 0.631528" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_9_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_9" />
+    <origin xyz="-0.0367366 0 -0.0505636" rpy="-1.03941 -0.609017 0.355842" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_10_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_10" />
+    <origin xyz="-0.0541266 0 -0.03125" rpy="-0.857072 -0.361367 0.166525" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_11_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_11" />
+    <origin xyz="-0.0621576 0 -0.00653303" rpy="-0.788145 -0.0739803 0.0307743" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_12_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_12" />
+    <origin xyz="-0.059441 0 0.0193136" rpy="-0.810479 0.220285 -0.0948115" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_13_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_13" />
+    <origin xyz="-0.0464466 0 0.0418207" rpy="-0.931697 0.492859 -0.251592" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="wheel_rr_roller_14_joint" type="continuous">
+    <parent link="wheel_rr" />
+    <child link="wheel_rr_roller_14" />
+    <origin xyz="-0.025421 0 0.0570966" rpy="-1.1845 0.702299 -0.483314" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1e+09" upper="1e+09" effort="0" velocity="200" />
+    <dynamics damping="0.0005" friction="0" />
+  </joint>
+  <joint name="lidar_front_left_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="lidar_front_left" />
+    <origin xyz="0.275 0.19 0.176" rpy="0 0 0" />
+  </joint>
+  <joint name="lidar_front_left_scan_fixed" type="fixed">
+    <parent link="lidar_front_left" />
+    <child link="lidar_front_left_scan" />
+    <origin xyz="0 0 0.03" rpy="0 0 0" />
+  </joint>
+  <joint name="lidar_rear_right_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="lidar_rear_right" />
+    <origin xyz="-0.275 -0.19 0.176" rpy="0 0 3.14159" />
+  </joint>
+  <joint name="lidar_rear_right_scan_fixed" type="fixed">
+    <parent link="lidar_rear_right" />
+    <child link="lidar_rear_right_scan" />
+    <origin xyz="0 0 0.03" rpy="0 0 0" />
+  </joint>
+  <link name="column">
+    <inertial>
+      <origin xyz="0.00000 0.00000 0.50000" rpy="0 0 0" />
+      <mass value="4.4000" />
+      <inertia ixx="3.690e-01" iyy="3.680e-01" izz="3.667e-03" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="cbeam_beam">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/mobile_manipulator_description/generator/cbeam/beam.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="column_cbeam_beam_m">
+        <color rgba="0.12 0.12 0.13 1" />
+      </material>
+    </visual>
+    <visual name="cbeam_column_hw">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/mobile_manipulator_description/generator/cbeam/column_hw.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="column_cbeam_column_hw_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="cbeam_motor">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/mobile_manipulator_description/generator/cbeam/motor.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="column_cbeam_motor_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+    <visual name="cbeam_top">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/mobile_manipulator_description/generator/cbeam/top.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="column_cbeam_top_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <collision name="beam_c">
+      <origin xyz="0 0 0.5" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04 0.08 1.0" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="column_fixed" type="fixed">
+    <parent link="base_link" />
+    <child link="column" />
+    <origin xyz="0.16000 0.00000 0.30000" rpy="0 0 3.141592653589793" />
+  </joint>
+  <link name="carriage">
+    <inertial>
+      <origin xyz="-0.01500 0.00000 0.00000" rpy="0 0 0" />
+      <mass value="0.4000" />
+      <inertia ixx="1.042e-03" iyy="5.508e-04" izz="5.508e-04" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="cbeam_carriage">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/mobile_manipulator_description/generator/cbeam/carriage.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="carriage_cbeam_carriage_m">
+        <color rgba="0.12 0.12 0.13 1" />
+      </material>
+    </visual>
+    <collision name="plate_c">
+      <origin xyz="-0.0245 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.006 0.125 0.125" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="lift" type="prismatic">
+    <parent link="column" />
+    <child link="carriage" />
+    <origin xyz="0.00000 0.00000 0.06450" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="0.00000" upper="0.87100" effort="2000" velocity="0.1" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="torso">
+    <inertial>
+      <origin xyz="0.03499 0.00048 0.07004" rpy="0 0 0" />
+      <mass value="0.9656" />
+      <inertia ixx="3.484e-03" iyy="3.155e-03" izz="2.462e-03" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="shell">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__shell.stl" />
+      </geometry>
+      <material name="torso_shell_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="shell_c">
+      <origin xyz="0.04600 0.00000 0.07400" rpy="0 0 0" />
+      <geometry>
+        <box size="0.09200 0.17000 0.20800" />
+      </geometry>
+    </collision>
+    <visual name="window_frame">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__window_frame.stl" />
+      </geometry>
+      <material name="torso_window_frame_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+    <visual name="shoulder_servo_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__shoulder_servo_0.stl" />
+      </geometry>
+      <material name="torso_shoulder_servo_0_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="m5_0_30_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_0_30_0.stl" />
+      </geometry>
+      <material name="torso_m5_0_30_0_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="m5_0_30_30">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_0_30_30.stl" />
+      </geometry>
+      <material name="torso_m5_0_30_30_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="m5_0_40_10">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_0_40_10.stl" />
+      </geometry>
+      <material name="torso_m5_0_40_10_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="m5_0_40_-10">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_0_40_-10.stl" />
+      </geometry>
+      <material name="torso_m5_0_40_-10_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="gear20_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__gear20_0.stl" />
+      </geometry>
+      <material name="torso_gear20_0_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+    <visual name="bearing_6808_0_50">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__bearing_6808_0_50.stl" />
+      </geometry>
+      <material name="torso_bearing_6808_0_50_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="bearing_6808_0_72">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__bearing_6808_0_72.stl" />
+      </geometry>
+      <material name="torso_bearing_6808_0_72_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shoulder_block_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__shoulder_block_0.stl" />
+      </geometry>
+      <material name="torso_shoulder_block_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="shoulder_block_0_c">
+      <origin xyz="0.04600 0.04845 0.07730" rpy="0 0 0" />
+      <geometry>
+        <box size="0.08720 0.06110 0.19460" />
+      </geometry>
+    </collision>
+    <visual name="shoulder_servo_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__shoulder_servo_1.stl" />
+      </geometry>
+      <material name="torso_shoulder_servo_1_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="m5_1_30_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_1_30_0.stl" />
+      </geometry>
+      <material name="torso_m5_1_30_0_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="m5_1_30_30">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_1_30_30.stl" />
+      </geometry>
+      <material name="torso_m5_1_30_30_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="m5_1_40_10">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_1_40_10.stl" />
+      </geometry>
+      <material name="torso_m5_1_40_10_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="m5_1_40_-10">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_1_40_-10.stl" />
+      </geometry>
+      <material name="torso_m5_1_40_-10_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="gear20_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__gear20_1.stl" />
+      </geometry>
+      <material name="torso_gear20_1_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+    <visual name="bearing_6808_1_50">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__bearing_6808_1_50.stl" />
+      </geometry>
+      <material name="torso_bearing_6808_1_50_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="bearing_6808_1_72">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__bearing_6808_1_72.stl" />
+      </geometry>
+      <material name="torso_bearing_6808_1_72_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shoulder_block_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__shoulder_block_1.stl" />
+      </geometry>
+      <material name="torso_shoulder_block_1_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="shoulder_block_1_c">
+      <origin xyz="0.04600 -0.04845 0.07730" rpy="0 0 0" />
+      <geometry>
+        <box size="0.08720 0.06110 0.19460" />
+      </geometry>
+    </collision>
+    <visual name="pan_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__pan_servo.stl" />
+      </geometry>
+      <material name="torso_pan_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="pan_holder">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__pan_holder.stl" />
+      </geometry>
+      <material name="torso_pan_holder_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="pan_holder_c">
+      <origin xyz="0.05250 0.00000 0.15635" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05140 0.03080 0.03850" />
+      </geometry>
+    </collision>
+    <visual name="servo_board">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__servo_board.stl" />
+      </geometry>
+      <material name="torso_servo_board_m">
+        <color rgba="0.05 0.35 0.15 1" />
+      </material>
+    </visual>
+    <visual name="usb_hub">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__usb_hub.stl" />
+      </geometry>
+      <material name="torso_usb_hub_m">
+        <color rgba="0.12 0.12 0.13 1" />
+      </material>
+    </visual>
+    <visual name="dcdc">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__dcdc.stl" />
+      </geometry>
+      <material name="torso_dcdc_m">
+        <color rgba="0.55 0.55 0.58 1" />
+      </material>
+    </visual>
+    <visual name="chain_bracket">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__chain_bracket.stl" />
+      </geometry>
+      <material name="torso_chain_bracket_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="chain_bracket_c">
+      <origin xyz="-0.02755 0.06000 0.00000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05710 0.03000 0.01200" />
+      </geometry>
+    </collision>
+    <visual name="cable_in">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__cable_in.stl" />
+      </geometry>
+      <material name="torso_cable_in_m">
+        <color rgba="0.05 0.05 0.05 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="torso_fixed" type="fixed">
+    <parent link="carriage" />
+    <child link="torso" />
+    <origin xyz="-0.02760 0.00000 0.00000" rpy="0 0 3.141592653589793" />
+  </joint>
+  <link name="left_shoulder">
+    <inertial>
+      <origin xyz="-0.00007 0.01751 -0.01532" rpy="0 0 0" />
+      <mass value="0.1032" />
+      <inertia ixx="6.989e-05" iyy="5.512e-05" izz="5.598e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="roll_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_shoulder__roll_servo.stl" />
+      </geometry>
+      <material name="left_shoulder_roll_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="bracket">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_shoulder__bracket.stl" />
+      </geometry>
+      <material name="left_shoulder_bracket_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="bracket_c">
+      <origin xyz="0.00000 0.02490 0.00000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04800 0.04980 0.04800" />
+      </geometry>
+    </collision>
+    <visual name="hub">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_shoulder__hub.stl" />
+      </geometry>
+      <material name="left_shoulder_hub_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="gear40">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_shoulder__gear40.stl" />
+      </geometry>
+      <material name="left_shoulder_gear40_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_shoulder_pitch" type="revolute">
+    <parent link="torso" />
+    <child link="left_shoulder" />
+    <origin xyz="0.06000 0.08100 0.14000" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.61799" upper="0.52360" effort="3.8" velocity="2.35" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="left_upper_arm">
+    <inertial>
+      <origin xyz="-0.00475 0.01033 -0.05655" rpy="0 0 0" />
+      <mass value="0.1688" />
+      <inertia ixx="2.098e-04" iyy="2.086e-04" izz="8.293e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="elbow_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_upper_arm__elbow_servo.stl" />
+      </geometry>
+      <material name="left_upper_arm_elbow_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="elbow_bearing_-75">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_upper_arm__elbow_bearing_-75.stl" />
+      </geometry>
+      <material name="left_upper_arm_elbow_bearing_-75_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="elbow_bearing_155">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_upper_arm__elbow_bearing_155.stl" />
+      </geometry>
+      <material name="left_upper_arm_elbow_bearing_155_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_upper_arm__shell.stl" />
+      </geometry>
+      <material name="left_upper_arm_shell_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="shell_c">
+      <origin xyz="-0.00280 0.01055 -0.04650" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06960 0.06910 0.14100" />
+      </geometry>
+    </collision>
+    <visual name="elbow_gear20">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_upper_arm__elbow_gear20.stl" />
+      </geometry>
+      <material name="left_upper_arm_elbow_gear20_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_shoulder_roll" type="revolute">
+    <parent link="left_shoulder" />
+    <child link="left_upper_arm" />
+    <origin xyz="0.00000 0.03500 -0.04000" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.00000" upper="1.74533" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="left_forearm">
+    <inertial>
+      <origin xyz="0.00720 0.00006 -0.04381" rpy="0 0 0" />
+      <mass value="0.1165" />
+      <inertia ixx="9.965e-05" iyy="1.112e-04" izz="4.424e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="forearm_roll_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_forearm__forearm_roll_servo.stl" />
+      </geometry>
+      <material name="left_forearm_forearm_roll_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="shell">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_forearm__shell.stl" />
+      </geometry>
+      <material name="left_forearm_shell_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="shell_c">
+      <origin xyz="0.00680 0.00000 -0.03165" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06160 0.05300 0.11130" />
+      </geometry>
+    </collision>
+    <visual name="elbow_gear40">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_forearm__elbow_gear40.stl" />
+      </geometry>
+      <material name="left_forearm_elbow_gear40_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_elbow_pitch" type="revolute">
+    <parent link="left_upper_arm" />
+    <child link="left_forearm" />
+    <origin xyz="0.00000 0.00000 -0.08500" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.00713" upper="0.00000" effort="3.8" velocity="2.35" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="left_forearm_lower">
+    <inertial>
+      <origin xyz="-0.00000 -0.00005 -0.02760" rpy="0 0 0" />
+      <mass value="0.0712" />
+      <inertia ixx="1.689e-05" iyy="1.689e-05" izz="1.256e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="wrist_pitch_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_forearm_lower__wrist_pitch_servo.stl" />
+      </geometry>
+      <material name="left_forearm_lower_wrist_pitch_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="shell">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_forearm_lower__shell.stl" />
+      </geometry>
+      <material name="left_forearm_lower_shell_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="shell_c">
+      <origin xyz="0.00000 0.00000 -0.02730" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04200 0.04200 0.05460" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_forearm_roll" type="revolute">
+    <parent link="left_forearm" />
+    <child link="left_forearm_lower" />
+    <origin xyz="0.00000 0.00000 -0.08800" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.09440" upper="2.09440" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="left_wrist">
+    <inertial>
+      <origin xyz="-0.00004 0.00930 -0.05128" rpy="0 0 0" />
+      <mass value="0.0906" />
+      <inertia ixx="6.462e-05" iyy="5.645e-05" izz="2.904e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="wrist_pan_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_wrist__wrist_pan_servo.stl" />
+      </geometry>
+      <material name="left_wrist_wrist_pan_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="shell">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_wrist__shell.stl" />
+      </geometry>
+      <material name="left_wrist_shell_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="shell_c">
+      <origin xyz="0.00000 0.00555 -0.02640" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04800 0.06410 0.10080" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_wrist_pitch" type="revolute">
+    <parent link="left_forearm_lower" />
+    <child link="left_wrist" />
+    <origin xyz="0.00000 0.00000 -0.04200" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.74533" upper="1.74533" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="left_hand">
+    <inertial>
+      <origin xyz="0.00147 -0.00885 -0.05321" rpy="0 0 0" />
+      <mass value="0.0952" />
+      <inertia ixx="7.926e-05" iyy="6.867e-05" izz="4.098e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="gripper_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_hand__gripper_servo.stl" />
+      </geometry>
+      <material name="left_hand_gripper_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="housing">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_hand__housing.stl" />
+      </geometry>
+      <material name="left_hand_housing_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="housing_c">
+      <origin xyz="0.00000 -0.00780 -0.02740" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05300 0.05960 0.09880" />
+      </geometry>
+    </collision>
+    <visual name="rail_block">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_hand__rail_block.stl" />
+      </geometry>
+      <material name="left_hand_rail_block_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="rail_block_c">
+      <origin xyz="0.02700 0.00000 -0.08100" rpy="0 0 0" />
+      <geometry>
+        <box size="0.00600 0.07200 0.00600" />
+      </geometry>
+    </collision>
+    <visual name="pinion">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_hand__pinion.stl" />
+      </geometry>
+      <material name="left_hand_pinion_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_wrist_pan" type="revolute">
+    <parent link="left_wrist" />
+    <child link="left_hand" />
+    <origin xyz="0.00000 0.00000 -0.06200" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57080" upper="0.95993" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="left_finger_a">
+    <inertial>
+      <origin xyz="0.00366 0.00600 -0.09968" rpy="0 0 0" />
+      <mass value="0.0053" />
+      <inertia ixx="3.518e-07" iyy="7.086e-07" izz="4.099e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="jaw">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_finger_a__jaw.stl" />
+      </geometry>
+      <material name="left_finger_a_jaw_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+    <collision name="jaw_c">
+      <origin xyz="0.01100 0.00600 -0.10250" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03800 0.01000 0.03500" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_finger_a" type="prismatic">
+    <parent link="left_hand" />
+    <child link="left_finger_a" />
+    <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0.00000" upper="0.02800" effort="30" velocity="0.1" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="left_finger_b">
+    <inertial>
+      <origin xyz="0.00366 -0.00600 -0.09968" rpy="0 0 0" />
+      <mass value="0.0053" />
+      <inertia ixx="3.518e-07" iyy="7.086e-07" izz="4.099e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="jaw">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_finger_b__jaw.stl" />
+      </geometry>
+      <material name="left_finger_b_jaw_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+    <collision name="jaw_c">
+      <origin xyz="0.01100 -0.00600 -0.10250" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03800 0.01000 0.03500" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_finger_b" type="prismatic">
+    <parent link="left_hand" />
+    <child link="left_finger_b" />
+    <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0.00000" upper="0.02800" effort="30" velocity="0.1" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="left_tcp">
+    <inertial>
+      <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
+      <mass value="0.0010" />
+      <inertia ixx="1.667e-08" iyy="1.667e-08" izz="1.667e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="left_tcp_fixed" type="fixed">
+    <parent link="left_hand" />
+    <child link="left_tcp" />
+    <origin xyz="0.00000 0.00000 -0.10400" rpy="0 0 0" />
+  </joint>
+  <link name="right_shoulder">
+    <inertial>
+      <origin xyz="-0.00007 -0.01751 -0.01532" rpy="0 0 0" />
+      <mass value="0.1032" />
+      <inertia ixx="6.989e-05" iyy="5.512e-05" izz="5.598e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="roll_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_shoulder__roll_servo.stl" />
+      </geometry>
+      <material name="right_shoulder_roll_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="bracket">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_shoulder__bracket.stl" />
+      </geometry>
+      <material name="right_shoulder_bracket_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="bracket_c">
+      <origin xyz="0.00000 -0.02490 0.00000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04800 0.04980 0.04800" />
+      </geometry>
+    </collision>
+    <visual name="hub">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_shoulder__hub.stl" />
+      </geometry>
+      <material name="right_shoulder_hub_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="gear40">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_shoulder__gear40.stl" />
+      </geometry>
+      <material name="right_shoulder_gear40_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_shoulder_pitch" type="revolute">
+    <parent link="torso" />
+    <child link="right_shoulder" />
+    <origin xyz="0.06000 -0.08100 0.14000" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.61799" upper="0.52360" effort="3.8" velocity="2.35" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="right_upper_arm">
+    <inertial>
+      <origin xyz="-0.00475 -0.01033 -0.05655" rpy="0 0 0" />
+      <mass value="0.1688" />
+      <inertia ixx="2.098e-04" iyy="2.086e-04" izz="8.293e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="elbow_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_upper_arm__elbow_servo.stl" />
+      </geometry>
+      <material name="right_upper_arm_elbow_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="elbow_bearing_-75">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_upper_arm__elbow_bearing_-75.stl" />
+      </geometry>
+      <material name="right_upper_arm_elbow_bearing_-75_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="elbow_bearing_155">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_upper_arm__elbow_bearing_155.stl" />
+      </geometry>
+      <material name="right_upper_arm_elbow_bearing_155_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="shell">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_upper_arm__shell.stl" />
+      </geometry>
+      <material name="right_upper_arm_shell_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="shell_c">
+      <origin xyz="-0.00280 -0.01055 -0.04650" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06960 0.06910 0.14100" />
+      </geometry>
+    </collision>
+    <visual name="elbow_gear20">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_upper_arm__elbow_gear20.stl" />
+      </geometry>
+      <material name="right_upper_arm_elbow_gear20_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_shoulder_roll" type="revolute">
+    <parent link="right_shoulder" />
+    <child link="right_upper_arm" />
+    <origin xyz="0.00000 -0.03500 -0.04000" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.74533" upper="0.00000" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="right_forearm">
+    <inertial>
+      <origin xyz="0.00720 -0.00006 -0.04381" rpy="0 0 0" />
+      <mass value="0.1165" />
+      <inertia ixx="9.965e-05" iyy="1.112e-04" izz="4.424e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="forearm_roll_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_forearm__forearm_roll_servo.stl" />
+      </geometry>
+      <material name="right_forearm_forearm_roll_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="shell">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_forearm__shell.stl" />
+      </geometry>
+      <material name="right_forearm_shell_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="shell_c">
+      <origin xyz="0.00680 0.00000 -0.03165" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06160 0.05300 0.11130" />
+      </geometry>
+    </collision>
+    <visual name="elbow_gear40">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_forearm__elbow_gear40.stl" />
+      </geometry>
+      <material name="right_forearm_elbow_gear40_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_elbow_pitch" type="revolute">
+    <parent link="right_upper_arm" />
+    <child link="right_forearm" />
+    <origin xyz="0.00000 0.00000 -0.08500" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.00713" upper="0.00000" effort="3.8" velocity="2.35" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="right_forearm_lower">
+    <inertial>
+      <origin xyz="0.00000 0.00005 -0.02760" rpy="0 0 0" />
+      <mass value="0.0712" />
+      <inertia ixx="1.689e-05" iyy="1.689e-05" izz="1.256e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="wrist_pitch_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_forearm_lower__wrist_pitch_servo.stl" />
+      </geometry>
+      <material name="right_forearm_lower_wrist_pitch_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="shell">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_forearm_lower__shell.stl" />
+      </geometry>
+      <material name="right_forearm_lower_shell_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="shell_c">
+      <origin xyz="0.00000 0.00000 -0.02730" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04200 0.04200 0.05460" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_forearm_roll" type="revolute">
+    <parent link="right_forearm" />
+    <child link="right_forearm_lower" />
+    <origin xyz="0.00000 0.00000 -0.08800" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.09440" upper="2.09440" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="right_wrist">
+    <inertial>
+      <origin xyz="-0.00004 -0.00930 -0.05128" rpy="0 0 0" />
+      <mass value="0.0906" />
+      <inertia ixx="6.462e-05" iyy="5.645e-05" izz="2.904e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="wrist_pan_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_wrist__wrist_pan_servo.stl" />
+      </geometry>
+      <material name="right_wrist_wrist_pan_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="shell">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_wrist__shell.stl" />
+      </geometry>
+      <material name="right_wrist_shell_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="shell_c">
+      <origin xyz="0.00000 -0.00555 -0.02640" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04800 0.06410 0.10080" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_wrist_pitch" type="revolute">
+    <parent link="right_forearm_lower" />
+    <child link="right_wrist" />
+    <origin xyz="0.00000 0.00000 -0.04200" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.74533" upper="1.74533" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="right_hand">
+    <inertial>
+      <origin xyz="0.00147 0.00885 -0.05321" rpy="0 0 0" />
+      <mass value="0.0952" />
+      <inertia ixx="7.926e-05" iyy="6.867e-05" izz="4.098e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="gripper_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_hand__gripper_servo.stl" />
+      </geometry>
+      <material name="right_hand_gripper_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="housing">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_hand__housing.stl" />
+      </geometry>
+      <material name="right_hand_housing_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="housing_c">
+      <origin xyz="0.00000 0.00780 -0.02740" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05300 0.05960 0.09880" />
+      </geometry>
+    </collision>
+    <visual name="rail_block">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_hand__rail_block.stl" />
+      </geometry>
+      <material name="right_hand_rail_block_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="rail_block_c">
+      <origin xyz="0.02700 0.00000 -0.08100" rpy="0 0 0" />
+      <geometry>
+        <box size="0.00600 0.07200 0.00600" />
+      </geometry>
+    </collision>
+    <visual name="pinion">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_hand__pinion.stl" />
+      </geometry>
+      <material name="right_hand_pinion_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_wrist_pan" type="revolute">
+    <parent link="right_wrist" />
+    <child link="right_hand" />
+    <origin xyz="0.00000 0.00000 -0.06200" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.95993" upper="1.57080" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="right_finger_a">
+    <inertial>
+      <origin xyz="0.00366 0.00600 -0.09968" rpy="0 0 0" />
+      <mass value="0.0053" />
+      <inertia ixx="3.518e-07" iyy="7.086e-07" izz="4.099e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="jaw">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_finger_a__jaw.stl" />
+      </geometry>
+      <material name="right_finger_a_jaw_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+    <collision name="jaw_c">
+      <origin xyz="0.01100 0.00600 -0.10250" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03800 0.01000 0.03500" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_finger_a" type="prismatic">
+    <parent link="right_hand" />
+    <child link="right_finger_a" />
+    <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0.00000" upper="0.02800" effort="30" velocity="0.1" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="right_finger_b">
+    <inertial>
+      <origin xyz="0.00366 -0.00600 -0.09968" rpy="0 0 0" />
+      <mass value="0.0053" />
+      <inertia ixx="3.518e-07" iyy="7.086e-07" izz="4.099e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="jaw">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_finger_b__jaw.stl" />
+      </geometry>
+      <material name="right_finger_b_jaw_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+    <collision name="jaw_c">
+      <origin xyz="0.01100 -0.00600 -0.10250" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03800 0.01000 0.03500" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_finger_b" type="prismatic">
+    <parent link="right_hand" />
+    <child link="right_finger_b" />
+    <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
+    <axis xyz="0 -1 0" />
+    <limit lower="0.00000" upper="0.02800" effort="30" velocity="0.1" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="right_tcp">
+    <inertial>
+      <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
+      <mass value="0.0010" />
+      <inertia ixx="1.667e-08" iyy="1.667e-08" izz="1.667e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="right_tcp_fixed" type="fixed">
+    <parent link="right_hand" />
+    <child link="right_tcp" />
+    <origin xyz="0.00000 0.00000 -0.10400" rpy="0 0 0" />
+  </joint>
+  <link name="neck">
+    <inertial>
+      <origin xyz="-0.01133 0.06390 0.03081" rpy="0 0 0" />
+      <mass value="0.1248" />
+      <inertia ixx="1.004e-04" iyy="4.604e-05" izz="9.660e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="tilt_servo">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/neck__tilt_servo.stl" />
+      </geometry>
+      <material name="neck_tilt_servo_m">
+        <color rgba="0.10 0.10 0.11 1" />
+      </material>
+    </visual>
+    <visual name="tilt_bracket">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/neck__tilt_bracket.stl" />
+      </geometry>
+      <material name="neck_tilt_bracket_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="tilt_bracket_c">
+      <origin xyz="-0.00910 0.03500 0.02880" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05820 0.11000 0.06320" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="head_pan" type="revolute">
+    <parent link="torso" />
+    <child link="neck" />
+    <origin xyz="0.04000 0.00000 0.17800" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57080" upper="1.57080" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="head">
+    <inertial>
+      <origin xyz="0.00004 0.00132 -0.00000" rpy="0 0 0" />
+      <mass value="0.1042" />
+      <inertia ixx="5.085e-05" iyy="1.024e-05" izz="5.292e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="camera_cradle">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/head__camera_cradle.stl" />
+      </geometry>
+      <material name="head_camera_cradle_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+    <collision name="camera_cradle_c">
+      <origin xyz="-0.00255 0.00750 0.00000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03310 0.08500 0.02800" />
+      </geometry>
+    </collision>
+    <visual name="gemini2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/head__gemini2.stl" />
+      </geometry>
+      <material name="head_gemini2_m">
+        <color rgba="0.08 0.08 0.09 1" />
+      </material>
+    </visual>
+    <collision name="gemini2_c">
+      <origin xyz="0.00007 0.00000 -0.00000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03035 0.08946 0.02500" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="head_tilt" type="revolute">
+    <parent link="neck" />
+    <child link="head" />
+    <origin xyz="0.00000 0.00000 0.04500" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.34907" upper="1.04720" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="head_camera">
+    <inertial>
+      <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
+      <mass value="0.0010" />
+      <inertia ixx="1.667e-08" iyy="1.667e-08" izz="1.667e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="head_camera_fixed" type="fixed">
+    <parent link="head" />
+    <child link="head_camera" />
+    <origin xyz="0.01510 0.01100 0.00000" rpy="0 0 0" />
+  </joint>
+</robot>
