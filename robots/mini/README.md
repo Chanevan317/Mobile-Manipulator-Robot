@@ -21,6 +21,8 @@ It moved here from `~/Documents/experiments/mini_v0_2026-12-16`, where the older
   | gripper | rack and pinion |
 
   Reach from the shoulder axis to the gripper point: 0.422 m.
+  The arms are built from the **print CAD** (`arm_cad.py`, print files in [`CAD/mini_arm`](../../CAD/mini_arm/README.md)):
+  that page also says which STS3215 to use on each joint, the bought parts, the assembly order and the checks.
 - **Head:** an Orbbec Gemini 2 on pan (on the torso top) + tilt.
 
 Masses are estimates: PLA at 0.781 g/cm3 effective, servos 55 g.
@@ -38,6 +40,10 @@ Masses are estimates: PLA at 0.781 g/cm3 effective, servos 55 g.
 | `torque_scan.py mini.urdf [payload_kg] [n]` | gravity torque of every arm joint over random poses |
 | `print_list.py` | every printed part's size and mass against the Bambu A1 bed |
 | `fea_shoulder_block.py` | voxel FEA of the shoulder block -> `fea_shoulder_block.png` |
+| `arm_cad.py` | the arm's printable parts (mm, in the URDF's link frames); `build_mini.py` uses them |
+| `export_arm.py` | print files, assembly, lists and picture -> `CAD/mini_arm/` |
+| `check_arm.py` | arm collisions: zero pose, every joint's range (gears turning), joint combinations |
+| `fea_arm.py [h_mm] [part ...]` | voxel FEA of the arm's load-carrying parts |
 
 Run everything from this folder with the `env_isaaclab` conda env, for example:
 
@@ -46,6 +52,5 @@ conda run -n env_isaaclab python build_mini.py
 OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python view_mini.py
 ```
 
-In the joint sweeps, the gear teeth always show small overlaps. That's expected: the sweep turns the big gear but not the
-small one. Without the gears, every joint is clear over its range. The elbow's first real contact is at -120 deg; its
-limit is -115.
+In `check_quick.py` / `check_mini.py` sweeps, the gear teeth always show small overlaps. That's expected: the sweep turns the big gear but not the
+small one. `check_arm.py` turns the pinions with the joints (and the gripper pinion with the jaws), so it shows real contacts only.

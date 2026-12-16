@@ -62,7 +62,7 @@ def vis(l, name, man, rgba, coll=False):
     """mesh visual (unique name per link: the Isaac importer nests same-named visuals); optional box collision"""
     path = os.path.join(MESH, f'{l.get("name")}__{name}.stl'); write_stl(man, path)
     v = ET.SubElement(l, 'visual', name=name); ET.SubElement(v, 'origin', xyz='0 0 0', rpy='0 0 0')
-    ET.SubElement(ET.SubElement(v, 'geometry'), 'mesh', filename=path)
+    ET.SubElement(ET.SubElement(v, 'geometry'), 'mesh', filename=os.path.relpath(path, HERE))   # relative: the folder can move
     ET.SubElement(ET.SubElement(v, 'material', name=f'{l.get("name")}_{name}_m'), 'color', rgba=rgba)
     if coll:
         b = man.bounding_box(); c = ET.SubElement(l, 'collision', name=name + '_c')
@@ -70,7 +70,7 @@ def vis(l, name, man, rgba, coll=False):
         ET.SubElement(ET.SubElement(c, 'geometry'), 'box', size=' '.join(f'{b[k + 3] - b[k]:.5f}' for k in range(3)))
 def stl_vis(l, name, path, rgba, xyz='0 0 0', rpy='0 0 0'):
     v = ET.SubElement(l, 'visual', name=name); ET.SubElement(v, 'origin', xyz=xyz, rpy=rpy)
-    ET.SubElement(ET.SubElement(v, 'geometry'), 'mesh', filename=path, scale='0.001 0.001 0.001')
+    ET.SubElement(ET.SubElement(v, 'geometry'), 'mesh', filename=os.path.relpath(path, HERE), scale='0.001 0.001 0.001')
     ET.SubElement(ET.SubElement(v, 'material', name=f'{l.get("name")}_{name}_m'), 'color', rgba=rgba)
 def coll_box(l, name, xyz, size):
     c = ET.SubElement(l, 'collision', name=name); ET.SubElement(c, 'origin', xyz=xyz, rpy='0 0 0')
@@ -108,6 +108,10 @@ def splice_easymech():
                 if (v.get('name') or '').startswith('foot_plate'): l.remove(v)
             for c in l.findall('collision'):
                 if c.find('geometry/box') is not None and c.find('origin').get('xyz').endswith(' 0.172'): l.remove(c)
+        for me in l.iter('mesh'):                        # the source's paths are relative to its own urdf/ folder
+            f = me.get('filename')
+            if not os.path.isabs(f) and not f.startswith('package:'):
+                me.set('filename', os.path.relpath(os.path.normpath(os.path.join(os.path.dirname(EM_URDF), f)), HERE))
         for m in l.iter('material'):
             if m.find('color') is None and m.get('name') in mats:
                 used.add(m.get('name')); m.set('name', 'em_' + m.get('name'))
@@ -249,9 +253,29 @@ def gear(n, c, y0, y1, phase=0.0, bore=0.005):
         cs = cs + t
     g = R.extrude(cs - hole, y1 - y0).translate((0, 0, y0))            # along z, then z -> y
     return g.transform(np.array([[1, 0, 0, c[0]], [0, 0, 1, 0], [0, 1, 0, c[2]]], float))
+import arm_cad as AC
+AC_PARTS = AC.build()
+def ac_solid(solid, sy):
+    s = solid.scale((0.001, 0.001, 0.001))
+    return s if sy > 0 else s.transform(np.array([[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 1, 0]], float))
+def ac_put(l, ln, sy):
+    for (lk, nm), d in AC_PARTS.items():
+        if lk != ln: continue
+        s = ac_solid(d['solid'], sy)
+        if d['kind'] == 'servo':
+            GEOM.setdefault(l.get('name'), []).append((s, 'servo')); vis(l, SERVO_NAMES[nm], s, '0.10 0.10 0.11 1')
+        elif d['kind'] == 'part':
+            part(l, nm, s, d['kg'])
+        else:
+            gear_ = nm.startswith(('gear', 'pinion'))
+            printed(l, nm, s, MB if gear_ else MW, coll=not gear_)
+SERVO_NAMES = {'S2': 'roll_servo', 'S3': 'elbow_servo', 'S4': 'forearm_roll_servo', 'S5': 'wrist_pitch_servo',
+               'S6': 'wrist_pan_servo', 'S7': 'gripper_servo'}
 for k, sy in enumerate((1, -1)):
-    yh = sy * 0.056                                    # servo horn face; the 20T pinion is screwed to the horn
-    Ms = place((0, sy, 0), (0, 0, -1), (SHX, yh - sy * 0.0194, SHZ - GEAR_C)); servo_in(tor, f'shoulder_servo_{k}', Ms)
+    # v16: the OUTPUT face (servo -Z) faces the gear (it was the socket / idler face): servo frame from arm_cad (mirrored for the right)
+    Ms = place((0, sy, 0), (0, 0, -1), (SHX, sy * 0.0373, SHZ - GEAR_C))   # envelope only (symmetric along the shaft)
+    S1m = ac_solid(AC.xf(AC.SERVO, AC.frames()['S1'][1]), sy)
+    GEOM.setdefault('torso', []).append((S1m, 'servo')); vis(tor, f'shoulder_servo_{k}', S1m, '0.10 0.10 0.11 1')
     # v8 (user: "a lot of parts to hold the servo"): ONE printed shoulder block per side = servo sleeve + both 6808 ribs + a back
     # plate, bolted to the carriage plate THROUGH the torso's back wall (arm loads skip the thin shell; the shell is a cover)
     sl = env(Ms); bb = sl.bounding_box()
@@ -274,7 +298,7 @@ for k, sy in enumerate((1, -1)):
             blk = blk - cyl('x', (0, sy * by, bz), 0.0027, -0.01, 0.03)
             part(tor, f'm5_{k}_{int(by*1000)}_{int(bz*1000)}', cyl('x', (0, sy * by, bz), 0.0045, WT + 0.006, WT + 0.010), 0.004)   # M5 head + washer (the nut is behind the carriage plate)
     gy = sorted((sy * GY[0], sy * GY[1]))
-    printed(tor, f'gear20_{k}', gear(20, (SHX, 0, SHZ - GEAR_C), *gy, phase=9.0 + 90.0, bore=0.004), MB, coll=False)
+    printed(tor, f'gear20_{k}', ac_solid(AC_PARTS[('torso', 'pinion_shoulder')]['solid'], sy), MB, coll=False)
     for r0, r1 in RIBS:                                # the two bearing ribs (part of the block)
         y0, y1 = sorted((sy * r0, sy * r1))
         rib = box(WT, SHX + 0.029, y0, y1, SHZ - 0.030, TZ1 - WT - 0.001) + cyl('y', (SHX, 0, SHZ), 0.032, y0, y1)
@@ -286,7 +310,10 @@ for k, sy in enumerate((1, -1)):
         blk = blk + rib + web
         part(tor, f'bearing_6808_{k}_{int(r0*1000)}', cyl('y', (SHX, 0, SHZ), 0.026, y0, y1) - cyl('y', (SHX, 0, SHZ), 0.020, -1, 1), 0.030)
     blk = blk ^ INNER   # fits the shell's inner rounds
-    printed(tor, f'shoulder_block_{k}', blk - cyl('y', (SHX, 0, SHZ), 0.026075, -1, 1) - SERVO.transform(Ms))
+    # 6808 seats with a lip on each rib's OUTER side (bearings go in from the gear slot); servo sleeve open toward the centre
+    seats = [cyl('y', (SHX, 0, SHZ), 0.026075, *sorted((sy * r0, sy * r1))) + cyl('y', (SHX, 0, SHZ), AC.LIP_R / 1000, *sorted((sy * (r0 - 0.003 if r0 < 0.06 else r1), sy * (r0 if r0 < 0.06 else r1 + 0.003))))
+             for r0, r1 in RIBS]
+    printed(tor, f'shoulder_block_{k}', blk - seats[0] - seats[1] - ac_solid(AC.shoulder_seat_cut(), sy))
 Mp = place((0, 0, 1), (1, 0, 0), (0.040, 0, TZ1 - W - 0.0187 - 0.0005)); servo_in(tor, 'pan_servo', Mp)
 pb = env(Mp).bounding_box()                            # pan servo holder: sleeve + hangers to the top wall (case screws from below)
 printed(tor, 'pan_holder', ((env(Mp) + box(pb[3] - 0.014, pb[3], pb[1], pb[4], pb[2], TZ1 - WT + 0.001)) ^ INNER) - SERVO.transform(Mp))   # body forward (the back wall is 5 mm behind)
@@ -302,79 +329,49 @@ WA = 0.0024
 HW = 0.0124 + WA                                       # half width of a housing across the servo (was 0.0154)
 EZ = 0.085                                             # shoulder roll -> elbow (v4 shortest the housings allow; was 0.110)
 FA = 0.130                                             # elbow -> wrist pitch (was 0.150)
-FR = 0.088                                             # elbow -> forearm roll horn face
+FR = 0.084                                             # elbow -> forearm roll horn face (v16: 88 -> 84, no kinematic change)
 PP = 0.062                                             # wrist pitch -> wrist pan axis
 GZ = 0.062                                             # wrist pan -> gripper servo axis
 def clevis_y(r=0.024, bot=-0.040):                     # fork over a servo with its shaft along y (cheeks + bridge below)
     return cheeks('y', r, 0, HW, bot) + box(-HW, HW, -CH1, CH1, bot - 0.006, bot, 0.003)
+# v16 (2026-12-16 night, user: "design the arm parts for printing ... make sure it would work in real life"): the arm is now
+# built from the PRINT CAD in arm_cad.py (mm, same link frames): real servo faces (outputs drive the gears / forks), leader-arm
+# clamps + forks with plug room, keyed 40 T gears on hubs in 6808s, rack + pinion gripper on an MGN9 rail. Left arm built, the
+# right arm is its mirror image. FR 88 -> 84 mm (roll joint along its own axis: no kinematic change).
 def arm(side, sy):
     p = side + '_'
-    # J1 shoulder pitch (axis y; - = forward / up), 2:1 belt in the torso: 3.8 N m stall, 2.35 rad/s
+    # J1 shoulder pitch (axis y; - = forward / up), 2:1 gears in the torso (20 T on the servo output, 40 T on the hub): 3.8 N m, 2.35 rad/s
     l1 = link(p + 'shoulder', 0.1)
-    joint(p + 'shoulder_pitch', 'revolute', 'torso', p + 'shoulder', (SHX, sy * SHY, SHZ), axis='0 1 0', lo=D(-150), hi=D(30), effort=3.8, vel=2.35)
-    M2 = place((1, 0, 0), (0, 0, 1), (0, sy * 0.035, -0.040)); servo_in(l1, 'roll_servo', M2)
-    cup = env(M2, grow=WA) - box(-1, 1, -1, 1, -1, -0.016)
-    flange = cyl('y', (0, 0, 0), 0.024, min(0, sy * 0.006), max(0, sy * 0.006)) - cyl('y', (0, 0, 0), 0.014, -1, 1)
-    web = box(-0.0185, 0.0185, min(0, sy * 0.030), max(0, sy * 0.030), -0.016, 0.004)
-    printed(l1, 'bracket', (flange + web + cup) - SERVO.transform(M2))
-    hy = sorted((sy * (RIBS[0][0] - 0.002 - SHY), 0.0))  # hollow hub from inside the inner rib out to the flange
-    printed(l1, 'hub', cyl('y', (0, 0, 0), 0.01995, *hy) - cyl('y', (0, 0, 0), 0.016, -1, 1), MW, coll=False)
-    gy = sorted((sy * (GY[0] - SHY), sy * (GY[1] - SHY)))
-    printed(l1, 'gear40', gear(40, (0, 0, 0), *gy, phase=90.0 - 4.5, bore=0.0199), MB, coll=False)
-    # J2 shoulder roll -> upper arm: fork over the roll servo; v15 (user: "add the elbow 2:1 gear"): ELBOW GEARED 2:1 like the shoulder
-    # (20T on the servo horn, 40T on the forearm, module 1.5, 12 wide, centre 45 mm): the elbow servo sits 45 mm up the upper arm
-    # (shaft y, body to the back, horn inward), the forearm turns on a printed HOLLOW hub (dia 39.9) in 2 x 6808 (owned stock: 4 more)
-    # held in two 7 mm plates either side of the gear; the forearm fork bolts to the hub ends -> 3.8 N m, 2.35 rad/s at the elbow
+    # v16: -145..25 (was -150..30): with the 2:1 gear the servo turns 2 x the joint, and the STS3215 position range is ONE turn
+    # (360 deg, single-turn mode): 170 deg of joint = 340 deg of servo leaves ~10 deg at each end
+    joint(p + 'shoulder_pitch', 'revolute', 'torso', p + 'shoulder', (SHX, sy * SHY, SHZ), axis='0 1 0', lo=D(-145), hi=D(25), effort=3.8, vel=2.35)
+    ac_put(l1, 'shoulder', sy)
+    # J2 shoulder roll (axis x): fork on the roll servo; v5: arm 6 mm off the torso side, no inward roll
     l2 = link(p + 'upper_arm', 0.2)
     joint(p + 'shoulder_roll', 'revolute', p + 'shoulder', p + 'upper_arm', (0, sy * 0.035, -0.040), axis='1 0 0',
-          lo=D(0) if sy > 0 else D(-100), hi=D(100) if sy > 0 else D(0))   # v5: arm 6 mm off the torso side, no inward roll
-    EG = (-0.0055, 0.0065)                             # gear plane (sy * y), horn face sy * 0.007
-    ERIB = ((-0.0145, -0.0075), (0.0085, 0.0155))      # bearing plates (sy * y): inner (torso side), outer (servo side)
-    M3 = place((0, -sy, 0), (-1, 0, 0), (0, sy * (0.007 + 0.0194), -EZ + GEAR_C)); servo_in(l2, 'elbow_servo', M3)
-    ua = cheeks('x', 0.024, 0, 0.0185, -0.036) + env(M3, grow=WA)
-    for r0, r1 in ERIB:
-        y0, y1 = sorted((sy * r0, sy * r1))
-        ua = ua + box(-CH1, CH1, y0, y1, -EZ, -0.030, 0.003) + cyl('y', (0, 0, -EZ), 0.032, y0, y1)
-        part(l2, f'elbow_bearing_{int(r1*10000)}', cyl('y', (0, 0, -EZ), 0.026, y0, y1) - cyl('y', (0, 0, -EZ), 0.020, -1, 1), 0.030)
-    printed(l2, 'shell', ua - cyl('y', (0, 0, -EZ), 0.026075, -1, 1) - SERVO.transform(M3))
-    gy = sorted((sy * EG[0], sy * EG[1]))
-    printed(l2, 'elbow_gear20', gear(20, (0, 0, -EZ + GEAR_C), *gy, phase=0.0, bore=0.004), MB, coll=False)
-    # J3 elbow -> forearm (upper half): fork + hub through the bearings + 40T gear; forearm-roll servo along the forearm (horn down, body forward)
+          lo=D(0) if sy > 0 else D(-100), hi=D(100) if sy > 0 else D(0))
+    ac_put(l2, 'upper_arm', sy)
+    # J3 elbow (axis y), geared 2:1 like the shoulder: 3.8 N m, 2.35 rad/s
     l3 = link(p + 'forearm', 0.15)
     joint(p + 'elbow_pitch', 'revolute', p + 'upper_arm', p + 'forearm', (0, 0, -EZ), axis='0 1 0', lo=D(-115), hi=D(0), effort=3.8, vel=2.35)
-    M4 = place((0, 0, -1), (1, 0, 0), (0, 0, -FR + 0.0194)); servo_in(l3, 'forearm_roll_servo', M4)
-    fa = clevis_y() + env(M4, grow=WA) + box(-HW, HW, -HW, HW, -FR + 0.0194 + CASE - 0.001, -0.040, 0.004) + \
-         cyl('y', (0, 0, 0), 0.01995, -CH0 - 0.001, CH0 + 0.001)
-    printed(l3, 'shell', fa - cyl('y', (0, 0, 0), 0.016, -1, 1) - SERVO.transform(M4))
-    printed(l3, 'elbow_gear40', gear(40, (0, 0, 0), *gy, phase=90.0 - 4.5, bore=0.0199), MB, coll=False)
-    # J4 forearm roll -> forearm (lower half): flange on the roll horn, wrist-pitch servo housing (shaft y, body up)
+    ac_put(l3, 'forearm', sy)
+    # J4 forearm roll (axis z)
     l4 = link(p + 'forearm_lower', 0.12)
     joint(p + 'forearm_roll', 'revolute', p + 'forearm', p + 'forearm_lower', (0, 0, -FR), axis='0 0 1', lo=D(-120), hi=D(120))
+    ac_put(l4, 'forearm_lower', sy)
     WZ = -(FA - FR)
-    M5 = place((0, sy, 0), (0, 0, 1), (0, 0, WZ)); servo_in(l4, 'wrist_pitch_servo', M5)
-    fl = cyl('z', (0, 0, 0), 0.021, -0.004, 0.0) + box(-HW, HW, -CASE, CASE, WZ + 0.0352 + WA - 0.001, -0.003, 0.005) + env(M5, grow=WA)
-    printed(l4, 'shell', fl - SERVO.transform(M5))
-    # J5 wrist pitch -> wrist: fork over the pitch servo, wrist-pan servo (shaft x, body to the side)
+    # J5 wrist pitch (axis y)
     l5 = link(p + 'wrist', 0.1)
     joint(p + 'wrist_pitch', 'revolute', p + 'forearm_lower', p + 'wrist', (0, 0, WZ), axis='0 1 0', lo=D(-100), hi=D(100))
-    M6 = place((1, 0, 0), (0, sy, 0), (0, 0, -PP)); servo_in(l5, 'wrist_pan_servo', M6)
-    wr = clevis_y() + env(M6, grow=WA) + box(-CASE, CASE, -HW, HW, -PP + 0.0124, -0.046, 0.003)
-    printed(l5, 'shell', wr - SERVO.transform(M6))
-    # J6 wrist pan -> hand: fork over the pan servo (cheeks normal to x), gripper servo (shaft x, body to the side), rack + pinion jaws
+    ac_put(l5, 'wrist', sy)
+    # J6 wrist pan (axis x)
     l6 = link(p + 'hand', 0.1)
-    joint(p + 'wrist_pan', 'revolute', p + 'wrist', p + 'hand', (0, 0, -PP), axis='1 0 0', lo=D(-90) if sy > 0 else D(-55), hi=D(55) if sy > 0 else D(90))   # 60..80 toward the pan servo's body: 1 mm sliver
-    M7 = place((1, 0, 0), (0, -sy, 0), (0, 0, -GZ)); servo_in(l6, 'gripper_servo', M7)
-    hd_ = cheeks('x', 0.022, 0, HW, -0.040) + box(-CH1, CH1, -HW, HW, -0.046, -0.040, 0.003) + \
-          box(-CASE, CASE, -HW, HW, -GZ + 0.0124, -0.046, 0.003) + env(M7, grow=WA)
-    printed(l6, 'housing', hd_ - SERVO.transform(M7))
-    printed(l6, 'rail_block', box(0.024, 0.030, -0.036, 0.036, -GZ - 0.022, -GZ - 0.016, 0.001), MW)
-    part(l6, 'pinion', cyl('x', (0, 0, -GZ), 0.006, 0.0194, 0.025), 0.004)
+    joint(p + 'wrist_pan', 'revolute', p + 'wrist', p + 'hand', (0, 0, -PP), axis='1 0 0', lo=D(-90) if sy > 0 else D(-55), hi=D(55) if sy > 0 else D(90))
+    ac_put(l6, 'hand', sy)
     for fs, fn in ((1, 'finger_a'), (-1, 'finger_b')):
         lf = link(p + fn, 0.015)
-        joint(p + fn, 'prismatic', p + 'hand', p + fn, (0, 0, 0), axis=f'0 {fs} 0', lo=0.0, hi=0.028, effort=30, vel=0.10)
-        y0, y1 = sorted((fs * 0.001, fs * 0.011))
-        jaw = box(-0.008, 0.030, y0, y1, -GZ - 0.029, -GZ - 0.023, 0.002) + box(-0.008, 0.008, y0, y1, -GZ - 0.058, -GZ - 0.023, 0.002)
-        printed(lf, 'jaw', jaw, MB)
+        joint(p + fn, 'prismatic', p + 'hand', p + fn, (0, 0, 0), axis=f'0 {fs * sy} 0', lo=0.0, hi=AC.JAW_STROKE / 1000, effort=30, vel=0.10)
+        ac_put(lf, fn, sy)
     tcp = link(p + 'tcp', 0.001, size=(0.01, 0.01, 0.01))
     joint(p + 'tcp_fixed', 'fixed', p + 'hand', p + 'tcp', (0, 0, -GZ - 0.042))
 arm('left', 1); arm('right', -1)

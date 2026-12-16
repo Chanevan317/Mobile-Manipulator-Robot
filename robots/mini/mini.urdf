@@ -8,7 +8,7 @@
     <visual name="foot_plate">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__foot_plate.stl" />
+        <mesh filename="meshes/base_link__foot_plate.stl" />
       </geometry>
       <material name="base_link_foot_plate_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -23,7 +23,7 @@
     <visual name="electronics_box">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__electronics_box.stl" />
+        <mesh filename="meshes/base_link__electronics_box.stl" />
       </geometry>
       <material name="base_link_electronics_box_m">
         <color rgba="0.95 0.55 0.10 1" />
@@ -32,7 +32,7 @@
     <visual name="mcu_boards">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__mcu_boards.stl" />
+        <mesh filename="meshes/base_link__mcu_boards.stl" />
       </geometry>
       <material name="base_link_mcu_boards_m">
         <color rgba="0.05 0.35 0.15 1" />
@@ -41,7 +41,7 @@
     <visual name="post_4040">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__post_4040.stl" />
+        <mesh filename="meshes/base_link__post_4040.stl" />
       </geometry>
       <material name="base_link_post_4040_m">
         <color rgba="0.20 0.21 0.23 1" />
@@ -56,7 +56,7 @@
     <visual name="tote">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__tote.stl" />
+        <mesh filename="meshes/base_link__tote.stl" />
       </geometry>
       <material name="base_link_tote_m">
         <color rgba="0.20 0.45 0.80 1" />
@@ -95,7 +95,7 @@
     <visual name="tote_post_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__tote_post_0.stl" />
+        <mesh filename="meshes/base_link__tote_post_0.stl" />
       </geometry>
       <material name="base_link_tote_post_0_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -110,7 +110,7 @@
     <visual name="tote_post_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__tote_post_1.stl" />
+        <mesh filename="meshes/base_link__tote_post_1.stl" />
       </geometry>
       <material name="base_link_tote_post_1_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -125,7 +125,7 @@
     <visual name="tote_post_2">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__tote_post_2.stl" />
+        <mesh filename="meshes/base_link__tote_post_2.stl" />
       </geometry>
       <material name="base_link_tote_post_2_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -140,7 +140,7 @@
     <visual name="tote_post_3">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__tote_post_3.stl" />
+        <mesh filename="meshes/base_link__tote_post_3.stl" />
       </geometry>
       <material name="base_link_tote_post_3_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -155,7 +155,7 @@
     <visual name="drag_chain">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__drag_chain.stl" />
+        <mesh filename="meshes/base_link__drag_chain.stl" />
       </geometry>
       <material name="base_link_drag_chain_m">
         <color rgba="0.12 0.12 0.13 1" />
@@ -164,7 +164,7 @@
     <visual name="chain_fixed_bracket">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__chain_fixed_bracket.stl" />
+        <mesh filename="meshes/base_link__chain_fixed_bracket.stl" />
       </geometry>
       <material name="base_link_chain_fixed_bracket_m">
         <color rgba="0.90 0.90 0.89 1" />
@@ -173,7 +173,7 @@
     <visual name="cable_to_base">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/base_link__cable_to_base.stl" />
+        <mesh filename="meshes/base_link__cable_to_base.stl" />
       </geometry>
       <material name="base_link_cable_to_base_m">
         <color rgba="0.05 0.05 0.05 1" />
@@ -3218,7 +3218,7 @@
     <visual name="cbeam_beam">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/mobile_manipulator_description/generator/cbeam/beam.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="../../mobile_manipulator_description/generator/cbeam/beam.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="column_cbeam_beam_m">
         <color rgba="0.12 0.12 0.13 1" />
@@ -3227,7 +3227,7 @@
     <visual name="cbeam_column_hw">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/mobile_manipulator_description/generator/cbeam/column_hw.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="../../mobile_manipulator_description/generator/cbeam/column_hw.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="column_cbeam_column_hw_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3236,7 +3236,7 @@
     <visual name="cbeam_motor">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/mobile_manipulator_description/generator/cbeam/motor.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="../../mobile_manipulator_description/generator/cbeam/motor.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="column_cbeam_motor_m">
         <color rgba="0.07 0.07 0.08 1" />
@@ -3245,7 +3245,7 @@
     <visual name="cbeam_top">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/mobile_manipulator_description/generator/cbeam/top.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="../../mobile_manipulator_description/generator/cbeam/top.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="column_cbeam_top_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3272,7 +3272,7 @@
     <visual name="cbeam_carriage">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/mobile_manipulator_description/generator/cbeam/carriage.stl" scale="0.001 0.001 0.001" />
+        <mesh filename="../../mobile_manipulator_description/generator/cbeam/carriage.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="carriage_cbeam_carriage_m">
         <color rgba="0.12 0.12 0.13 1" />
@@ -3295,14 +3295,14 @@
   </joint>
   <link name="torso">
     <inertial>
-      <origin xyz="0.03499 0.00048 0.07004" rpy="0 0 0" />
-      <mass value="0.9656" />
-      <inertia ixx="3.484e-03" iyy="3.155e-03" izz="2.462e-03" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.03479 0.00048 0.06989" rpy="0 0 0" />
+      <mass value="0.9563" />
+      <inertia ixx="3.450e-03" iyy="3.124e-03" izz="2.438e-03" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="shell">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__shell.stl" />
+        <mesh filename="meshes/torso__shell.stl" />
       </geometry>
       <material name="torso_shell_m">
         <color rgba="0.90 0.90 0.89 1" />
@@ -3317,7 +3317,7 @@
     <visual name="window_frame">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__window_frame.stl" />
+        <mesh filename="meshes/torso__window_frame.stl" />
       </geometry>
       <material name="torso_window_frame_m">
         <color rgba="0.07 0.07 0.08 1" />
@@ -3326,7 +3326,7 @@
     <visual name="shoulder_servo_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__shoulder_servo_0.stl" />
+        <mesh filename="meshes/torso__shoulder_servo_0.stl" />
       </geometry>
       <material name="torso_shoulder_servo_0_m">
         <color rgba="0.10 0.10 0.11 1" />
@@ -3335,7 +3335,7 @@
     <visual name="m5_0_30_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_0_30_0.stl" />
+        <mesh filename="meshes/torso__m5_0_30_0.stl" />
       </geometry>
       <material name="torso_m5_0_30_0_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3344,7 +3344,7 @@
     <visual name="m5_0_30_30">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_0_30_30.stl" />
+        <mesh filename="meshes/torso__m5_0_30_30.stl" />
       </geometry>
       <material name="torso_m5_0_30_30_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3353,7 +3353,7 @@
     <visual name="m5_0_40_10">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_0_40_10.stl" />
+        <mesh filename="meshes/torso__m5_0_40_10.stl" />
       </geometry>
       <material name="torso_m5_0_40_10_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3362,7 +3362,7 @@
     <visual name="m5_0_40_-10">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_0_40_-10.stl" />
+        <mesh filename="meshes/torso__m5_0_40_-10.stl" />
       </geometry>
       <material name="torso_m5_0_40_-10_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3371,7 +3371,7 @@
     <visual name="gear20_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__gear20_0.stl" />
+        <mesh filename="meshes/torso__gear20_0.stl" />
       </geometry>
       <material name="torso_gear20_0_m">
         <color rgba="0.07 0.07 0.08 1" />
@@ -3380,7 +3380,7 @@
     <visual name="bearing_6808_0_50">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__bearing_6808_0_50.stl" />
+        <mesh filename="meshes/torso__bearing_6808_0_50.stl" />
       </geometry>
       <material name="torso_bearing_6808_0_50_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3389,7 +3389,7 @@
     <visual name="bearing_6808_0_72">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__bearing_6808_0_72.stl" />
+        <mesh filename="meshes/torso__bearing_6808_0_72.stl" />
       </geometry>
       <material name="torso_bearing_6808_0_72_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3398,22 +3398,22 @@
     <visual name="shoulder_block_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__shoulder_block_0.stl" />
+        <mesh filename="meshes/torso__shoulder_block_0.stl" />
       </geometry>
       <material name="torso_shoulder_block_0_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
     <collision name="shoulder_block_0_c">
-      <origin xyz="0.04600 0.04845 0.07730" rpy="0 0 0" />
+      <origin xyz="0.04600 0.04880 0.07730" rpy="0 0 0" />
       <geometry>
-        <box size="0.08720 0.06110 0.19460" />
+        <box size="0.08720 0.06040 0.19460" />
       </geometry>
     </collision>
     <visual name="shoulder_servo_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__shoulder_servo_1.stl" />
+        <mesh filename="meshes/torso__shoulder_servo_1.stl" />
       </geometry>
       <material name="torso_shoulder_servo_1_m">
         <color rgba="0.10 0.10 0.11 1" />
@@ -3422,7 +3422,7 @@
     <visual name="m5_1_30_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_1_30_0.stl" />
+        <mesh filename="meshes/torso__m5_1_30_0.stl" />
       </geometry>
       <material name="torso_m5_1_30_0_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3431,7 +3431,7 @@
     <visual name="m5_1_30_30">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_1_30_30.stl" />
+        <mesh filename="meshes/torso__m5_1_30_30.stl" />
       </geometry>
       <material name="torso_m5_1_30_30_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3440,7 +3440,7 @@
     <visual name="m5_1_40_10">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_1_40_10.stl" />
+        <mesh filename="meshes/torso__m5_1_40_10.stl" />
       </geometry>
       <material name="torso_m5_1_40_10_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3449,7 +3449,7 @@
     <visual name="m5_1_40_-10">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__m5_1_40_-10.stl" />
+        <mesh filename="meshes/torso__m5_1_40_-10.stl" />
       </geometry>
       <material name="torso_m5_1_40_-10_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3458,7 +3458,7 @@
     <visual name="gear20_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__gear20_1.stl" />
+        <mesh filename="meshes/torso__gear20_1.stl" />
       </geometry>
       <material name="torso_gear20_1_m">
         <color rgba="0.07 0.07 0.08 1" />
@@ -3467,7 +3467,7 @@
     <visual name="bearing_6808_1_50">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__bearing_6808_1_50.stl" />
+        <mesh filename="meshes/torso__bearing_6808_1_50.stl" />
       </geometry>
       <material name="torso_bearing_6808_1_50_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3476,7 +3476,7 @@
     <visual name="bearing_6808_1_72">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__bearing_6808_1_72.stl" />
+        <mesh filename="meshes/torso__bearing_6808_1_72.stl" />
       </geometry>
       <material name="torso_bearing_6808_1_72_m">
         <color rgba="0.72 0.74 0.77 1" />
@@ -3485,22 +3485,22 @@
     <visual name="shoulder_block_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__shoulder_block_1.stl" />
+        <mesh filename="meshes/torso__shoulder_block_1.stl" />
       </geometry>
       <material name="torso_shoulder_block_1_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
     <collision name="shoulder_block_1_c">
-      <origin xyz="0.04600 -0.04845 0.07730" rpy="0 0 0" />
+      <origin xyz="0.04600 -0.04880 0.07730" rpy="0 0 0" />
       <geometry>
-        <box size="0.08720 0.06110 0.19460" />
+        <box size="0.08720 0.06040 0.19460" />
       </geometry>
     </collision>
     <visual name="pan_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__pan_servo.stl" />
+        <mesh filename="meshes/torso__pan_servo.stl" />
       </geometry>
       <material name="torso_pan_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
@@ -3509,7 +3509,7 @@
     <visual name="pan_holder">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__pan_holder.stl" />
+        <mesh filename="meshes/torso__pan_holder.stl" />
       </geometry>
       <material name="torso_pan_holder_m">
         <color rgba="0.90 0.90 0.89 1" />
@@ -3524,7 +3524,7 @@
     <visual name="servo_board">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__servo_board.stl" />
+        <mesh filename="meshes/torso__servo_board.stl" />
       </geometry>
       <material name="torso_servo_board_m">
         <color rgba="0.05 0.35 0.15 1" />
@@ -3533,7 +3533,7 @@
     <visual name="usb_hub">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__usb_hub.stl" />
+        <mesh filename="meshes/torso__usb_hub.stl" />
       </geometry>
       <material name="torso_usb_hub_m">
         <color rgba="0.12 0.12 0.13 1" />
@@ -3542,7 +3542,7 @@
     <visual name="dcdc">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__dcdc.stl" />
+        <mesh filename="meshes/torso__dcdc.stl" />
       </geometry>
       <material name="torso_dcdc_m">
         <color rgba="0.55 0.55 0.58 1" />
@@ -3551,7 +3551,7 @@
     <visual name="chain_bracket">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__chain_bracket.stl" />
+        <mesh filename="meshes/torso__chain_bracket.stl" />
       </geometry>
       <material name="torso_chain_bracket_m">
         <color rgba="0.90 0.90 0.89 1" />
@@ -3566,7 +3566,7 @@
     <visual name="cable_in">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/torso__cable_in.stl" />
+        <mesh filename="meshes/torso__cable_in.stl" />
       </geometry>
       <material name="torso_cable_in_m">
         <color rgba="0.05 0.05 0.05 1" />
@@ -3580,116 +3580,122 @@
   </joint>
   <link name="left_shoulder">
     <inertial>
-      <origin xyz="-0.00007 0.01751 -0.01532" rpy="0 0 0" />
-      <mass value="0.1032" />
-      <inertia ixx="6.989e-05" iyy="5.512e-05" izz="5.598e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00016 0.01620 -0.01299" rpy="0 0 0" />
+      <mass value="0.1194" />
+      <inertia ixx="8.138e-05" iyy="6.329e-05" izz="6.517e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="roll_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_shoulder__roll_servo.stl" />
+        <mesh filename="meshes/left_shoulder__roll_servo.stl" />
       </geometry>
       <material name="left_shoulder_roll_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="bracket">
+    <visual name="shoulder_bracket">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_shoulder__bracket.stl" />
+        <mesh filename="meshes/left_shoulder__shoulder_bracket.stl" />
       </geometry>
-      <material name="left_shoulder_bracket_m">
+      <material name="left_shoulder_shoulder_bracket_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="bracket_c">
-      <origin xyz="0.00000 0.02490 0.00000" rpy="0 0 0" />
+    <collision name="shoulder_bracket_c">
+      <origin xyz="0.00000 0.00940 0.00000" rpy="0 0 0" />
       <geometry>
-        <box size="0.04800 0.04980 0.04800" />
+        <box size="0.04800 0.08020 0.04800" />
       </geometry>
     </collision>
-    <visual name="hub">
+    <visual name="gear40_shoulder">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_shoulder__hub.stl" />
+        <mesh filename="meshes/left_shoulder__gear40_shoulder.stl" />
       </geometry>
-      <material name="left_shoulder_hub_m">
-        <color rgba="0.90 0.90 0.89 1" />
-      </material>
-    </visual>
-    <visual name="gear40">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_shoulder__gear40.stl" />
-      </geometry>
-      <material name="left_shoulder_gear40_m">
+      <material name="left_shoulder_gear40_shoulder_m">
         <color rgba="0.07 0.07 0.08 1" />
       </material>
     </visual>
+    <visual name="hub_ring_shoulder">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_shoulder__hub_ring_shoulder.stl" />
+      </geometry>
+      <material name="left_shoulder_hub_ring_shoulder_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="hub_ring_shoulder_c">
+      <origin xyz="0.00000 -0.03250 0.00000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04400 0.00300 0.04400" />
+      </geometry>
+    </collision>
   </link>
   <joint name="left_shoulder_pitch" type="revolute">
     <parent link="torso" />
     <child link="left_shoulder" />
     <origin xyz="0.06000 0.08100 0.14000" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-2.61799" upper="0.52360" effort="3.8" velocity="2.35" />
+    <limit lower="-2.53073" upper="0.43633" effort="3.8" velocity="2.35" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="left_upper_arm">
     <inertial>
-      <origin xyz="-0.00475 0.01033 -0.05655" rpy="0 0 0" />
-      <mass value="0.1688" />
-      <inertia ixx="2.098e-04" iyy="2.086e-04" izz="8.293e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00815 0.00860 -0.05479" rpy="0 0 0" />
+      <mass value="0.1706" />
+      <inertia ixx="1.716e-04" iyy="1.830e-04" izz="7.509e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="elbow_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_upper_arm__elbow_servo.stl" />
+        <mesh filename="meshes/left_upper_arm__elbow_servo.stl" />
       </geometry>
       <material name="left_upper_arm_elbow_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="elbow_bearing_-75">
+    <visual name="upper_arm">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_upper_arm__elbow_bearing_-75.stl" />
+        <mesh filename="meshes/left_upper_arm__upper_arm.stl" />
       </geometry>
-      <material name="left_upper_arm_elbow_bearing_-75_m">
-        <color rgba="0.72 0.74 0.77 1" />
-      </material>
-    </visual>
-    <visual name="elbow_bearing_155">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_upper_arm__elbow_bearing_155.stl" />
-      </geometry>
-      <material name="left_upper_arm_elbow_bearing_155_m">
-        <color rgba="0.72 0.74 0.77 1" />
-      </material>
-    </visual>
-    <visual name="shell">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_upper_arm__shell.stl" />
-      </geometry>
-      <material name="left_upper_arm_shell_m">
+      <material name="left_upper_arm_upper_arm_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="shell_c">
-      <origin xyz="-0.00280 0.01055 -0.04650" rpy="0 0 0" />
+    <collision name="upper_arm_c">
+      <origin xyz="-0.00190 0.01380 -0.05100" rpy="0 0 0" />
       <geometry>
-        <box size="0.06960 0.06910 0.14100" />
+        <box size="0.07120 0.05960 0.12800" />
       </geometry>
     </collision>
-    <visual name="elbow_gear20">
+    <visual name="pinion_elbow">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_upper_arm__elbow_gear20.stl" />
+        <mesh filename="meshes/left_upper_arm__pinion_elbow.stl" />
       </geometry>
-      <material name="left_upper_arm_elbow_gear20_m">
+      <material name="left_upper_arm_pinion_elbow_m">
         <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+    <visual name="bearing_6808_-16">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_upper_arm__bearing_6808_-16.stl" />
+      </geometry>
+      <material name="left_upper_arm_bearing_6808_-16_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="bearing_6808_7">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_upper_arm__bearing_6808_7.stl" />
+      </geometry>
+      <material name="left_upper_arm_bearing_6808_7_m">
+        <color rgba="0.72 0.74 0.77 1" />
       </material>
     </visual>
   </link>
@@ -3703,40 +3709,55 @@
   </joint>
   <link name="left_forearm">
     <inertial>
-      <origin xyz="0.00720 0.00006 -0.04381" rpy="0 0 0" />
-      <mass value="0.1165" />
-      <inertia ixx="9.965e-05" iyy="1.112e-04" izz="4.424e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00785 -0.00035 -0.04104" rpy="0 0 0" />
+      <mass value="0.1377" />
+      <inertia ixx="1.084e-04" iyy="1.267e-04" izz="4.704e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="forearm_roll_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_forearm__forearm_roll_servo.stl" />
+        <mesh filename="meshes/left_forearm__forearm_roll_servo.stl" />
       </geometry>
       <material name="left_forearm_forearm_roll_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="shell">
+    <visual name="forearm">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_forearm__shell.stl" />
+        <mesh filename="meshes/left_forearm__forearm.stl" />
       </geometry>
-      <material name="left_forearm_shell_m">
+      <material name="left_forearm_forearm_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="shell_c">
-      <origin xyz="0.00680 0.00000 -0.03165" rpy="0 0 0" />
+    <collision name="forearm_c">
+      <origin xyz="0.00675 -0.00315 -0.02960" rpy="0 0 0" />
       <geometry>
-        <box size="0.06160 0.05300 0.11130" />
+        <box size="0.06150 0.03970 0.10720" />
       </geometry>
     </collision>
-    <visual name="elbow_gear40">
+    <visual name="forearm_cheek">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_forearm__elbow_gear40.stl" />
+        <mesh filename="meshes/left_forearm__forearm_cheek.stl" />
       </geometry>
-      <material name="left_forearm_elbow_gear40_m">
+      <material name="left_forearm_forearm_cheek_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="forearm_cheek_c">
+      <origin xyz="0.00675 0.01870 -0.02900" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06150 0.00800 0.10600" />
+      </geometry>
+    </collision>
+    <visual name="gear40_elbow">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_forearm__gear40_elbow.stl" />
+      </geometry>
+      <material name="left_forearm_gear40_elbow_m">
         <color rgba="0.07 0.07 0.08 1" />
       </material>
     </visual>
@@ -3751,134 +3772,128 @@
   </joint>
   <link name="left_forearm_lower">
     <inertial>
-      <origin xyz="-0.00000 -0.00005 -0.02760" rpy="0 0 0" />
-      <mass value="0.0712" />
-      <inertia ixx="1.689e-05" iyy="1.689e-05" izz="1.256e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00000 -0.00014 -0.02946" rpy="0 0 0" />
+      <mass value="0.0650" />
+      <inertia ixx="1.536e-05" iyy="1.299e-05" izz="7.827e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="wrist_pitch_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_forearm_lower__wrist_pitch_servo.stl" />
+        <mesh filename="meshes/left_forearm_lower__wrist_pitch_servo.stl" />
       </geometry>
       <material name="left_forearm_lower_wrist_pitch_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="shell">
+    <visual name="wrist_block">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_forearm_lower__shell.stl" />
+        <mesh filename="meshes/left_forearm_lower__wrist_block.stl" />
       </geometry>
-      <material name="left_forearm_lower_shell_m">
+      <material name="left_forearm_lower_wrist_block_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="shell_c">
-      <origin xyz="0.00000 0.00000 -0.02730" rpy="0 0 0" />
+    <collision name="wrist_block_c">
+      <origin xyz="0.00000 0.00000 -0.01400" rpy="0 0 0" />
       <geometry>
-        <box size="0.04200 0.04200 0.05460" />
+        <box size="0.02900 0.03580 0.02800" />
       </geometry>
     </collision>
   </link>
   <joint name="left_forearm_roll" type="revolute">
     <parent link="left_forearm" />
     <child link="left_forearm_lower" />
-    <origin xyz="0.00000 0.00000 -0.08800" rpy="0 0 0" />
+    <origin xyz="0.00000 0.00000 -0.08400" rpy="0 0 0" />
     <axis xyz="0 0 1" />
     <limit lower="-2.09440" upper="2.09440" effort="1.9" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="left_wrist">
     <inertial>
-      <origin xyz="-0.00004 0.00930 -0.05128" rpy="0 0 0" />
-      <mass value="0.0906" />
-      <inertia ixx="6.462e-05" iyy="5.645e-05" izz="2.904e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00012 0.01346 -0.05102" rpy="0 0 0" />
+      <mass value="0.0791" />
+      <inertia ixx="4.795e-05" iyy="3.786e-05" izz="2.249e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="wrist_pan_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_wrist__wrist_pan_servo.stl" />
+        <mesh filename="meshes/left_wrist__wrist_pan_servo.stl" />
       </geometry>
       <material name="left_wrist_wrist_pan_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="shell">
+    <visual name="wrist_fork">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_wrist__shell.stl" />
+        <mesh filename="meshes/left_wrist__wrist_fork.stl" />
       </geometry>
-      <material name="left_wrist_shell_m">
+      <material name="left_wrist_wrist_fork_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="shell_c">
-      <origin xyz="0.00000 0.00555 -0.02640" rpy="0 0 0" />
+    <collision name="wrist_fork_c">
+      <origin xyz="0.00000 0.00540 -0.03175" rpy="0 0 0" />
       <geometry>
-        <box size="0.04800 0.06410 0.10080" />
+        <box size="0.03580 0.06420 0.08950" />
       </geometry>
     </collision>
   </link>
   <joint name="left_wrist_pitch" type="revolute">
     <parent link="left_forearm_lower" />
     <child link="left_wrist" />
-    <origin xyz="0.00000 0.00000 -0.04200" rpy="0 0 0" />
+    <origin xyz="0.00000 0.00000 -0.04600" rpy="0 0 0" />
     <axis xyz="0 1 0" />
     <limit lower="-1.74533" upper="1.74533" effort="1.9" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="left_hand">
     <inertial>
-      <origin xyz="0.00147 -0.00885 -0.05321" rpy="0 0 0" />
-      <mass value="0.0952" />
-      <inertia ixx="7.926e-05" iyy="6.867e-05" izz="4.098e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00078 -0.00784 -0.06642" rpy="0 0 0" />
+      <mass value="0.1518" />
+      <inertia ixx="1.938e-04" iyy="1.122e-04" izz="1.370e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="gripper_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_hand__gripper_servo.stl" />
+        <mesh filename="meshes/left_hand__gripper_servo.stl" />
       </geometry>
       <material name="left_hand_gripper_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="housing">
+    <visual name="hand">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_hand__housing.stl" />
+        <mesh filename="meshes/left_hand__hand.stl" />
       </geometry>
-      <material name="left_hand_housing_m">
+      <material name="left_hand_hand_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="housing_c">
-      <origin xyz="0.00000 -0.00780 -0.02740" rpy="0 0 0" />
+    <collision name="hand_c">
+      <origin xyz="0.00350 0.00000 -0.03650" rpy="0 0 0" />
       <geometry>
-        <box size="0.05300 0.05960 0.09880" />
+        <box size="0.06040 0.12000 0.09900" />
       </geometry>
     </collision>
-    <visual name="rail_block">
+    <visual name="rail_mgn9_120">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_hand__rail_block.stl" />
+        <mesh filename="meshes/left_hand__rail_mgn9_120.stl" />
       </geometry>
-      <material name="left_hand_rail_block_m">
-        <color rgba="0.90 0.90 0.89 1" />
-      </material>
-    </visual>
-    <collision name="rail_block_c">
-      <origin xyz="0.02700 0.00000 -0.08100" rpy="0 0 0" />
-      <geometry>
-        <box size="0.00600 0.07200 0.00600" />
-      </geometry>
-    </collision>
-    <visual name="pinion">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_hand__pinion.stl" />
-      </geometry>
-      <material name="left_hand_pinion_m">
+      <material name="left_hand_rail_mgn9_120_m">
         <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="pinion_gripper">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_hand__pinion_gripper.stl" />
+      </geometry>
+      <material name="left_hand_pinion_gripper_m">
+        <color rgba="0.07 0.07 0.08 1" />
       </material>
     </visual>
   </link>
@@ -3892,25 +3907,34 @@
   </joint>
   <link name="left_finger_a">
     <inertial>
-      <origin xyz="0.00366 0.00600 -0.09968" rpy="0 0 0" />
-      <mass value="0.0053" />
-      <inertia ixx="3.518e-07" iyy="7.086e-07" izz="4.099e-07" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00895 0.01181 -0.08618" rpy="0 0 0" />
+      <mass value="0.0289" />
+      <inertia ixx="1.697e-05" iyy="1.197e-05" izz="1.034e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
-    <visual name="jaw">
+    <visual name="carrier_a">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_finger_a__jaw.stl" />
+        <mesh filename="meshes/left_finger_a__carrier_a.stl" />
       </geometry>
-      <material name="left_finger_a_jaw_m">
-        <color rgba="0.07 0.07 0.08 1" />
+      <material name="left_finger_a_carrier_a_m">
+        <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="jaw_c">
-      <origin xyz="0.01100 0.00600 -0.10250" rpy="0 0 0" />
+    <collision name="carrier_a_c">
+      <origin xyz="0.01150 -0.00655 -0.08188" rpy="0 0 0" />
       <geometry>
-        <box size="0.03800 0.01000 0.03500" />
+        <box size="0.04300 0.07290 0.08025" />
       </geometry>
     </collision>
+    <visual name="block_mgn9c">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_finger_a__block_mgn9c.stl" />
+      </geometry>
+      <material name="left_finger_a_block_mgn9c_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
   </link>
   <joint name="left_finger_a" type="prismatic">
     <parent link="left_hand" />
@@ -3922,25 +3946,34 @@
   </joint>
   <link name="left_finger_b">
     <inertial>
-      <origin xyz="0.00366 -0.00600 -0.09968" rpy="0 0 0" />
-      <mass value="0.0053" />
-      <inertia ixx="3.518e-07" iyy="7.086e-07" izz="4.099e-07" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00644 -0.01139 -0.09264" rpy="0 0 0" />
+      <mass value="0.0259" />
+      <inertia ixx="1.000e-05" iyy="5.508e-06" izz="9.285e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
-    <visual name="jaw">
+    <visual name="carrier_b">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/left_finger_b__jaw.stl" />
+        <mesh filename="meshes/left_finger_b__carrier_b.stl" />
       </geometry>
-      <material name="left_finger_b_jaw_m">
-        <color rgba="0.07 0.07 0.08 1" />
+      <material name="left_finger_b_carrier_b_m">
+        <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="jaw_c">
-      <origin xyz="0.01100 -0.00600 -0.10250" rpy="0 0 0" />
+    <collision name="carrier_b_c">
+      <origin xyz="0.01150 0.00655 -0.09750" rpy="0 0 0" />
       <geometry>
-        <box size="0.03800 0.01000 0.03500" />
+        <box size="0.04300 0.07290 0.04900" />
       </geometry>
     </collision>
+    <visual name="block_mgn9c">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_finger_b__block_mgn9c.stl" />
+      </geometry>
+      <material name="left_finger_b_block_mgn9c_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
   </link>
   <joint name="left_finger_b" type="prismatic">
     <parent link="left_hand" />
@@ -3964,116 +3997,122 @@
   </joint>
   <link name="right_shoulder">
     <inertial>
-      <origin xyz="-0.00007 -0.01751 -0.01532" rpy="0 0 0" />
-      <mass value="0.1032" />
-      <inertia ixx="6.989e-05" iyy="5.512e-05" izz="5.598e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00016 -0.01620 -0.01299" rpy="0 0 0" />
+      <mass value="0.1194" />
+      <inertia ixx="8.138e-05" iyy="6.329e-05" izz="6.517e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="roll_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_shoulder__roll_servo.stl" />
+        <mesh filename="meshes/right_shoulder__roll_servo.stl" />
       </geometry>
       <material name="right_shoulder_roll_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="bracket">
+    <visual name="shoulder_bracket">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_shoulder__bracket.stl" />
+        <mesh filename="meshes/right_shoulder__shoulder_bracket.stl" />
       </geometry>
-      <material name="right_shoulder_bracket_m">
+      <material name="right_shoulder_shoulder_bracket_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="bracket_c">
-      <origin xyz="0.00000 -0.02490 0.00000" rpy="0 0 0" />
+    <collision name="shoulder_bracket_c">
+      <origin xyz="0.00000 -0.00940 0.00000" rpy="0 0 0" />
       <geometry>
-        <box size="0.04800 0.04980 0.04800" />
+        <box size="0.04800 0.08020 0.04800" />
       </geometry>
     </collision>
-    <visual name="hub">
+    <visual name="gear40_shoulder">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_shoulder__hub.stl" />
+        <mesh filename="meshes/right_shoulder__gear40_shoulder.stl" />
       </geometry>
-      <material name="right_shoulder_hub_m">
-        <color rgba="0.90 0.90 0.89 1" />
-      </material>
-    </visual>
-    <visual name="gear40">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_shoulder__gear40.stl" />
-      </geometry>
-      <material name="right_shoulder_gear40_m">
+      <material name="right_shoulder_gear40_shoulder_m">
         <color rgba="0.07 0.07 0.08 1" />
       </material>
     </visual>
+    <visual name="hub_ring_shoulder">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_shoulder__hub_ring_shoulder.stl" />
+      </geometry>
+      <material name="right_shoulder_hub_ring_shoulder_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="hub_ring_shoulder_c">
+      <origin xyz="0.00000 0.03250 0.00000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04400 0.00300 0.04400" />
+      </geometry>
+    </collision>
   </link>
   <joint name="right_shoulder_pitch" type="revolute">
     <parent link="torso" />
     <child link="right_shoulder" />
     <origin xyz="0.06000 -0.08100 0.14000" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-2.61799" upper="0.52360" effort="3.8" velocity="2.35" />
+    <limit lower="-2.53073" upper="0.43633" effort="3.8" velocity="2.35" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="right_upper_arm">
     <inertial>
-      <origin xyz="-0.00475 -0.01033 -0.05655" rpy="0 0 0" />
-      <mass value="0.1688" />
-      <inertia ixx="2.098e-04" iyy="2.086e-04" izz="8.293e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00815 -0.00860 -0.05479" rpy="0 0 0" />
+      <mass value="0.1706" />
+      <inertia ixx="1.716e-04" iyy="1.830e-04" izz="7.509e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="elbow_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_upper_arm__elbow_servo.stl" />
+        <mesh filename="meshes/right_upper_arm__elbow_servo.stl" />
       </geometry>
       <material name="right_upper_arm_elbow_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="elbow_bearing_-75">
+    <visual name="upper_arm">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_upper_arm__elbow_bearing_-75.stl" />
+        <mesh filename="meshes/right_upper_arm__upper_arm.stl" />
       </geometry>
-      <material name="right_upper_arm_elbow_bearing_-75_m">
-        <color rgba="0.72 0.74 0.77 1" />
-      </material>
-    </visual>
-    <visual name="elbow_bearing_155">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_upper_arm__elbow_bearing_155.stl" />
-      </geometry>
-      <material name="right_upper_arm_elbow_bearing_155_m">
-        <color rgba="0.72 0.74 0.77 1" />
-      </material>
-    </visual>
-    <visual name="shell">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_upper_arm__shell.stl" />
-      </geometry>
-      <material name="right_upper_arm_shell_m">
+      <material name="right_upper_arm_upper_arm_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="shell_c">
-      <origin xyz="-0.00280 -0.01055 -0.04650" rpy="0 0 0" />
+    <collision name="upper_arm_c">
+      <origin xyz="-0.00190 -0.01380 -0.05100" rpy="0 0 0" />
       <geometry>
-        <box size="0.06960 0.06910 0.14100" />
+        <box size="0.07120 0.05960 0.12800" />
       </geometry>
     </collision>
-    <visual name="elbow_gear20">
+    <visual name="pinion_elbow">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_upper_arm__elbow_gear20.stl" />
+        <mesh filename="meshes/right_upper_arm__pinion_elbow.stl" />
       </geometry>
-      <material name="right_upper_arm_elbow_gear20_m">
+      <material name="right_upper_arm_pinion_elbow_m">
         <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+    <visual name="bearing_6808_-16">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_upper_arm__bearing_6808_-16.stl" />
+      </geometry>
+      <material name="right_upper_arm_bearing_6808_-16_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="bearing_6808_7">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_upper_arm__bearing_6808_7.stl" />
+      </geometry>
+      <material name="right_upper_arm_bearing_6808_7_m">
+        <color rgba="0.72 0.74 0.77 1" />
       </material>
     </visual>
   </link>
@@ -4087,40 +4126,55 @@
   </joint>
   <link name="right_forearm">
     <inertial>
-      <origin xyz="0.00720 -0.00006 -0.04381" rpy="0 0 0" />
-      <mass value="0.1165" />
-      <inertia ixx="9.965e-05" iyy="1.112e-04" izz="4.424e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00785 0.00035 -0.04104" rpy="0 0 0" />
+      <mass value="0.1377" />
+      <inertia ixx="1.084e-04" iyy="1.267e-04" izz="4.704e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="forearm_roll_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_forearm__forearm_roll_servo.stl" />
+        <mesh filename="meshes/right_forearm__forearm_roll_servo.stl" />
       </geometry>
       <material name="right_forearm_forearm_roll_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="shell">
+    <visual name="forearm">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_forearm__shell.stl" />
+        <mesh filename="meshes/right_forearm__forearm.stl" />
       </geometry>
-      <material name="right_forearm_shell_m">
+      <material name="right_forearm_forearm_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="shell_c">
-      <origin xyz="0.00680 0.00000 -0.03165" rpy="0 0 0" />
+    <collision name="forearm_c">
+      <origin xyz="0.00675 0.00315 -0.02960" rpy="0 0 0" />
       <geometry>
-        <box size="0.06160 0.05300 0.11130" />
+        <box size="0.06150 0.03970 0.10720" />
       </geometry>
     </collision>
-    <visual name="elbow_gear40">
+    <visual name="forearm_cheek">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_forearm__elbow_gear40.stl" />
+        <mesh filename="meshes/right_forearm__forearm_cheek.stl" />
       </geometry>
-      <material name="right_forearm_elbow_gear40_m">
+      <material name="right_forearm_forearm_cheek_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="forearm_cheek_c">
+      <origin xyz="0.00675 -0.01870 -0.02900" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06150 0.00800 0.10600" />
+      </geometry>
+    </collision>
+    <visual name="gear40_elbow">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_forearm__gear40_elbow.stl" />
+      </geometry>
+      <material name="right_forearm_gear40_elbow_m">
         <color rgba="0.07 0.07 0.08 1" />
       </material>
     </visual>
@@ -4135,134 +4189,128 @@
   </joint>
   <link name="right_forearm_lower">
     <inertial>
-      <origin xyz="0.00000 0.00005 -0.02760" rpy="0 0 0" />
-      <mass value="0.0712" />
-      <inertia ixx="1.689e-05" iyy="1.689e-05" izz="1.256e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00000 0.00014 -0.02946" rpy="0 0 0" />
+      <mass value="0.0650" />
+      <inertia ixx="1.536e-05" iyy="1.299e-05" izz="7.827e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="wrist_pitch_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_forearm_lower__wrist_pitch_servo.stl" />
+        <mesh filename="meshes/right_forearm_lower__wrist_pitch_servo.stl" />
       </geometry>
       <material name="right_forearm_lower_wrist_pitch_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="shell">
+    <visual name="wrist_block">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_forearm_lower__shell.stl" />
+        <mesh filename="meshes/right_forearm_lower__wrist_block.stl" />
       </geometry>
-      <material name="right_forearm_lower_shell_m">
+      <material name="right_forearm_lower_wrist_block_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="shell_c">
-      <origin xyz="0.00000 0.00000 -0.02730" rpy="0 0 0" />
+    <collision name="wrist_block_c">
+      <origin xyz="0.00000 0.00000 -0.01400" rpy="0 0 0" />
       <geometry>
-        <box size="0.04200 0.04200 0.05460" />
+        <box size="0.02900 0.03580 0.02800" />
       </geometry>
     </collision>
   </link>
   <joint name="right_forearm_roll" type="revolute">
     <parent link="right_forearm" />
     <child link="right_forearm_lower" />
-    <origin xyz="0.00000 0.00000 -0.08800" rpy="0 0 0" />
+    <origin xyz="0.00000 0.00000 -0.08400" rpy="0 0 0" />
     <axis xyz="0 0 1" />
     <limit lower="-2.09440" upper="2.09440" effort="1.9" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="right_wrist">
     <inertial>
-      <origin xyz="-0.00004 -0.00930 -0.05128" rpy="0 0 0" />
-      <mass value="0.0906" />
-      <inertia ixx="6.462e-05" iyy="5.645e-05" izz="2.904e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00012 -0.01346 -0.05102" rpy="0 0 0" />
+      <mass value="0.0791" />
+      <inertia ixx="4.795e-05" iyy="3.786e-05" izz="2.249e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="wrist_pan_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_wrist__wrist_pan_servo.stl" />
+        <mesh filename="meshes/right_wrist__wrist_pan_servo.stl" />
       </geometry>
       <material name="right_wrist_wrist_pan_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="shell">
+    <visual name="wrist_fork">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_wrist__shell.stl" />
+        <mesh filename="meshes/right_wrist__wrist_fork.stl" />
       </geometry>
-      <material name="right_wrist_shell_m">
+      <material name="right_wrist_wrist_fork_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="shell_c">
-      <origin xyz="0.00000 -0.00555 -0.02640" rpy="0 0 0" />
+    <collision name="wrist_fork_c">
+      <origin xyz="0.00000 -0.00540 -0.03175" rpy="0 0 0" />
       <geometry>
-        <box size="0.04800 0.06410 0.10080" />
+        <box size="0.03580 0.06420 0.08950" />
       </geometry>
     </collision>
   </link>
   <joint name="right_wrist_pitch" type="revolute">
     <parent link="right_forearm_lower" />
     <child link="right_wrist" />
-    <origin xyz="0.00000 0.00000 -0.04200" rpy="0 0 0" />
+    <origin xyz="0.00000 0.00000 -0.04600" rpy="0 0 0" />
     <axis xyz="0 1 0" />
     <limit lower="-1.74533" upper="1.74533" effort="1.9" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="right_hand">
     <inertial>
-      <origin xyz="0.00147 0.00885 -0.05321" rpy="0 0 0" />
-      <mass value="0.0952" />
-      <inertia ixx="7.926e-05" iyy="6.867e-05" izz="4.098e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00078 0.00784 -0.06642" rpy="0 0 0" />
+      <mass value="0.1518" />
+      <inertia ixx="1.938e-04" iyy="1.122e-04" izz="1.370e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="gripper_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_hand__gripper_servo.stl" />
+        <mesh filename="meshes/right_hand__gripper_servo.stl" />
       </geometry>
       <material name="right_hand_gripper_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="housing">
+    <visual name="hand">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_hand__housing.stl" />
+        <mesh filename="meshes/right_hand__hand.stl" />
       </geometry>
-      <material name="right_hand_housing_m">
+      <material name="right_hand_hand_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="housing_c">
-      <origin xyz="0.00000 0.00780 -0.02740" rpy="0 0 0" />
+    <collision name="hand_c">
+      <origin xyz="0.00350 0.00000 -0.03650" rpy="0 0 0" />
       <geometry>
-        <box size="0.05300 0.05960 0.09880" />
+        <box size="0.06040 0.12000 0.09900" />
       </geometry>
     </collision>
-    <visual name="rail_block">
+    <visual name="rail_mgn9_120">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_hand__rail_block.stl" />
+        <mesh filename="meshes/right_hand__rail_mgn9_120.stl" />
       </geometry>
-      <material name="right_hand_rail_block_m">
-        <color rgba="0.90 0.90 0.89 1" />
-      </material>
-    </visual>
-    <collision name="rail_block_c">
-      <origin xyz="0.02700 0.00000 -0.08100" rpy="0 0 0" />
-      <geometry>
-        <box size="0.00600 0.07200 0.00600" />
-      </geometry>
-    </collision>
-    <visual name="pinion">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_hand__pinion.stl" />
-      </geometry>
-      <material name="right_hand_pinion_m">
+      <material name="right_hand_rail_mgn9_120_m">
         <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="pinion_gripper">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_hand__pinion_gripper.stl" />
+      </geometry>
+      <material name="right_hand_pinion_gripper_m">
+        <color rgba="0.07 0.07 0.08 1" />
       </material>
     </visual>
   </link>
@@ -4276,61 +4324,79 @@
   </joint>
   <link name="right_finger_a">
     <inertial>
-      <origin xyz="0.00366 0.00600 -0.09968" rpy="0 0 0" />
-      <mass value="0.0053" />
-      <inertia ixx="3.518e-07" iyy="7.086e-07" izz="4.099e-07" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00895 -0.01181 -0.08618" rpy="0 0 0" />
+      <mass value="0.0289" />
+      <inertia ixx="1.697e-05" iyy="1.197e-05" izz="1.034e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
-    <visual name="jaw">
+    <visual name="carrier_a">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_finger_a__jaw.stl" />
+        <mesh filename="meshes/right_finger_a__carrier_a.stl" />
       </geometry>
-      <material name="right_finger_a_jaw_m">
-        <color rgba="0.07 0.07 0.08 1" />
+      <material name="right_finger_a_carrier_a_m">
+        <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="jaw_c">
-      <origin xyz="0.01100 0.00600 -0.10250" rpy="0 0 0" />
+    <collision name="carrier_a_c">
+      <origin xyz="0.01150 0.00655 -0.08188" rpy="0 0 0" />
       <geometry>
-        <box size="0.03800 0.01000 0.03500" />
+        <box size="0.04300 0.07290 0.08025" />
       </geometry>
     </collision>
+    <visual name="block_mgn9c">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_finger_a__block_mgn9c.stl" />
+      </geometry>
+      <material name="right_finger_a_block_mgn9c_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
   </link>
   <joint name="right_finger_a" type="prismatic">
     <parent link="right_hand" />
     <child link="right_finger_a" />
     <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
-    <axis xyz="0 1 0" />
+    <axis xyz="0 -1 0" />
     <limit lower="0.00000" upper="0.02800" effort="30" velocity="0.1" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="right_finger_b">
     <inertial>
-      <origin xyz="0.00366 -0.00600 -0.09968" rpy="0 0 0" />
-      <mass value="0.0053" />
-      <inertia ixx="3.518e-07" iyy="7.086e-07" izz="4.099e-07" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00644 0.01139 -0.09264" rpy="0 0 0" />
+      <mass value="0.0259" />
+      <inertia ixx="1.000e-05" iyy="5.508e-06" izz="9.285e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
-    <visual name="jaw">
+    <visual name="carrier_b">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/right_finger_b__jaw.stl" />
+        <mesh filename="meshes/right_finger_b__carrier_b.stl" />
       </geometry>
-      <material name="right_finger_b_jaw_m">
-        <color rgba="0.07 0.07 0.08 1" />
+      <material name="right_finger_b_carrier_b_m">
+        <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="jaw_c">
-      <origin xyz="0.01100 -0.00600 -0.10250" rpy="0 0 0" />
+    <collision name="carrier_b_c">
+      <origin xyz="0.01150 -0.00655 -0.09750" rpy="0 0 0" />
       <geometry>
-        <box size="0.03800 0.01000 0.03500" />
+        <box size="0.04300 0.07290 0.04900" />
       </geometry>
     </collision>
+    <visual name="block_mgn9c">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_finger_b__block_mgn9c.stl" />
+      </geometry>
+      <material name="right_finger_b_block_mgn9c_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
   </link>
   <joint name="right_finger_b" type="prismatic">
     <parent link="right_hand" />
     <child link="right_finger_b" />
     <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
-    <axis xyz="0 -1 0" />
+    <axis xyz="0 1 0" />
     <limit lower="0.00000" upper="0.02800" effort="30" velocity="0.1" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
@@ -4355,7 +4421,7 @@
     <visual name="tilt_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/neck__tilt_servo.stl" />
+        <mesh filename="meshes/neck__tilt_servo.stl" />
       </geometry>
       <material name="neck_tilt_servo_m">
         <color rgba="0.10 0.10 0.11 1" />
@@ -4364,7 +4430,7 @@
     <visual name="tilt_bracket">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/neck__tilt_bracket.stl" />
+        <mesh filename="meshes/neck__tilt_bracket.stl" />
       </geometry>
       <material name="neck_tilt_bracket_m">
         <color rgba="0.90 0.90 0.89 1" />
@@ -4394,7 +4460,7 @@
     <visual name="camera_cradle">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/head__camera_cradle.stl" />
+        <mesh filename="meshes/head__camera_cradle.stl" />
       </geometry>
       <material name="head_camera_cradle_m">
         <color rgba="0.07 0.07 0.08 1" />
@@ -4409,7 +4475,7 @@
     <visual name="gemini2">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="/home/evan/Documents/Mobile-Manipulator-Robot/robots/mini/meshes/head__gemini2.stl" />
+        <mesh filename="meshes/head__gemini2.stl" />
       </geometry>
       <material name="head_gemini2_m">
         <color rgba="0.08 0.08 0.09 1" />
