@@ -17,7 +17,7 @@ ap = argparse.ArgumentParser()
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 ap.add_argument('--period', type=float, default=20.0)
-ap.add_argument('--layout', default='prototype_mono', choices=('prototype_mono', 'prototype_dual', 'prototype_mono_shell', 'prototype_dual_shell'))
+ap.add_argument('--layout', default='prototype_mono', choices=('prototype_mono', 'prototype_dual'))
 args = ap.parse_args()
 
 from isaacsim import SimulationApp

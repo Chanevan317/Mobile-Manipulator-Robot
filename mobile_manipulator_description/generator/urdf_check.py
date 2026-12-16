@@ -2,7 +2,7 @@ import sys, os, math, numpy as np, xml.etree.ElementTree as ET
 sys.path.insert(0,'.')
 from stlio import read_stl
 P=sys.argv[1]
-LAYOUTS=sys.argv[2:] or ['prototype_mono', 'prototype_dual', 'prototype_mono_shell', 'prototype_dual_shell']
+LAYOUTS=sys.argv[2:] or ['prototype_mono', 'prototype_dual']
 for layout in LAYOUTS:
   for ros in ('','_ros'):
     U=os.path.join(P,'urdf',f'mobile_manipulator_{layout}{ros}.urdf'); print('==',os.path.basename(U))

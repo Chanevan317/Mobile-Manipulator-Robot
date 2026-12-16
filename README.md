@@ -13,6 +13,14 @@ shifted to the right, the carriage facing the centre with one arm on it, the tot
 
 ![two-arm robot](mobile_manipulator_description/preview_prototype_dual.png)
 
+**Mini** (`robots/mini/`: the small robot to build now: the C-Beam lift on the EasyMech chassis, a printed torso, two
+6-DOF arms of STS3215 servos with printed 2:1 gears at the shoulder and elbow, an Orbbec Gemini 2 head on pan + tilt).
+
+**Final** (`robots/final/`: the commercial design v1, a look only: product shell on the EasyMech chassis, MABEL / OpenArm
+torso and arms as placeholders).
+
+All four stand on the same bought EasyMech mecanum chassis.
+
 ## Folders
 
 | Folder | What |
@@ -23,7 +31,8 @@ shifted to the right, the carriage facing the centre with one arm on it, the tot
 | `CAD/scene_cam/` | scene camera: Orbbec Gemini 2 on a pitch servo, on a swappable printed mast on the carriage |
 | `CAD/mono_ring/` | PARKED (replaced by the mono holder on 2026-11-23): the shoulder ring around the lift column |
 | `CAD/leader_arm/` | the leader arm for teleoperation |
-| `mobile_manipulator_description/` | the robot model (URDF, meshes) and the CAD generator |
+| `mobile_manipulator_description/` | the one-arm and two-arm robot models (URDF, meshes) and the CAD generator |
+| `robots/mini/`, `robots/final/` | the mini robot (builder, checks, viewer) and the final product design (URDF, meshes, viewer) |
 | `scenes/` | simulation scenes: `scene_v0/` one shelf with the robot standing still (arm test bench), `scene_v1/` store scene for the one-arm prototype (saved USD, robot stations), downloaded assets in `assets/` (not in git) |
 | `scripts/` | every simulation script, by topic: robot tests, viewers, tasks, planning, ROS, scenes (`scripts/README.md`) |
 | `train_pipeline/` | learning from demonstrations with LeRobot: record episodes in the store scene, check, convert to a LeRobotDataset, train ACT (`train_pipeline/README.md`) |

@@ -34,8 +34,8 @@ ap.add_argument('--all', action='store_true', help='headless: try every station 
 ap.add_argument('--stations', default='', help='headless: comma-separated stations to try in one session')
 ap.add_argument('--place', action='store_true', help='headless: after each pick, put the product back from the tote')
 ap.add_argument('--random', type=int, default=0, help='window: start with N random shelf / rack picks, each put back (-1 = forever; the panel buttons run more)')
-ap.add_argument('--layout', default='prototype_mono', choices=('prototype_mono', 'prototype_mono_shell'),
-                help='robot: the one-arm robot (stations.json), or the same in the product shell (stations_prototype_mono_shell.json)')
+ap.add_argument('--layout', default='prototype_mono', choices=('prototype_mono',),
+                help='robot: the one-arm robot (stations.json)')
 ap.add_argument('--all_stations', action='store_true', help='window: offer every station, not only the pickable ones')
 args = ap.parse_args()
 os.environ['MM_SCENE_CAM'] = args.scene_cam          # read by cameras.py when the robot's cameras are made

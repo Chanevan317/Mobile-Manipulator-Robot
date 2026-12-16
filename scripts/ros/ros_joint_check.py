@@ -22,7 +22,7 @@ import argparse
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 import scara_ik as K
-_ap = argparse.ArgumentParser(); _ap.add_argument('--layout', default='prototype_mono', choices=('prototype_mono', 'prototype_dual', 'prototype_mono_shell', 'prototype_dual_shell'))
+_ap = argparse.ArgumentParser(); _ap.add_argument('--layout', default='prototype_mono', choices=('prototype_mono', 'prototype_dual'))
 LAYOUT = _ap.parse_args().layout
 K.use(LAYOUT)
 

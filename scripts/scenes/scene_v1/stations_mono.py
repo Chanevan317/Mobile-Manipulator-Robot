@@ -30,9 +30,7 @@ import scene as SC
 import grasp_plan_mono as G
 import scara_ik as K
 
-if G.LAYOUT == 'prototype_mono_shell':        # product shell: 624 x 624 rounded outline; the lidars sit inside it
-    FOOT, FOOT_EXTRA = dict(back=0.312, front=0.312, side=0.312), []
-else:
+if True:
     # EasyMech: 152 mm wheels reach x +-0.291, y +-0.29 (frame 550 x 380); the corner lidars (front-left, rear-right,
     # centred on the frame's corners) stick out past the body: FOOT_EXTRA (robot frame u0, u1, v0, v1)
     FOOT = dict(back=0.296, front=0.295, side=0.296)   # wheels; the raised tote (outer x -0.296, y +-0.296) on the mono

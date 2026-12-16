@@ -13,7 +13,6 @@ robot itself. Run them from the repository root, for example `python scripts/rob
 |---|---|
 | `urdf/mobile_manipulator_prototype_mono.urdf` (+ `_ros`) | **The one-arm robot (default):** the mono holder robot on the bought EasyMech chassis, no cover (everything visible), the raised full-width tote (~36 L, the shell's) on 4 posts behind the arm, two corner lidars. Isaac Sim, PyBullet, MuJoCo, Gazebo use the plain file (relative mesh paths); ROS 2 / RViz the `_ros` one (`package://` paths). See [One-arm robot](#one-arm-robot-prototype_mono). |
 | `urdf/mobile_manipulator_prototype_dual.urdf` (+ `_ros`) | **The two-arm robot:** dual holder, arms at ±0.15 m facing ±90°, on the same EasyMech chassis, tote and lidars. See [Two-arm robot](#two-arm-robot-prototype_dual). |
-| `urdf/mobile_manipulator_prototype_mono_shell.urdf`, `..._dual_shell.urdf` (+ `_ros`) | **The same two robots inside a product shell (DRAFT):** covered body, lidars at the rounded corners, raised full-width tote. See [Robots with a product shell](#robots-with-a-product-shell-draft). |
 | `meshes/visual/` | STL files in metres. Shared by both arms. |
 | `meshes/collision/` | Convex pieces of every part, about 350 per arm. Each one is ready for PhysX. |
 | `../scripts/common/drives.py` | The motor gains, in one place. Both Isaac scripts use it. |
@@ -26,7 +25,7 @@ robot itself. Run them from the repository root, for example `python scripts/rob
 | `../scripts/robot_tests/isaac_base_test.py` | Drives the mecanum base forward, sideways and turning, and measures how well it moves. |
 | `../scripts/robot_tests/isaac_grasp_test.py` | Each arm picks a cube from a table, lifts it, swings it and puts it back. |
 | `../scripts/planning/reach_test.py` | No simulator: maps which spots on tables and shelf boards each arm can reach (IK + collision checks), writes a CSV and a PNG. |
-| `../scripts/tasks/mono/lib/mono_poses.py` | The one-arm poses: travel fold, tote spot and tote size (`use(layout)`: `prototype_mono` or `prototype_mono_shell`). |
+| `../scripts/tasks/mono/lib/mono_poses.py` | The one-arm poses: travel fold, tote spot and tote size (`use(layout)`: `prototype_mono`). |
 | `../scripts/common/smooth_path.py` | Blends planned moves into smooth, time-optimal motions (TOPP-RA; `pip install toppra`); used by the scene_v1 pick / place. |
 | `../scripts/robot_tests/isaac_dual_load_test.py` | Two-arm robot: the forces and torques both arm bases put on the dual-arm holder (for `generator/dual_holder_strength.py`). |
 | `generator/mono_holder_strength.py`, `generator/mono_holder_fea.py` | One-arm robot: strength of the printed mono holder without a simulator. The first applies beam formulas on its cross-sections for 1210 arm poses; the second is a 3D FEA (`generator/voxel_fea.py`, numpy / scipy; `pip install pyamg` for the fast solver). Results in `../CAD/mono_holder/README.md` |
@@ -36,12 +35,13 @@ robot itself. Run them from the repository root, for example `python scripts/rob
 | `launch/display.launch.py`, `rviz/display.rviz`, `package.xml`, `CMakeLists.txt` | ROS 2 package: `ros2 launch mobile_manipulator_description display.launch.py` opens RViz with the robot and a slider for every joint |
 | `../scripts/ros/ros_joint_check.py` | ROS 2: checks joint limits, the zero pose and the direction of every joint, through TF |
 | `arm_link_masses.json` | Mass and centre of mass of each arm link |
-| `preview_prototype_mono.png`, `preview_prototype_dual.png`, `preview_prototype_mono_shell.png`, `preview_prototype_dual_shell.png` | Pictures of the four robots (reaching forward / hand in the tote). `generator/render_robot.py` draws any layout from its URDF |
+| `preview_prototype_mono.png`, `preview_prototype_dual.png` | Pictures of the two robots (reaching forward / hand in the tote). `generator/render_robot.py` draws any layout from its URDF |
 | `preview_piper_mono.png`, `preview_piper_dual.png` | Pictures only: our body with AgileX PiPER arms instead of the SCARA arms. Mono: one PiPER on a plate on our shoulder ring, so it turns around the column (facing the front / turned 150° toward the tote). Dual: one on each side bracket, each base on a 30° wedge so the arm leans out to its side, away from the lift, each in a different pose (≥ 49 mm from the column and carriage, 136 mm between the arms). PiPER model from agilexrobotics/piper_ros (MIT); not part of this package |
 
 ## Layouts (since 2026-12-16)
 
-Four layouts, all on the EasyMech chassis: `prototype_mono` (default), `prototype_dual` and their `_shell` versions.
+Two layouts here, both on the EasyMech chassis: `prototype_mono` (default) and `prototype_dual`. The other two robots,
+`mini` and `final`, live in `../robots/` (see the main README). The `_shell` versions were removed on 2026-12-16 (git 24b81d4 has them).
 The old-base layouts (`prototype` = two arms on the 0.45 base, `prototype_mono_arm` = the mono holder on the 0.45
 base, `prototype_mono_ring` / `_ring_side` = the parked shoulder ring) were deleted on 2026-12-16 with their URDFs, meshes
 and old table / shelf task scripts; git history has them (e.g. commit c4dca35). The EasyMech ones were renamed
@@ -374,40 +374,10 @@ To get there:
   made it unreachable; the hand may now grip up to 10 mm closer to where it was dropped. A hand next to the front wall
   never goes lower than where it let go (going lower put the gripper on the wall).
 
-## Robots with a product shell (DRAFT)
+## Robots with a product shell (removed)
 
-Layouts `prototype_mono_shell` and `prototype_dual_shell` (2026-12-16). Column, carriage and arms are
-the same as on the two EasyMech robots above; only the body around the chassis changes. The other layouts are unchanged.
-
-Seen from the floor up:
-
-| Part | Height (z, m) | What it is |
-|---|---|---|
-| Skirt | 0.045 to 0.158 | 4 mm side panels all round, 624 x 624 mm with rounded corners (radius 46 mm). Each wheel shows through an arch-shaped window. The wheels and rollers stay at least 11.6 mm away from the panels. |
-| Accent strip | 0.158 to 0.168 | A teal band on top of the skirt. |
-| Deck ring | 0.165 to 0.168 | A plate that fills the space round the EasyMech top plates, over the wheels. |
-| Lidar slot | 0.168 to 0.235 | An open band all round. Each lidar sits in a rounded corner (front-left and rear-right), so it sees past the body. Inside the band there is only a dark core panel, set 10 cm back from the outline. |
-| Tote | floor 0.235, rim 0.425 | Full width, on top of the slot, with the same slanted back board as before. Inside: x -0.289 to 0.125, y ±0.289, 183 mm deep, about 36 L. The draft's tote is 19 L. |
-| Front cover | 0.235 to 0.290 | A white cover in front of the tote, with a hole for the column. At lift 0 the carriage is 5 mm above it. |
-
-The electronics go under the top plate on both robots, as on the dual draft, so there is no electronics box on top.
-The masses of the shell parts are estimates. The real panels and their brackets are not designed yet.
-
-![Shell, one arm](preview_prototype_mono_shell.png)
-![Shell, two arms](preview_prototype_dual_shell.png)
-
-Checks done without Isaac (2026-12-16):
-
-| Check | Result |
-|---|---|
-| `urdf_check.py` | mono 89 links / 88 joints, dual 100 / 99, no errors |
-| Self-collision (home, lift 0.3, a mixed pose) | clean on both |
-| Other URDFs | byte-identical to before |
-| Tote reach, hand down (`reach_test.py`) | mono **0.046 m²** (draft 0.025), dual **0.065 m²** (draft 0.032). This is about 41 % / 58 % of the flat floor, because the tote is now wider than the arm reaches at its sides. |
-| Mono fold pose (STOW) | clear from lift 0.05 up. At lift 0 the hanging hand touches the higher tote rim; the draft was clear there. STOW uses lift 0.20. |
-
-Trade-off: the tote floor is 57 mm higher, so every tote visit needs about 57 mm more lift travel, which is about 0.6 s
-each way at 0.10 m/s. Not done yet: stations, plan caches, the build package and Isaac runs for these layouts.
+The `prototype_mono_shell` / `prototype_dual_shell` layouts were removed on 2026-12-16 (user: only four robots: mono,
+dual, mini and final). The product look is now `robots/final/`. Git commit 24b81d4 still has them.
 
 ## History: shoulder ring (`prototype_mono_ring`, parked 2026-11-23, deleted 2026-12-16)
 

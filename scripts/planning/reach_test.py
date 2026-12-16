@@ -25,7 +25,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', 'common')); import repo_paths as RP   # every script folder + repo paths
 pkg = RP.PKG
 ap = argparse.ArgumentParser()
-ap.add_argument('--layout', default='prototype_mono', choices=('prototype_mono', 'prototype_dual', 'prototype_mono_shell', 'prototype_dual_shell'))
+ap.add_argument('--layout', default='prototype_mono', choices=('prototype_mono', 'prototype_dual'))
 ap.add_argument('--tables', default='0.45,0.60,0.75,0.90', help='table heights (m), comma separated; "" for none')
 ap.add_argument('--shelves', default='0.30,0.70,1.10', help='shelf board heights (m); "" for none')
 ap.add_argument('--edge', type=float, default=0.30, help='table front edge, m in front of the base centre')

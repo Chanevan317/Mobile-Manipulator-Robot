@@ -18,7 +18,7 @@ SIMREADY = os.path.join(SCENES, 'assets', 'simready')           # downloaded NVI
 
 
 def urdf(layout='prototype_mono', ros=False):
-    """Path of the robot URDF for a layout (prototype_mono / prototype_dual / their _shell versions)."""
+    """Path of the robot URDF for a layout (prototype_mono / prototype_dual)."""
     return os.path.join(URDF_DIR, f'mobile_manipulator_{layout}{"_ros" if ros else ""}.urdf')
 
 

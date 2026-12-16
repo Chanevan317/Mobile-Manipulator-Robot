@@ -28,7 +28,7 @@ def entry_max(pkg):
     return ENTRY.get(SA.PRODUCTS[pkg].get('shape', 'box'), 0)
 TOP_H = 0.070
 APPROACH = 0.10               # side: straight-in length; top: height above the grasp
-FRONT_MIN = {'prototype_mono_shell': 0.332}.get(LAYOUT, 0.315)   # furniture front at least this far ahead of the base
+FRONT_MIN = 0.315   # furniture front at least this far ahead of the base
                               # centre: EasyMech wheels reach x 0.291 (frame 0.275) + 2 cm; shell outline 0.312 + 2 cm
 
 

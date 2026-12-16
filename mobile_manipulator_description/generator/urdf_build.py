@@ -866,12 +866,8 @@ BODY['prototype_dual'] = base_easymech_xml(dual=True) + ARMS + ''.join(
     joint(f'{side}_arm_mount', 'fixed', 'carriage', f'{side}_base', f'0 {sy*PROTO_ARM_Y} {ARM_Z}', f'0 0 {sy*PROTO_YAW:.6g}')
     for side, sy in (('left', 1), ('right', -1)))
 
-# PRODUCT SHELL (2026-12-16): the same two robots inside the shell (SH), lidars at the rounded corners, raised full-width tote
-BODY['prototype_mono_shell'] = (base_easymech_xml(shell=True) + arm_xml('left') +
-                                         joint('left_arm_mount', 'fixed', 'carriage', 'left_base', f'{-MH.ARM_DX * MM:.6g} {MH.ARM_DY * MM:.6g} {ARM_Z}', f'0 0 {math.radians(MH.ARM_YAW):.6g}'))
-BODY['prototype_dual_shell'] = base_easymech_xml(dual=True, shell=True) + ARMS + ''.join(
-    joint(f'{side}_arm_mount', 'fixed', 'carriage', f'{side}_base', f'0 {sy*PROTO_ARM_Y} {ARM_Z}', f'0 0 {sy*PROTO_YAW:.6g}')
-    for side, sy in (('left', 1), ('right', -1)))
+# (the PRODUCT SHELL layouts prototype_mono_shell / prototype_dual_shell were removed 2026-12-16, user: "4 only: mono, dual,
+# mini and final"; the product look is robots/final; recover them from git 24b81d4. SH / SH_TOTE stay: prototype_mono's raised tote.)
 
 mats = ''.join(f'  <material name="{n}"><color rgba="{f3(k)}"/></material>\n' for k, n in MATS.items())
 xml = ('<?xml version="1.0" encoding="utf-8"?>\n'

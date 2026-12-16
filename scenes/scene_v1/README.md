@@ -81,7 +81,6 @@ product run. The small **orange** square is the station's turning point.
 
 ```bash
 python scripts/scenes/scene_v1/stations_mono.py              # works out the stations -> stations.json (no simulator; rerun after a layout change)
-MM_LAYOUT=prototype_mono_shell python scripts/scenes/scene_v1/stations_mono.py   # the shell robot -> stations_prototype_mono_shell.json
 python scripts/scenes/scene_v1/drive_stations_mono.py --list                       # names and coordinates
 python scripts/scenes/scene_v1/drive_stations_mono.py --route home,rack_b0_box_cracker_a01,shelf_b1_milk_b01,home
 python scripts/scenes/scene_v1/drive_stations_mono.py --tour                       # every station once (add --headless for no window)

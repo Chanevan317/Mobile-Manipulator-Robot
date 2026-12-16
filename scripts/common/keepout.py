@@ -37,7 +37,7 @@ def _rpy_yaw(o):
     return r[2]
 
 
-LAYOUTS = ('prototype_mono', 'prototype_dual', 'prototype_mono_shell', 'prototype_dual_shell')   # every layout has the corner lidars
+LAYOUTS = ('prototype_mono', 'prototype_dual')   # every layout has the corner lidars
 
 
 @functools.lru_cache(maxsize=None)

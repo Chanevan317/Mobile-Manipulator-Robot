@@ -3,8 +3,8 @@
 The arm: shoulder, elbow and wrist pan about vertical axes (link lengths 0.13 and 0.13 m), then wrist pitch
 (+ = tip down) and wrist roll. The lift moves the whole carriage up. Layouts (generator/urdf_build.py), all on the
 EasyMech chassis since 2026-12-16 (the old-base layouts were deleted; git history has them):
-    prototype_mono (+ _shell)  one arm, shoulder base_link (0.205, 0), zero pose +90 deg (to the left)
-    prototype_dual (+ _shell)  two arms, shoulders (0.205, +-0.15), zero poses +-90 deg (straight out to their sides)
+    prototype_mono  one arm, shoulder base_link (0.205, 0), zero pose +90 deg (to the left)
+    prototype_dual  two arms, shoulders (0.205, +-0.15), zero poses +-90 deg (straight out to their sides)
 Geometry (metres):
     shoulder z         0.4655 + lift
     wrist pitch axis   0.04 m along the hand heading from the wrist pan axis, 0.0746 m below it
@@ -34,7 +34,7 @@ MOUNT_YAW = {'left': D(90), 'right': -D(90)}
 
 
 def use(layout):
-    """Select the robot layout (prototype_mono / prototype_dual / their _shell versions) for fk / ik and ARM_Y, SHOULDER, MOUNT_YAW."""
+    """Select the robot layout (prototype_mono / prototype_dual) for fk / ik and ARM_Y, SHOULDER, MOUNT_YAW."""
     global LAYOUT, ARM_Y, SHOULDER, MOUNT_YAW, L1, Z0
     L = LAYOUTS[layout]; LAYOUT = layout
     L1, Z0 = ARM_GEOM[layout]
@@ -54,10 +54,6 @@ LIFT_MIN = {}                              # per layout, if a layout's lift can'
 LIFT_MAX = {k: 0.871 for k in LAYOUTS}    # real C-Beam XLarge 1000 mm: 875 mm plate travel - 2 mm stops each end
 
 
-# PRODUCT SHELL layouts (2026-12-16, urdf_build SH): same column / arms / heights as the bare-chassis layouts
-for _k in ('prototype_mono', 'prototype_dual'):
-    for _d in (LAYOUTS, SHOULDER_LIM, ELBOW_LIM, ARM_GEOM, LIFT_MAX):
-        _d[_k + '_shell'] = _d[_k]
 
 
 def wrap(a):

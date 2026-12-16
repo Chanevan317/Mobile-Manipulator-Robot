@@ -24,7 +24,7 @@ import argparse, os, sys, tempfile
 ap = argparse.ArgumentParser()
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(here, '..', 'common')); import repo_paths as RP   # every script folder + repo paths
-ap.add_argument('--layout', default='both', choices=('both', 'shells', 'prototype_mono', 'prototype_dual', 'prototype_mono_shell', 'prototype_dual_shell'))
+ap.add_argument('--layout', default='both', choices=('both', 'prototype_mono', 'prototype_dual'))
 ap.add_argument('--paused', action='store_true')
 ap.add_argument('--fix_base', action='store_true')
 ap.add_argument('--self_collision', action='store_true')
@@ -32,7 +32,7 @@ ap.add_argument('--headless', action='store_true')
 ap.add_argument('--duration', type=float, default=0.0, help='stop after S seconds (0 = until the window is closed)')
 args = ap.parse_args()
 LAYOUTS = (['prototype_dual', 'prototype_mono'] if args.layout == 'both' else
-           ['prototype_dual_shell', 'prototype_mono_shell'] if args.layout == 'shells' else [args.layout])   # shells: both product-shell robots
+           [args.layout])
 OFFSET_Y = 1.2                       # the one-arm robot stands this far to the left (+y) of the two-arm one
 
 from isaacsim import SimulationApp
