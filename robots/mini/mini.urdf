@@ -3323,6 +3323,15 @@
         <color rgba="0.07 0.07 0.08 1" />
       </material>
     </visual>
+    <visual name="cables_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/torso__cables_0.stl" />
+      </geometry>
+      <material name="torso_cables_0_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="shoulder_servo_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -3410,6 +3419,15 @@
         <box size="0.08720 0.06040 0.19460" />
       </geometry>
     </collision>
+    <visual name="cables_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/torso__cables_1.stl" />
+      </geometry>
+      <material name="torso_cables_1_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="shoulder_servo_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -3584,6 +3602,15 @@
       <mass value="0.1194" />
       <inertia ixx="8.138e-05" iyy="6.329e-05" izz="6.517e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
+    <visual name="cables">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_shoulder__cables.stl" />
+      </geometry>
+      <material name="left_shoulder_cables_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="roll_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -3643,10 +3670,19 @@
   </joint>
   <link name="left_upper_arm">
     <inertial>
-      <origin xyz="-0.00815 0.00860 -0.05479" rpy="0 0 0" />
-      <mass value="0.1706" />
-      <inertia ixx="1.716e-04" iyy="1.830e-04" izz="7.509e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00811 0.00860 -0.05476" rpy="0 0 0" />
+      <mass value="0.1707" />
+      <inertia ixx="1.717e-04" iyy="1.921e-04" izz="8.407e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
+    <visual name="cables">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_upper_arm__cables.stl" />
+      </geometry>
+      <material name="left_upper_arm_cables_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="elbow_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -3666,9 +3702,9 @@
       </material>
     </visual>
     <collision name="upper_arm_c">
-      <origin xyz="-0.00190 0.01380 -0.05100" rpy="0 0 0" />
+      <origin xyz="0.00160 0.01380 -0.05100" rpy="0 0 0" />
       <geometry>
-        <box size="0.07120 0.05960 0.12800" />
+        <box size="0.07820 0.05960 0.12800" />
       </geometry>
     </collision>
     <visual name="pinion_elbow">
@@ -3709,10 +3745,19 @@
   </joint>
   <link name="left_forearm">
     <inertial>
-      <origin xyz="0.00785 -0.00035 -0.04104" rpy="0 0 0" />
-      <mass value="0.1377" />
-      <inertia ixx="1.084e-04" iyy="1.267e-04" izz="4.704e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00784 -0.00031 -0.04105" rpy="0 0 0" />
+      <mass value="0.1379" />
+      <inertia ixx="1.134e-04" iyy="1.269e-04" izz="5.187e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
+    <visual name="cables">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_forearm__cables.stl" />
+      </geometry>
+      <material name="left_forearm_cables_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="forearm_roll_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -3747,9 +3792,24 @@
       </material>
     </visual>
     <collision name="forearm_cheek_c">
-      <origin xyz="0.00675 0.01870 -0.02900" rpy="0 0 0" />
+      <origin xyz="0.00675 0.02320 -0.02900" rpy="0 0 0" />
       <geometry>
-        <box size="0.06150 0.00800 0.10600" />
+        <box size="0.06150 0.01300 0.10600" />
+      </geometry>
+    </collision>
+    <visual name="elbow_washer">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_forearm__elbow_washer.stl" />
+      </geometry>
+      <material name="left_forearm_elbow_washer_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="elbow_washer_c">
+      <origin xyz="0.00000 0.01570 0.00000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04400 0.00200 0.04400" />
       </geometry>
     </collision>
     <visual name="gear40_elbow">
@@ -3772,10 +3832,19 @@
   </joint>
   <link name="left_forearm_lower">
     <inertial>
-      <origin xyz="-0.00000 -0.00014 -0.02946" rpy="0 0 0" />
-      <mass value="0.0650" />
-      <inertia ixx="1.536e-05" iyy="1.299e-05" izz="7.827e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00000 -0.00010 -0.02942" rpy="0 0 0" />
+      <mass value="0.0651" />
+      <inertia ixx="1.690e-05" iyy="1.302e-05" izz="9.359e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
+    <visual name="cables">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_forearm_lower__cables.stl" />
+      </geometry>
+      <material name="left_forearm_lower_cables_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="wrist_pitch_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -3795,9 +3864,9 @@
       </material>
     </visual>
     <collision name="wrist_block_c">
-      <origin xyz="0.00000 0.00000 -0.01400" rpy="0 0 0" />
+      <origin xyz="0.00000 0.00350 -0.01400" rpy="0 0 0" />
       <geometry>
-        <box size="0.02900 0.03580 0.02800" />
+        <box size="0.02900 0.04280 0.02800" />
       </geometry>
     </collision>
   </link>
@@ -3811,10 +3880,19 @@
   </joint>
   <link name="left_wrist">
     <inertial>
-      <origin xyz="-0.00012 0.01346 -0.05102" rpy="0 0 0" />
-      <mass value="0.0791" />
-      <inertia ixx="4.795e-05" iyy="3.786e-05" izz="2.249e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00012 0.01350 -0.05096" rpy="0 0 0" />
+      <mass value="0.0792" />
+      <inertia ixx="4.969e-05" iyy="3.792e-05" izz="2.419e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
+    <visual name="cables">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_wrist__cables.stl" />
+      </geometry>
+      <material name="left_wrist_cables_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="wrist_pan_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -3834,9 +3912,9 @@
       </material>
     </visual>
     <collision name="wrist_fork_c">
-      <origin xyz="0.00000 0.00540 -0.03175" rpy="0 0 0" />
+      <origin xyz="0.00000 0.00700 -0.03175" rpy="0 0 0" />
       <geometry>
-        <box size="0.03580 0.06420 0.08950" />
+        <box size="0.03580 0.06740 0.08950" />
       </geometry>
     </collision>
   </link>
@@ -3850,10 +3928,19 @@
   </joint>
   <link name="left_hand">
     <inertial>
-      <origin xyz="-0.00900 -0.01573 -0.05102" rpy="0 0 0" />
-      <mass value="0.1363" />
-      <inertia ixx="1.044e-04" iyy="1.363e-04" izz="1.316e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00899 -0.01574 -0.05100" rpy="0 0 0" />
+      <mass value="0.1364" />
+      <inertia ixx="1.045e-04" iyy="1.365e-04" izz="1.317e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
+    <visual name="cables">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_hand__cables.stl" />
+      </geometry>
+      <material name="left_hand_cables_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="gripper_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -4178,6 +4265,15 @@
       <mass value="0.1194" />
       <inertia ixx="8.138e-05" iyy="6.329e-05" izz="6.517e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
+    <visual name="cables">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_shoulder__cables.stl" />
+      </geometry>
+      <material name="right_shoulder_cables_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="roll_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -4237,10 +4333,19 @@
   </joint>
   <link name="right_upper_arm">
     <inertial>
-      <origin xyz="-0.00815 -0.00860 -0.05479" rpy="0 0 0" />
-      <mass value="0.1706" />
-      <inertia ixx="1.716e-04" iyy="1.830e-04" izz="7.509e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00811 -0.00860 -0.05476" rpy="0 0 0" />
+      <mass value="0.1707" />
+      <inertia ixx="1.717e-04" iyy="1.921e-04" izz="8.407e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
+    <visual name="cables">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_upper_arm__cables.stl" />
+      </geometry>
+      <material name="right_upper_arm_cables_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="elbow_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -4260,9 +4365,9 @@
       </material>
     </visual>
     <collision name="upper_arm_c">
-      <origin xyz="-0.00190 -0.01380 -0.05100" rpy="0 0 0" />
+      <origin xyz="0.00160 -0.01380 -0.05100" rpy="0 0 0" />
       <geometry>
-        <box size="0.07120 0.05960 0.12800" />
+        <box size="0.07820 0.05960 0.12800" />
       </geometry>
     </collision>
     <visual name="pinion_elbow">
@@ -4303,10 +4408,19 @@
   </joint>
   <link name="right_forearm">
     <inertial>
-      <origin xyz="0.00785 0.00035 -0.04104" rpy="0 0 0" />
-      <mass value="0.1377" />
-      <inertia ixx="1.084e-04" iyy="1.267e-04" izz="4.704e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00784 0.00031 -0.04105" rpy="0 0 0" />
+      <mass value="0.1379" />
+      <inertia ixx="1.134e-04" iyy="1.269e-04" izz="5.187e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
+    <visual name="cables">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_forearm__cables.stl" />
+      </geometry>
+      <material name="right_forearm_cables_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="forearm_roll_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -4341,9 +4455,24 @@
       </material>
     </visual>
     <collision name="forearm_cheek_c">
-      <origin xyz="0.00675 -0.01870 -0.02900" rpy="0 0 0" />
+      <origin xyz="0.00675 -0.02320 -0.02900" rpy="0 0 0" />
       <geometry>
-        <box size="0.06150 0.00800 0.10600" />
+        <box size="0.06150 0.01300 0.10600" />
+      </geometry>
+    </collision>
+    <visual name="elbow_washer">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_forearm__elbow_washer.stl" />
+      </geometry>
+      <material name="right_forearm_elbow_washer_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="elbow_washer_c">
+      <origin xyz="0.00000 -0.01570 0.00000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.04400 0.00200 0.04400" />
       </geometry>
     </collision>
     <visual name="gear40_elbow">
@@ -4366,10 +4495,19 @@
   </joint>
   <link name="right_forearm_lower">
     <inertial>
-      <origin xyz="-0.00000 0.00014 -0.02946" rpy="0 0 0" />
-      <mass value="0.0650" />
-      <inertia ixx="1.536e-05" iyy="1.299e-05" izz="7.827e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00000 0.00010 -0.02942" rpy="0 0 0" />
+      <mass value="0.0651" />
+      <inertia ixx="1.690e-05" iyy="1.302e-05" izz="9.359e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
+    <visual name="cables">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_forearm_lower__cables.stl" />
+      </geometry>
+      <material name="right_forearm_lower_cables_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="wrist_pitch_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -4389,9 +4527,9 @@
       </material>
     </visual>
     <collision name="wrist_block_c">
-      <origin xyz="0.00000 0.00000 -0.01400" rpy="0 0 0" />
+      <origin xyz="0.00000 -0.00350 -0.01400" rpy="0 0 0" />
       <geometry>
-        <box size="0.02900 0.03580 0.02800" />
+        <box size="0.02900 0.04280 0.02800" />
       </geometry>
     </collision>
   </link>
@@ -4405,10 +4543,19 @@
   </joint>
   <link name="right_wrist">
     <inertial>
-      <origin xyz="-0.00012 -0.01346 -0.05102" rpy="0 0 0" />
-      <mass value="0.0791" />
-      <inertia ixx="4.795e-05" iyy="3.786e-05" izz="2.249e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00012 -0.01350 -0.05096" rpy="0 0 0" />
+      <mass value="0.0792" />
+      <inertia ixx="4.969e-05" iyy="3.792e-05" izz="2.419e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
+    <visual name="cables">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_wrist__cables.stl" />
+      </geometry>
+      <material name="right_wrist_cables_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="wrist_pan_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -4428,9 +4575,9 @@
       </material>
     </visual>
     <collision name="wrist_fork_c">
-      <origin xyz="0.00000 -0.00540 -0.03175" rpy="0 0 0" />
+      <origin xyz="0.00000 -0.00700 -0.03175" rpy="0 0 0" />
       <geometry>
-        <box size="0.03580 0.06420 0.08950" />
+        <box size="0.03580 0.06740 0.08950" />
       </geometry>
     </collision>
   </link>
@@ -4444,10 +4591,19 @@
   </joint>
   <link name="right_hand">
     <inertial>
-      <origin xyz="-0.00900 0.01573 -0.05102" rpy="0 0 0" />
-      <mass value="0.1363" />
-      <inertia ixx="1.044e-04" iyy="1.363e-04" izz="1.316e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00899 0.01574 -0.05100" rpy="0 0 0" />
+      <mass value="0.1364" />
+      <inertia ixx="1.045e-04" iyy="1.365e-04" izz="1.317e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
+    <visual name="cables">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_hand__cables.stl" />
+      </geometry>
+      <material name="right_hand_cables_m">
+        <color rgba="0.10 0.10 0.12 1" />
+      </material>
+    </visual>
     <visual name="gripper_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>

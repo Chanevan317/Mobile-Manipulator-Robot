@@ -19,7 +19,7 @@ MIR = np.diag([1.0, -1.0, 1.0, 1.0])
 COL = {'print': (0.90, 0.90, 0.89), 'gear': (0.10, 0.10, 0.11), 'part': (0.72, 0.74, 0.78), 'servo': (0.10, 0.10, 0.11)}
 ORDER = ['pinion_shoulder', 'shoulder_bracket', 'gear40_shoulder', 'hub_ring_shoulder', 'upper_arm', 'pinion_elbow', 'forearm',
          'forearm_cheek', 'gear40_elbow', 'wrist_block', 'wrist_fork', 'hand', 'front_cover', 'crank_a', 'crank_b', 'rocker_a',
-         'rocker_b', 'finger_a', 'finger_b', 'finray_a', 'finray_b', 'camera_cradle']
+         'rocker_b', 'finger_a', 'finger_b', 'finray_a', 'finray_b', 'camera_cradle', 'elbow_washer']
 CHAIN = {'torso': np.eye(4)}
 
 

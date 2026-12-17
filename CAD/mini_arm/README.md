@@ -111,8 +111,8 @@ sits above the fingers, looking straight down along them, like the UMI and DROID
   changing the angle on the real robot, set `CAM_TILT` in `robots/mini/arm_cad.py` to match and rebuild, so the sim's
   camera sees the same.
 - **Fixing the board:** 4 x M2 x 8 self-tapping screws through the board's corner holes (28 x 28) into the cradle's
-  standoffs. The cradle is open toward the cover, where the USB plug comes out; run the cable up over the cover to the
-  wrist with a little slack for the tilt.
+  standoffs, turned so the plug is at the cradle's free end (away from the cover), where the cradle is open. The cable
+  goes up over the pivot tube beside the hand's prong (see Cables), with a little slack for the tilt.
 - **Sim:** URDF frames `<side>_wrist_camera` (x = optical axis) and `<side>_wrist_camera_optical` (ROS: z forward).
 
 ## Bought parts (to agree before ordering)
@@ -144,7 +144,7 @@ Material: not chosen yet. The FEA assumed PETG (30 MPa along the layers, 15 MPa 
 
 The files in `print_ready_stl/` are already turned for printing (the layer direction chosen for strength, the flattest
 face on the bed). Most parts need supports under the servo clamps and bearing seats. Every part fits the A1 (largest:
-the upper arm, 128 x 60 x 71 mm).
+the upper arm, 128 x 60 x 78 mm).
 
 | # | Part | Size (mm) | cm3 | Notes |
 |---|---|---|---|---|
@@ -152,14 +152,15 @@ the upper arm, 128 x 60 x 71 mm).
 | 02 | shoulder_bracket | 48 x 48 x 80 | 60.5 | hub + flange + roll servo clamp |
 | 03 | gear40_shoulder | 63 x 63 x 15 | 19.2 | 40 T m1.5, 100 % infill |
 | 04 | hub_ring_shoulder | 44 x 44 x 3 | 2.8 | |
-| 05 | upper_arm | 128 x 60 x 71 | 64.4 | fork, elbow servo clamp, 2 bearing plates |
+| 05 | upper_arm | 128 x 60 x 78 | 64.5 | fork, elbow servo clamp, 2 bearing plates, cable clip |
 | 06 | pinion_elbow | 33 x 33 x 14 | 6.8 | 100 % infill |
 | 07 | forearm | 107 x 62 x 40 | 59.0 | hub + inner cheek + roll servo clamp |
-| 08 | forearm_cheek | 106 x 62 x 8 | 27.4 | outer cheek |
+| 08 | forearm_cheek | 106 x 62 x 13 | 25.9 | outer cheek, outer face up (2 cable clips) |
+| 23 | elbow_washer | 44 x 44 x 2 | 1.8 | 2 mm washer under the outer cheek (was the cheek's collar) |
 | 09 | gear40_elbow | 63 x 63 x 16 | 19.4 | 100 % infill |
-| 10 | wrist_block | 28 x 29 x 36 | 12.8 | on the roll horn, holds the wrist pitch servo |
-| 11 | wrist_fork | 90 x 64 x 36 | 30.8 | holds the wrist pan servo |
-| 12 | hand | 90 x 86 x 85 | 58.4 | fork on the wrist-pan servo + gripper servo clamp + palm with 5 inserts |
+| 10 | wrist_block | 28 x 29 x 43 | 12.9 | on the roll horn, holds the wrist pitch servo, cable clip |
+| 11 | wrist_fork | 90 x 67 x 36 | 31.0 | holds the wrist pan servo, cable clip |
+| 12 | hand | 90 x 86 x 85 | 58.6 | fork on the wrist-pan servo + gripper servo clamp + palm with 5 inserts, cable clip |
 | 13 | front_cover | 49 x 70 x 53 | 18.0 | holds the 3 pivot pins at the front + the 2 cheeks of the camera tilt |
 | 22 | camera_cradle | 24 x 37 x 41 | 8.4 | holds the camera board; pivot tube with 2 nut slots |
 | 14 | crank_a | 52 x 21 x 7 | 4.4 | gear sector + crank, 100 % infill |
@@ -196,8 +197,8 @@ Order matters: some screws can't be reached later.
    2. Hang the upper arm on the roll servo: the thick prong on the output horn, the other on the idler disc (4 + 4 x
       M3 x 6 from outside).
 4. **Elbow:** put the 40 T gear into the gap between the plates (keys lined up, forearm hanging straight). Push the
-   forearm's hub in from the inner side. Put the outer cheek on and screw it to the hub end (3 x M3 x 6) and to the
-   forearm (3 x M3 x 6). Run the elbow cable through the hollow hub first.
+   forearm's hub in from the inner side. Put the 2 mm washer and the outer cheek on (clips outside) and screw them to the
+   hub end (3 x M3 x 6) and the cheek to the forearm (3 x M3 x 6).
 5. **Forearm roll:** forearm-roll servo into the forearm's clamp (output down), 4 x M2 x 6.
 6. **Wrist block:** screw it onto the forearm-roll output horn first (4 x M3 x 6, from inside the empty clamp), then
    slide the wrist-pitch servo into its clamp from below.
@@ -211,8 +212,8 @@ Order matters: some screws can't be reached later.
    4. Front cover on (2 x M3 x 25 into the palm), then the 3 pivot pins through the cover and the 4 finger pins through
       the fingers (all M3 x 25, snug, then a quarter turn back if a joint binds).
    5. Slide each Fin Ray finger up onto its finger's tongue, 2 x M3 x 12 from the side.
-   6. Push the 2 M3 nuts into the cradle's tube slots, camera onto the cradle (lens down, 4 x M2 x 8, plug toward the
-      cover), cradle between the cover's cheeks, 2 x M3 x 10 through the cheeks; set +7° and tighten.
+   6. Push the 2 M3 nuts into the cradle's tube slots, camera onto the cradle (lens down, 4 x M2 x 8, plug at the
+      free end, away from the cover), cradle between the cover's cheeks, 2 x M3 x 10 through the cheeks; set +7° and tighten.
    7. Hang the hand on the wrist-pan servo (8 x M3 x 6).
 
 **Where each servo sits when you mesh the gears or screw on the fork.** The STS3215 measures one turn (0..4095 =
@@ -235,16 +236,56 @@ was for that).
 
 ## Cables
 
-The servos are chained (one bus). Lengths needed, measured on the CAD with room for the joints to move:
+All six servos are on one bus, chained with the **stock 20 cm cables** (one per hop, the user's own). The wrist camera's
+USB cable (~3 mm) runs beside them from the hand to the USB hub in the torso. The routes are in
+`robots/mini/cables.py`; it measures every cable over the full range of the joint it crosses.
 
-| Hop | Needs | Cable |
+![cable routes](preview_cables.png)
+
+**How a cable crosses a joint** (the trick that keeps every hop inside 20 cm):
+
+- **Shoulder pitch:** through the hollow shoulder hub, on the axis (the cable only twists).
+- **Elbow:** over the open end of the elbow hub on the outer cheek, on the axis, to a clip just under it.
+- **Roll joints and the wrist (shoulder roll, wrist pitch, wrist pan):** the plugs sit in the 8 mm gap between the
+  servo's socket face and the fork prong. The cable leaves the gap on the side the fork never sweeps, and a short loop
+  goes to a clip near the axis.
+- **Forearm roll (±120°):** a loop round the roll servo, from a clip low on the outer cheek to a clip on the wrist block.
+  This is the longest loop.
+
+| Hop | Crosses | Route | Longest run (+8 % for bends) | Cable |
+|---|---|---|---|---|
+| shoulder pitch → shoulder roll | shoulder pitch | up inside the torso, through the shoulder hub, out of the bracket's channel, down into the roll servo's gap | 191 mm | 20 cm (tightest) |
+| shoulder roll → elbow | shoulder roll | out of the gap on the +y side, loop to the clip on the upper arm's prong, down the prong to the elbow servo | 138 mm | 20 cm |
+| elbow → forearm roll | elbow | down over the elbow axis to the clip under it, down the outer cheek, round its front edge into the gap over the roll servo | 170 mm | 20 cm |
+| forearm roll → wrist pitch | forearm roll | out of the gap, round the cheek, clip low on the cheek, loop round the roll servo to the wrist block's clip, into the pitch servo's gap from above | 189 mm | 20 cm (tight) |
+| wrist pitch → wrist pan | wrist pitch | out of the top of the gap, over the prong's face to the clip just under the axis, down the prong into the pan servo's gap | 145 mm | 20 cm |
+| wrist pan → gripper | wrist pan | down the gap and under the pan servo, loop to the palm clip, over the palm to the gripper servo at the back of the hand | 178 mm | 20 cm |
+| wrist camera → torso USB hub | all six | out of the cradle's free end, over the pivot tube beside the hand's prong, under the pan servo, then with the servo cables (through each socket gap beside the plugs, the shoulder hub) | 911 mm | **at least 1 m** |
+
+**Clips** (6 per arm, printed with the parts, the SO-100 cable holder): a U 6 mm wide and 5.8 mm deep, with two lips at the top
+that leave a 3.4 mm opening. Press the servo cable in (flat, on the bottom), then the camera cable on top, and put a strip
+of tape over the flat top. Each clip faces up on the print bed (or holds the cable along the print's up direction), so no
+supports are needed:
+
+| Clip | On | Holds |
 |---|---|---|
-| shoulder pitch → shoulder roll (through the shoulder hub) | ~21 cm | 30 cm |
-| shoulder roll → elbow | ~16 cm | stock 20 cm |
-| elbow → forearm roll (through the elbow hub) | ~20 cm | 30 cm |
-| forearm roll → wrist pitch (loop round the roll horn) | ~15 cm | stock 20 cm |
-| wrist pitch → wrist pan | ~14 cm | stock 20 cm |
-| wrist pan → gripper | ~16 cm | stock 20 cm |
+| upper_arm_prong | upper arm, outer face of the idler prong | roll → elbow, camera |
+| elbow_axis | outer cheek, just under the elbow axis | elbow → forearm roll, camera |
+| forearm_cheek_low | outer cheek, low | forearm roll → wrist pitch, camera |
+| wrist_block | wrist block, outer face | forearm roll → wrist pitch, camera |
+| wrist_prong | wrist fork, outer face of the prong, under the axis | wrist pitch → wrist pan, camera |
+| hand_palm | hand, top of the palm | wrist pan → gripper |
+
+**Changes for the cables:**
+- The outer cheek now prints with its outer face up, so its 2 clips are on top. Its old collar on the bearing is now a
+  separate 2 mm washer (`elbow_washer`), and the hub-end screws pass through it.
+- The camera board sits in the cradle turned so its plug points away from the hand. The cradle is now open at that end.
+
+**Leave slack in every loop:** with the joint at mid-range, push the cable so the loop is loose (about 1.5 times the
+straight span), then tape it. Move each joint through its full range by hand before switching on, and watch that no loop
+gets pulled tight or caught in a gear. Not checked: the cables against each other inside the socket gaps (two plugs +
+the camera cable), the curled-up poses where the arm already touches itself (elbow -115° with the wrist at -100°), and
+the camera cable's route inside the torso.
 
 ## Checks (all without the simulator)
 

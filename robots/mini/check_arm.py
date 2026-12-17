@@ -27,7 +27,7 @@ LIM = {'shoulder_pitch': (-145, 25), 'shoulder_roll': (0, 100), 'elbow': (-115, 
        'wrist_pitch': (-100, 100), 'wrist_pan': (-90, 55), 'jaw': (0, A.JAW_MAX)}
 # pinions: (link, part, servo frame key) -> they turn with -2 x the next joint about their own axis
 PINIONS = {('torso', 'pinion_shoulder'): ('S1', 'shoulder_pitch'), ('upper_arm', 'pinion_elbow'): ('S3', 'elbow')}
-TORSO_SKIP = ('shoulder_servo', 'gear20', 'bearing_6808', 'shoulder_block_1', 'm5_1', 'right')
+TORSO_SKIP = ('shoulder_servo', 'gear20', 'bearing_6808', 'shoulder_block_1', 'm5_1', 'right', 'cables')
 
 
 def torso_meshes():

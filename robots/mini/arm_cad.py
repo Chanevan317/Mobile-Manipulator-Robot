@@ -93,7 +93,7 @@ def sf_pt(F, p):
 # print orientation: layer normal (link frame axis) per printed part; the side that goes UP is chosen by print_up() (the face
 # with the most area at the bottom goes on the bed). Clamps get the leader's 0.5 mm ROOF play on the side that is up in print.
 LAYER = {'shoulder_bracket': 'y', 'gear40_shoulder': 'y', 'hub_ring_shoulder': 'y', 'pinion_shoulder': 'S1', 'upper_arm': 'x',
-         'pinion_elbow': 'S3', 'forearm': 'y', 'forearm_cheek': 'y', 'gear40_elbow': 'y', 'wrist_block': 'y', 'wrist_fork': 'x',
+         'pinion_elbow': 'S3', 'forearm': 'y', 'forearm_cheek': 'y', 'elbow_washer': 'y', 'gear40_elbow': 'y', 'wrist_block': 'y', 'wrist_fork': 'x',
          'hand': 'x', 'front_cover': 'x', 'crank_a': 'x', 'crank_b': 'x', 'rocker_a': 'x', 'rocker_b': 'x',
          'finger_a': 'x', 'finger_b': 'x', 'finray_a': 'x', 'finray_b': 'x', 'camera_cradle': 'y'}
 UP = {}                                      # part -> up vector (link frame), filled by build()
@@ -277,6 +277,9 @@ def build(roofs=True):
     for k, (ln, Fm) in F.items():
         add(ln, k, sv(Fm), 'servo')
     torso_parts(F); shoulder(F); upper_arm(F); forearm(F); forearm_lower(F); wrist(F); hand(F)
+    import cables                             # SO-100 style cable clips, printed with the parts (cables.py: routes, lengths)
+    for key, sols in cables.clips().items():
+        PARTS[key]['solid'] = clean(PARTS[key]['solid'] + union(sols))
     return PARTS
 
 
@@ -385,12 +388,15 @@ def forearm(F):
                 [ycyl(1.25, ECH[1][0] - 3.5, ECH[1][0] + 0.01, x, z) for x, z in ((24.0, -78.0), (31.0, -52.0))])
     body = body - union([cc, sv(S4), ycyl(HUB_RI, -40, 40), ins])
     add('forearm', 'forearm', body, note='hub (in the elbow bearings) + inner cheek + forearm-roll servo clamp (one print)')
-    oc = union([cheek(*ECH[1]), bx(-24.0, -14.0, *ECH[1], -46.0, -38.0),
-                ycyl(COLLAR_R, EPL[1][1] - 1.0, ECH[1][0] + 0.01)])
+    # cable work (2026-12-17): the cheek prints OUTER face up (cable clips on it), so its collar on the bearing's inner race is a
+    # separate 2 mm washer (the cheek's inner face is then flat on the bed)
+    oc = union([cheek(*ECH[1]), bx(-24.0, -14.0, *ECH[1], -46.0, -38.0)])
     scr = [xf(ring_screws(hub_end + 3.0, -1, a0=90.0), onY(0, 0))]
     scr += [screw_cut((x, ECH[1][0] + 3.0, z), (0, -1, 0), 'M3', 6.0, cb=20.0) for x, z in ((24.0, -78.0), (31.0, -52.0), (-19.0, -42.0))]
     oc = oc - union(scr) - ycyl(HUB_RI, -40, 40) - sv(S4)
-    add('forearm', 'forearm_cheek', oc, note='outer cheek: screwed to the hub end (3 x M3) and the forearm (3 x M3)')
+    add('forearm', 'forearm_cheek', oc, note='outer cheek: screwed to the hub end (3 x M3) and the forearm (3 x M3); 2 cable clips outside')
+    wsh = ycyl(COLLAR_R, EPL[1][1] - 1.0, ECH[1][0]) - ycyl(HUB_RI, -40, 40) - union(scr[:1])
+    add('forearm', 'elbow_washer', wsh, note='2 mm washer on the outer bearing\'s inner race, under the outer cheek (the hub-end screws pass through)')
     gz = xf(gear40(EG[0], EG[1], EPL[0][1], EPL[1][0]), onY(0, 0))
     add('forearm', 'gear40_elbow', gz, note='40 T m1.5, keyed on the forearm hub')
     fast('insert', 'M3', 5.7, 4, 'forearm hub end (3) + forearm rear bridge (1)'); fast('SHCS', 'M3', 6, 6, 'outer cheek')
@@ -539,14 +545,14 @@ def camera_board():
 
 def camera_cradle():
     """cradle, camera frame: back plate behind the board, 4 standoffs on 28 x 28 (M2 x 8 self-tap from the front), side walls,
-    open on the cover side for the plug; the pivot tube behind the plate with a nut slot in each end (nuts pushed in from
+    open at the free end (away from the cover) for the plug; the pivot tube behind the plate with a nut slot in each end (nuts pushed in from
     behind, flats facing the plate)"""
     xp = -CAM_P
     body = union([box(-12.0, -9.0, -18.0, 18.0, -18.0, 18.0)]
                   + [xf(cyl(2.8, -9.01, -1.6), T(0, sy * 14.0, sz * 14.0) @ Ry(90)) for sy in (-1, 1) for sz in (-1, 1)]
                   + [box(-12.0, -1.6, lo, hi, -18.0, 18.0) for lo, hi in ((17.0, 20.4), (-20.4, -17.0))]
                   + [xf(cyl(CAM_TUBE_R, -20.4, 20.4), T(xp, 0, 0) @ Rx(-90)), box(xp, -11.99, -20.4, 20.4, -3.0, 3.0)])
-    cut = [box(-13.0, -8.0, -11.0, 11.0, -11.0, 11.0), box(-8.5, -1.6, -11.0, 11.0, -19.0, -10.9),
+    cut = [box(-13.0, -8.0, -11.0, 11.0, -11.0, 11.0), box(-8.5, -1.6, -11.0, 11.0, 10.9, 19.0),
            xf(cyl(1.7, -21, 21, hole=True), T(xp, 0, 0) @ Rx(-90))]
     n0, n1, af = CAM_NUT
     hexa = M.cylinder(n1 - n0, af / 2 / math.cos(math.pi / 6), af / 2 / math.cos(math.pi / 6), 6)

@@ -43,6 +43,8 @@ Masses are estimates: PLA at 0.781 g/cm3 effective, servos 55 g.
 | `arm_cad.py` | the arm's printable parts (mm, in the URDF's link frames); `build_mini.py` uses them |
 | `export_arm.py` | print files, assembly, lists and picture -> `CAD/mini_arm/` |
 | `check_arm.py` | arm collisions: zero pose, every joint's range (gears turning), joint combinations |
+| `cables.py` | cable routes + clips; prints every cable's longest run over its joint's range against the 20 cm cable |
+| `render_cables.py` | picture of the cable routes -> `CAD/mini_arm/preview_cables.png` |
 | `fea_arm.py [h_mm] [part ...]` | voxel FEA of the arm's load-carrying parts |
 
 Run everything from this folder with the `env_isaaclab` conda env, for example:

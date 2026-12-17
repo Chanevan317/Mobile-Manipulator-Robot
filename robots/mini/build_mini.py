@@ -258,7 +258,12 @@ AC_PARTS = AC.build()
 def ac_solid(solid, sy):
     s = solid.scale((0.001, 0.001, 0.001))
     return s if sy > 0 else s.transform(np.array([[1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 1, 0]], float))
+import cables as CAB_
+CABLES = CAB_.tubes()                                  # 2026-12-17: cable runs (visual only; loops across the joints not drawn)
+CABLE_RGBA = '0.10 0.10 0.12 1'
 def ac_put(l, ln, sy):
+    if ln in CABLES:
+        vis(l, 'cables', ac_solid(CABLES[ln], sy), CABLE_RGBA)
     for (lk, nm), d in AC_PARTS.items():
         if lk != ln: continue
         s = ac_solid(d['solid'], sy)
@@ -274,6 +279,7 @@ SERVO_NAMES = {'S2': 'roll_servo', 'S3': 'elbow_servo', 'S4': 'forearm_roll_serv
 for k, sy in enumerate((1, -1)):
     # v16: the OUTPUT face (servo -Z) faces the gear (it was the socket / idler face): servo frame from arm_cad (mirrored for the right)
     Ms = place((0, sy, 0), (0, 0, -1), (SHX, sy * 0.0373, SHZ - GEAR_C))   # envelope only (symmetric along the shaft)
+    vis(tor, f'cables_{k}', ac_solid(CABLES['torso'], sy), CABLE_RGBA)
     S1m = ac_solid(AC.xf(AC.SERVO, AC.frames()['S1'][1]), sy)
     GEOM.setdefault('torso', []).append((S1m, 'servo')); vis(tor, f'shoulder_servo_{k}', S1m, '0.10 0.10 0.11 1')
     # v8 (user: "a lot of parts to hold the servo"): ONE printed shoulder block per side = servo sleeve + both 6808 ribs + a back
