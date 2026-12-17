@@ -23,7 +23,7 @@ CHAIN = [('shoulder', 'torso', lambda q: T(A.SHX, A.SHY, A.SHZ) @ Ry(q)),
 GRIP = [ch for ch, _, _, _ in A.grip_joints()]          # parallel twin claw: 6 links, all driven by 'jaw' (deg, 0 = closed)
 JN = {'shoulder': 'shoulder_pitch', 'upper_arm': 'shoulder_roll', 'forearm': 'elbow', 'forearm_lower': 'forearm_roll',
       'wrist': 'wrist_pitch', 'hand': 'wrist_pan', **{g: 'jaw' for g in GRIP}}
-LIM = {'shoulder_pitch': (-145, 25), 'shoulder_roll': (0, 100), 'elbow': (-110, 0), 'forearm_roll': (-120, 120),
+LIM = {'shoulder_pitch': (-145, 25), 'shoulder_roll': (-5, 100), 'elbow': (-110, 0), 'forearm_roll': (-120, 120),
        'wrist_pitch': (-100, 100), 'wrist_pan': (-90, 55), 'jaw': (0, A.JAW_MAX)}
 # pinions: (link, part, servo frame key) -> they turn with -2 x the next joint about their own axis
 PINIONS = {('torso', 'pinion_shoulder'): ('S1', 'shoulder_pitch'), ('upper_arm', 'pinion_elbow'): ('S3', 'elbow'),
@@ -116,7 +116,7 @@ def main(quick=False):
         print(f'  {jn:15s} {a:22s} x {b:24s} at {L[0][0]}..{L[-1][0]} deg ({len(L)} steps, max {max(v for _, v in L)} mm3)')
     if not bad: print('  clear')
     print('joint combinations (all pairs of different links):')
-    G1 = [dict(shoulder_pitch=a, shoulder_roll=b, elbow=c) for a in (-145, -110, -70, -30, 0, 25) for b in (0, 30, 60, 100)
+    G1 = [dict(shoulder_pitch=a, shoulder_roll=b, elbow=c) for a in (-145, -110, -70, -30, 0, 25) for b in (-5, 0, 30, 60, 100)
           for c in (0, -40, -80, -110)]
     G2 = [dict(elbow=e, forearm_roll=r, wrist_pitch=p, wrist_pan=w, jaw=j) for e in (0, -110) for r in (-120, -60, 0, 60, 120)
           for p in (-100, -50, 0, 50, 100) for w in (-90, -30, 30, 55) for j in (0, A.JAW_MAX)]

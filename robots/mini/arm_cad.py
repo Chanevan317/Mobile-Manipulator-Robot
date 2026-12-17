@@ -47,6 +47,11 @@ ROLL = (0.0, 42.0, -40.0)                   # shoulder roll axis in the shoulder
 XS2 = -5.0                                  # roll servo origin x (its output faces -x)
 RPL = ((-47.5, -39.5), (24.0, 32.0))        # roll bearing plates x, each = 7 mm seat + 1 mm lip on the OUTER side
 RSEC = (XS2 - 33.0, XS2 - 20.4)             # roll sector teeth x
+ROLL_IN = 20.0                              # inward roll the PARTS allow (deg): sector teeth + frame corner trim
+ROLL_LIM_IN = 5.0                           # inward roll in the URDF (deg, user 2026-12-17): nothing touches the torso in any pose;
+                                            # centre picks: slide the base sideways. Up to ROLL_IN works with the arm forward
+NOTCH_Z = -58.0                             # back plate corner cut (outer end) up to here. Beyond -22 deg the upper arm meets the
+                                            # back plate's bottom strip: cutting it for -30 dropped the crash SF 3.4 -> 1.8
 RSEC_W = 14.0                               # sector teeth beyond the pinion's travel (deg)
 ROLL_HOLE = (45.0, 17.0)                    # roll -> elbow cable hole through the outer strut (shoulder y, z)
 RSEC_PHASE = 4.5                            # sector teeth phase (deg), set by mesh_phase()
@@ -315,11 +320,11 @@ def F_S1():
 # ------------------------------------------------------------------ shoulder (pitch hub + roll frame)
 def sector_cs(phase=None):
     """40 T roll sector outline in the gear build frame (build x = link -z, build y = link y, see onX): teeth only where the
-    pinion meshes over the roll range 0..100 (+- RSEC_W). Angle b from link +z toward link -y: the pinion meets b = -roll."""
+    pinion meshes over the roll range -ROLL_IN..100 (+- RSEC_W). Angle b from link +z toward link -y: the pinion meets b = -roll."""
     ph = RSEC_PHASE if phase is None else phase
     g = _offset(involute_gear(40, GM), -GEAR_PLAY / 4).rotate(ph)
     pts = [(0.0, 0.0)] + [(-40.0 * math.cos(math.radians(b)), -40.0 * math.sin(math.radians(b)))
-                          for b in np.linspace(-100.0 - RSEC_W, RSEC_W, 24)]
+                          for b in np.linspace(-100.0 - RSEC_W, ROLL_IN + RSEC_W, 30)]
     return g ^ CS([pts])
 
 
@@ -369,7 +374,9 @@ def shoulder(F):
                            ((RPL[0][1] + 2.0, XS2 - 20.0), (XS2 + 20.0, RPL[1][0] - 2.0))])     # roof windows
     cuts = [cc, sv(S2), xf(seat(RPL[0][0] + 1.0, RPL[0][1], -1), onX(Ay, Az)), xf(seat(RPL[1][0], RPL[1][1] - 1.0, +1), onX(Ay, Az)),
             bx(RSEC[0] - 1.0, RSEC[1] + 1.0, 5.0, 12.0, Az - 17.0, Az + 17.0),           # the sector passes the back plate here
-            ycyl(HUB_RI, 0.0, 12.0)]                                                       # cable: hub bore -> outside of the back plate
+            ycyl(HUB_RI, 0.0, 12.0),                                                       # cable: hub bore -> outside of the back plate
+            bx(RPL[1][0] + 5.0, RPL[1][1] + 1.0, 5.0, 12.0, Az - 32.0, NOTCH_Z)]   # back plate corner outside the strut: the folded
+                                                                                     # forearm passes it when the arm turns inward
     cuts.append(xcyl(5.0, RPL[1][0] - 2.0, RPL[1][1] + 1.0, ROLL_HOLE[0], ROLL_HOLE[1]))    # cables: roll servo + camera -> outer side (dia 10: a servo plug passes)
     cuts += [screw_cut((22.0 * math.cos(math.radians(a)), 9.0, -22.0 * math.sin(math.radians(a))), (0, -1, 0), 'M3', 6.0, cb=20.0)
              for a in (0, 60, 120, 180, 240, 300)]

@@ -26,9 +26,16 @@ low-gear **C046 (pan) / C044 (tilt)**; the camera is light. All are 7.4 V, so th
 | gripper | C001 | parallel twin claw (geared cranks) | grip force | 50 % (~13-17 N per jaw; protects the printed gear sectors) |
 | head pan / tilt | C046 / C044 | direct | small | none |
 
-**Shoulder roll: geared 2:1, range 0..100°** (2026-12-17). Driven directly it needed up to 86 % of the C001's stall with
-the arm out sideways and 100 g in the hand, so it was limited to 0..60°. With the gear it needs at most 41 % of 3.8 N m over
-the full 0..100°.
+**Shoulder roll: geared 2:1, range -5..100°** (2026-12-17). Driven directly it needed up to 86 % of the C001's stall with
+the arm out sideways and 100 g in the hand, so it was limited to 0..60°. With the gear it needs at most 41 % of 3.8 N m.
+
+**Inward roll:** the parts allow -20° (the gear sector has teeth to -20°, the roll frame's back plate has its outer bottom
+corner trimmed for the folded forearm), but the URDF limit is **-5°**: at -5° nothing touches the torso in any pose. To
+pick something in the robot's middle, slide the base sideways (6-9 cm) and grab with the fingers straight down.
+Why not more: past -5° the forearm meets the torso unless the arm reaches forward (-10° needs the shoulder pitched -15°,
+-20° needs -30°), and -20° reaches only a small zone of the centre line (200-250 mm in front of the shoulder, 200-300 mm
+below it) with the fingers down. If a task ever needs it, widen `ROLL_LIM_IN` in `arm_cad.py` up to 20 (no reprint) and
+keep the arm forward before it turns in. -30° would need the back plate's bottom strip cut (crash safety factor 3.4 -> 1.8).
 
 **How much the arm can carry** (gravity only, worst pose over the whole range, % of 3.8 N m):
 
@@ -255,7 +262,7 @@ down, jaws closed) lands at these servo positions:
 | Joint | Joint range | Servo turns | Servo position at the zero pose |
 |---|---|---|---|
 | shoulder pitch (2:1) | -145° .. 25° | 340° | 60° (position 683) from the servo's end on the side 'arm back' turns it: arm back then uses 50°, arm up 290°, 10° spare at each end |
-| shoulder roll (2:1) | 0° .. 100° | 200° | 80° (position 910) from the servo's end on the side 'arm in' would turn it (80° spare at each end) |
+| shoulder roll (2:1) | -20° .. 100° | 240° | 100° (position 1138) from the servo's end on the side 'arm in' would turn it (60° spare at each end) |
 | elbow (2:1) | -110° .. 0° | 220° | 70° (position 796) from the servo's end on the side 'forearm back' would turn it (70° spare at each end) |
 | gripper | 0 (closed) .. 48° (open) | 48° | closed jaws 24° (273 steps) to one side of the middle (2048), so the stroke is centred |
 | every direct joint | as in the URDF | = joint | the middle (2048) |
@@ -328,7 +335,7 @@ Run from `robots/mini` with the `env_isaaclab` conda env.
 
 | Script | What | Result (2026-12-17) |
 |---|---|---|
-| `check_arm.py` | every part against every other part at the zero pose; every joint over its whole range (gears turning with it, the gripper over its stroke with its gear sectors meshing); 96 shoulder / roll / elbow and 400 wrist joint combinations | no contacts at the zero pose or in any single-joint sweep; shoulder / roll / elbow combinations 0 / 96. Wrist combinations 12 / 400, all with the elbow fully bent (-110°) and the wrist pitched -100°: the hand curls back into the torso. The planner has to avoid that, it is not a design fault |
+| `check_arm.py` | every part against every other part at the zero pose; every joint over its whole range (gears turning with it, the gripper over its stroke with its gear sectors meshing); 96 shoulder / roll / elbow and 400 wrist joint combinations | no contacts at the zero pose or in any single-joint sweep; shoulder / roll / elbow combinations 0 / 120. Wrist combinations 12 / 400, all with the elbow fully bent (-110°) and the wrist pitched -100°: the hand curls back into the torso. The planner has to avoid that, it is not a design fault |
 | `fea_arm.py` | voxel FEA of the 6 load-carrying parts: 1.3 g + 3 m/s2 braking with 300 g in the hand, a 50 N crash on the stretched hand, the elbow stalling | lowest safety factor in the print orientation: normal loads 6.9 or more; 50 N crash: shoulder (hub + roll frame) 3.4, upper arm 3.4, forearm 4.6, wrist block 5.4, wrist fork 3.7, hand 2.6 (the twin-claw palm; long Fin Ray fingers = longer lever) |
 | `fea_shoulder_block.py` | the torso's shoulder block (now with the turned-over servo) | crash SF 2.4 (on its side), normal loads SF > 20 |
 | `torque_scan.py mini.urdf 0.1` | gravity torque of every joint over 20,000 random poses, 100 g in the hand | see the servo table |

@@ -20,7 +20,7 @@ AXIS = {'shoulder': 1, 'upper_arm': 0, 'forearm': 1, 'forearm_lower': 2, 'wrist'
 PARENT = {'shoulder': 'torso', 'upper_arm': 'shoulder', 'forearm': 'upper_arm', 'forearm_lower': 'forearm', 'wrist': 'forearm_lower', 'hand': 'wrist'}
 JOINT = {'shoulder': 'shoulder_pitch', 'upper_arm': 'shoulder_roll', 'forearm': 'elbow', 'forearm_lower': 'forearm_roll',
          'wrist': 'wrist_pitch', 'hand': 'wrist_pan'}
-RANGE = {'shoulder_pitch': (-145, 25), 'shoulder_roll': (0, 100), 'elbow': (-110, 0), 'forearm_roll': (-120, 120),
+RANGE = {'shoulder_pitch': (-145, 25), 'shoulder_roll': (-5, 100), 'elbow': (-110, 0), 'forearm_roll': (-120, 120),
          'wrist_pitch': (-100, 100), 'wrist_pan': (-90, 55)}
 CHORD = {'wrist_pitch', 'elbow'}   # the cable crosses over the prong face near the axis (straight span), not round it
 CABLE_MM = 200.0          # stock servo cable, plug face to plug face

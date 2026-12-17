@@ -357,11 +357,13 @@ def arm(side, sy):
     # (360 deg, single-turn mode): 170 deg of joint = 340 deg of servo leaves ~10 deg at each end
     joint(p + 'shoulder_pitch', 'revolute', 'torso', p + 'shoulder', (SHX, sy * SHY, SHZ), axis='0 1 0', lo=D(-145), hi=D(25), effort=3.8, vel=2.35)
     ac_put(l1, 'shoulder', sy)
-    # J2 shoulder roll (axis x): fork on the roll servo; v5: arm 6 mm off the torso side, no inward roll
+    # J2 shoulder roll (axis x)
     l2 = link(p + 'upper_arm', 0.2)
     # v17: geared 2:1 like the pitch / elbow (only C001 7.4 V servos: direct, the roll needed up to 107 % of stall), axis 7 mm further out
     joint(p + 'shoulder_roll', 'revolute', p + 'shoulder', p + 'upper_arm', (0, sy * AC.ROLL[1] / 1000, AC.ROLL[2] / 1000), axis='1 0 0',
-          lo=D(0) if sy > 0 else D(-100), hi=D(100) if sy > 0 else D(0), effort=3.8, vel=2.35)
+          lo=D(-AC.ROLL_LIM_IN) if sy > 0 else D(-100), hi=D(100) if sy > 0 else D(AC.ROLL_LIM_IN), effort=3.8, vel=2.35)
+    # 2026-12-17: the parts allow -20 inward (frame corner trimmed, sector extended); the limit is -5 (user): at -5 nothing touches
+    # the torso in any pose (hanging down, the forearm meets it from ~-10). Centre picks: slide the base sideways
     ac_put(l2, 'upper_arm', sy)
     # J3 elbow (axis y), geared 2:1 like the shoulder: 3.8 N m, 2.35 rad/s
     l3 = link(p + 'forearm', 0.15)

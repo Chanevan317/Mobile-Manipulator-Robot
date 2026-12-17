@@ -3,11 +3,11 @@ file,part,link,qty_per_arm,qty_two_arms,size_mm,volume_cm3,grams_petg_solid,orie
 02_shoulder_hub_left.stl / _right.stl,shoulder_hub,shoulder,1,2,52 x 52 x 37,29.4,37.0,layers normal to link y,pitch hub (in the torso 6808s) + flange; the roll frame screws onto its flange (6 x M3 x 6)
 03_gear40_shoulder_left.stl / _right.stl,gear40_shoulder,shoulder,1,2,63 x 63 x 15,19.2,24.0,layers normal to link y,"40 T m1.5, keyed on the hub"
 04_hub_ring_shoulder_left.stl / _right.stl,hub_ring_shoulder,shoulder,1,2,44 x 44 x 3,2.8,4.0,layers normal to link y,"clamps the hub stack, 3 x M3 x 6 into inserts"
-05_shoulder_frame_left.stl / _right.stl,shoulder_frame,shoulder,1,2,114 x 67 x 86,100.9,128.0,layers normal to link x,roll frame: 2 x 6808 for the upper arm + roll servo clamp; 6 x M3 x 6 into the hub flange
+05_shoulder_frame_left.stl / _right.stl,shoulder_frame,shoulder,1,2,114 x 67 x 86,100.8,128.0,layers normal to link x,roll frame: 2 x 6808 for the upper arm + roll servo clamp; 6 x M3 x 6 into the hub flange
 06_pinion_roll_left.stl / _right.stl,pinion_roll,shoulder,1,2,33 x 33 x 14,6.8,9.0,gear axis,"20 T m1.5 on the roll output horn, 4 x M3 x 6"
 07_roll_pin_a_left.stl / _right.stl,roll_pin_a,upper_arm,1,2,44 x 44 x 10,6.9,9.0,layers normal to link x,"pin through a roll 6808, 3 x M3 x 12 into the core end"
 08_roll_pin_b_left.stl / _right.stl,roll_pin_b,upper_arm,1,2,44 x 44 x 10,6.9,9.0,layers normal to link x,"pin through a roll 6808, 3 x M3 x 12 into the core end"
-09_upper_arm_left.stl / _right.stl,upper_arm,upper_arm,1,2,146 x 66 x 70,90.3,115.0,layers normal to link x,core on the 2 roll bearings + 40 T roll sector + elbow-servo clamp + 2 elbow bearing plates
+09_upper_arm_left.stl / _right.stl,upper_arm,upper_arm,1,2,146 x 66 x 70,91.4,116.0,layers normal to link x,core on the 2 roll bearings + 40 T roll sector + elbow-servo clamp + 2 elbow bearing plates
 10_pinion_elbow_left.stl / _right.stl,pinion_elbow,upper_arm,1,2,33 x 33 x 14,6.8,9.0,gear axis,20 T m1.5 on the elbow output horn
 11_forearm_left.stl / _right.stl,forearm,forearm,1,2,107 x 62 x 40,59.0,75.0,layers normal to link y,hub (in the elbow bearings) + inner cheek + forearm-roll servo clamp (one print)
 12_forearm_cheek_left.stl / _right.stl,forearm_cheek,forearm,1,2,106 x 62 x 13,25.9,33.0,layers normal to link y,outer cheek: screwed to the hub end (3 x M3) and the forearm (3 x M3); 2 cable clips outside
