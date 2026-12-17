@@ -3850,9 +3850,9 @@
   </joint>
   <link name="left_hand">
     <inertial>
-      <origin xyz="-0.01123 -0.01635 -0.05166" rpy="0 0 0" />
-      <mass value="0.1314" />
-      <inertia ixx="1.006e-04" iyy="1.242e-04" izz="1.196e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00900 -0.01573 -0.05102" rpy="0 0 0" />
+      <mass value="0.1363" />
+      <inertia ixx="1.044e-04" iyy="1.363e-04" izz="1.316e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="gripper_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -3888,9 +3888,24 @@
       </material>
     </visual>
     <collision name="front_cover_c">
-      <origin xyz="0.02300 0.00000 -0.05800" rpy="0 0 0" />
+      <origin xyz="0.02050 0.00000 -0.05150" rpy="0 0 0" />
       <geometry>
-        <box size="0.05800 0.07000 0.03600" />
+        <box size="0.05300 0.07000 0.04900" />
+      </geometry>
+    </collision>
+    <visual name="camera_cradle">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_hand__camera_cradle.stl" />
+      </geometry>
+      <material name="left_hand_camera_cradle_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="camera_cradle_c">
+      <origin xyz="0.03864 0.00000 -0.04064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03700 0.04080 0.02367" />
       </geometry>
     </collision>
     <visual name="camera_board">
@@ -4143,7 +4158,7 @@
   <joint name="left_wrist_camera_fixed" type="fixed">
     <parent link="left_hand" />
     <child link="left_wrist_camera" />
-    <origin xyz="0.03400 0.00000 -0.05200" rpy="0.000000 1.570796 0.000000" />
+    <origin xyz="0.03781 0.00000 -0.05187" rpy="3.141593 1.448623 3.141593" />
   </joint>
   <link name="left_wrist_camera_optical">
     <inertial>
@@ -4429,9 +4444,9 @@
   </joint>
   <link name="right_hand">
     <inertial>
-      <origin xyz="-0.01123 0.01635 -0.05166" rpy="0 0 0" />
-      <mass value="0.1314" />
-      <inertia ixx="1.006e-04" iyy="1.242e-04" izz="1.196e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00900 0.01573 -0.05102" rpy="0 0 0" />
+      <mass value="0.1363" />
+      <inertia ixx="1.044e-04" iyy="1.363e-04" izz="1.316e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="gripper_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4467,9 +4482,24 @@
       </material>
     </visual>
     <collision name="front_cover_c">
-      <origin xyz="0.02300 0.00000 -0.05800" rpy="0 0 0" />
+      <origin xyz="0.02050 0.00000 -0.05150" rpy="0 0 0" />
       <geometry>
-        <box size="0.05800 0.07000 0.03600" />
+        <box size="0.05300 0.07000 0.04900" />
+      </geometry>
+    </collision>
+    <visual name="camera_cradle">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_hand__camera_cradle.stl" />
+      </geometry>
+      <material name="right_hand_camera_cradle_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="camera_cradle_c">
+      <origin xyz="0.03864 0.00000 -0.04064" rpy="0 0 0" />
+      <geometry>
+        <box size="0.03700 0.04080 0.02367" />
       </geometry>
     </collision>
     <visual name="camera_board">
@@ -4722,7 +4752,7 @@
   <joint name="right_wrist_camera_fixed" type="fixed">
     <parent link="right_hand" />
     <child link="right_wrist_camera" />
-    <origin xyz="0.03400 -0.00000 -0.05200" rpy="0.000000 1.570796 0.000000" />
+    <origin xyz="0.03781 -0.00000 -0.05187" rpy="3.141593 1.448623 3.141593" />
   </joint>
   <link name="right_wrist_camera_optical">
     <inertial>

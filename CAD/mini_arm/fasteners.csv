@@ -1,7 +1,9 @@
 kind,size,length_mm,qty_per_arm,qty_two_arms,where
 SHCS,M3,6,49,98,shoulder pinion to horn (servo kit screws); shoulder hub ring; roll fork to roll servo horns (output + idler); elbow pinion; outer cheek; wrist block to roll horn; wrist fork to pitch servo horns; hand fork to pan servo horns; crank_b to the gripper servo horn
+SHCS,M3,10,2,4,wrist camera tilt lock (through the cheeks into the nuts in the cradle tube)
 SHCS,M3,12,4,8,Fin Ray fingers onto the finger tongues
 SHCS,M3,25,9,18,"gripper pins (3 pivots, 4 finger pins) + front cover (2)"
 insert,M3,5.7,20,40,"shoulder hub end; forearm hub end (3) + forearm rear bridge (1); gripper: palm 5 (3 pivots + 2 cover), fingers 4 + 4 (Fin Ray tongues)"
+nut,M3,,2,4,wrist camera tilt lock (slots in the cradle tube)
 selftap,M2,6,26,52,shoulder-pitch servo to the shoulder block (output-face lip); roll servo clamp; elbow servo clamp; forearm-roll servo clamp; wrist-pitch servo clamp; wrist-pan servo clamp; gripper servo clamp
-selftap,M2,8,4,8,wrist camera board onto the holder standoffs
+selftap,M2,8,4,8,wrist camera board onto the cradle standoffs

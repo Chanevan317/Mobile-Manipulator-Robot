@@ -99,13 +99,20 @@ sees them clearly, and they bend round the object, so a grasp a few millimetres 
 The "HD USB Camera" (32 x 32 mm board, normal lens ~87° wide, the one calibrated with `train_pipeline/follower/calib_camera.py`)
 sits above the fingers, looking straight down along them, like the UMI and DROID wrist cameras:
 
-- **Where:** in front of the gripper's front cover (the holder is printed as one piece with the cover), board 34 mm in
-  front of the fingers' plane, 52 mm below the wrist-pan axis, image width across the jaws.
-- **What it sees:** the Fin Ray tips and the object in the lower third of the picture, the finger blocks only as a thin
-  strip at the bottom edge, the top two thirds free for the shelf. Pointing it 8° toward the fingers was tried: then the
-  finger blocks filled the bottom corners.
-- **Fixing:** 4 x M2 x 8 self-tapping screws through the board's corner holes (28 x 28) into the holder's standoffs. The
-  holder is open toward the cover, where the USB plug comes out; run the cable up over the cover to the wrist.
+- **Where:** on a tilting cradle in front of the gripper's front cover, board 40 mm in front of the fingers' plane,
+  image width across the jaws.
+- **Tilt lock (the SCARA arm's system):** the cradle has a tube on its back that turns between two cheeks on the front
+  cover. An M3 nut is pushed into a slot in each tube end (from behind, flats toward the plate); one M3 x 10 per side goes
+  through the cheek into the nut (head sunk 1 mm). Loosen both bolts, set the angle, tighten: the cheeks clamp the tube
+  ends and friction holds it.
+- **Angle:** **+7° toward the fingers (default, the sim's camera frame)**, adjustable 0 .. +15°. At 0° (straight down)
+  the fingertips sit at the bottom edge; at +15° the finger blocks fill the bottom half, and past +15° the cradle hits the
+  hand's prong arm. Tilting away from the fingers loses the fingertips (the picture below shows 0 / 7 / 15°). After
+  changing the angle on the real robot, set `CAM_TILT` in `robots/mini/arm_cad.py` to match and rebuild, so the sim's
+  camera sees the same.
+- **Fixing the board:** 4 x M2 x 8 self-tapping screws through the board's corner holes (28 x 28) into the cradle's
+  standoffs. The cradle is open toward the cover, where the USB plug comes out; run the cable up over the cover to the
+  wrist with a little slack for the tilt.
 - **Sim:** URDF frames `<side>_wrist_camera` (x = optical axis) and `<side>_wrist_camera_optical` (ROS: z forward).
 
 ## Bought parts (to agree before ordering)
@@ -121,6 +128,7 @@ Per arm (x 2 for the robot):
 | M3 x 25 socket head (DIN 912) | 9 | gripper pins (7) + front cover (2) | buy |
 | M3 x 12 socket head | 4 | Fin Ray fingers onto their tongues | buy |
 | M2 x 8 self-tapping | 4 | wrist camera board | buy (or the camera's own screws) |
+| M3 x 10 socket head + M3 nut | 2 + 2 | wrist camera tilt lock | buy |
 | HD USB Camera, 32 x 32 board | 1 | wrist | have |
 | TPU 95A filament | ~20 g | 2 Fin Ray fingers | buy if you have none |
 | M2 x 6 self-tapping (SO-100 case screws) | 26 | servo clamps | buy |
@@ -152,7 +160,8 @@ the upper arm, 128 x 60 x 71 mm).
 | 10 | wrist_block | 28 x 29 x 36 | 12.8 | on the roll horn, holds the wrist pitch servo |
 | 11 | wrist_fork | 90 x 64 x 36 | 30.8 | holds the wrist pan servo |
 | 12 | hand | 90 x 86 x 85 | 58.4 | fork on the wrist-pan servo + gripper servo clamp + palm with 5 inserts |
-| 13 | front_cover | 36 x 70 x 58 | 20.2 | holds the 3 pivot pins at the front + the wrist camera holder |
+| 13 | front_cover | 49 x 70 x 53 | 18.0 | holds the 3 pivot pins at the front + the 2 cheeks of the camera tilt |
+| 22 | camera_cradle | 24 x 37 x 41 | 8.4 | holds the camera board; pivot tube with 2 nut slots |
 | 14 | crank_a | 52 x 21 x 7 | 4.4 | gear sector + crank, 100 % infill |
 | 15 | crank_b | 52 x 25 x 16 | 6.4 | gear sector + crank on the servo horn, 100 % infill |
 | 16 | rocker_a | 48 x 12 x 6 | 3.2 | parallel link (same shape as rocker_b) |
@@ -202,7 +211,8 @@ Order matters: some screws can't be reached later.
    4. Front cover on (2 x M3 x 25 into the palm), then the 3 pivot pins through the cover and the 4 finger pins through
       the fingers (all M3 x 25, snug, then a quarter turn back if a joint binds).
    5. Slide each Fin Ray finger up onto its finger's tongue, 2 x M3 x 12 from the side.
-   6. Wrist camera onto the holder (lens down, 4 x M2 x 8), plug toward the cover.
+   6. Push the 2 M3 nuts into the cradle's tube slots, camera onto the cradle (lens down, 4 x M2 x 8, plug toward the
+      cover), cradle between the cover's cheeks, 2 x M3 x 10 through the cheeks; set +7° and tighten.
    7. Hang the hand on the wrist-pan servo (8 x M3 x 6).
 
 **Where each servo sits when you mesh the gears or screw on the fork.** The STS3215 measures one turn (0..4095 =
@@ -242,7 +252,7 @@ Run from `robots/mini` with the `env_isaaclab` conda env.
 
 | Script | What | Result (2026-12-17) |
 |---|---|---|
-| `check_arm.py` | every part against every other part at the zero pose; every joint over its whole range (gears turning with it, the gripper over its stroke with its gear sectors meshing); 96 shoulder / roll / elbow and 400 wrist joint combinations | no contacts at the zero pose or in any single-joint sweep; shoulder / roll / elbow combinations 0 / 96. Wrist combinations 14 / 400, all with the elbow fully bent (-115°) and the wrist pitched -100°: the hand curls back into the torso. The planner has to avoid that, it is not a design fault |
+| `check_arm.py` | every part against every other part at the zero pose; every joint over its whole range (gears turning with it, the gripper over its stroke with its gear sectors meshing); 96 shoulder / roll / elbow and 400 wrist joint combinations | no contacts at the zero pose or in any single-joint sweep; shoulder / roll / elbow combinations 0 / 96. Wrist combinations 16 / 400, all with the elbow fully bent (-115°) and the wrist pitched -100°: the hand curls back into the torso. The planner has to avoid that, it is not a design fault |
 | `fea_arm.py` | voxel FEA of the 6 load-carrying parts: 1.3 g + 3 m/s2 braking with 300 g in the hand, a 50 N crash on the stretched hand, the elbow stalling | lowest safety factor in the print orientation: normal loads 6.9 (upper arm) to 37; 50 N crash: shoulder bracket 3.8, upper arm 2.2, forearm 4.6, wrist block 5.4, wrist fork 3.7, hand 2.6 (the twin-claw palm; long Fin Ray fingers = longer lever) |
 | `fea_shoulder_block.py` | the torso's shoulder block (now with the turned-over servo) | crash SF 2.4 (on its side), normal loads SF > 20 |
 | `torque_scan.py mini.urdf 0.1` | gravity torque of every joint over 20,000 random poses, 100 g in the hand | see the servo table |

@@ -95,7 +95,7 @@ def sf_pt(F, p):
 LAYER = {'shoulder_bracket': 'y', 'gear40_shoulder': 'y', 'hub_ring_shoulder': 'y', 'pinion_shoulder': 'S1', 'upper_arm': 'x',
          'pinion_elbow': 'S3', 'forearm': 'y', 'forearm_cheek': 'y', 'gear40_elbow': 'y', 'wrist_block': 'y', 'wrist_fork': 'x',
          'hand': 'x', 'front_cover': 'x', 'crank_a': 'x', 'crank_b': 'x', 'rocker_a': 'x', 'rocker_b': 'x',
-         'finger_a': 'x', 'finger_b': 'x', 'finray_a': 'x', 'finray_b': 'x'}
+         'finger_a': 'x', 'finger_b': 'x', 'finray_a': 'x', 'finray_b': 'x', 'camera_cradle': 'y'}
 UP = {}                                      # part -> up vector (link frame), filled by build()
 
 
@@ -513,13 +513,22 @@ def finray(s, screws):
 # 28 x 28; above the fingers, looking down along them (like the UMI / DROID wrist cameras). Fixed: it comes in front of the
 # gripper's front cover (one printed piece with it), board 39 mm in front of the fingers' plane, tilted CAM_TILT toward
 # them, image width across the jaws, the fingertips in the lower part of the picture.
-CAM_O = (34.0, 0.0, -52.0)        # board front face centre (lens side), hand frame
-CAM_TILT = 0.0                    # optical axis tilt from straight down toward the fingers (8 deg put the finger blocks in the picture)
+CAM_PIV = (40.0, 0.0, -34.0)      # tilt pivot (axis along y), hand frame: above the cover top (cover screw heads end at -43.25), x 40: the tube clears the hand's idler prong arm (x <= 33.7, z >= -35)
+CAM_P = 18.0                      # board front face this far in front of the pivot (along the optical axis)
+CAM_TILT = 7.0                    # default tilt (URDF camera frame): 0 = looking straight down, + = toward the fingers
+CAM_TILT_RANGE = (0.0, 15.0)      # useful + clear: < 0 the fingertips leave the picture; > 15 the cradle hits the hand's prong arm
+# SCARA-arm lock (arm.py camera_parts, printed and used): a tube on the back of the cradle turns between two cheeks on the
+# front cover; one M3 x 10 per side through the cheek into an M3 nut pushed into a slot in the tube end; tightened, the cheeks
+# clamp the tube ends (friction holds the tilt)
+CHEEK = (20.6, 25.6)              # cheek |y| (tube ends at |y| 20.4: 0.2 mm each side, closed by the bolts)
+CAM_NUT = (15.5, 18.4, 5.9)       # nut slot |y| from .. to, across flats (M3 nut 5.5 AF x 2.4 + print play)
+CAM_TUBE_R = 5.2
 
 
-def cam_frame():
+def cam_frame(tilt=None):
     """camera frame in the hand frame: x = optical axis, y = image width (hand y), z = 'up' on the board (image up)"""
-    return T(*CAM_O) @ Ry(90.0 + CAM_TILT)
+    t = CAM_TILT if tilt is None else tilt
+    return T(*CAM_PIV) @ Ry(90.0 + t) @ T(CAM_P, 0, 0)
 
 
 def camera_board():
@@ -528,18 +537,36 @@ def camera_board():
                   box(-7.8, -1.6, -11, 11, -11, 11)])
 
 
-def camera_holder():
-    """holder in the hand frame: back plate behind the board, 4 standoffs on 28 x 28 (M2 x 8 self-tap from the front), side
-    walls, open toward the cover for the plug; a bridge onto the front cover's top"""
-    C = cam_frame()
-    h = union([box(-12.0, -9.0, -18.0, 18.0, -18.0, 18.0)]
-              + [xf(cyl(2.8, -9.01, -1.6), T(0, sy * 14.0, sz * 14.0) @ Ry(90)) for sy in (-1, 1) for sz in (-1, 1)]
-              + [box(-12.0, -1.6, lo, hi, -18.0, 18.0) for lo, hi in ((17.0, 20.4), (-20.4, -17.0))])
-    cut = [box(-13.0, -8.0, -11.0, 11.0, -11.0, 11.0), box(-8.5, -1.6, -11.0, 11.0, -19.0, -10.9)]
+def camera_cradle():
+    """cradle, camera frame: back plate behind the board, 4 standoffs on 28 x 28 (M2 x 8 self-tap from the front), side walls,
+    open on the cover side for the plug; the pivot tube behind the plate with a nut slot in each end (nuts pushed in from
+    behind, flats facing the plate)"""
+    xp = -CAM_P
+    body = union([box(-12.0, -9.0, -18.0, 18.0, -18.0, 18.0)]
+                  + [xf(cyl(2.8, -9.01, -1.6), T(0, sy * 14.0, sz * 14.0) @ Ry(90)) for sy in (-1, 1) for sz in (-1, 1)]
+                  + [box(-12.0, -1.6, lo, hi, -18.0, 18.0) for lo, hi in ((17.0, 20.4), (-20.4, -17.0))]
+                  + [xf(cyl(CAM_TUBE_R, -20.4, 20.4), T(xp, 0, 0) @ Rx(-90)), box(xp, -11.99, -20.4, 20.4, -3.0, 3.0)])
+    cut = [box(-13.0, -8.0, -11.0, 11.0, -11.0, 11.0), box(-8.5, -1.6, -11.0, 11.0, -19.0, -10.9),
+           xf(cyl(1.7, -21, 21, hole=True), T(xp, 0, 0) @ Rx(-90))]
+    n0, n1, af = CAM_NUT
+    hexa = M.cylinder(n1 - n0, af / 2 / math.cos(math.pi / 6), af / 2 / math.cos(math.pi / 6), 6)
+    for sy in (-1, 1):
+        y0 = n0 if sy > 0 else -n1
+        cut += [xf(hexa, T(xp, y0, 0) @ Rx(-90)), box(xp - 6.0, xp, y0, y0 + (n1 - n0), -af / 2, af / 2)]
     cut += [xf(cyl(0.8, -13.0, -1.0, hole=True), T(0, sy * 14.0, sz * 14.0) @ Ry(90)) for sy in (-1, 1) for sz in (-1, 1)]
-    h = xf(h, C)
-    bridge = hull(xf(box(-12.0, -9.0, -18.0, 18.0, -18.0, -15.0), C), bx(XF[0], XF[1], -18.0, 18.0, ZP + 13.0, ZP + 19.0))
-    return union([h, bridge]) - xf(union(cut), C)
+    return body - union(cut)
+
+
+def camera_cheeks():
+    """the two cheeks on the front cover's top (hand frame), with the lock bolt holes (head sunk 1 mm)"""
+    out = []
+    for sy in (-1, 1):
+        y0, y1 = sorted((sy * CHEEK[0], sy * CHEEK[1]))
+        c = hull(ycyl(7.0, y0, y1, x=CAM_PIV[0], z=CAM_PIV[2]), bx(-4.0, XF[1], y0, y1, ZP + 18.99, ZP + 21.0))
+        c = c - ycyl(1.7, y0 - 1, y1 + 1, x=CAM_PIV[0], z=CAM_PIV[2], hole=True)
+        c = c - ycyl(3.1, *sorted((sy * (CHEEK[1] - 1.0), sy * (CHEEK[1] + 1.0))), x=CAM_PIV[0], z=CAM_PIV[2], hole=True)   # head sunk 1 mm
+        out.append(c)
+    return union(out)
 
 
 def union2(cs):
@@ -598,10 +625,13 @@ def gripper(F):
     cov = cov - union([screw_cut((XF[1], y, z), (-1, 0, 0), 'M3', PIN) for y, z in
                        ((GP, ZP), (GP + GS, ZP), (-GP - GS, ZP), (22.0, ZP + 16.0), (-22.0, ZP + 16.0))])
     cov = cov - xcyl(11.0, XF[0] - 1, XF[1] + 1, y=-GP, z=ZP, hole=True)       # window over crank_b (horn screws, weight)
-    cov = cov + camera_holder()
-    add('hand', 'front_cover', cov, note='front plate for the pivot pins + top bar + the wrist camera holder; 2 x M3 x 25 into the palm')
+    cov = cov + camera_cheeks()
+    add('hand', 'front_cover', cov, note='front plate for the pivot pins + top bar + the 2 cheeks of the wrist camera tilt')
+    add('hand', 'camera_cradle', xf(camera_cradle(), cam_frame()), note='holds the 32 x 32 camera board; tilts on 2 x M3 x 10 into nuts in its tube')
     add('hand', 'camera_board', xf(camera_board(), cam_frame()), 'part', 'HD USB camera, 32 x 32 board, M12 lens (have)')
-    fast('selftap', 'M2', 8, 4, 'wrist camera board onto the holder standoffs')
+    fast('selftap', 'M2', 8, 4, 'wrist camera board onto the cradle standoffs')
+    fast('SHCS', 'M3', 10, 2, 'wrist camera tilt lock (through the cheeks into the nuts in the cradle tube)')
+    fast('nut', 'M3', None, 2, 'wrist camera tilt lock (slots in the cradle tube)')
     fast('SHCS', 'M3', 25, 9, 'gripper pins (3 pivots, 4 finger pins) + front cover (2)')
     fast('insert', 'M3', 5.7, 13, 'gripper: palm 5 (3 pivots + 2 cover), fingers 4 + 4 (Fin Ray tongues)')
     fast('SHCS', 'M3', 12, 4, 'Fin Ray fingers onto the finger tongues')
