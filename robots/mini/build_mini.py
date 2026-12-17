@@ -4,7 +4,7 @@ battery) on it; our real C-Beam XLarge lift on a 4040 post; a printed torso on t
 board, USB hub, 24 V -> 7.4 V DC-DC); 24 V + one USB up the lift in a drag chain.
 Arms (2 x 6 DOF + gripper, all STS3215, 3D printed, few metal parts): shoulder pitch (2:1 printed gears, 6808 bearings, in
 the torso), shoulder roll, elbow pitch (2:1 printed gears, 6808 bearings), forearm roll (mid forearm), wrist pitch,
-wrist pan, parallel twin-claw gripper. Reach shoulder -> TCP 0.422 m. Head: Orbbec Gemini 2 on pan (torso top) + tilt.
+wrist pan, parallel twin-claw gripper. Reach shoulder -> TCP 0.464 m. Head: Orbbec Gemini 2 on pan (torso top) + tilt.
 Masses are ESTIMATES (PLA 0.781 g/cm3 effective, servos 55 g). Frames: base_link on the floor, +x forward, z up."""
 import os, sys, json, math, struct, numpy as np, manifold3d as m3
 import xml.etree.ElementTree as ET
@@ -381,7 +381,7 @@ def arm(side, sy):
               effort=1.9, vel=4.7)
         ac_put(lf, ch, sy)
     tcp = link(p + 'tcp', 0.001, size=(0.01, 0.01, 0.01))
-    joint(p + 'tcp_fixed', 'fixed', p + 'hand', p + 'tcp', (0, 0, -GZ - 0.042))
+    joint(p + 'tcp_fixed', 'fixed', p + 'hand', p + 'tcp', (0, 0, AC.TCP_Z / 1000))      # 15 mm above the Fin Ray tips
 arm('left', 1); arm('right', -1)
 
 # ------------------------------------------------------------------ head: ORBBEC GEMINI 2 (the one bought; model from the repo's

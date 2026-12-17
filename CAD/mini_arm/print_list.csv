@@ -10,11 +10,13 @@ file,part,link,qty_per_arm,qty_two_arms,size_mm,volume_cm3,grams_petg_solid,orie
 09_gear40_elbow_left.stl / _right.stl,gear40_elbow,forearm,1,2,63 x 63 x 16,19.4,25.0,layers normal to link y,"40 T m1.5, keyed on the forearm hub"
 10_wrist_block_left.stl / _right.stl,wrist_block,forearm_lower,1,2,28 x 29 x 36,12.8,16.0,layers normal to link y,"on the forearm-roll output horn (4 x M3 x 6, from inside the empty clamp) + wrist-pitch servo clamp"
 11_wrist_fork_left.stl / _right.stl,wrist_fork,wrist,1,2,90 x 64 x 36,30.8,39.0,layers normal to link x,fork on the wrist-pitch servo + wrist-pan servo clamp
-12_hand_left.stl / _right.stl,hand,hand,1,2,90 x 86 x 61,56.5,72.0,layers normal to link x,fork on the wrist-pan servo + gripper servo clamp + palm (pivot inserts)
+12_hand_left.stl / _right.stl,hand,hand,1,2,90 x 86 x 85,58.4,74.0,layers normal to link x,fork on the wrist-pan servo + gripper servo clamp + palm (pivot inserts)
 13_front_cover_left.stl / _right.stl,front_cover,hand,1,2,33 x 70 x 18,13.8,18.0,layers normal to link x,front plate for the pivot pins + top bar; 2 x M3 x 25 into the palm
 14_crank_a_left.stl / _right.stl,crank_a,crank_a,1,2,52 x 21 x 7,4.4,6.0,layers normal to link x,"on an M3 x 25 pin: crank + 26 T m1 gear sector, 100 % infill"
 15_crank_b_left.stl / _right.stl,crank_b,crank_b,1,2,52 x 25 x 16,6.4,8.0,layers normal to link x,"on the gripper servo horn (4 x M3 x 6): crank + 26 T m1 gear sector, 100 % infill"
 16_rocker_a_left.stl / _right.stl,rocker_a,rocker_a,1,2,48 x 12 x 6,3.2,4.0,layers normal to link x,"parallel link, 2 x M3 x 25 pins"
 17_rocker_b_left.stl / _right.stl,rocker_b,rocker_b,1,2,48 x 12 x 6,3.2,4.0,layers normal to link x,"parallel link, 2 x M3 x 25 pins"
-18_finger_a_left.stl / _right.stl,finger_a,finger_a,1,2,31 x 30 x 54,11.2,14.0,layers normal to link x,"parallel finger (coupler) + jaw, inserts for its 2 pins, 1.5 mm rubber pad"
-19_finger_b_left.stl / _right.stl,finger_b,finger_b,1,2,31 x 30 x 54,11.2,14.0,layers normal to link x,"parallel finger (coupler) + jaw, inserts for its 2 pins, 1.5 mm rubber pad"
+18_finger_a_left.stl / _right.stl,finger_a,finger_a,1,2,28 x 30 x 24,10.8,14.0,layers normal to link x,"parallel finger (coupler): pins + tongue for the Fin Ray finger, 4 inserts"
+19_finger_b_left.stl / _right.stl,finger_b,finger_b,1,2,28 x 30 x 24,10.8,14.0,layers normal to link x,"parallel finger (coupler): pins + tongue for the Fin Ray finger, 4 inserts"
+20_finray_a_left.stl / _right.stl,finray_a,finger_a,1,2,52 x 18 x 22,7.0,9.0,layers normal to link x,"Fin Ray finger, TPU (95A), bright colour; slides on the tongue, 2 x M3 x 12"
+21_finray_b_left.stl / _right.stl,finray_b,finger_b,1,2,52 x 18 x 22,7.0,9.0,layers normal to link x,"Fin Ray finger, TPU (95A), bright colour; slides on the tongue, 2 x M3 x 12"

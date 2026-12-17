@@ -3850,9 +3850,9 @@
   </joint>
   <link name="left_hand">
     <inertial>
-      <origin xyz="0.00726 -0.01920 -0.05199" rpy="0 0 0" />
-      <mass value="0.1099" />
-      <inertia ixx="8.422e-05" iyy="7.269e-05" izz="6.884e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.01920 -0.01928 -0.05179" rpy="0 0 0" />
+      <mass value="0.1114" />
+      <inertia ixx="8.535e-05" iyy="8.592e-05" izz="8.202e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="gripper_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -3873,9 +3873,9 @@
       </material>
     </visual>
     <collision name="hand_c">
-      <origin xyz="0.00390 -0.00775 -0.03175" rpy="0 0 0" />
+      <origin xyz="-0.00860 -0.00775 -0.03175" rpy="0 0 0" />
       <geometry>
-        <box size="0.06120 0.08550 0.08950" />
+        <box size="0.08460 0.08550 0.08950" />
       </geometry>
     </collision>
     <visual name="front_cover">
@@ -3888,7 +3888,7 @@
       </material>
     </visual>
     <collision name="front_cover_c">
-      <origin xyz="0.03625 0.00000 -0.05950" rpy="0 0 0" />
+      <origin xyz="0.00325 0.00000 -0.05950" rpy="0 0 0" />
       <geometry>
         <box size="0.01850 0.07000 0.03300" />
       </geometry>
@@ -3904,7 +3904,7 @@
   </joint>
   <link name="left_crank_a">
     <inertial>
-      <origin xyz="0.03100 -0.00102 -0.01412" rpy="0 0 0" />
+      <origin xyz="-0.00200 -0.00102 -0.01412" rpy="0 0 0" />
       <mass value="0.0034" />
       <inertia ixx="5.368e-07" iyy="4.708e-07" izz="8.270e-08" ixy="0" ixz="0" iyz="0" />
     </inertial>
@@ -3918,7 +3918,7 @@
       </material>
     </visual>
     <collision name="crank_a_c">
-      <origin xyz="0.03100 -0.00342 -0.01550" rpy="0 0 0" />
+      <origin xyz="-0.00200 -0.00342 -0.01550" rpy="0 0 0" />
       <geometry>
         <box size="0.00700 0.02084 0.05200" />
       </geometry>
@@ -3934,9 +3934,9 @@
   </joint>
   <link name="left_finger_a">
     <inertial>
-      <origin xyz="0.02249 0.00419 -0.00366" rpy="0 0 0" />
-      <mass value="0.0087" />
-      <inertia ixx="8.292e-07" iyy="1.681e-06" izz="1.652e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00000 0.00425 -0.01415" rpy="0 0 0" />
+      <mass value="0.0139" />
+      <inertia ixx="4.055e-06" iyy="3.835e-06" izz="1.057e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="finger_a">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -3948,9 +3948,24 @@
       </material>
     </visual>
     <collision name="finger_a_c">
-      <origin xyz="0.01875 0.00788 -0.00866" rpy="0 0 0" />
+      <origin xyz="0.00025 0.00800 -0.00700" rpy="0 0 0" />
       <geometry>
-        <box size="0.05350 0.03025 0.03131" />
+        <box size="0.02450 0.03000 0.02800" />
+      </geometry>
+    </collision>
+    <visual name="finray_a">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_finger_a__finray_a.stl" />
+      </geometry>
+      <material name="left_finger_a_finray_a_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="finray_a_c">
+      <origin xyz="0.00025 0.00175 -0.03700" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02250 0.01800 0.05200" />
       </geometry>
     </collision>
   </link>
@@ -3964,7 +3979,7 @@
   </joint>
   <link name="left_rocker_a">
     <inertial>
-      <origin xyz="0.03800 -0.00000 -0.01800" rpy="0 0 0" />
+      <origin xyz="0.00500 -0.00000 -0.01800" rpy="0 0 0" />
       <mass value="0.0025" />
       <inertia ixx="3.020e-07" iyy="2.887e-07" izz="2.221e-08" ixy="0" ixz="0" iyz="0" />
     </inertial>
@@ -3978,7 +3993,7 @@
       </material>
     </visual>
     <collision name="rocker_a_c">
-      <origin xyz="0.03800 0.00000 -0.01800" rpy="0 0 0" />
+      <origin xyz="0.00500 0.00000 -0.01800" rpy="0 0 0" />
       <geometry>
         <box size="0.00600 0.01200 0.04800" />
       </geometry>
@@ -3994,7 +4009,7 @@
   </joint>
   <link name="left_crank_b">
     <inertial>
-      <origin xyz="0.02812 0.00030 -0.00934" rpy="0 0 0" />
+      <origin xyz="-0.00488 0.00030 -0.00934" rpy="0 0 0" />
       <mass value="0.0050" />
       <inertia ixx="8.375e-07" iyy="7.456e-07" izz="2.157e-07" ixy="0" ixz="0" iyz="0" />
     </inertial>
@@ -4008,7 +4023,7 @@
       </material>
     </visual>
     <collision name="crank_b_c">
-      <origin xyz="0.02660 0.00145 -0.01525" rpy="0 0 0" />
+      <origin xyz="-0.00640 0.00145 -0.01525" rpy="0 0 0" />
       <geometry>
         <box size="0.01580 0.02490 0.05250" />
       </geometry>
@@ -4024,9 +4039,9 @@
   </joint>
   <link name="left_finger_b">
     <inertial>
-      <origin xyz="0.02249 -0.00419 -0.00366" rpy="0 0 0" />
-      <mass value="0.0087" />
-      <inertia ixx="8.292e-07" iyy="1.681e-06" izz="1.652e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00000 -0.00425 -0.01415" rpy="0 0 0" />
+      <mass value="0.0139" />
+      <inertia ixx="4.055e-06" iyy="3.835e-06" izz="1.057e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="finger_b">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4038,9 +4053,24 @@
       </material>
     </visual>
     <collision name="finger_b_c">
-      <origin xyz="0.01875 -0.00788 -0.00866" rpy="0 0 0" />
+      <origin xyz="0.00025 -0.00800 -0.00700" rpy="0 0 0" />
       <geometry>
-        <box size="0.05350 0.03025 0.03131" />
+        <box size="0.02450 0.03000 0.02800" />
+      </geometry>
+    </collision>
+    <visual name="finray_b">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_finger_b__finray_b.stl" />
+      </geometry>
+      <material name="left_finger_b_finray_b_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="finray_b_c">
+      <origin xyz="0.00025 -0.00175 -0.03700" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02250 0.01800 0.05200" />
       </geometry>
     </collision>
   </link>
@@ -4054,7 +4084,7 @@
   </joint>
   <link name="left_rocker_b">
     <inertial>
-      <origin xyz="0.03800 0.00000 -0.01800" rpy="0 0 0" />
+      <origin xyz="0.00500 0.00000 -0.01800" rpy="0 0 0" />
       <mass value="0.0025" />
       <inertia ixx="3.020e-07" iyy="2.887e-07" izz="2.221e-08" ixy="0" ixz="0" iyz="0" />
     </inertial>
@@ -4068,7 +4098,7 @@
       </material>
     </visual>
     <collision name="rocker_b_c">
-      <origin xyz="0.03800 -0.00000 -0.01800" rpy="0 0 0" />
+      <origin xyz="0.00500 -0.00000 -0.01800" rpy="0 0 0" />
       <geometry>
         <box size="0.00600 0.01200 0.04800" />
       </geometry>
@@ -4092,7 +4122,7 @@
   <joint name="left_tcp_fixed" type="fixed">
     <parent link="left_hand" />
     <child link="left_tcp" />
-    <origin xyz="0.00000 0.00000 -0.10400" rpy="0 0 0" />
+    <origin xyz="0.00000 0.00000 -0.14569" rpy="0 0 0" />
   </joint>
   <link name="right_shoulder">
     <inertial>
@@ -4366,9 +4396,9 @@
   </joint>
   <link name="right_hand">
     <inertial>
-      <origin xyz="0.00726 0.01920 -0.05199" rpy="0 0 0" />
-      <mass value="0.1099" />
-      <inertia ixx="8.422e-05" iyy="7.269e-05" izz="6.884e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.01920 0.01928 -0.05179" rpy="0 0 0" />
+      <mass value="0.1114" />
+      <inertia ixx="8.535e-05" iyy="8.592e-05" izz="8.202e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="gripper_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4389,9 +4419,9 @@
       </material>
     </visual>
     <collision name="hand_c">
-      <origin xyz="0.00390 0.00775 -0.03175" rpy="0 0 0" />
+      <origin xyz="-0.00860 0.00775 -0.03175" rpy="0 0 0" />
       <geometry>
-        <box size="0.06120 0.08550 0.08950" />
+        <box size="0.08460 0.08550 0.08950" />
       </geometry>
     </collision>
     <visual name="front_cover">
@@ -4404,7 +4434,7 @@
       </material>
     </visual>
     <collision name="front_cover_c">
-      <origin xyz="0.03625 0.00000 -0.05950" rpy="0 0 0" />
+      <origin xyz="0.00325 0.00000 -0.05950" rpy="0 0 0" />
       <geometry>
         <box size="0.01850 0.07000 0.03300" />
       </geometry>
@@ -4420,7 +4450,7 @@
   </joint>
   <link name="right_crank_a">
     <inertial>
-      <origin xyz="0.03100 0.00102 -0.01412" rpy="0 0 0" />
+      <origin xyz="-0.00200 0.00102 -0.01412" rpy="0 0 0" />
       <mass value="0.0034" />
       <inertia ixx="5.368e-07" iyy="4.708e-07" izz="8.270e-08" ixy="0" ixz="0" iyz="0" />
     </inertial>
@@ -4434,7 +4464,7 @@
       </material>
     </visual>
     <collision name="crank_a_c">
-      <origin xyz="0.03100 0.00342 -0.01550" rpy="0 0 0" />
+      <origin xyz="-0.00200 0.00342 -0.01550" rpy="0 0 0" />
       <geometry>
         <box size="0.00700 0.02084 0.05200" />
       </geometry>
@@ -4450,9 +4480,9 @@
   </joint>
   <link name="right_finger_a">
     <inertial>
-      <origin xyz="0.02249 -0.00419 -0.00366" rpy="0 0 0" />
-      <mass value="0.0087" />
-      <inertia ixx="8.292e-07" iyy="1.681e-06" izz="1.652e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00000 -0.00425 -0.01415" rpy="0 0 0" />
+      <mass value="0.0139" />
+      <inertia ixx="4.055e-06" iyy="3.835e-06" izz="1.057e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="finger_a">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4464,9 +4494,24 @@
       </material>
     </visual>
     <collision name="finger_a_c">
-      <origin xyz="0.01875 -0.00788 -0.00866" rpy="0 0 0" />
+      <origin xyz="0.00025 -0.00800 -0.00700" rpy="0 0 0" />
       <geometry>
-        <box size="0.05350 0.03025 0.03131" />
+        <box size="0.02450 0.03000 0.02800" />
+      </geometry>
+    </collision>
+    <visual name="finray_a">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_finger_a__finray_a.stl" />
+      </geometry>
+      <material name="right_finger_a_finray_a_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="finray_a_c">
+      <origin xyz="0.00025 -0.00175 -0.03700" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02250 0.01800 0.05200" />
       </geometry>
     </collision>
   </link>
@@ -4480,7 +4525,7 @@
   </joint>
   <link name="right_rocker_a">
     <inertial>
-      <origin xyz="0.03800 0.00000 -0.01800" rpy="0 0 0" />
+      <origin xyz="0.00500 0.00000 -0.01800" rpy="0 0 0" />
       <mass value="0.0025" />
       <inertia ixx="3.020e-07" iyy="2.887e-07" izz="2.221e-08" ixy="0" ixz="0" iyz="0" />
     </inertial>
@@ -4494,7 +4539,7 @@
       </material>
     </visual>
     <collision name="rocker_a_c">
-      <origin xyz="0.03800 -0.00000 -0.01800" rpy="0 0 0" />
+      <origin xyz="0.00500 -0.00000 -0.01800" rpy="0 0 0" />
       <geometry>
         <box size="0.00600 0.01200 0.04800" />
       </geometry>
@@ -4510,7 +4555,7 @@
   </joint>
   <link name="right_crank_b">
     <inertial>
-      <origin xyz="0.02812 -0.00030 -0.00934" rpy="0 0 0" />
+      <origin xyz="-0.00488 -0.00030 -0.00934" rpy="0 0 0" />
       <mass value="0.0050" />
       <inertia ixx="8.375e-07" iyy="7.456e-07" izz="2.157e-07" ixy="0" ixz="0" iyz="0" />
     </inertial>
@@ -4524,7 +4569,7 @@
       </material>
     </visual>
     <collision name="crank_b_c">
-      <origin xyz="0.02660 -0.00145 -0.01525" rpy="0 0 0" />
+      <origin xyz="-0.00640 -0.00145 -0.01525" rpy="0 0 0" />
       <geometry>
         <box size="0.01580 0.02490 0.05250" />
       </geometry>
@@ -4540,9 +4585,9 @@
   </joint>
   <link name="right_finger_b">
     <inertial>
-      <origin xyz="0.02249 0.00419 -0.00366" rpy="0 0 0" />
-      <mass value="0.0087" />
-      <inertia ixx="8.292e-07" iyy="1.681e-06" izz="1.652e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00000 0.00425 -0.01415" rpy="0 0 0" />
+      <mass value="0.0139" />
+      <inertia ixx="4.055e-06" iyy="3.835e-06" izz="1.057e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="finger_b">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4554,9 +4599,24 @@
       </material>
     </visual>
     <collision name="finger_b_c">
-      <origin xyz="0.01875 0.00788 -0.00866" rpy="0 0 0" />
+      <origin xyz="0.00025 0.00800 -0.00700" rpy="0 0 0" />
       <geometry>
-        <box size="0.05350 0.03025 0.03131" />
+        <box size="0.02450 0.03000 0.02800" />
+      </geometry>
+    </collision>
+    <visual name="finray_b">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_finger_b__finray_b.stl" />
+      </geometry>
+      <material name="right_finger_b_finray_b_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="finray_b_c">
+      <origin xyz="0.00025 0.00175 -0.03700" rpy="0 0 0" />
+      <geometry>
+        <box size="0.02250 0.01800 0.05200" />
       </geometry>
     </collision>
   </link>
@@ -4570,7 +4630,7 @@
   </joint>
   <link name="right_rocker_b">
     <inertial>
-      <origin xyz="0.03800 -0.00000 -0.01800" rpy="0 0 0" />
+      <origin xyz="0.00500 -0.00000 -0.01800" rpy="0 0 0" />
       <mass value="0.0025" />
       <inertia ixx="3.020e-07" iyy="2.887e-07" izz="2.221e-08" ixy="0" ixz="0" iyz="0" />
     </inertial>
@@ -4584,7 +4644,7 @@
       </material>
     </visual>
     <collision name="rocker_b_c">
-      <origin xyz="0.03800 0.00000 -0.01800" rpy="0 0 0" />
+      <origin xyz="0.00500 0.00000 -0.01800" rpy="0 0 0" />
       <geometry>
         <box size="0.00600 0.01200 0.04800" />
       </geometry>
@@ -4608,7 +4668,7 @@
   <joint name="right_tcp_fixed" type="fixed">
     <parent link="right_hand" />
     <child link="right_tcp" />
-    <origin xyz="0.00000 0.00000 -0.10400" rpy="0 0 0" />
+    <origin xyz="0.00000 0.00000 -0.14569" rpy="0 0 0" />
   </joint>
   <link name="neck">
     <inertial>

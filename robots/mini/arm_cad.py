@@ -95,7 +95,7 @@ def sf_pt(F, p):
 LAYER = {'shoulder_bracket': 'y', 'gear40_shoulder': 'y', 'hub_ring_shoulder': 'y', 'pinion_shoulder': 'S1', 'upper_arm': 'x',
          'pinion_elbow': 'S3', 'forearm': 'y', 'forearm_cheek': 'y', 'gear40_elbow': 'y', 'wrist_block': 'y', 'wrist_fork': 'x',
          'hand': 'x', 'front_cover': 'x', 'crank_a': 'x', 'crank_b': 'x', 'rocker_a': 'x', 'rocker_b': 'x',
-         'finger_a': 'x', 'finger_b': 'x'}
+         'finger_a': 'x', 'finger_b': 'x', 'finray_a': 'x', 'finray_b': 'x'}
 UP = {}                                      # part -> up vector (link frame), filled by build()
 
 
@@ -240,7 +240,7 @@ def frames():
         S4=('forearm', SF((0, 0, 1), (1, 0, 0), (0, 0, -FR + OUT_F))),
         S5=('forearm_lower', SF((0, 1, 0), (0, 0, 1), (0, 0, WRZ))),
         S6=('wrist', SF((1, 0, 0), (0, 1, 0), (0, 0, -PP))),
-        S7=('hand', SF((-1, 0, 0), (0, -1, 0), (0, -13.0, -GZ))),        # 13 mm off centre: gripper crank_b (GP)
+        S7=('hand', SF((-1, 0, 0), (0, -1, 0), (-33.0, -13.0, -GZ))),     # gripper crank_b: 13 mm off centre, back by XO
     )
 
 
@@ -432,11 +432,19 @@ def wrist(F):
 # held on both sides (palm rear plate + front cover; finger fork plates). The servo axis is 13 mm off the hand centre so the
 # fingers close on the centre line (TCP unchanged).
 GP, GS, GL, ZP = 13.0, 16.0, 36.0, -GZ          # crank pivot |y| (= gear pitch radius), rocker offset, link length, pivot z
-XR, XC, XK, XF = (21.0, 27.0), (27.5, 34.5), (35.0, 41.0), (41.5, 45.5)   # x layers: palm rear plate, cranks, rockers, front
+# v2 (user: "refer from good twin claw grippers used by state of the art robots" + the camera must see the fingers): like the
+# Robotiq 2F-85 the linkage sits straight above the fingers, centred on the wrist (x 0): the gripper servo moved back (XO),
+# and the jaws are long slim FIN RAY fingers (UMI-style, TPU) in a bright colour, which bend round the object
+XO = -33.0                                      # gripper servo / linkage shift along x (the fingers end up centred at x 0)
+XR, XC, XK, XF = (XO + 21.0, XO + 27.0), (XO + 27.5, XO + 34.5), (XO + 35.0, XO + 41.0), (XO + 41.5, XO + 45.5)
 GT = 26                                         # teeth of the (full) gear the sectors are cut from, module 1
 PHC = math.degrees(math.asin((8.25 - GP) / GL))  # closed crank angle (outward +): crank tips 8.25 mm off the centre line
 JAW_MAX = math.degrees(math.asin(math.sin(math.radians(PHC)) + JAW_STROKE / GL)) - PHC    # crank turn for the full stroke
-PIN = 25.0                                      # every gripper pin / cover screw: M3 x 25, head on the front face x 45.5
+PIN = 25.0                                      # every gripper pin / cover screw: M3 x 25, head on the front face
+FIN = dict(base=12.0, L=40.0, W0=18.0, W1=3.0, wall=1.6, rib=1.2, pitch=6.5)   # Fin Ray finger (TPU): base block, fin length, widths
+TZ_C = ZP - GL * math.cos(math.radians(PHC))    # finger pins' z when closed
+ZB = TZ_C - 11.0                                # bottom of the rigid finger = top of the Fin Ray
+TCP_Z = ZB - FIN['base'] - FIN['L'] + 15.0      # 15 mm above the fingertips (was GZ + 42 below the servo axis)
 
 
 def grip_joints():
@@ -482,6 +490,30 @@ def tip(s, q=0.0, rocker=False):
     return (s * (GP + (GS if rocker else 0.0) + GL * math.sin(ph)), ZP - GL * math.cos(ph))
 
 
+def finray(s, screws):
+    """Fin Ray finger (hand frame, closed, side s): a wedge (contact face at |y| 1, straight; back wall slanted to a 3 mm tip)
+    with thin walls and cross ribs, so it wraps round the object when pressed; solid base with a slot for the tongue"""
+    zb, zt = ZB, ZB - FIN['base'] - FIN['L']
+    def poly(p):
+        a = sum(p[i][0] * p[i - 1][1] - p[i - 1][0] * p[i][1] for i in range(len(p)))
+        return CS([p if a < 0 else p[::-1]])
+    out = poly([(s * 1.0, zb), (s * (1.0 + FIN['W0']), zb), (s * (1.0 + FIN['W1']), zt), (s * 1.0, zt)])
+    zc = zb - FIN['base']
+    cav = _offset(out, -FIN['wall']) ^ CS.square((60.0, zc - zt)).translate((-30.0, zt))
+    ribs = [CS.square((60.0, FIN['rib'])).translate((-30.0, z)) for z in np.arange(zc - FIN['pitch'], zt + 4.0, -FIN['pitch'])]
+    f2 = out - (cav - union2(ribs))
+    f = yz(f2, XR[0] + 1.0, XF[1] - 1.0)
+    f = f - bx(-3.2, 3.2, *sorted((s * 2.8, s * 17.2)), zb - 10.2, zb + 0.1)
+    f = f - union([screw_cut((XF[1] - 1.0, y, z), (-1, 0, 0), 'M3', 12.0) for y, z in screws])
+    return f
+
+
+def union2(cs):
+    out = cs[0]
+    for c in cs[1:]: out = out + c
+    return out
+
+
 def gripper(F):
     S7 = F['S7'][1]
     Wc = grip_frames(0.0)
@@ -495,8 +527,8 @@ def gripper(F):
         if s < 0: arm2 = arm2 + circ(11.0, gy, gz)    # crank_b: core round the horn screws' counterbores (r 10.1)
         c = yz(arm2, *XC)
         if s < 0:      # crank_b: on the servo's output horn: disc + tube through the palm (r 11.5 in a 12.5 hole)
-            c = c + xcyl(11.0, OUT_F, XC[0] + 0.01, y=gy, z=gz)
-            c = c - xf(LD.horn_cut(OUT_F, XC[1] - OUT_F, LD.HORN_SCREW), S7)
+            c = c + xcyl(11.0, XO + OUT_F, XC[0] + 0.01, y=gy, z=gz)
+            c = c - xf(LD.horn_cut(OUT_F, XC[1] - XO - OUT_F, LD.HORN_SCREW), S7)
         else:
             c = c - xcut(gy, gz, XC[0] - 1, XC[1] + 1)
         c = c - xcut(ty, tz, XC[0] - 1, XC[1] + 1)
@@ -508,22 +540,23 @@ def gripper(F):
         r_ = yz(CS.batch_hull([circ(6.0, ry, rz), circ(6.0, qy, qz)]), *XK)
         r_ = r_ - xcut(ry, rz, XK[0] - 1, XK[1] + 1) - xcut(qy, qz, XK[0] - 1, XK[1] + 1)
         put('rocker_' + k, 'rocker_' + k, r_, 'parallel link, 2 x M3 x 25 pins')
-        # finger: fork block round both tip pins (slots for the crank / rocker over the whole stroke) + bar + jaw with a pad
+        # finger: rigid fork block round both tip pins (slots for the crank / rocker over the whole stroke) + a tongue below
+        # that carries the Fin Ray finger (2 x M3 x 12 along x into inserts in the tongue)
         yi, yo = ty - s * 7.0, qy + s * 7.0
-        blk = bx(XR[0], XF[1], *sorted((yi, yo)), tz - 7.0, tz + 7.0)
+        blk = bx(XR[0], XF[1], *sorted((yi, yo)), ZB, tz + 7.0)
         slots = []
         for q in np.linspace(0.0, JAW_MAX, 13):
             ph = math.radians(PHC + q); d = (-s * math.sin(ph), math.cos(ph))
             for (py, pz), lay, r in (((ty, tz), (XC[0] - 0.5, XC[1] + 0.5), 6.2), ((qy, qz), (XK[0] - 0.5, XK[1] + 0.5), 6.7)):
                 slots.append(yz(CS.batch_hull([circ(r, py, pz), circ(r, py + 30 * d[0], pz + 30 * d[1])]), *lay))
-        fy = sorted((s * 1.0, s * 9.0))
-        bar = bx(-8.0, XR[0] + 1.0, *fy, tz - 9.0, tz + 1.0)
-        jaw = bx(-8.0, 8.0, *fy, -122.0, tz + 1.0)
-        pad = bx(-6.0, 6.0, *sorted((s * 0.99, s * 2.6)), -120.0, -104.0)         # 1.5 mm rubber pad pocket
-        fg = union([blk, bar, jaw]) - union(slots) - pad
+        tongue = bx(-3.0, 3.0, *sorted((s * 3.0, s * 17.0)), ZB - 10.0, ZB + 0.01)
+        fg = union([blk, tongue]) - union(slots)
         fg = fg - union([screw_cut((XF[1], y, tz), (-1, 0, 0), 'M3', PIN) for y in (ty, qy)])
         fg = fg - insert_cut((XC[0] - 0.5, ty, tz), (-1, 0, 0), 'M3', length=5.7) - insert_cut((XK[0] - 0.5, qy, tz), (-1, 0, 0), 'M3', length=5.7)
-        put('finger_' + k, 'finger_' + k, fg, 'parallel finger (coupler) + jaw, inserts for its 2 pins, 1.5 mm rubber pad')
+        fs = [(s * 6.0, ZB - 5.0), (s * 14.0, ZB - 5.0)]
+        fg = fg - union([insert_cut((3.0, y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in fs])
+        put('finger_' + k, 'finger_' + k, fg, 'parallel finger (coupler): pins + tongue for the Fin Ray finger, 4 inserts')
+        put('finger_' + k, 'finray_' + k, finray(s, fs), 'Fin Ray finger, TPU (95A), bright colour; slides on the tongue, 2 x M3 x 12')
     # front cover: front plate over the pivots + top bar back to the palm (2 x M3 x 25) + boss round crank_a's pin
     yl = (-(GP + GS + 6.0), GP + GS + 6.0)
     cov = union([bx(*XF, *yl, ZP - 14.0, ZP + 19.0), bx(XR[1], XF[1], *yl, ZP + 13.0, ZP + 19.0),
@@ -533,7 +566,8 @@ def gripper(F):
     cov = cov - xcyl(11.0, XF[0] - 1, XF[1] + 1, y=-GP, z=ZP, hole=True)       # window over crank_b (horn screws, weight)
     add('hand', 'front_cover', cov, note='front plate for the pivot pins + top bar; 2 x M3 x 25 into the palm')
     fast('SHCS', 'M3', 25, 9, 'gripper pins (3 pivots, 4 finger pins) + front cover (2)')
-    fast('insert', 'M3', 5.7, 9, 'gripper: palm 5 (3 pivots + 2 cover), fingers 4')
+    fast('insert', 'M3', 5.7, 13, 'gripper: palm 5 (3 pivots + 2 cover), fingers 4 + 4 (Fin Ray tongues)')
+    fast('SHCS', 'M3', 12, 4, 'Fin Ray fingers onto the finger tongues')
     fast('SHCS', 'M3', 6, 4, 'crank_b to the gripper servo horn')
 
 
@@ -547,12 +581,12 @@ def hand(F):
     web = bx(PR_B[0], PR_T[1], *WY, *WZ_)
     cs, cc = clamp(S7, part='hand')
     yc = -GP                                            # gripper servo axis (y): crank_b's pivot
-    col = hull(bx(-CL['z'], CL['z'], -30.0, WY[1], *WZ_), bx(-CL['z'], CL['z'], yc - 37.5, yc - 18.0, -47.6, -47.5))
+    col = hull(bx(-CL['z'], CL['z'], -30.0, WY[1], *WZ_), bx(XO - CL['z'], XO + CL['z'], yc - 37.5, yc - 18.0, -47.6, -47.5))
     # palm: rear plate in front of the servo's output face (x 21..27; the servo slides in under it along -y), the 3 pivot
     # inserts + 2 cover inserts, a riser up to the web, a bridge back to the clamp
     palm = bx(*XR, yc - 37.5, GP + GS + 6.0, ZP - 14.0, ZP + 19.0)
     riser = bx(*XR, *WY, ZP + 18.0, WZ_[1])
-    bridge = bx(CL['z'] - 0.5, XR[0] + 0.01, yc - 37.5, yc - 18.0, ZP - 14.5, ZP + 14.5)
+    bridge = bx(XO + CL['z'] - 0.5, XR[0] + 0.01, yc - 37.5, yc - 18.0, ZP - 14.5, ZP + 14.5)
     bosses = union([xcyl(4.0, XR[1] - 0.01, XC[1], y=y, z=ZP) for y in (GP + GS, -GP - GS)])     # rocker pins: thrust bosses
     body = union([ps, out_arm, idl_arm, web, cs, col, palm, riser, bridge, bosses])
     body = body - union([pc, cc, sv(S6), sv(S7), xcyl(12.5, XR[0] - 1, XR[1] + 1, y=yc, z=ZP, hole=True)])
@@ -562,6 +596,7 @@ def hand(F):
     add('hand', 'hand', body, note='fork on the wrist-pan servo + gripper servo clamp + palm (pivot inserts)')
     fast('SHCS', 'M3', 6, 8, 'hand fork to pan servo horns'); fast('selftap', 'M2', 6, 4, 'gripper servo clamp')
     gripper(F)
+    d = PARTS[('hand', 'front_cover')]; d['solid'] = clean(d['solid'] - union([col, riser]))   # cover's top bar clear of the hand's column
 
 
 if __name__ == '__main__':

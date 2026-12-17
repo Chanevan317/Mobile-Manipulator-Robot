@@ -1,7 +1,7 @@
 # Mini arm: will it work in real life? (review, 2026-12-17)
 
 Short answer: **yes, with the STS3215 C001 (7.4 V) on all 14 arm joints, up to 100 g in the hand**, after the fixes
-below. The shoulder roll is the weakest joint: its URDF range is 0..60° (77 % of stall at worst).
+below. The shoulder roll is the weakest joint: its URDF range is 0..60° (70 % of stall at worst).
 The print files and the build guide are in [`CAD/mini_arm`](../../CAD/mini_arm/README.md).
 
 ## Problems found in the sim model (v15) and fixed in the print CAD (v16)
@@ -24,7 +24,7 @@ The print files and the build guide are in [`CAD/mini_arm`](../../CAD/mini_arm/R
   torso): a planner limit, not a design fault. Exact numbers: see the `CAD/mini_arm` README.
 - Strength (`fea_arm.py`, PETG assumed): normal-load safety factor ≥ 6.9 on every part, 50 N crash on the stretched hand
   ≥ 2.2. Shoulder block (torso): ≥ 20 / 2.4.
-- Torque (`torque_scan.py`, 100 g in the hand, gravity, C001): shoulder roll ≤ 77 % (0..60°), every other joint ≤ 52 %.
+- Torque (`torque_scan.py`, 100 g in the hand, gravity, C001): shoulder roll ≤ 70 % (0..60°), every other joint ≤ 48 %.
 - Print: every part fits the A1; largest 120 x 60 x 99 mm (hand).
 
 ## Risks left (watch these on the first build)
@@ -38,5 +38,5 @@ The print files and the build guide are in [`CAD/mini_arm`](../../CAD/mini_arm/R
 - **Gear teeth:** set the torque limits in the `CAD/mini_arm` README (65 % geared joints, gripper 40 %).
 - **Cables:** the two hops through the hollow hubs need 30 cm cables, the rest fit the stock 20 cm.
 - **Software:** the geared joints run backwards at 2:1 (joint = -(servo - zero) / 2); LeRobot assumes 1:1.
-- **Gripper:** parallel twin claw (no rail); M3 pins in printed bores: grease them, check for play after use.
+- **Gripper:** parallel twin claw with Fin Ray TPU fingertips (no rail); crash SF 2.6 at the palm; M3 pins in printed bores: grease them, check for play after use.
 - **Masses** are estimates (servos 55 g, PLA 0.781 g/cm3): weigh the parts.

@@ -18,9 +18,9 @@ It moved here from `~/Documents/experiments/mini_v0_2026-12-16`, where the older
   | forearm roll | servo direct, in the middle of the forearm |
   | wrist pitch | servo direct |
   | wrist pan | servo direct |
-  | gripper | parallel twin claw: 2 parallelogram fingers, geared cranks (`CAD/mini_arm/preview_gripper.png`) |
+  | gripper | parallel twin claw (Robotiq 2F-85 layout, UMI-style Fin Ray TPU fingertips): 2 parallelogram fingers, geared cranks (`CAD/mini_arm/preview_gripper.png`) |
 
-  Reach from the shoulder axis to the gripper point: 0.422 m.
+  Reach from the shoulder axis to the gripper point: 0.464 m (Fin Ray fingertips).
   The arms are built from the **print CAD** (`arm_cad.py`, print files in [`CAD/mini_arm`](../../CAD/mini_arm/README.md)):
   that page also says which STS3215 to use on each joint, the bought parts, the assembly order and the checks.
 - **Head:** an Orbbec Gemini 2 on pan (on the torso top) + tilt, on the low-gear STS3215 C046 / C044.
