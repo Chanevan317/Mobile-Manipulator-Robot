@@ -4,3 +4,4 @@ SHCS,M3,12,4,8,Fin Ray fingers onto the finger tongues
 SHCS,M3,25,9,18,"gripper pins (3 pivots, 4 finger pins) + front cover (2)"
 insert,M3,5.7,20,40,"shoulder hub end; forearm hub end (3) + forearm rear bridge (1); gripper: palm 5 (3 pivots + 2 cover), fingers 4 + 4 (Fin Ray tongues)"
 selftap,M2,6,26,52,shoulder-pitch servo to the shoulder block (output-face lip); roll servo clamp; elbow servo clamp; forearm-roll servo clamp; wrist-pitch servo clamp; wrist-pan servo clamp; gripper servo clamp
+selftap,M2,8,4,8,wrist camera board onto the holder standoffs

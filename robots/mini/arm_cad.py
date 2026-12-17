@@ -219,7 +219,7 @@ def clean(s, vmin=1.0):
     return union(c) if len(c) > 1 else (c[0] if c else s)
 
 
-KG = {'bearing': 0.030, 'rail': 0.043, 'block': 0.016}           # bought parts (6808-2RS, MGN9 120 mm, MGN9C)
+KG = {'bearing': 0.030, 'rail': 0.043, 'block': 0.016, 'camera': 0.015}           # bought parts (6808-2RS, MGN9 120 mm, MGN9C)
 
 
 def add(link, name, solid, kind='print', note='', qty=1):
@@ -508,6 +508,40 @@ def finray(s, screws):
     return f
 
 
+# ------------------------------------------------------------------ wrist camera (2026-12-17)
+# User: the "HD USB Camera" (normal lens ~87 deg H, calibrated in train_pipeline/follower) on its 32 x 32 board, 4 x M2 on
+# 28 x 28; above the fingers, looking down along them (like the UMI / DROID wrist cameras). Fixed: it comes in front of the
+# gripper's front cover (one printed piece with it), board 39 mm in front of the fingers' plane, tilted CAM_TILT toward
+# them, image width across the jaws, the fingertips in the lower part of the picture.
+CAM_O = (34.0, 0.0, -52.0)        # board front face centre (lens side), hand frame
+CAM_TILT = 0.0                    # optical axis tilt from straight down toward the fingers (8 deg put the finger blocks in the picture)
+
+
+def cam_frame():
+    """camera frame in the hand frame: x = optical axis, y = image width (hand y), z = 'up' on the board (image up)"""
+    return T(*CAM_O) @ Ry(90.0 + CAM_TILT)
+
+
+def camera_board():
+    """envelope of the 32 x 32 USB camera module, camera frame: board, M12 lens, parts + plug on the back"""
+    return union([box(-1.6, 0.0, -16, 16, -16, 16), xf(cyl(8.0, 0.0, 16.0), basis((0, 0, -1), (0, 1, 0), (1, 0, 0))),
+                  box(-7.8, -1.6, -11, 11, -11, 11)])
+
+
+def camera_holder():
+    """holder in the hand frame: back plate behind the board, 4 standoffs on 28 x 28 (M2 x 8 self-tap from the front), side
+    walls, open toward the cover for the plug; a bridge onto the front cover's top"""
+    C = cam_frame()
+    h = union([box(-12.0, -9.0, -18.0, 18.0, -18.0, 18.0)]
+              + [xf(cyl(2.8, -9.01, -1.6), T(0, sy * 14.0, sz * 14.0) @ Ry(90)) for sy in (-1, 1) for sz in (-1, 1)]
+              + [box(-12.0, -1.6, lo, hi, -18.0, 18.0) for lo, hi in ((17.0, 20.4), (-20.4, -17.0))])
+    cut = [box(-13.0, -8.0, -11.0, 11.0, -11.0, 11.0), box(-8.5, -1.6, -11.0, 11.0, -19.0, -10.9)]
+    cut += [xf(cyl(0.8, -13.0, -1.0, hole=True), T(0, sy * 14.0, sz * 14.0) @ Ry(90)) for sy in (-1, 1) for sz in (-1, 1)]
+    h = xf(h, C)
+    bridge = hull(xf(box(-12.0, -9.0, -18.0, 18.0, -18.0, -15.0), C), bx(XF[0], XF[1], -18.0, 18.0, ZP + 13.0, ZP + 19.0))
+    return union([h, bridge]) - xf(union(cut), C)
+
+
 def union2(cs):
     out = cs[0]
     for c in cs[1:]: out = out + c
@@ -564,7 +598,10 @@ def gripper(F):
     cov = cov - union([screw_cut((XF[1], y, z), (-1, 0, 0), 'M3', PIN) for y, z in
                        ((GP, ZP), (GP + GS, ZP), (-GP - GS, ZP), (22.0, ZP + 16.0), (-22.0, ZP + 16.0))])
     cov = cov - xcyl(11.0, XF[0] - 1, XF[1] + 1, y=-GP, z=ZP, hole=True)       # window over crank_b (horn screws, weight)
-    add('hand', 'front_cover', cov, note='front plate for the pivot pins + top bar; 2 x M3 x 25 into the palm')
+    cov = cov + camera_holder()
+    add('hand', 'front_cover', cov, note='front plate for the pivot pins + top bar + the wrist camera holder; 2 x M3 x 25 into the palm')
+    add('hand', 'camera_board', xf(camera_board(), cam_frame()), 'part', 'HD USB camera, 32 x 32 board, M12 lens (have)')
+    fast('selftap', 'M2', 8, 4, 'wrist camera board onto the holder standoffs')
     fast('SHCS', 'M3', 25, 9, 'gripper pins (3 pivots, 4 finger pins) + front cover (2)')
     fast('insert', 'M3', 5.7, 13, 'gripper: palm 5 (3 pivots + 2 cover), fingers 4 + 4 (Fin Ray tongues)')
     fast('SHCS', 'M3', 12, 4, 'Fin Ray fingers onto the finger tongues')

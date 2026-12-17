@@ -338,6 +338,11 @@ def clevis_y(r=0.024, bot=-0.040):                     # fork over a servo with 
 # built from the PRINT CAD in arm_cad.py (mm, same link frames): real servo faces (outputs drive the gears / forks), leader-arm
 # clamps + forks with plug room, keyed 40 T gears on hubs in 6808s, parallel twin-claw gripper (was rack + pinion on an MGN9). Left arm built, the
 # right arm is its mirror image. FR 88 -> 84 mm (roll joint along its own axis: no kinematic change).
+def rpy_str(Rm):
+    """URDF rpy (fixed x-y-z) of a rotation matrix"""
+    p_ = math.asin(max(-1.0, min(1.0, -Rm[2, 0])))
+    r_ = math.atan2(Rm[2, 1], Rm[2, 2]); y_ = math.atan2(Rm[1, 0], Rm[0, 0])
+    return f'{r_:.6f} {p_:.6f} {y_:.6f}'
 def arm(side, sy):
     p = side + '_'
     # J1 shoulder pitch (axis y; - = forward / up), 2:1 gears in the torso (20 T on the servo output, 40 T on the hub): 3.8 N m, 2.35 rad/s
@@ -382,6 +387,12 @@ def arm(side, sy):
         ac_put(lf, ch, sy)
     tcp = link(p + 'tcp', 0.001, size=(0.01, 0.01, 0.01))
     joint(p + 'tcp_fixed', 'fixed', p + 'hand', p + 'tcp', (0, 0, AC.TCP_Z / 1000))      # 15 mm above the Fin Ray tips
+    # wrist camera (arm_cad.cam_frame: x = optical axis, z = image up) + its ROS optical frame (z forward, x right, y down)
+    C = AC.cam_frame(); Mi = np.diag([1.0, sy, 1.0]); Rc = Mi @ C[:3, :3] @ Mi
+    cam = link(p + 'wrist_camera', 0.001, size=(0.01, 0.01, 0.01))
+    joint(p + 'wrist_camera_fixed', 'fixed', p + 'hand', p + 'wrist_camera', (C[0, 3] / 1000, sy * C[1, 3] / 1000, C[2, 3] / 1000), rpy=rpy_str(Rc))
+    opt = link(p + 'wrist_camera_optical', 0.001, size=(0.01, 0.01, 0.01))
+    joint(p + 'wrist_camera_optical_fixed', 'fixed', p + 'wrist_camera', p + 'wrist_camera_optical', (0, 0, 0), rpy=f'{-math.pi / 2:.6f} 0 {-math.pi / 2:.6f}')
 arm('left', 1); arm('right', -1)
 
 # ------------------------------------------------------------------ head: ORBBEC GEMINI 2 (the one bought; model from the repo's
