@@ -23,7 +23,7 @@ low-gear **C046 (pan) / C044 (tilt)**; the camera is light. All are 7.4 V, so th
 | forearm roll | C001 | direct | 25 % | none |
 | wrist pitch | C001 | direct | 25 % | none |
 | wrist pan | C001 | direct | 13 % | none |
-| gripper | C001 | rack + pinion | grip force | 40 % (~30 N per jaw) |
+| gripper | C001 | parallel twin claw (geared cranks) | grip force | 50 % (~13-17 N per jaw; protects the printed gear sectors) |
 | head pan / tilt | C046 / C044 | direct | small | none |
 
 **Shoulder roll range: 0..60° in the URDF** (the printed parts allow 0..100°). The roll is the weakest joint: with the arm
@@ -59,6 +59,31 @@ The sim model had real-life problems. They are fixed in this CAD:
    prong). Now the output prong is 19 mm thick and a second web ties both prongs into a box: 0.7 mm.
 6. The forearm roll joint moved 4 mm up (no change to the arm's motion: it turns about its own axis), to make room for
    the wrist block's horn screws.
+7. **Gripper: parallel twin claw** (2026-12-17; was a rack-and-pinion gripper on an MGN9 rail, and you have one rail for
+   two arms). See the picture `preview_gripper.png` and the next section.
+
+## The gripper: parallel twin claw
+
+![gripper](preview_gripper.png)
+
+Both jaws move, and their faces stay parallel, the same principle as the Robotiq 2F and OnRobot RG grippers used on
+company robots:
+
+- **Each finger is a parallelogram:** a crank (black) and a parallel link (grey) of the same length (36 mm), pivoted 16 mm
+  apart on the palm, both pinned to the finger (yellow). The finger moves on an arc but never tilts, so the jaw faces
+  stay parallel at every opening.
+- **The two cranks are geared together:** each has a 26-tooth (module 1) gear sector, meshing in the middle. The servo
+  turns one crank (crank_b, screwed to its horn); the other turns the same amount the other way, so the jaws always meet
+  on the centre line (the servo sits 13 mm off centre for that).
+- **Why this one:** no bought parts (no rail, no carriages); one gear mesh and pins only (little friction, little play);
+  every pin is held on both sides (palm + front cover, and both plates of each finger), so the gripper takes knocks; the
+  servo drives the crank directly (no extra gear stage).
+- **Numbers:** opening 2 .. 58 mm (28 mm per jaw, as before), the servo turns 48° for the whole stroke. Grip force at
+  the C001's full torque: 27 N per jaw closed, 35 N open; at the 50 % torque limit about 13-17 N (100 g needs about
+  2 N). The fingertips rise 8 mm while opening (the arc). Hand 70 mm wide closed (the old one was 120), 119 mm fully open.
+- **Pins:** every pivot is an M3 x 25 socket head with its head on the front, through the parts into a heat-set insert.
+  The parts turn on the screw (bore 3.4 mm); a drop of grease on each pin. DIN 912 M3 x 25 screws have a plain shank
+  near the head, where the parallel links sit.
 
 ## Bought parts (to agree before ordering)
 
@@ -68,11 +93,10 @@ Per arm (x 2 for the robot):
 |---|---|---|---|
 | STS3215 C001 servo | 7 | every joint (the shoulder pitch one sits in the torso) | you have 14 |
 | 6808-2RS bearing 40 x 52 x 7 | 4 | 2 shoulder (in the torso block), 2 elbow | you have 16 |
-| MGN9 rail, 120 mm | 1 | gripper | **to agree** (MGN7 or MGN5 would make the hand narrower: 104 / 90 mm instead of 120) |
-| MGN9C carriage (short block, 28.9 mm) | 2 | gripper jaws | **to agree** |
-| M3 heat-set inserts (your kit, 5.0 mm OD) | 16 | hub ends, forearm, rail plate | have |
-| M3 x 6 socket head | 53 | horns, pinions, hub rings, cheek, carriages | buy |
-| M3 x 8 socket head | 7 | MGN9 rail | buy |
+| M3 heat-set inserts (your kit, 5.0 mm OD) | 18 | hub ends, forearm, gripper palm (5) and fingers (4) | have |
+| M3 x 6 socket head | 49 | horns, pinions, gripper crank, hub rings, cheek | buy |
+| M3 x 25 socket head (DIN 912) | 9 | gripper pins (7) + front cover (2) | buy |
+| rubber pad 12 x 16 x 1.5 mm | 2 | jaw faces | any rubber sheet |
 | M2 x 6 self-tapping (SO-100 case screws) | 26 | servo clamps | buy |
 | 3-pin servo cable, 30 cm | 2 | the two hops through the hollow hubs (shoulder, elbow) need ~21 cm | buy |
 | rubber pad, 12 x 16 x 1.5 mm | 2 | finger pads | buy |
@@ -86,7 +110,7 @@ Material: not chosen yet. The FEA assumed PETG (30 MPa along the layers, 15 MPa 
 
 The files in `print_ready_stl/` are already turned for printing (the layer direction chosen for strength, the flattest
 face on the bed). Most parts need supports under the servo clamps and bearing seats. Every part fits the A1 (largest:
-the hand, 120 x 60 x 99 mm).
+the upper arm, 128 x 60 x 71 mm).
 
 | # | Part | Size (mm) | cm3 | Notes |
 |---|---|---|---|---|
@@ -101,12 +125,16 @@ the hand, 120 x 60 x 99 mm).
 | 09 | gear40_elbow | 63 x 63 x 16 | 19.4 | 100 % infill |
 | 10 | wrist_block | 28 x 29 x 36 | 12.8 | on the roll horn, holds the wrist pitch servo |
 | 11 | wrist_fork | 90 x 64 x 36 | 30.8 | holds the wrist pan servo |
-| 12 | hand | 120 x 60 x 99 | 66.3 | holds the gripper servo and the rail |
-| 13 | pinion_gripper | 26 x 26 x 10 | 2.6 | 24 T m1 (the follower's), 100 % infill |
-| 14 | carrier_a | 80 x 73 x 43 | 16.3 | jaw + rack (top) |
-| 15 | carrier_b | 49 x 73 x 43 | 12.6 | jaw + rack (bottom) |
+| 12 | hand | 90 x 86 x 61 | 56.5 | fork on the wrist-pan servo + gripper servo clamp + palm with 5 inserts |
+| 13 | front_cover | 33 x 70 x 18 | 13.8 | holds the 3 pivot pins at the front |
+| 14 | crank_a | 52 x 21 x 7 | 4.4 | gear sector + crank, 100 % infill |
+| 15 | crank_b | 52 x 25 x 16 | 6.4 | gear sector + crank on the servo horn, 100 % infill |
+| 16 | rocker_a | 48 x 12 x 6 | 3.2 | parallel link (same shape as rocker_b) |
+| 17 | rocker_b | 48 x 12 x 6 | 3.2 | parallel link |
+| 18 | finger_a | 31 x 30 x 54 | 11.2 | finger + jaw, 2 inserts |
+| 19 | finger_b | 31 x 30 x 54 | 11.2 | finger + jaw, 2 inserts |
 
-About 410 cm3 per arm. `print_list.csv` has the same list.
+About 420 cm3 per arm. `print_list.csv` has the same list.
 
 **Before the real prints:** print the shoulder bracket's clamp and one 6808 seat as a test (the clamp and seat fits are
 the leader's and the follower's, but on a new printer profile they can still be tight).
@@ -137,9 +165,15 @@ Order matters: some screws can't be reached later.
 6. **Wrist block:** screw it onto the forearm-roll output horn first (4 x M3 x 6, from inside the empty clamp), then
    slide the wrist-pitch servo into its clamp from below.
 7. **Wrist fork:** wrist-pan servo into the fork's clamp, then hang the fork on the wrist-pitch servo's horns (8 x M3 x 6).
-8. **Hand:** rail under the hand (7 x M3 x 8 into inserts), gripper servo into its clamp, 24 T pinion on its output horn,
-   carriages on the rail, carriers on the carriages (4 x M3 x 6 each) with the jaws closed and the racks meshed. Then
-   hang the hand on the wrist-pan servo (8 x M3 x 6).
+8. **Hand + gripper** (jaws closed = servo at the gripper's zero position, see below):
+   1. Melt the 5 inserts into the palm (3 pivots, 2 cover; from the front) and 2 into each finger (from inside the
+      slots). Slide the gripper servo into its clamp (rear end first, along the palm), 4 x M2 x 6.
+   2. crank_b through the palm's round hole onto the servo's output horn (4 x M3 x 6), pointing down and slightly in.
+   3. crank_a on its pivot with its teeth in crank_b's (both cranks tilted in by the same angle, 7.6°); the two parallel
+      links on their pivots; each finger over its crank's and link's tips.
+   4. Front cover on (2 x M3 x 25 into the palm), then the 3 pivot pins through the cover and the 4 finger pins through
+      the fingers (all M3 x 25, snug, then a quarter turn back if a joint binds). Glue a rubber pad into each jaw.
+   5. Hang the hand on the wrist-pan servo (8 x M3 x 6).
 
 **Where each servo sits when you mesh the gears or screw on the fork.** The STS3215 measures one turn (0..4095 =
 360°). Before fitting a gear or a fork, turn the servo (with the bus tool) so that the arm's zero pose (hanging straight
@@ -149,6 +183,7 @@ down, jaws closed) lands at these servo positions:
 |---|---|---|---|
 | shoulder pitch (2:1) | -145° .. 25° | 340° | 60° (position 683) from the servo's end on the side 'arm back' turns it: arm back then uses 50°, arm up 290°, 10° spare at each end |
 | elbow (2:1) | -115° .. 0° | 230° | 65° (position 740) from the servo's end on the side 'forearm back' would turn it (65° spare at each end) |
+| gripper | 0 (closed) .. 48° (open) | 48° | closed jaws 24° (273 steps) to one side of the middle (2048), so the stroke is centred |
 | every direct joint | as in the URDF | = joint | the middle (2048) |
 
 The geared joints turn the servo 2 x the joint angle, in the opposite direction: the control code has to use
@@ -169,7 +204,7 @@ The servos are chained (one bus). Lengths needed, measured on the CAD with room 
 | elbow → forearm roll (through the elbow hub) | ~20 cm | 30 cm |
 | forearm roll → wrist pitch (loop round the roll horn) | ~15 cm | stock 20 cm |
 | wrist pitch → wrist pan | ~14 cm | stock 20 cm |
-| wrist pan → gripper | ~14 cm | stock 20 cm |
+| wrist pan → gripper | ~16 cm | stock 20 cm |
 
 ## Checks (all without the simulator)
 
@@ -177,13 +212,12 @@ Run from `robots/mini` with the `env_isaaclab` conda env.
 
 | Script | What | Result (2026-12-17) |
 |---|---|---|
-| `check_arm.py` | every part against every other part at the zero pose; every joint over its whole range (gears turning with it, jaws opening); 96 shoulder / roll / elbow and 400 wrist joint combinations | no contacts at the zero pose or in any single-joint sweep; shoulder / roll / elbow combinations 0 / 96. Wrist combinations 11 / 400, all with the elbow fully bent (-115°) and the wrist pitched -100°: the hand curls back into the torso. The planner has to avoid that, it is not a design fault |
-| `fea_arm.py` | voxel FEA of the 6 load-carrying parts: 1.3 g + 3 m/s2 braking with 300 g in the hand, a 50 N crash on the stretched hand, the elbow stalling | lowest safety factor in the print orientation: normal loads 6.9 (upper arm) to 37; 50 N crash: shoulder bracket 3.8, upper arm 2.2, forearm 4.6, wrist block 5.4, wrist fork 3.7, hand 2.9 |
+| `check_arm.py` | every part against every other part at the zero pose; every joint over its whole range (gears turning with it, the gripper over its stroke with its gear sectors meshing); 96 shoulder / roll / elbow and 400 wrist joint combinations | no contacts at the zero pose or in any single-joint sweep; shoulder / roll / elbow combinations 0 / 96. Wrist combinations 11 / 400, all with the elbow fully bent (-115°) and the wrist pitched -100°: the hand curls back into the torso. The planner has to avoid that, it is not a design fault |
+| `fea_arm.py` | voxel FEA of the 6 load-carrying parts: 1.3 g + 3 m/s2 braking with 300 g in the hand, a 50 N crash on the stretched hand, the elbow stalling | lowest safety factor in the print orientation: normal loads 6.9 (upper arm) to 37; 50 N crash: shoulder bracket 3.8, upper arm 2.2, forearm 4.6, wrist block 5.4, wrist fork 3.7, hand 6.1 (the twin-claw palm) |
 | `fea_shoulder_block.py` | the torso's shoulder block (now with the turned-over servo) | crash SF 2.4 (on its side), normal loads SF > 20 |
 | `torque_scan.py mini.urdf 0.1` | gravity torque of every joint over 20,000 random poses, 100 g in the hand | see the servo table |
 | `check_quick.py` | the whole robot (old sweep without turning gears: the gear-tooth overlaps it lists are expected) | arm against torso clear |
 
 ## Open questions (for the user)
 
-1. **Gripper rail:** MGN9 rail 120 mm + 2 x MGN9C (as drawn), or a smaller rail (MGN7: hand 104 mm wide, MGN5: 90 mm)?
-2. **Material** (you said later): the FEA numbers are for PETG.
+1. **Material** (you said later): the FEA numbers are for PETG.

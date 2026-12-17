@@ -19,16 +19,14 @@ CHAIN = [('shoulder', 'torso', lambda q: T(A.SHX, A.SHY, A.SHZ) @ Ry(q)),
          ('forearm', 'upper_arm', lambda q: T(0, 0, -A.EZ) @ Ry(q)),
          ('forearm_lower', 'forearm', lambda q: T(0, 0, -A.FR) @ Rz(q)),
          ('wrist', 'forearm_lower', lambda q: T(0, 0, A.WRZ) @ Ry(q)),
-         ('hand', 'wrist', lambda q: T(0, 0, -A.PP) @ Rx(q)),
-         ('finger_a', 'hand', lambda d: T(0, d, 0)),
-         ('finger_b', 'hand', lambda d: T(0, -d, 0))]
+         ('hand', 'wrist', lambda q: T(0, 0, -A.PP) @ Rx(q))]
+GRIP = [ch for ch, _, _, _ in A.grip_joints()]          # parallel twin claw: 6 links, all driven by 'jaw' (deg, 0 = closed)
 JN = {'shoulder': 'shoulder_pitch', 'upper_arm': 'shoulder_roll', 'forearm': 'elbow', 'forearm_lower': 'forearm_roll',
-      'wrist': 'wrist_pitch', 'hand': 'wrist_pan', 'finger_a': 'jaw', 'finger_b': 'jaw'}
+      'wrist': 'wrist_pitch', 'hand': 'wrist_pan', **{g: 'jaw' for g in GRIP}}
 LIM = {'shoulder_pitch': (-145, 25), 'shoulder_roll': (0, 100), 'elbow': (-115, 0), 'forearm_roll': (-120, 120),
-       'wrist_pitch': (-100, 100), 'wrist_pan': (-90, 55), 'jaw': (0, A.JAW_STROKE)}     # jaw in mm (each)
+       'wrist_pitch': (-100, 100), 'wrist_pan': (-90, 55), 'jaw': (0, A.JAW_MAX)}
 # pinions: (link, part, servo frame key) -> they turn with -2 x the next joint about their own axis
-PINIONS = {('torso', 'pinion_shoulder'): ('S1', 'shoulder_pitch'), ('upper_arm', 'pinion_elbow'): ('S3', 'elbow'),
-           ('hand', 'pinion_gripper'): ('S7', 'jaw')}
+PINIONS = {('torso', 'pinion_shoulder'): ('S1', 'shoulder_pitch'), ('upper_arm', 'pinion_elbow'): ('S3', 'elbow')}
 TORSO_SKIP = ('shoulder_servo', 'gear20', 'bearing_6808', 'shoulder_block_1', 'm5_1', 'right')
 
 
@@ -49,6 +47,8 @@ def link_frames(q):
     W = {'torso': np.eye(4)}
     for ln, par, fn in CHAIN:
         W[ln] = W[par] @ fn(q.get(JN[ln], 0.0))          # lib rotations take degrees
+    for ch, par, O, sg in A.grip_joints():
+        W[ch] = W[par] @ O @ Rx(sg * q.get('jaw', 0.0))
     return W
 
 
@@ -59,11 +59,8 @@ def world(P, q, F):
         if (ln, nm) in PINIONS:
             key, jn = PINIONS[(ln, nm)]
             Fs = F[key][1]
-            if jn == 'jaw':                                              # jaws open +-d: pinion turns d / r about servo Z (-x)
-                Mx = Mx @ Fs @ Rz(math.degrees(q.get('jaw', 0.0) / A.PIN_R)) @ np.linalg.inv(Fs)
-            else:
-                ax = Fs[:3, 2]; sgn = 1.0 if ax[1] < 0 else -1.0         # gear joint turns +q about +y: pinion -2q about +y
-                Mx = Mx @ Fs @ Rz(sgn * 2.0 * q.get(jn, 0.0)) @ np.linalg.inv(Fs)
+            ax = Fs[:3, 2]; sgn = 1.0 if ax[1] < 0 else -1.0             # gear joint turns +q about +y: pinion -2q about +y
+            Mx = Mx @ Fs @ Rz(sgn * 2.0 * q.get(jn, 0.0)) @ np.linalg.inv(Fs)
         out[(ln, nm)] = xf(d['solid'], Mx)
     return out
 
@@ -88,7 +85,7 @@ def main(quick=False):
     P = A.build(); F = A.frames()
     P.update(torso_meshes())
     keys = list(P)
-    links = [l for l, _, _ in CHAIN]
+    links = [l for l, _, _ in CHAIN] + GRIP
     # pairs: different links, or same link but different solids (servo vs its own seat etc.)
     pairs_all = [(a, b) for a, b in itertools.combinations(keys, 2)]
     pairs_x = [(a, b) for a, b in pairs_all if a[0] != b[0]]
@@ -103,10 +100,10 @@ def main(quick=False):
     for ln in links:
         jn = JN[ln]; lo, hi = LIM[jn]
         n = 8 if quick else 24
-        if ln == 'finger_b': continue
-        moving = {'finger_a', 'finger_b'} if ln == 'finger_a' else set(links[links.index(ln):])
+        if ln in GRIP[1:]: continue
+        moving = set(GRIP) if ln in GRIP else set(links[links.index(ln):])
         pr = [(a, b) for a, b in pairs_x if (a[0] in moving) != (b[0] in moving) or b in PINIONS or a in PINIONS
-              or ({a[0], b[0]} == {'finger_a', 'finger_b'})]
+              or (ln in GRIP and a[0] in moving and b[0] in moving)]
         for k in range(n + 1):
             qv = lo + (hi - lo) * k / n
             Wd = world(P, {jn: qv}, F)
@@ -120,7 +117,7 @@ def main(quick=False):
     G1 = [dict(shoulder_pitch=a, shoulder_roll=b, elbow=c) for a in (-150, -110, -70, -30, 0, 30) for b in (0, 30, 60, 100)
           for c in (0, -40, -80, -115)]
     G2 = [dict(elbow=e, forearm_roll=r, wrist_pitch=p, wrist_pan=w, jaw=j) for e in (0, -115) for r in (-120, -60, 0, 60, 120)
-          for p in (-100, -50, 0, 50, 100) for w in (-90, -30, 30, 55) for j in (0, 28)]
+          for p in (-100, -50, 0, 50, 100) for w in (-90, -30, 30, 55) for j in (0, A.JAW_MAX)]
     if quick: G1, G2 = G1[::5], G2[::9]
     combo = {}
     for name, G in (('shoulder/roll/elbow', G1), ('wrist', G2)):

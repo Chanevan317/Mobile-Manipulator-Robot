@@ -22,14 +22,13 @@ DEG = math.pi / 180
 POSE = {} if args.zero else {
     'lift': 0.35,
     'left_shoulder_pitch': -70, 'left_shoulder_roll': 8, 'left_elbow_pitch': -45, 'left_forearm_roll': 30, 'left_wrist_pitch': -20, 'left_wrist_pan': 25,
-    'left_finger_a': 0.02, 'left_finger_b': 0.02,
+    **{'left_' + g: 25 for g in ('crank_a', 'crank_b', 'finger_a', 'finger_b', 'rocker_a', 'rocker_b')},   # gripper half open
     'right_shoulder_pitch': -25, 'right_shoulder_roll': -6, 'right_elbow_pitch': -80, 'right_wrist_pitch': -40, 'right_wrist_pan': -20,
     'head_pan': 10, 'head_tilt': 35}
 def gains(n):            # (kind, kp, kd, fmax) SI, STS3215 values from the repo's drives.py; shoulder pitch = 2:1 belt
     if 'roller' in n: return ('angular', 0., 0., 0.)          # passive mecanum rollers (repo drives.py)
     if n.startswith('wheel'): return ('angular', 0., 2., 6.)   # wheels: velocity-driven; here just held by damping
     if n == 'lift': return ('linear', 100000., 2000., 2000.)
-    if 'finger' in n: return ('linear', 2000., 100., 30.)
     if n.endswith('shoulder_pitch'): return ('angular', 80., 3., 3.8)
     return ('angular', 20., 0.8, 1.9)
 
@@ -105,7 +104,7 @@ robot = Articulation(prim_path=roots[0], name='mini'); robot.initialize()
 names = robot.dof_names; print('dofs', names)
 q0 = np.zeros(len(names))
 for k, nm in enumerate(names):
-    if nm in POSE: q0[k] = POSE[nm] * (1.0 if (nm == 'lift' or 'finger' in nm) else DEG)
+    if nm in POSE: q0[k] = POSE[nm] * (1.0 if nm == 'lift' else DEG)
 robot.set_joint_positions(q0)
 if not args.headless:
     from isaacsim.core.utils.viewports import set_camera_view
@@ -118,7 +117,7 @@ while app.is_running() and (steps <= 0 or k < steps):
         world.step(render=True)
     k += 1
 q = robot.get_joint_positions()
-err = {nm: (q[i] - q0[i]) / (1.0 if (nm == 'lift' or 'finger' in nm) else DEG) for i, nm in enumerate(names)}
+err = {nm: (q[i] - q0[i]) / (1.0 if nm == 'lift' else DEG) for i, nm in enumerate(names)}
 worst = max(err, key=lambda s: abs(err[s]))
 print('finite', bool(np.isfinite(q).all()), 'largest pose error', worst, f'{err[worst]:.2f}', '(deg or m)')
 print('pose errors:', {k_: round(v, 2) for k_, v in err.items() if abs(v) > 0.3})

@@ -3850,9 +3850,9 @@
   </joint>
   <link name="left_hand">
     <inertial>
-      <origin xyz="0.00078 -0.00784 -0.06642" rpy="0 0 0" />
-      <mass value="0.1518" />
-      <inertia ixx="1.938e-04" iyy="1.122e-04" izz="1.370e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00726 -0.01920 -0.05199" rpy="0 0 0" />
+      <mass value="0.1099" />
+      <inertia ixx="8.422e-05" iyy="7.269e-05" izz="6.884e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="gripper_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -3873,29 +3873,26 @@
       </material>
     </visual>
     <collision name="hand_c">
-      <origin xyz="0.00350 0.00000 -0.03650" rpy="0 0 0" />
+      <origin xyz="0.00390 -0.00775 -0.03175" rpy="0 0 0" />
       <geometry>
-        <box size="0.06040 0.12000 0.09900" />
+        <box size="0.06120 0.08550 0.08950" />
       </geometry>
     </collision>
-    <visual name="rail_mgn9_120">
+    <visual name="front_cover">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/left_hand__rail_mgn9_120.stl" />
+        <mesh filename="meshes/left_hand__front_cover.stl" />
       </geometry>
-      <material name="left_hand_rail_mgn9_120_m">
-        <color rgba="0.72 0.74 0.77 1" />
+      <material name="left_hand_front_cover_m">
+        <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="pinion_gripper">
-      <origin xyz="0 0 0" rpy="0 0 0" />
+    <collision name="front_cover_c">
+      <origin xyz="0.03625 0.00000 -0.05950" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/left_hand__pinion_gripper.stl" />
+        <box size="0.01850 0.07000 0.03300" />
       </geometry>
-      <material name="left_hand_pinion_gripper_m">
-        <color rgba="0.07 0.07 0.08 1" />
-      </material>
-    </visual>
+    </collision>
   </link>
   <joint name="left_wrist_pan" type="revolute">
     <parent link="left_wrist" />
@@ -3905,82 +3902,184 @@
     <limit lower="-1.57080" upper="0.95993" effort="1.9" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
-  <link name="left_finger_a">
+  <link name="left_crank_a">
     <inertial>
-      <origin xyz="0.00895 0.01181 -0.08618" rpy="0 0 0" />
-      <mass value="0.0289" />
-      <inertia ixx="1.697e-05" iyy="1.197e-05" izz="1.034e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.03100 -0.00102 -0.01412" rpy="0 0 0" />
+      <mass value="0.0034" />
+      <inertia ixx="5.368e-07" iyy="4.708e-07" izz="8.270e-08" ixy="0" ixz="0" iyz="0" />
     </inertial>
-    <visual name="carrier_a">
+    <visual name="crank_a">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/left_finger_a__carrier_a.stl" />
+        <mesh filename="meshes/left_crank_a__crank_a.stl" />
       </geometry>
-      <material name="left_finger_a_carrier_a_m">
+      <material name="left_crank_a_crank_a_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="carrier_a_c">
-      <origin xyz="0.01150 -0.00655 -0.08188" rpy="0 0 0" />
+    <collision name="crank_a_c">
+      <origin xyz="0.03100 -0.00342 -0.01550" rpy="0 0 0" />
       <geometry>
-        <box size="0.04300 0.07290 0.08025" />
+        <box size="0.00700 0.02084 0.05200" />
       </geometry>
     </collision>
-    <visual name="block_mgn9c">
+  </link>
+  <joint name="left_crank_a" type="revolute">
+    <parent link="left_hand" />
+    <child link="left_crank_a" />
+    <origin xyz="0.00000 0.01300 -0.06200" rpy="-0.132330 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="left_finger_a">
+    <inertial>
+      <origin xyz="0.02249 0.00419 -0.00366" rpy="0 0 0" />
+      <mass value="0.0087" />
+      <inertia ixx="8.292e-07" iyy="1.681e-06" izz="1.652e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="finger_a">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/left_finger_a__block_mgn9c.stl" />
+        <mesh filename="meshes/left_finger_a__finger_a.stl" />
       </geometry>
-      <material name="left_finger_a_block_mgn9c_m">
-        <color rgba="0.72 0.74 0.77 1" />
+      <material name="left_finger_a_finger_a_m">
+        <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
+    <collision name="finger_a_c">
+      <origin xyz="0.01875 0.00788 -0.00866" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05350 0.03025 0.03131" />
+      </geometry>
+    </collision>
   </link>
-  <joint name="left_finger_a" type="prismatic">
-    <parent link="left_hand" />
+  <joint name="left_finger_a" type="revolute">
+    <parent link="left_crank_a" />
     <child link="left_finger_a" />
-    <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
-    <axis xyz="0 1 0" />
-    <limit lower="0.00000" upper="0.02800" effort="30" velocity="0.1" />
+    <origin xyz="0.00000 0.00000 -0.03600" rpy="0.132330 0 0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="left_rocker_a">
+    <inertial>
+      <origin xyz="0.03800 -0.00000 -0.01800" rpy="0 0 0" />
+      <mass value="0.0025" />
+      <inertia ixx="3.020e-07" iyy="2.887e-07" izz="2.221e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="rocker_a">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_rocker_a__rocker_a.stl" />
+      </geometry>
+      <material name="left_rocker_a_rocker_a_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="rocker_a_c">
+      <origin xyz="0.03800 0.00000 -0.01800" rpy="0 0 0" />
+      <geometry>
+        <box size="0.00600 0.01200 0.04800" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_rocker_a" type="revolute">
+    <parent link="left_hand" />
+    <child link="left_rocker_a" />
+    <origin xyz="0.00000 0.02900 -0.06200" rpy="-0.132330 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="left_crank_b">
+    <inertial>
+      <origin xyz="0.02812 0.00030 -0.00934" rpy="0 0 0" />
+      <mass value="0.0050" />
+      <inertia ixx="8.375e-07" iyy="7.456e-07" izz="2.157e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="crank_b">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_crank_b__crank_b.stl" />
+      </geometry>
+      <material name="left_crank_b_crank_b_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="crank_b_c">
+      <origin xyz="0.02660 0.00145 -0.01525" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01580 0.02490 0.05250" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_crank_b" type="revolute">
+    <parent link="left_hand" />
+    <child link="left_crank_b" />
+    <origin xyz="0.00000 -0.01300 -0.06200" rpy="0.132330 0 0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="1.9" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="left_finger_b">
     <inertial>
-      <origin xyz="0.00644 -0.01139 -0.09264" rpy="0 0 0" />
-      <mass value="0.0259" />
-      <inertia ixx="1.000e-05" iyy="5.508e-06" izz="9.285e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.02249 -0.00419 -0.00366" rpy="0 0 0" />
+      <mass value="0.0087" />
+      <inertia ixx="8.292e-07" iyy="1.681e-06" izz="1.652e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
-    <visual name="carrier_b">
+    <visual name="finger_b">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/left_finger_b__carrier_b.stl" />
+        <mesh filename="meshes/left_finger_b__finger_b.stl" />
       </geometry>
-      <material name="left_finger_b_carrier_b_m">
+      <material name="left_finger_b_finger_b_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="carrier_b_c">
-      <origin xyz="0.01150 0.00655 -0.09750" rpy="0 0 0" />
+    <collision name="finger_b_c">
+      <origin xyz="0.01875 -0.00788 -0.00866" rpy="0 0 0" />
       <geometry>
-        <box size="0.04300 0.07290 0.04900" />
+        <box size="0.05350 0.03025 0.03131" />
       </geometry>
     </collision>
-    <visual name="block_mgn9c">
+  </link>
+  <joint name="left_finger_b" type="revolute">
+    <parent link="left_crank_b" />
+    <child link="left_finger_b" />
+    <origin xyz="0.00000 0.00000 -0.03600" rpy="-0.132330 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="left_rocker_b">
+    <inertial>
+      <origin xyz="0.03800 0.00000 -0.01800" rpy="0 0 0" />
+      <mass value="0.0025" />
+      <inertia ixx="3.020e-07" iyy="2.887e-07" izz="2.221e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="rocker_b">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/left_finger_b__block_mgn9c.stl" />
+        <mesh filename="meshes/left_rocker_b__rocker_b.stl" />
       </geometry>
-      <material name="left_finger_b_block_mgn9c_m">
-        <color rgba="0.72 0.74 0.77 1" />
+      <material name="left_rocker_b_rocker_b_m">
+        <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
+    <collision name="rocker_b_c">
+      <origin xyz="0.03800 -0.00000 -0.01800" rpy="0 0 0" />
+      <geometry>
+        <box size="0.00600 0.01200 0.04800" />
+      </geometry>
+    </collision>
   </link>
-  <joint name="left_finger_b" type="prismatic">
+  <joint name="left_rocker_b" type="revolute">
     <parent link="left_hand" />
-    <child link="left_finger_b" />
-    <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
-    <axis xyz="0 -1 0" />
-    <limit lower="0.00000" upper="0.02800" effort="30" velocity="0.1" />
+    <child link="left_rocker_b" />
+    <origin xyz="0.00000 -0.02900 -0.06200" rpy="0.132330 0 0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="1.9" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="left_tcp">
@@ -4267,9 +4366,9 @@
   </joint>
   <link name="right_hand">
     <inertial>
-      <origin xyz="0.00078 0.00784 -0.06642" rpy="0 0 0" />
-      <mass value="0.1518" />
-      <inertia ixx="1.938e-04" iyy="1.122e-04" izz="1.370e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00726 0.01920 -0.05199" rpy="0 0 0" />
+      <mass value="0.1099" />
+      <inertia ixx="8.422e-05" iyy="7.269e-05" izz="6.884e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="gripper_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4290,29 +4389,26 @@
       </material>
     </visual>
     <collision name="hand_c">
-      <origin xyz="0.00350 0.00000 -0.03650" rpy="0 0 0" />
+      <origin xyz="0.00390 0.00775 -0.03175" rpy="0 0 0" />
       <geometry>
-        <box size="0.06040 0.12000 0.09900" />
+        <box size="0.06120 0.08550 0.08950" />
       </geometry>
     </collision>
-    <visual name="rail_mgn9_120">
+    <visual name="front_cover">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/right_hand__rail_mgn9_120.stl" />
+        <mesh filename="meshes/right_hand__front_cover.stl" />
       </geometry>
-      <material name="right_hand_rail_mgn9_120_m">
-        <color rgba="0.72 0.74 0.77 1" />
+      <material name="right_hand_front_cover_m">
+        <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="pinion_gripper">
-      <origin xyz="0 0 0" rpy="0 0 0" />
+    <collision name="front_cover_c">
+      <origin xyz="0.03625 0.00000 -0.05950" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/right_hand__pinion_gripper.stl" />
+        <box size="0.01850 0.07000 0.03300" />
       </geometry>
-      <material name="right_hand_pinion_gripper_m">
-        <color rgba="0.07 0.07 0.08 1" />
-      </material>
-    </visual>
+    </collision>
   </link>
   <joint name="right_wrist_pan" type="revolute">
     <parent link="right_wrist" />
@@ -4322,82 +4418,184 @@
     <limit lower="-0.95993" upper="1.57080" effort="1.9" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
-  <link name="right_finger_a">
+  <link name="right_crank_a">
     <inertial>
-      <origin xyz="0.00895 -0.01181 -0.08618" rpy="0 0 0" />
-      <mass value="0.0289" />
-      <inertia ixx="1.697e-05" iyy="1.197e-05" izz="1.034e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.03100 0.00102 -0.01412" rpy="0 0 0" />
+      <mass value="0.0034" />
+      <inertia ixx="5.368e-07" iyy="4.708e-07" izz="8.270e-08" ixy="0" ixz="0" iyz="0" />
     </inertial>
-    <visual name="carrier_a">
+    <visual name="crank_a">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/right_finger_a__carrier_a.stl" />
+        <mesh filename="meshes/right_crank_a__crank_a.stl" />
       </geometry>
-      <material name="right_finger_a_carrier_a_m">
+      <material name="right_crank_a_crank_a_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="carrier_a_c">
-      <origin xyz="0.01150 0.00655 -0.08188" rpy="0 0 0" />
+    <collision name="crank_a_c">
+      <origin xyz="0.03100 0.00342 -0.01550" rpy="0 0 0" />
       <geometry>
-        <box size="0.04300 0.07290 0.08025" />
+        <box size="0.00700 0.02084 0.05200" />
       </geometry>
     </collision>
-    <visual name="block_mgn9c">
+  </link>
+  <joint name="right_crank_a" type="revolute">
+    <parent link="right_hand" />
+    <child link="right_crank_a" />
+    <origin xyz="0.00000 -0.01300 -0.06200" rpy="0.132330 0 0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="right_finger_a">
+    <inertial>
+      <origin xyz="0.02249 -0.00419 -0.00366" rpy="0 0 0" />
+      <mass value="0.0087" />
+      <inertia ixx="8.292e-07" iyy="1.681e-06" izz="1.652e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="finger_a">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/right_finger_a__block_mgn9c.stl" />
+        <mesh filename="meshes/right_finger_a__finger_a.stl" />
       </geometry>
-      <material name="right_finger_a_block_mgn9c_m">
-        <color rgba="0.72 0.74 0.77 1" />
+      <material name="right_finger_a_finger_a_m">
+        <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
+    <collision name="finger_a_c">
+      <origin xyz="0.01875 -0.00788 -0.00866" rpy="0 0 0" />
+      <geometry>
+        <box size="0.05350 0.03025 0.03131" />
+      </geometry>
+    </collision>
   </link>
-  <joint name="right_finger_a" type="prismatic">
-    <parent link="right_hand" />
+  <joint name="right_finger_a" type="revolute">
+    <parent link="right_crank_a" />
     <child link="right_finger_a" />
-    <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
-    <axis xyz="0 -1 0" />
-    <limit lower="0.00000" upper="0.02800" effort="30" velocity="0.1" />
+    <origin xyz="0.00000 -0.00000 -0.03600" rpy="-0.132330 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="right_rocker_a">
+    <inertial>
+      <origin xyz="0.03800 0.00000 -0.01800" rpy="0 0 0" />
+      <mass value="0.0025" />
+      <inertia ixx="3.020e-07" iyy="2.887e-07" izz="2.221e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="rocker_a">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_rocker_a__rocker_a.stl" />
+      </geometry>
+      <material name="right_rocker_a_rocker_a_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="rocker_a_c">
+      <origin xyz="0.03800 -0.00000 -0.01800" rpy="0 0 0" />
+      <geometry>
+        <box size="0.00600 0.01200 0.04800" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_rocker_a" type="revolute">
+    <parent link="right_hand" />
+    <child link="right_rocker_a" />
+    <origin xyz="0.00000 -0.02900 -0.06200" rpy="0.132330 0 0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="right_crank_b">
+    <inertial>
+      <origin xyz="0.02812 -0.00030 -0.00934" rpy="0 0 0" />
+      <mass value="0.0050" />
+      <inertia ixx="8.375e-07" iyy="7.456e-07" izz="2.157e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="crank_b">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_crank_b__crank_b.stl" />
+      </geometry>
+      <material name="right_crank_b_crank_b_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="crank_b_c">
+      <origin xyz="0.02660 -0.00145 -0.01525" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01580 0.02490 0.05250" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_crank_b" type="revolute">
+    <parent link="right_hand" />
+    <child link="right_crank_b" />
+    <origin xyz="0.00000 0.01300 -0.06200" rpy="-0.132330 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="1.9" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="right_finger_b">
     <inertial>
-      <origin xyz="0.00644 0.01139 -0.09264" rpy="0 0 0" />
-      <mass value="0.0259" />
-      <inertia ixx="1.000e-05" iyy="5.508e-06" izz="9.285e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.02249 0.00419 -0.00366" rpy="0 0 0" />
+      <mass value="0.0087" />
+      <inertia ixx="8.292e-07" iyy="1.681e-06" izz="1.652e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
-    <visual name="carrier_b">
+    <visual name="finger_b">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/right_finger_b__carrier_b.stl" />
+        <mesh filename="meshes/right_finger_b__finger_b.stl" />
       </geometry>
-      <material name="right_finger_b_carrier_b_m">
+      <material name="right_finger_b_finger_b_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="carrier_b_c">
-      <origin xyz="0.01150 -0.00655 -0.09750" rpy="0 0 0" />
+    <collision name="finger_b_c">
+      <origin xyz="0.01875 0.00788 -0.00866" rpy="0 0 0" />
       <geometry>
-        <box size="0.04300 0.07290 0.04900" />
+        <box size="0.05350 0.03025 0.03131" />
       </geometry>
     </collision>
-    <visual name="block_mgn9c">
+  </link>
+  <joint name="right_finger_b" type="revolute">
+    <parent link="right_crank_b" />
+    <child link="right_finger_b" />
+    <origin xyz="0.00000 -0.00000 -0.03600" rpy="0.132330 0 0" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="1.9" velocity="4.7" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="right_rocker_b">
+    <inertial>
+      <origin xyz="0.03800 -0.00000 -0.01800" rpy="0 0 0" />
+      <mass value="0.0025" />
+      <inertia ixx="3.020e-07" iyy="2.887e-07" izz="2.221e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="rocker_b">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/right_finger_b__block_mgn9c.stl" />
+        <mesh filename="meshes/right_rocker_b__rocker_b.stl" />
       </geometry>
-      <material name="right_finger_b_block_mgn9c_m">
-        <color rgba="0.72 0.74 0.77 1" />
+      <material name="right_rocker_b_rocker_b_m">
+        <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
+    <collision name="rocker_b_c">
+      <origin xyz="0.03800 0.00000 -0.01800" rpy="0 0 0" />
+      <geometry>
+        <box size="0.00600 0.01200 0.04800" />
+      </geometry>
+    </collision>
   </link>
-  <joint name="right_finger_b" type="prismatic">
+  <joint name="right_rocker_b" type="revolute">
     <parent link="right_hand" />
-    <child link="right_finger_b" />
-    <origin xyz="0.00000 0.00000 0.00000" rpy="0 0 0" />
-    <axis xyz="0 1 0" />
-    <limit lower="0.00000" upper="0.02800" effort="30" velocity="0.1" />
+    <child link="right_rocker_b" />
+    <origin xyz="0.00000 0.02900 -0.06200" rpy="-0.132330 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="1.9" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="right_tcp">

@@ -19,7 +19,7 @@ args = [a for a in sys.argv[1:]]
 h = float(args.pop(0)) if args and args[0].replace('.', '').isdigit() else 1.5
 ONLY = set(args)
 # print orientation (layer normal, link frame) as listed in the README
-PRINT_N = {'shoulder_bracket': 'y', 'upper_arm': 'x', 'forearm': 'y', 'wrist_fork': 'x', 'hand': 'z', 'wrist_block': 'y'}
+PRINT_N = {'shoulder_bracket': 'y', 'upper_arm': 'x', 'forearm': 'y', 'wrist_fork': 'x', 'hand': 'x', 'wrist_block': 'y'}
 # a crash cannot put more than the joint's back-drive torque (~2 x stall) about the axis of the servo that loads the part
 CAP = {'shoulder_bracket': (0, 3800.0), 'forearm': (2, 3800.0), 'wrist_block': (1, 3800.0), 'wrist_fork': (0, 3800.0), 'upper_arm': (1, 7600.0)}
 
@@ -101,9 +101,11 @@ def setups(P, F):
         'wrist_fork': dict(link='wrist', parts=['wrist_fork'], urdf='left_wrist', child='left_hand', O=(0, 0, -A.PP),
                            fixed=lambda X: (np.hypot(X[:, 0], X[:, 2]) <= 10.0) & (((X[:, 1] >= A.PR_B[0]) & (X[:, 1] <= A.PR_B[1])) | ((X[:, 1] >= A.PR_T[0]) & (X[:, 1] <= A.PR_T[1]))),
                            load=[sv('S6')]),
+        # gripper (twin claw): the TCP load enters the palm at its 3 pivot pins and the gripper servo (crank_b on its horn)
         'hand': dict(link='hand', parts=['hand'], urdf='left_hand', child='left_finger_a', O=(0, 0, A.TCP_Z),
                      fixed=lambda X: (np.hypot(X[:, 1], X[:, 2]) <= 10.0) & (((X[:, 0] >= A.PR_B[0]) & (X[:, 0] <= A.PR_B[1])) | ((X[:, 0] >= A.PR_T[0]) & (X[:, 0] <= A.PR_T[1]))),
-                     load=[P[('hand', 'rail_mgn9_120')]['solid']], tcp_only=True),
+                     load=[union([A.xcyl(2.6, A.XR[0] - 0.5, A.XC[1], y=y_, z=A.ZP) for y_ in (A.GP, A.GP + A.GS, -A.GP - A.GS)]), sv('S7')],
+                     tcp_only=True),
     }
 
 

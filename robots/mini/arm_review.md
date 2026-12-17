@@ -38,4 +38,5 @@ The print files and the build guide are in [`CAD/mini_arm`](../../CAD/mini_arm/R
 - **Gear teeth:** set the torque limits in the `CAD/mini_arm` README (65 % geared joints, gripper 40 %).
 - **Cables:** the two hops through the hollow hubs need 30 cm cables, the rest fit the stock 20 cm.
 - **Software:** the geared joints run backwards at 2:1 (joint = -(servo - zero) / 2); LeRobot assumes 1:1.
+- **Gripper:** parallel twin claw (no rail); M3 pins in printed bores: grease them, check for play after use.
 - **Masses** are estimates (servos 55 g, PLA 0.781 g/cm3): weigh the parts.

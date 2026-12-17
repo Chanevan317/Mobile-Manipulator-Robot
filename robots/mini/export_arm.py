@@ -18,7 +18,8 @@ OUT = os.path.join(HERE, '..', '..', 'CAD', 'mini_arm')
 MIR = np.diag([1.0, -1.0, 1.0, 1.0])
 COL = {'print': (0.90, 0.90, 0.89), 'gear': (0.10, 0.10, 0.11), 'part': (0.72, 0.74, 0.78), 'servo': (0.10, 0.10, 0.11)}
 ORDER = ['pinion_shoulder', 'shoulder_bracket', 'gear40_shoulder', 'hub_ring_shoulder', 'upper_arm', 'pinion_elbow', 'forearm',
-         'forearm_cheek', 'gear40_elbow', 'wrist_block', 'wrist_fork', 'hand', 'pinion_gripper', 'carrier_a', 'carrier_b']
+         'forearm_cheek', 'gear40_elbow', 'wrist_block', 'wrist_fork', 'hand', 'front_cover', 'crank_a', 'crank_b', 'rocker_a',
+         'rocker_b', 'finger_a', 'finger_b']
 CHAIN = {'torso': np.eye(4)}
 
 
@@ -27,7 +28,8 @@ def chain():
     W['shoulder'] = T(A.SHX, A.SHY, A.SHZ); W['upper_arm'] = W['shoulder'] @ T(*A.ROLL)
     W['forearm'] = W['upper_arm'] @ T(0, 0, -A.EZ); W['forearm_lower'] = W['forearm'] @ T(0, 0, -A.FR)
     W['wrist'] = W['forearm_lower'] @ T(0, 0, A.WRZ); W['hand'] = W['wrist'] @ T(0, 0, -A.PP)
-    W['finger_a'] = W['hand']; W['finger_b'] = W['hand']
+    for ln, Mg in A.grip_frames(0.0).items():
+        W[ln] = W['hand'] @ Mg
     return W
 
 
@@ -55,7 +57,7 @@ def main():
             fn = f'{i:02d}_{nm}_{side}.stl'
             write_stl(os.path.join(OUT, 'print_ready_stl', fn), V, Fc)
         bb = pb.bounding_box()
-        ax = A.LAYER.get(nm, '?'); axs = {'S1': 'gear axis', 'S3': 'gear axis', 'S7': 'gear axis'}.get(ax, f'layers normal to link {ax}')
+        ax = A.LAYER.get(nm, '?'); axs = {'S1': 'gear axis', 'S3': 'gear axis'}.get(ax, f'layers normal to link {ax}')
         rows.append(dict(file=f'{i:02d}_{nm}_left.stl / _right.stl', part=nm, link=ln, qty_per_arm=1, qty_two_arms=2,
                          size_mm=f'{bb[3]-bb[0]:.0f} x {bb[4]-bb[1]:.0f} x {bb[5]-bb[2]:.0f}', volume_cm3=round(d['solid'].volume() / 1000, 1),
                          grams_petg_solid=round(d['solid'].volume() * A.DENS, 0), orientation=axs, note=d['note']))

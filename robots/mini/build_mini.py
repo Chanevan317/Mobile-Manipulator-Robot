@@ -4,7 +4,7 @@ battery) on it; our real C-Beam XLarge lift on a 4040 post; a printed torso on t
 board, USB hub, 24 V -> 7.4 V DC-DC); 24 V + one USB up the lift in a drag chain.
 Arms (2 x 6 DOF + gripper, all STS3215, 3D printed, few metal parts): shoulder pitch (2:1 printed gears, 6808 bearings, in
 the torso), shoulder roll, elbow pitch (2:1 printed gears, 6808 bearings), forearm roll (mid forearm), wrist pitch,
-wrist pan, rack-and-pinion gripper. Reach shoulder -> TCP 0.422 m. Head: Orbbec Gemini 2 on pan (torso top) + tilt.
+wrist pan, parallel twin-claw gripper. Reach shoulder -> TCP 0.422 m. Head: Orbbec Gemini 2 on pan (torso top) + tilt.
 Masses are ESTIMATES (PLA 0.781 g/cm3 effective, servos 55 g). Frames: base_link on the floor, +x forward, z up."""
 import os, sys, json, math, struct, numpy as np, manifold3d as m3
 import xml.etree.ElementTree as ET
@@ -336,7 +336,7 @@ def clevis_y(r=0.024, bot=-0.040):                     # fork over a servo with 
     return cheeks('y', r, 0, HW, bot) + box(-HW, HW, -CH1, CH1, bot - 0.006, bot, 0.003)
 # v16 (2026-12-16 night, user: "design the arm parts for printing ... make sure it would work in real life"): the arm is now
 # built from the PRINT CAD in arm_cad.py (mm, same link frames): real servo faces (outputs drive the gears / forks), leader-arm
-# clamps + forks with plug room, keyed 40 T gears on hubs in 6808s, rack + pinion gripper on an MGN9 rail. Left arm built, the
+# clamps + forks with plug room, keyed 40 T gears on hubs in 6808s, parallel twin-claw gripper (was rack + pinion on an MGN9). Left arm built, the
 # right arm is its mirror image. FR 88 -> 84 mm (roll joint along its own axis: no kinematic change).
 def arm(side, sy):
     p = side + '_'
@@ -370,10 +370,16 @@ def arm(side, sy):
     l6 = link(p + 'hand', 0.1)
     joint(p + 'wrist_pan', 'revolute', p + 'wrist', p + 'hand', (0, 0, -PP), axis='1 0 0', lo=D(-90) if sy > 0 else D(-55), hi=D(55) if sy > 0 else D(90))
     ac_put(l6, 'hand', sy)
-    for fs, fn in ((1, 'finger_a'), (-1, 'finger_b')):
-        lf = link(p + fn, 0.015)
-        joint(p + fn, 'prismatic', p + 'hand', p + fn, (0, 0, 0), axis=f'0 {fs * sy} 0', lo=0.0, hi=AC.JAW_STROKE / 1000, effort=30, vel=0.10)
-        ac_put(lf, fn, sy)
+    # gripper (2026-12-17): parallel twin claw = 2 parallelograms (crank + rocker + finger) whose cranks mesh. No mimic (ground
+    # rule): 6 revolute joints, ALL commanded with the same value q (rad, 0 = closed .. JAW_MAX = open; the axes carry the signs).
+    # The rocker joints only carry the rocker (no closed loop in the articulation): their targets keep it on the finger pin.
+    for ch, par, O, sg in AC.grip_joints():
+        lf = link(p + ch, 0.010)
+        xyz = (O[0, 3] / 1000, sy * O[1, 3] / 1000, O[2, 3] / 1000)
+        roll = sy * math.atan2(O[2, 1], O[1, 1])
+        joint(p + ch, 'revolute', p + par, p + ch, xyz, rpy=f'{roll:.6f} 0 0', axis=f'{sy * sg} 0 0', lo=0.0, hi=D(AC.JAW_MAX),
+              effort=1.9, vel=4.7)
+        ac_put(lf, ch, sy)
     tcp = link(p + 'tcp', 0.001, size=(0.01, 0.01, 0.01))
     joint(p + 'tcp_fixed', 'fixed', p + 'hand', p + 'tcp', (0, 0, -GZ - 0.042))
 arm('left', 1); arm('right', -1)

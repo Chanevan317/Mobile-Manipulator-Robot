@@ -94,7 +94,8 @@ def sf_pt(F, p):
 # with the most area at the bottom goes on the bed). Clamps get the leader's 0.5 mm ROOF play on the side that is up in print.
 LAYER = {'shoulder_bracket': 'y', 'gear40_shoulder': 'y', 'hub_ring_shoulder': 'y', 'pinion_shoulder': 'S1', 'upper_arm': 'x',
          'pinion_elbow': 'S3', 'forearm': 'y', 'forearm_cheek': 'y', 'gear40_elbow': 'y', 'wrist_block': 'y', 'wrist_fork': 'x',
-         'hand': 'z', 'pinion_gripper': 'S7', 'carrier_a': 'x', 'carrier_b': 'x'}
+         'hand': 'x', 'front_cover': 'x', 'crank_a': 'x', 'crank_b': 'x', 'rocker_a': 'x', 'rocker_b': 'x',
+         'finger_a': 'x', 'finger_b': 'x'}
 UP = {}                                      # part -> up vector (link frame), filled by build()
 
 
@@ -239,7 +240,7 @@ def frames():
         S4=('forearm', SF((0, 0, 1), (1, 0, 0), (0, 0, -FR + OUT_F))),
         S5=('forearm_lower', SF((0, 1, 0), (0, 0, 1), (0, 0, WRZ))),
         S6=('wrist', SF((1, 0, 0), (0, 1, 0), (0, 0, -PP))),
-        S7=('hand', SF((-1, 0, 0), (0, -1, 0), (0, 0, -GZ))),
+        S7=('hand', SF((-1, 0, 0), (0, -1, 0), (0, -13.0, -GZ))),        # 13 mm off centre: gripper crank_b (GP)
     )
 
 
@@ -422,7 +423,120 @@ def wrist(F):
     fast('SHCS', 'M3', 6, 8, 'wrist fork to pitch servo horns'); fast('selftap', 'M2', 6, 4, 'wrist-pan servo clamp')
 
 
-# ------------------------------------------------------------------ hand (fork on the pan servo, gripper servo, rack + pinion jaws)
+# ------------------------------------------------------------------ hand + PARALLEL TWIN CLAW gripper (2026-12-17)
+# User: "twin claw with the parallel links ... the best, strongest and most efficient mechanism" (only one MGN9 rail on hand).
+# Each finger is a PARALLELOGRAM (crank + rocker of the same length on pivots GS apart, the finger = coupler): the finger
+# translates on an arc and its faces stay parallel (the principle of the Robotiq 2F / OnRobot RG fingers). The two cranks
+# carry 26 T m1 gear sectors that mesh, so the fingers move as mirror images: crank_b sits on the gripper servo's output
+# horn, crank_a turns on a pin GP*2 = 26 mm away. No bought parts: every pin is an M3 x 25 in a heat-set insert, every pin is
+# held on both sides (palm rear plate + front cover; finger fork plates). The servo axis is 13 mm off the hand centre so the
+# fingers close on the centre line (TCP unchanged).
+GP, GS, GL, ZP = 13.0, 16.0, 36.0, -GZ          # crank pivot |y| (= gear pitch radius), rocker offset, link length, pivot z
+XR, XC, XK, XF = (21.0, 27.0), (27.5, 34.5), (35.0, 41.0), (41.5, 45.5)   # x layers: palm rear plate, cranks, rockers, front
+GT = 26                                         # teeth of the (full) gear the sectors are cut from, module 1
+PHC = math.degrees(math.asin((8.25 - GP) / GL))  # closed crank angle (outward +): crank tips 8.25 mm off the centre line
+JAW_MAX = math.degrees(math.asin(math.sin(math.radians(PHC)) + JAW_STROKE / GL)) - PHC    # crank turn for the full stroke
+PIN = 25.0                                      # every gripper pin / cover screw: M3 x 25, head on the front face x 45.5
+
+
+def grip_joints():
+    """gripper joints (left arm, mm / deg): (child, parent, origin at q = 0 in the parent frame, sign of the turn about x).
+    One value q (deg, 0 = closed .. JAW_MAX = open) drives all six: pose = parent @ origin @ Rx(sign * q)."""
+    J = []
+    for s, k in ((1, 'a'), (-1, 'b')):
+        J.append(('crank_' + k, 'hand', T(0, s * GP, ZP) @ Rx(s * PHC), s))
+        J.append(('finger_' + k, 'crank_' + k, T(0, 0, -GL) @ Rx(-s * PHC), -s))
+        J.append(('rocker_' + k, 'hand', T(0, s * (GP + GS), ZP) @ Rx(s * PHC), s))
+    return J
+
+
+def grip_frames(q=0.0):
+    W = {'hand': np.eye(4)}
+    for ch, par, O, sg in grip_joints():
+        W[ch] = W[par] @ O @ Rx(sg * q)
+    return W
+
+
+def yz(cs, x0, x1):
+    """2D outline in the hand's (y, z) plane, extruded along x from x0 to x1"""
+    return xf(cs.extrude(x1 - x0), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (x0, 0, 0)))
+
+
+def circ(r, y, z):
+    return CS.circle(r, max(32, int(r * 8))).translate((y, z))
+
+
+def sector(s):
+    """gear sector of crank s (2D, hand y-z plane, at its pivot): teeth only where the other sector meshes over 0..JAW_MAX
+    (+- 12 deg). Mesh at angle 180 (crank a) / 0 (crank b); a turns +q (CCW in y-z), b turns -q."""
+    g = _offset(involute_gear(GT, 1.0), -0.1)
+    if s < 0: g = g.rotate(180.0 / GT)            # b: a gap where a has a tooth
+    a0, a1 = (180.0 - JAW_MAX - 12.0, 192.0) if s > 0 else (-12.0, JAW_MAX + 12.0)
+    pts = [(0.0, 0.0)] + [(20 * math.cos(math.radians(a)), 20 * math.sin(math.radians(a))) for a in np.linspace(a0, a1, 24)]
+    return (g ^ CS([pts])).translate((s * GP, ZP))
+
+
+def tip(s, q=0.0, rocker=False):
+    """(y, z) of a crank / rocker tip, hand frame, at q"""
+    ph = math.radians(PHC + q)
+    return (s * (GP + (GS if rocker else 0.0) + GL * math.sin(ph)), ZP - GL * math.cos(ph))
+
+
+def gripper(F):
+    S7 = F['S7'][1]
+    Wc = grip_frames(0.0)
+    put = lambda ln, nm, sol, note: add(ln, nm, xf(sol, np.linalg.inv(Wc[ln])), note=note)
+    xcut = lambda y, z, x0, x1, r=1.7: xcyl(r, x0, x1, y=y, z=z, hole=True)
+    for s, k in ((1, 'a'), (-1, 'b')):
+        gy, gz = s * GP, ZP
+        ty, tz = tip(s)
+        # crank: hub + arm to the tip pin + gear sector, in the crank layer
+        arm2 = CS.batch_hull([circ(7.0, gy, gz), circ(5.5, ty, tz)]) + sector(s)
+        if s < 0: arm2 = arm2 + circ(11.0, gy, gz)    # crank_b: core round the horn screws' counterbores (r 10.1)
+        c = yz(arm2, *XC)
+        if s < 0:      # crank_b: on the servo's output horn: disc + tube through the palm (r 11.5 in a 12.5 hole)
+            c = c + xcyl(11.0, OUT_F, XC[0] + 0.01, y=gy, z=gz)
+            c = c - xf(LD.horn_cut(OUT_F, XC[1] - OUT_F, LD.HORN_SCREW), S7)
+        else:
+            c = c - xcut(gy, gz, XC[0] - 1, XC[1] + 1)
+        c = c - xcut(ty, tz, XC[0] - 1, XC[1] + 1)
+        put('crank_' + k, 'crank_' + k, c, ('on the gripper servo horn (4 x M3 x 6)' if s < 0 else 'on an M3 x 25 pin') +
+            ': crank + 26 T m1 gear sector, 100 % infill')
+        # rocker (the parallel link)
+        ry, rz = s * (GP + GS), ZP
+        qy, qz = tip(s, rocker=True)
+        r_ = yz(CS.batch_hull([circ(6.0, ry, rz), circ(6.0, qy, qz)]), *XK)
+        r_ = r_ - xcut(ry, rz, XK[0] - 1, XK[1] + 1) - xcut(qy, qz, XK[0] - 1, XK[1] + 1)
+        put('rocker_' + k, 'rocker_' + k, r_, 'parallel link, 2 x M3 x 25 pins')
+        # finger: fork block round both tip pins (slots for the crank / rocker over the whole stroke) + bar + jaw with a pad
+        yi, yo = ty - s * 7.0, qy + s * 7.0
+        blk = bx(XR[0], XF[1], *sorted((yi, yo)), tz - 7.0, tz + 7.0)
+        slots = []
+        for q in np.linspace(0.0, JAW_MAX, 13):
+            ph = math.radians(PHC + q); d = (-s * math.sin(ph), math.cos(ph))
+            for (py, pz), lay, r in (((ty, tz), (XC[0] - 0.5, XC[1] + 0.5), 6.2), ((qy, qz), (XK[0] - 0.5, XK[1] + 0.5), 6.7)):
+                slots.append(yz(CS.batch_hull([circ(r, py, pz), circ(r, py + 30 * d[0], pz + 30 * d[1])]), *lay))
+        fy = sorted((s * 1.0, s * 9.0))
+        bar = bx(-8.0, XR[0] + 1.0, *fy, tz - 9.0, tz + 1.0)
+        jaw = bx(-8.0, 8.0, *fy, -122.0, tz + 1.0)
+        pad = bx(-6.0, 6.0, *sorted((s * 0.99, s * 2.6)), -120.0, -104.0)         # 1.5 mm rubber pad pocket
+        fg = union([blk, bar, jaw]) - union(slots) - pad
+        fg = fg - union([screw_cut((XF[1], y, tz), (-1, 0, 0), 'M3', PIN) for y in (ty, qy)])
+        fg = fg - insert_cut((XC[0] - 0.5, ty, tz), (-1, 0, 0), 'M3', length=5.7) - insert_cut((XK[0] - 0.5, qy, tz), (-1, 0, 0), 'M3', length=5.7)
+        put('finger_' + k, 'finger_' + k, fg, 'parallel finger (coupler) + jaw, inserts for its 2 pins, 1.5 mm rubber pad')
+    # front cover: front plate over the pivots + top bar back to the palm (2 x M3 x 25) + boss round crank_a's pin
+    yl = (-(GP + GS + 6.0), GP + GS + 6.0)
+    cov = union([bx(*XF, *yl, ZP - 14.0, ZP + 19.0), bx(XR[1], XF[1], *yl, ZP + 13.0, ZP + 19.0),
+                 xcyl(5.0, XK[0], XF[0] + 0.01, y=GP, z=ZP)])
+    cov = cov - union([screw_cut((XF[1], y, z), (-1, 0, 0), 'M3', PIN) for y, z in
+                       ((GP, ZP), (GP + GS, ZP), (-GP - GS, ZP), (22.0, ZP + 16.0), (-22.0, ZP + 16.0))])
+    cov = cov - xcyl(11.0, XF[0] - 1, XF[1] + 1, y=-GP, z=ZP, hole=True)       # window over crank_b (horn screws, weight)
+    add('hand', 'front_cover', cov, note='front plate for the pivot pins + top bar; 2 x M3 x 25 into the palm')
+    fast('SHCS', 'M3', 25, 9, 'gripper pins (3 pivots, 4 finger pins) + front cover (2)')
+    fast('insert', 'M3', 5.7, 9, 'gripper: palm 5 (3 pivots + 2 cover), fingers 4')
+    fast('SHCS', 'M3', 6, 4, 'crank_b to the gripper servo horn')
+
+
 def hand(F):
     S6 = SF((1, 0, 0), (0, 1, 0), (0, 0, 0))
     S7 = F['S7'][1]
@@ -432,80 +546,22 @@ def hand(F):
     idl_arm = hull(xcyl(13.0, *PR_T), bx(*PR_T, *WY, *WZ_))
     web = bx(PR_B[0], PR_T[1], *WY, *WZ_)
     cs, cc = clamp(S7, part='hand')
-    col = hull(bx(-CL['z'], CL['z'], -30.0, WY[1], *WZ_), bx(-CL['z'], CL['z'], -37.5, -18.0, -47.6, -47.5))   # top corner in: -90 clears the wrist fork
-    BP = dict(z=(RAIL_TOP, RAIL_TOP + 6.0), y=(-RAIL_L / 2, RAIL_L / 2))
-    floor = bx(-CL['z'], CL['z'], *BP['y'], *BP['z'])
-    leg = bx(-CL['z'], CL['z'], -37.5, -18.0, BP['z'][0], -76.0)
-    body = union([ps, out_arm, idl_arm, web, cs, col, floor, leg]) - union([pc, cc, sv(S6), sv(S7)])
-    rail, ys = mgn9_rail(RAIL_L)
-    rail = xf(rail, T(0, 0, RAIL_TOP) @ Rx(180))
-    body = body - union([insert_cut((0, y, RAIL_TOP), (0, 0, 1), 'M3', length=5.5) for y in ys])
-    add('hand', 'hand', body, note='fork on the wrist-pan servo + gripper servo clamp + rail plate')
-    add('hand', 'rail_mgn9_120', rail, 'part', 'MGN9 rail 120 mm (BOUGHT PART: to agree)')
-    pin = pinion24(F['S7'][1])
-    add('hand', 'pinion_gripper', pin, note='24 T m1 (follower design) on the gripper output horn')
+    yc = -GP                                            # gripper servo axis (y): crank_b's pivot
+    col = hull(bx(-CL['z'], CL['z'], -30.0, WY[1], *WZ_), bx(-CL['z'], CL['z'], yc - 37.5, yc - 18.0, -47.6, -47.5))
+    # palm: rear plate in front of the servo's output face (x 21..27; the servo slides in under it along -y), the 3 pivot
+    # inserts + 2 cover inserts, a riser up to the web, a bridge back to the clamp
+    palm = bx(*XR, yc - 37.5, GP + GS + 6.0, ZP - 14.0, ZP + 19.0)
+    riser = bx(*XR, *WY, ZP + 18.0, WZ_[1])
+    bridge = bx(CL['z'] - 0.5, XR[0] + 0.01, yc - 37.5, yc - 18.0, ZP - 14.5, ZP + 14.5)
+    bosses = union([xcyl(4.0, XR[1] - 0.01, XC[1], y=y, z=ZP) for y in (GP + GS, -GP - GS)])     # rocker pins: thrust bosses
+    body = union([ps, out_arm, idl_arm, web, cs, col, palm, riser, bridge, bosses])
+    body = body - union([pc, cc, sv(S6), sv(S7), xcyl(12.5, XR[0] - 1, XR[1] + 1, y=yc, z=ZP, hole=True)])
+    body = body - union([insert_cut((XR[1], y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in
+                         ((GP, ZP), (22.0, ZP + 16.0), (-22.0, ZP + 16.0))])
+    body = body - union([insert_cut((XC[1], y, ZP), (-1, 0, 0), 'M3', length=5.7) for y in (GP + GS, -GP - GS)])
+    add('hand', 'hand', body, note='fork on the wrist-pan servo + gripper servo clamp + palm (pivot inserts)')
     fast('SHCS', 'M3', 6, 8, 'hand fork to pan servo horns'); fast('selftap', 'M2', 6, 4, 'gripper servo clamp')
-    fast('insert', 'M3', 5.7, len(ys), 'rail plate'); fast('SHCS', 'M3', 8, len(ys), 'MGN9 rail to the hand (head in the rail counterbore)')
-    gripper(S7)
-
-
-RAIL_L, RAIL_TOP = 120.0, -86.0                 # MGN9 rail under the hand's floor plate (base face up at z -86)
-BLK = dict(L=28.9, W=20.0, H=10.0, hx=7.5, hy=5.0)  # MGN9C carriage (THK / HIWIN size table): 4 x M3 on 15 x 10
-PIN_R = 12.0                                    # gripper pinion pitch radius (24 T m1)
-UPR = (29.0, 33.0)                              # carrier uprights (x), in front of the pinion / racks (x 20.7..28.7)
-RK = (20.7, 28.7)                               # rack face width = pinion width
-
-
-def mgn9c_block():
-    """MGN9C on an MGN9 rail whose base is z=0 (built upright; carriage top = mounting face at z 10)."""
-    b = box(-10, 10, -BLK['L'] / 2, BLK['L'] / 2, 2.0, 10.0) - box(-4.9, 4.9, -20, 20, 1.9, 6.9)
-    for x in (-BLK['hx'], BLK['hx']):
-        for y in (-BLK['hy'], BLK['hy']):
-            b = b - cyl(1.25, 6.9, 10.1, x, y)
-    return b
-
-
-def carrier(side):
-    """Jaw carrier (hand frame, jaws closed): plate under its MGN9C, upright in front of the pinion, rack, finger.
-    side +1: +y jaw on the TOP rack; -1: -y jaw on the BOTTOM rack. Returns (solid, block model)."""
-    zf = RAIL_TOP - BLK['H']                    # block mounting face (-96)
-    y0, y1 = sorted((side * 1.0, side * (1.0 + BLK['L'])))
-    yc = (y0 + y1) / 2
-    plate = rbox(-10.0, UPR[1], y0, y1, zf - 4.0, zf, 1.5)
-    pit = -GZ + PIN_R if side > 0 else -GZ - PIN_R      # rack pitch line z (-50 / -74)
-    rlen = 44.0                                         # rack reaches the far side of the pinion at full opening
-    ry = (side * 1.0 - side * rlen, side * 1.0 + side * 8.0)
-    rk = rack_cs(min(ry), max(ry)).extrude(RK[1] - RK[0])
-    if side > 0:
-        rk = xf(rk, basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (RK[0], 0, pit)))
-    else:
-        rk = xf(rk, basis((0, 1, 0), (0, 0, -1), (-1, 0, 0), (RK[1], 0, pit)))
-    top = pit + 8.25 if side > 0 else pit - 8.25         # rack body's far face
-    up = rbox(UPR[0], UPR[1], y0, y1, zf - 4.0, top if side > 0 else pit - 1.0, 1.5)
-    back = bx(RK[0], UPR[0] + 0.5, *sorted((side * 1.0, side * 9.0)), *sorted((pit + side * 1.25, top)))  # rack root -> upright
-    finger = rbox(-8.0, 8.0, *sorted((side * 1.0, side * 9.0)), -122.0, zf - 3.0, 1.5)
-    pad = bx(-6.0, 6.0, *sorted((side * 0.99, side * 2.6)), -120.0, -104.0)          # 1.5 mm rubber pad pocket
-    s = union([plate, rk, up, back, finger]) - pad
-    # M3 x 6: head seat 3 mm under the carriage face = 3 mm of thread in the MGN9C (its M3 holes are ~3 mm deep)
-    s = s - union([screw_cut((x, yc + y, zf - 3.0), (0, 0, 1), 'M3', 6.0, cb=20.0) for x in (-BLK['hx'], BLK['hx'])
-                   for y in (-BLK['hy'], BLK['hy'])])
-    blk = xf(mgn9c_block(), T(0, yc, RAIL_TOP) @ Rx(180))
-    return s, blk
-
-
-def gripper(S7):
-    for side, ln in ((1, 'finger_a'), (-1, 'finger_b')):
-        s, blk = carrier(side)
-        add(ln, 'carrier_' + ln[-1], s, note='jaw: plate on its MGN9C + upright + printed rack (m1) + finger with a pad pocket')
-        add(ln, 'block_mgn9c', blk, 'part', 'MGN9C carriage (BOUGHT PART: to agree)')
-    fast('SHCS', 'M3', 6, 8, 'carriers to MGN9C (4 each)')
-
-
-def pinion24(S7):
-    from arm import PIN_CLEAR
-    g = involute_gear(24, 1.0).offset(-PIN_CLEAR).extrude(8.0).translate((0, 0, -OUT_F - 2.0 - 8.0))
-    s = union([g, cyl(10.0, -OUT_F - 2.0 - 0.01, -OUT_F)]) - LD.horn_cut(OUT_F, 10.0, LD.HORN_SCREW)
-    return xf(s, S7)
+    gripper(F)
 
 
 if __name__ == '__main__':
