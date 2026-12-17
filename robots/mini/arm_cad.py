@@ -24,6 +24,13 @@ from joint import SERVO, sweep, RIM, HORN_HOLES, case_screw, CTR_D
 from arm import involute_gear, rack_cs
 import leader as LD
 from leader import CL, PR_B, PR_T, BOSS_R, OUT_F, IDL_F, PT
+# Servo fit (user 2026-12-17: "work on the servo fit clearance"): the follower's print-tested fit (joint.FIT, 2026-12-04:
+# 0.2 was still too tight, 0.32 works) instead of the leader's 0.2: play around the case 0.32 each side, roof 0.5 (the
+# leader's ROOF_PLAY, already the same), lead-in 0.8. The leader's clamp code reads these globals, so every mini clamp,
+# the shoulder sleeve and the lead-ins follow. Case-screw seats stay at RIM + 2.0: the M2 x 6 still goes 4.0 into the case,
+# 1.68 mm of wall under its head.
+from joint import FIT
+LD.CLAMP_PLAY, LD.ROOF_PLAY, LD.CLAMP_LEAD = FIT['c'], FIT['roof'], FIT['lead']
 
 # ------------------------------------------------------------------ parameters (mm)
 GM, GW = 1.5, 12.0                # gears: module, face width
@@ -57,7 +64,7 @@ ROLL_HOLE = (45.0, 17.0)                    # roll -> elbow cable hole through t
 SECF = (-23.0, -17.0, 29.5)                 # flange on the upper arm core for the separate PETG roll sector: x0, x1, r (past the
                                             # roll pinion, which ends at x -24, so it may be bigger than the pinion's tip circle 28.5)
 SEC_SCREWS = (-90.0, -40.0, 10.0)           # sector screw angles b (as sector_cs), at r SEC_SR
-SEC_SR = 25.2
+SEC_SR = 24.5                               # M3 x 6 from the flange side into inserts in the sector (insert wall 1.35 to the web edge)
 RSEC_PHASE = 4.5                            # sector teeth phase (deg), set by mesh_phase()
 EZ, FA, FR, PP, GZ = 85.0, 130.0, 84.0, 62.0, 62.0   # FR 88 -> 84 (no kinematic effect: roll joint along its own axis)
 WRZ = -(FA - FR)                            # wrist pitch below the roll joint (-46)
@@ -338,15 +345,20 @@ def fan_cs(r):
                                for b in np.linspace(-100.0 - RSEC_W, ROLL_IN + RSEC_W, 30)]])
 
 
+def _secpt(b):
+    """(y, z) of a sector screw at angle b, upper arm frame"""
+    return -SEC_SR * math.sin(math.radians(b)), SEC_SR * math.cos(math.radians(b))
+
+
 def roll_sector():
     """separate 40 T roll sector (PETG, user 2026-12-17: gears PETG, the rest PLA+): teeth x RSEC, a web on to the core flange,
-    seated on the core from above (148 deg fan), 3 x M3 x 16 (heads sunk) into inserts in the flange. Upper arm frame."""
+    seated on the core from above (148 deg fan), held by 3 x M3 x 6 (servo-box screws) from the flange side into inserts in
+    the sector's web (was 3 x M3 x 16 from the teeth side). Upper arm frame."""
     teeth = xf(sector_cs().extrude(RSEC[1] - RSEC[0]), onX(0, 0) @ T(0, 0, RSEC[0]))
     web = xf(fan_cs(28.0).extrude(SECF[0] - RSEC[0]), onX(0, 0) @ T(0, 0, RSEC[0]))
     c0 = RPL[0][1]
     bore = union([xcyl(COLLAR_R + 0.25, RSEC[0] - 1.0, c0 + 8.0), xcyl(18.25, c0 + 7.9, SECF[0] + 1.0)])
-    sc = union([screw_cut((RSEC[0] + 3.5, -SEC_SR * math.sin(math.radians(b)), SEC_SR * math.cos(math.radians(b))), (1, 0, 0), 'M3', 16.0, cb=10.0)
-                for b in SEC_SCREWS])
+    sc = union([insert_cut((SECF[0], *_secpt(b)), (-1, 0, 0), 'M3', length=5.7) for b in SEC_SCREWS])
     return union([teeth, web]) - bore - sc
 
 
@@ -438,8 +450,10 @@ def upper_arm(F):
     corez = union([cyl(COLLAR_R, c0, c0 + 8.0), cyl(18.0, c0 + 7.99, c1 - 7.99), cyl(COLLAR_R, c1 - 8.0, c1)])
     corez = corez - cyl(HUB_RI, c0 - 1, c1 + 1, hole=True) - hub_inserts(c0, +1, a0=30.0) - hub_inserts(c1, -1, a0=30.0)
     core = xf(corez, onX(0, 0))
-    flange = xcyl(SECF[2], SECF[0], SECF[1]) - union([insert_cut((SECF[0], -SEC_SR * math.sin(math.radians(b)), SEC_SR * math.cos(math.radians(b))),
-                                                                  (1, 0, 0), 'M3', length=5.5) for b in SEC_SCREWS])
+    # sector screws: M3 x 6 from the +x face of the 6 mm flange (head sunk 3 mm, 3 mm of flange under it, 3 mm into the
+    # sector's insert); a 2.5 mm hex key reaches them along +x past the core (checked: clear for 80 mm)
+    flange = xcyl(SECF[2], SECF[0], SECF[1]) - union([screw_cut((SECF[0] + 3.0, *_secpt(b)), (-1, 0, 0), 'M3', 6.0, cb=10.0)
+                                                      for b in SEC_SCREWS])
     cs, cc = clamp(S3, part='upper_arm')
     xb = (CL['x'][0], -18.7)                                   # spine x: clamp rear .. (as v16)
     spine = bx(*xb, EPL[0][0], 7.8, -54.5, -14.0) + bx(*xb, 7.8, 43.6, -54.5, -25.5)
@@ -452,8 +466,8 @@ def upper_arm(F):
             bx(14.0, 20.0, -4.0, 4.0, -30.0, 0.0)]                         # cable: core bore -> down to the elbow servo
     body = body - union(cuts)
     add('upper_arm', 'upper_arm', body, note='core on the 2 roll bearings + sector flange + elbow-servo clamp + 2 elbow bearing plates')
-    add('upper_arm', 'roll_sector', roll_sector(), note='40 T roll sector, PETG 100 %; 3 x M3 x 16 into the core flange')
-    fast('insert', 'M3', 5.7, 3, 'upper arm sector flange'); fast('SHCS', 'M3', 16, 3, 'roll sector to the core flange')
+    add('upper_arm', 'roll_sector', roll_sector(), note='40 T roll sector, PETG 100 %; 3 inserts, 3 x M3 x 6 from the core flange')
+    fast('insert', 'M3', 5.7, 3, 'roll sector (from the flange side)'); fast('SHCS', 'M3', 6, 3, 'core flange to the roll sector')
     for k in (0, 1):
         add('upper_arm', f'roll_pin_{"ab"[k]}', roll_pin(k), note='pin through a roll 6808, 3 x M3 x 12 into the core end')
     fast('insert', 'M3', 5.7, 6, 'upper arm core ends'); fast('SHCS', 'M3', 12, 6, 'roll pins to the core')
@@ -612,7 +626,9 @@ def finray(s, screws):
     f2 = out - (cav - union2(ribs))
     f = yz(f2, XR[0] + 1.0, XF[1] - 1.0)
     f = f - bx(-3.2, 3.2, *sorted((s * 2.8, s * 17.2)), zb - 10.2, zb + 0.1)
-    f = f - union([screw_cut((XF[1] - 1.0, y, z), (-1, 0, 0), 'M3', 12.0) for y, z in screws])
+    # M3 x 6 (servo-box screws, user 2026-12-17; was M3 x 12): head sunk to 2.3 mm of TPU in front of the tongue slot, 3.5 mm
+    # into the tongue's insert. Snug only: TPU under the head
+    f = f - union([screw_cut((5.5, y, z), (-1, 0, 0), 'M3', 6.0, cb=XF[1]) for y, z in screws])
     return f
 
 
@@ -626,10 +642,11 @@ CAM_P = 18.0                      # board front face this far in front of the pi
 CAM_TILT = 7.0                    # default tilt (URDF camera frame): 0 = looking straight down, + = toward the fingers
 CAM_TILT_RANGE = (0.0, 15.0)      # useful + clear: < 0 the fingertips leave the picture; > 15 the cradle hits the hand's prong arm
 # SCARA-arm lock (arm.py camera_parts, printed and used): a tube on the back of the cradle turns between two cheeks on the
-# front cover; one M3 x 10 per side through the cheek into an M3 nut pushed into a slot in the tube end; tightened, the cheeks
+# front cover; one M3 x 6 (servo-box screw, user 2026-12-17; was M3 x 10 into a nut) per side through the cheek into an M3 insert
+# in the tube end; tightened, the cheeks
 # clamp the tube ends (friction holds the tilt)
 CHEEK = (20.6, 25.6)              # cheek |y| (tube ends at |y| 20.4: 0.2 mm each side, closed by the bolts)
-CAM_NUT = (15.5, 18.4, 5.9)       # nut slot |y| from .. to, across flats (M3 nut 5.5 AF x 2.4 + print play)
+CAM_SEAT = CHEEK[0] + 2.3         # lock screw head seat |y|: 2.3 mm of cheek under it, then 0.2 gap + 3.5 into the tube's insert
 CAM_TUBE_R = 5.2
 
 
@@ -647,8 +664,8 @@ def camera_board():
 
 def camera_cradle():
     """cradle, camera frame: back plate behind the board, 4 standoffs on 28 x 28 (M2 x 8 self-tap from the front), side walls,
-    open at the free end (away from the cover) for the plug; the pivot tube behind the plate with a nut slot in each end (nuts pushed in from
-    behind, flats facing the plate)"""
+    open at the free end (away from the cover) for the plug; the pivot tube behind the plate with an M3 insert in each end
+    (was a nut slot)"""
     xp = -CAM_P
     body = union([box(-12.0, -9.0, -18.0, 18.0, -18.0, 18.0)]
                   + [xf(cyl(2.8, -9.01, -1.6), T(0, sy * 14.0, sz * 14.0) @ Ry(90)) for sy in (-1, 1) for sz in (-1, 1)]
@@ -656,23 +673,19 @@ def camera_cradle():
                   + [xf(cyl(CAM_TUBE_R, -20.4, 20.4), T(xp, 0, 0) @ Rx(-90)), box(xp, -11.99, -20.4, 20.4, -3.0, 3.0)])
     cut = [box(-13.0, -8.0, -11.0, 11.0, -11.0, 11.0), box(-8.5, -1.6, -11.0, 11.0, 10.9, 19.0),
            xf(cyl(1.7, -21, 21, hole=True), T(xp, 0, 0) @ Rx(-90))]
-    n0, n1, af = CAM_NUT
-    hexa = M.cylinder(n1 - n0, af / 2 / math.cos(math.pi / 6), af / 2 / math.cos(math.pi / 6), 6)
-    for sy in (-1, 1):
-        y0 = n0 if sy > 0 else -n1
-        cut += [xf(hexa, T(xp, y0, 0) @ Rx(-90)), box(xp - 6.0, xp, y0, y0 + (n1 - n0), -af / 2, af / 2)]
+    cut += [insert_cut((xp, sy * 20.4, 0.0), (0, -sy, 0), 'M3', length=5.7) for sy in (-1, 1)]   # M3 insert in each tube end
     cut += [xf(cyl(0.8, -13.0, -1.0, hole=True), T(0, sy * 14.0, sz * 14.0) @ Ry(90)) for sy in (-1, 1) for sz in (-1, 1)]
     return body - union(cut)
 
 
 def camera_cheeks():
-    """the two cheeks on the front cover's top (hand frame), with the lock bolt holes (head sunk 1 mm)"""
+    """the two cheeks on the front cover's top (hand frame), with the lock screw holes (head sunk to CAM_SEAT)"""
     out = []
     for sy in (-1, 1):
         y0, y1 = sorted((sy * CHEEK[0], sy * CHEEK[1]))
         c = hull(ycyl(7.0, y0, y1, x=CAM_PIV[0], z=CAM_PIV[2]), bx(-4.0, XF[1], y0, y1, ZP + 18.99, ZP + 21.0))
         c = c - ycyl(1.7, y0 - 1, y1 + 1, x=CAM_PIV[0], z=CAM_PIV[2], hole=True)
-        c = c - ycyl(3.1, *sorted((sy * (CHEEK[1] - 1.0), sy * (CHEEK[1] + 1.0))), x=CAM_PIV[0], z=CAM_PIV[2], hole=True)   # head sunk 1 mm
+        c = c - ycyl(3.1, *sorted((sy * CAM_SEAT, sy * (CHEEK[1] + 1.0))), x=CAM_PIV[0], z=CAM_PIV[2], hole=True)   # head sunk 2.7 mm
         out.append(c)
     return union(out)
 
@@ -710,7 +723,7 @@ def gripper(F):
         r_ = r_ - xcut(ry, rz, XK[0] - 1, XK[1] + 1) - xcut(qy, qz, XK[0] - 1, XK[1] + 1)
         put('rocker_' + k, 'rocker_' + k, r_, 'parallel link, 2 x M3 x 25 pins')
         # finger: rigid fork block round both tip pins (slots for the crank / rocker over the whole stroke) + a tongue below
-        # that carries the Fin Ray finger (2 x M3 x 12 along x into inserts in the tongue)
+        # that carries the Fin Ray finger (2 x M3 x 6 along x into inserts in the tongue)
         yi, yo = ty - s * 7.0, qy + s * 7.0
         blk = bx(XR[0], XF[1], *sorted((yi, yo)), ZB, tz + 7.0)
         slots = []
@@ -725,7 +738,7 @@ def gripper(F):
         fs = [(s * 6.0, ZB - 5.0), (s * 14.0, ZB - 5.0)]
         fg = fg - union([insert_cut((3.0, y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in fs])
         put('finger_' + k, 'finger_' + k, fg, 'parallel finger (coupler): pins + tongue for the Fin Ray finger, 4 inserts')
-        put('finger_' + k, 'finray_' + k, finray(s, fs), 'Fin Ray finger, TPU (95A), bright colour; slides on the tongue, 2 x M3 x 12')
+        put('finger_' + k, 'finray_' + k, finray(s, fs), 'Fin Ray finger, TPU (95A), bright colour; slides on the tongue, 2 x M3 x 6 (heads sunk)')
     # front cover: front plate over the pivots + top bar back to the palm (2 x M3 x 25) + boss round crank_a's pin
     yl = (-(GP + GS + 6.0), GP + GS + 6.0)
     cov = union([bx(*XF, *yl, ZP - 14.0, ZP + 19.0), bx(XR[1], XF[1], *yl, ZP + 13.0, ZP + 19.0),
@@ -735,14 +748,14 @@ def gripper(F):
     cov = cov - xcyl(11.0, XF[0] - 1, XF[1] + 1, y=-GP, z=ZP, hole=True)       # window over crank_b (horn screws, weight)
     cov = cov + camera_cheeks()
     add('hand', 'front_cover', cov, note='front plate for the pivot pins + top bar + the 2 cheeks of the wrist camera tilt')
-    add('hand', 'camera_cradle', xf(camera_cradle(), cam_frame()), note='holds the 32 x 32 camera board; tilts on 2 x M3 x 10 into nuts in its tube')
+    add('hand', 'camera_cradle', xf(camera_cradle(), cam_frame()), note='holds the 32 x 32 camera board; tilts on 2 x M3 x 6 into inserts in its tube ends')
     add('hand', 'camera_board', xf(camera_board(), cam_frame()), 'part', 'HD USB camera, 32 x 32 board, M12 lens (have)')
     fast('selftap', 'M2', 8, 4, 'wrist camera board onto the cradle standoffs')
-    fast('SHCS', 'M3', 10, 2, 'wrist camera tilt lock (through the cheeks into the nuts in the cradle tube)')
-    fast('nut', 'M3', None, 2, 'wrist camera tilt lock (slots in the cradle tube)')
+    fast('SHCS', 'M3', 6, 2, 'wrist camera tilt lock (through the cheeks into the inserts in the cradle tube)')
+    fast('insert', 'M3', 5.7, 2, 'wrist camera tilt lock (cradle tube ends)')
     fast('SHCS', 'M3', 25, 9, 'gripper pins (3 pivots, 4 finger pins) + front cover (2)')
     fast('insert', 'M3', 5.7, 13, 'gripper: palm 5 (3 pivots + 2 cover), fingers 4 + 4 (Fin Ray tongues)')
-    fast('SHCS', 'M3', 12, 4, 'Fin Ray fingers onto the finger tongues')
+    fast('SHCS', 'M3', 6, 4, 'Fin Ray fingers onto the finger tongues (heads sunk in the TPU)')
     fast('SHCS', 'M3', 6, 4, 'crank_b to the gripper servo horn')
 
 

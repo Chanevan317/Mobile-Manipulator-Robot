@@ -68,8 +68,10 @@ The sim model had real-life problems. They are fixed in this CAD:
 2. **No room for the plugs.** The forks sat 3.8 mm over the socket face; the plug needs 3.5 mm plus 5 mm for the wire to
    bend. Now every fork uses the leader arm's joint (printed and assembled in November): one prong on the output
    horn, one on the idler disc raised on an 8 mm boss, so the plugs fit underneath.
-3. **Servo holders.** Every servo slides rear-first into a clamp (the leader's clamp: 0.2 mm play, 0.5 mm more on the side
-   that prints as a bridge, a lead-in chamfer) and is held by 4 x M2 x 6 screws into its case.
+3. **Servo holders.** Every servo slides rear-first into a clamp and is held by 4 x M2 x 6 screws into its case. Fit
+   (2026-12-17): the play the SCARA follower arm was print-tested with: **0.32 mm round the case** on each side (the
+   leader's 0.2 was too tight on the follower), 0.5 mm on the side that prints as a bridge, and a 0.8 mm lead-in chamfer
+   at the mouth. The screws still go 4 mm into the case, with 1.7 mm of plastic under their heads.
 4. **Gears and hubs held in place.** Each 40-tooth gear sits on keys on a hollow printed hub (39.9 mm, the SCARA arm's
    fit) that turns in two 6808 bearings. The stack (collar, bearing, gear, bearing, ring or cheek) is clamped by
    3 x M3 x 6 into heat-set inserts in the hub end. Each bearing seat has a 1 mm lip, so the bearings can't walk out.
@@ -106,7 +108,8 @@ sees them clearly, and they bend round the object, so a grasp a few millimetres 
   on the centre line (the servo sits 13 mm off centre for that).
 - **Fin Ray fingers:** printed in TPU (95A), in a colour that stands out from the products (blue in the picture). A wedge
   with thin walls and cross ribs: when the contact face is pressed, the ribs make it curl round the object. Each slides
-  onto a tongue under its rigid finger and is held by 2 x M3 x 12 into inserts in the tongue (swap them if they wear).
+  onto a tongue under its rigid finger and is held by 2 x M3 x 6 into inserts in the tongue, heads sunk in the TPU
+  (swap the fingers if they wear). Tighten them only snug: there is TPU under the heads.
 - **Why this one:** no bought parts (no rail, no carriages); one gear mesh and pins only (little friction, little play);
   every pin is held on both sides (palm + front cover, and both plates of each finger), so the gripper takes knocks; the
   servo drives the crank directly (no extra gear stage).
@@ -128,9 +131,8 @@ sits above the fingers, looking straight down along them, like the UMI and DROID
 - **Where:** on a tilting cradle in front of the gripper's front cover, board 40 mm in front of the fingers' plane,
   image width across the jaws.
 - **Tilt lock (the SCARA arm's system):** the cradle has a tube on its back that turns between two cheeks on the front
-  cover. An M3 nut is pushed into a slot in each tube end (from behind, flats toward the plate); one M3 x 10 per side goes
-  through the cheek into the nut (head sunk 1 mm). Loosen both bolts, set the angle, tighten: the cheeks clamp the tube
-  ends and friction holds it.
+  cover. Each tube end has an M3 heat-set insert; one M3 x 6 per side goes through the cheek into it (head sunk 2.7 mm).
+  Loosen both screws, set the angle, tighten: the cheeks clamp the tube ends and friction holds it.
 - **Angle:** **+7° toward the fingers (default, the sim's camera frame)**, adjustable 0 .. +15°. At 0° (straight down)
   the fingertips sit at the bottom edge; at +15° the finger blocks fill the bottom half, and past +15° the cradle hits the
   hand's prong arm. Tilting away from the fingers loses the fingertips (the picture below shows 0 / 7 / 15°). After
@@ -149,13 +151,11 @@ Per arm (x 2 for the robot):
 |---|---|---|---|
 | STS3215 C001 servo | 7 | every joint (the shoulder pitch one sits in the torso) | you have 14 |
 | 6808-2RS bearing 40 x 52 x 7 | 6 | 2 shoulder pitch (in the torso block), 2 shoulder roll, 2 elbow | you have 16 (12 used) |
-| M3 heat-set inserts (your kit, 5.0 mm OD) | 35 | hub ends, hub flange (6), upper arm core (6) + sector flange (3), forearm, gripper palm (5) and fingers (8) | have |
-| M3 x 6 socket head | 51 | horns, pinions, gripper crank, hub rings, roll frame, cheek | buy |
-| M3 x 25 socket head (DIN 912) | 9 | gripper pins (7) + front cover (2) | buy |
-| M3 x 12 socket head | 10 | roll pins into the upper arm (6), Fin Ray fingers onto their tongues (4) | buy |
-| M3 x 16 socket head | 3 | roll sector onto the upper arm's flange | buy |
+| M3 heat-set inserts (your kit, 5.0 mm OD) | 37 | hub ends, hub flange (6), upper arm core (6), roll sector (3), forearm, gripper palm (5) and fingers (8), camera tube ends (2) | have |
+| M3 x 6 (the screws in the servo boxes) | 60 | horns, pinions, gripper crank, hub rings, roll frame, cheek, roll sector (3), Fin Ray fingers (4), camera tilt lock (2) | have (servo boxes): count them, 120 for both arms |
+| M3 x 25 socket head (DIN 912) | 9 | gripper pins (7) + front cover (2): they are the pivot axles, so they must be long | buy |
+| M3 x 12 socket head | 6 | roll pins into the upper arm: the screw passes the 7 mm bearing, so 6 mm can't reach | buy |
 | M2 x 8 self-tapping | 4 | wrist camera board | buy (or the camera's own screws) |
-| M3 x 10 socket head + M3 nut | 2 + 2 | wrist camera tilt lock | buy |
 | HD USB Camera, 32 x 32 board | 1 | wrist | have |
 | TPU 95A filament | ~20 g | 2 Fin Ray fingers | buy if you have none |
 | M2 x 6 self-tapping (SO-100 case screws) | 26 | servo clamps | buy |
@@ -192,7 +192,7 @@ the upper arm, 144 x 73 x 70 mm).
 | 06 | pinion_roll | 33 x 33 x 14 | 6.8 | **PETG**, 20 T m1.5, 100 % infill |
 | 07 | roll_pin_a | 44 x 44 x 10 | 6.9 | 100 % infill |
 | 08 | roll_pin_b | 44 x 44 x 10 | 6.9 | 100 % infill |
-| 09 | upper_arm | 144 x 73 x 70 | 92.1 | roll core + sector flange (3 inserts), elbow servo clamp, 2 elbow bearing plates |
+| 09 | upper_arm | 144 x 73 x 70 | 92.1 | roll core + sector flange (3 sunk screw holes), elbow servo clamp, 2 elbow bearing plates |
 | 10 | pinion_elbow | 33 x 33 x 14 | 6.8 | **PETG**, 100 % infill |
 | 11 | forearm | 107 x 62 x 40 | 59.0 | hub + inner cheek + roll servo clamp |
 | 12 | forearm_cheek | 106 x 62 x 13 | 25.9 | outer cheek, outer face up (2 cable clips) |
@@ -209,9 +209,9 @@ the upper arm, 144 x 73 x 70 mm).
 | 23 | finger_b | 28 x 30 x 24 | 10.8 | rigid finger |
 | 24 | finray_a | 52 x 18 x 22 | 7.0 | **TPU 95A**, bright colour, no supports (profile flat on the bed) |
 | 25 | finray_b | 52 x 18 x 22 | 7.0 | **TPU 95A** |
-| 26 | camera_cradle | 24 x 37 x 41 | 8.4 | holds the camera board; pivot tube with 2 nut slots |
+| 26 | camera_cradle | 24 x 37 x 41 | 8.4 | holds the camera board; pivot tube with an insert in each end |
 | 27 | elbow_washer | 44 x 44 x 2 | 1.8 | 2 mm washer under the outer cheek |
-| 28 | roll_sector | 44 x 48 x 15 | 8.4 | **PETG**, 100 % infill: 40 T roll sector, 3 x M3 x 16 into the upper arm's flange |
+| 28 | roll_sector | 44 x 48 x 15 | 8.4 | **PETG**, 100 % infill: 40 T roll sector, 3 inserts; 3 x M3 x 6 from the upper arm's flange |
 
 About 575 cm3 per arm (solid): ~100 g PETG + ~500 g PLA+ + ~14 g TPU at these settings, with supports. `print_list.csv` has the same list.
 
@@ -241,8 +241,9 @@ Order matters: some screws can't be reached later.
 3. **Upper arm:**
    1. Press the 2 elbow bearings into the plates from the gap (lips outside). Put the elbow servo into its clamp (rear
       end first), 4 x M2 x 6, then the 20 T pinion on its output horn (4 x M3 x 6).
-   2. Melt the 3 inserts into the core flange. Set the PETG roll sector on the core from above (it covers less than half
-      the core, so it drops on) and screw it to the flange: 3 x M3 x 16, heads sunk in the sector.
+   2. Melt the 3 inserts into the roll sector's flat face (the face without teeth). Set the PETG sector on the core from
+      above (it covers less than half the core, so it drops on), inserts against the core flange, and screw it on from
+      the other side of the flange: 3 x M3 x 6, heads sunk in the flange (2.5 mm hex key along the core).
    3. With the roll servo at its zero position (table below), lift the upper arm up between the frame's side plates
       from below: the gear sector meshes with the pinion, the core lines up with the bearings.
    4. Push the two roll pins in from outside through the bearings and screw them into the core (3 x M3 x 12 each).
@@ -263,9 +264,9 @@ Order matters: some screws can't be reached later.
       links on their pivots; each finger over its crank's and link's tips.
    4. Front cover on (2 x M3 x 25 into the palm), then the 3 pivot pins through the cover and the 4 finger pins through
       the fingers (all M3 x 25, snug, then a quarter turn back if a joint binds).
-   5. Slide each Fin Ray finger up onto its finger's tongue, 2 x M3 x 12 from the side.
-   6. Push the 2 M3 nuts into the cradle's tube slots, camera onto the cradle (lens down, 4 x M2 x 8, plug at the
-      free end, away from the cover), cradle between the cover's cheeks, 2 x M3 x 10 through the cheeks; set +7° and tighten.
+   5. Slide each Fin Ray finger up onto its finger's tongue, 2 x M3 x 6 from the side (snug).
+   6. Melt an insert into each end of the cradle's tube, camera onto the cradle (lens down, 4 x M2 x 8, plug at the
+      free end, away from the cover), cradle between the cover's cheeks, 2 x M3 x 6 through the cheeks; set +7° and tighten.
    7. Hang the hand on the wrist-pan servo (8 x M3 x 6).
 
 **Where each servo sits when you mesh the gears or screw on the fork.** The STS3215 measures one turn (0..4095 =
