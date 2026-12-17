@@ -3712,9 +3712,9 @@
   </joint>
   <link name="left_upper_arm">
     <inertial>
-      <origin xyz="-0.00900 0.00706 -0.04601" rpy="0 0 0" />
-      <mass value="0.2025" />
-      <inertia ixx="2.626e-04" iyy="2.876e-04" izz="1.162e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00935 0.00685 -0.04432" rpy="0 0 0" />
+      <mass value="0.2096" />
+      <inertia ixx="2.829e-04" iyy="2.977e-04" izz="1.314e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -3744,9 +3744,24 @@
       </material>
     </visual>
     <collision name="upper_arm_c">
-      <origin xyz="-0.00475 0.01080 -0.04180" rpy="0 0 0" />
+      <origin xyz="-0.00475 0.00705 -0.04275" rpy="0 0 0" />
       <geometry>
-        <box size="0.06950 0.06560 0.14639" />
+        <box size="0.06950 0.07310 0.14450" />
+      </geometry>
+    </collision>
+    <visual name="roll_sector">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_upper_arm__roll_sector.stl" />
+      </geometry>
+      <material name="left_upper_arm_roll_sector_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="roll_sector_c">
+      <origin xyz="-0.03050 0.00725 0.00942" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01500 0.04828 0.04394" />
       </geometry>
     </collision>
     <visual name="roll_pin_a">
@@ -4447,9 +4462,9 @@
   </joint>
   <link name="right_upper_arm">
     <inertial>
-      <origin xyz="-0.00900 -0.00706 -0.04601" rpy="0 0 0" />
-      <mass value="0.2025" />
-      <inertia ixx="2.626e-04" iyy="2.876e-04" izz="1.162e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00935 -0.00685 -0.04432" rpy="0 0 0" />
+      <mass value="0.2096" />
+      <inertia ixx="2.829e-04" iyy="2.977e-04" izz="1.314e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4479,9 +4494,24 @@
       </material>
     </visual>
     <collision name="upper_arm_c">
-      <origin xyz="-0.00475 -0.01080 -0.04180" rpy="0 0 0" />
+      <origin xyz="-0.00475 -0.00705 -0.04275" rpy="0 0 0" />
       <geometry>
-        <box size="0.06950 0.06560 0.14639" />
+        <box size="0.06950 0.07310 0.14450" />
+      </geometry>
+    </collision>
+    <visual name="roll_sector">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_upper_arm__roll_sector.stl" />
+      </geometry>
+      <material name="right_upper_arm_roll_sector_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="roll_sector_c">
+      <origin xyz="-0.03050 -0.00725 0.00942" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01500 0.04828 0.04394" />
       </geometry>
     </collision>
     <visual name="roll_pin_a">

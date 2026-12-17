@@ -149,10 +149,11 @@ Per arm (x 2 for the robot):
 |---|---|---|---|
 | STS3215 C001 servo | 7 | every joint (the shoulder pitch one sits in the torso) | you have 14 |
 | 6808-2RS bearing 40 x 52 x 7 | 6 | 2 shoulder pitch (in the torso block), 2 shoulder roll, 2 elbow | you have 16 (12 used) |
-| M3 heat-set inserts (your kit, 5.0 mm OD) | 32 | hub ends, hub flange (6), upper arm core (6), forearm, gripper palm (5) and fingers (8) | have |
+| M3 heat-set inserts (your kit, 5.0 mm OD) | 35 | hub ends, hub flange (6), upper arm core (6) + sector flange (3), forearm, gripper palm (5) and fingers (8) | have |
 | M3 x 6 socket head | 51 | horns, pinions, gripper crank, hub rings, roll frame, cheek | buy |
 | M3 x 25 socket head (DIN 912) | 9 | gripper pins (7) + front cover (2) | buy |
 | M3 x 12 socket head | 10 | roll pins into the upper arm (6), Fin Ray fingers onto their tongues (4) | buy |
+| M3 x 16 socket head | 3 | roll sector onto the upper arm's flange | buy |
 | M2 x 8 self-tapping | 4 | wrist camera board | buy (or the camera's own screws) |
 | M3 x 10 socket head + M3 nut | 2 + 2 | wrist camera tilt lock | buy |
 | HD USB Camera, 32 x 32 board | 1 | wrist | have |
@@ -165,34 +166,43 @@ Per arm (x 2 for the robot):
 
 ## Print
 
-Material: not chosen yet. The FEA assumed PETG (30 MPa along the layers, 15 MPa across). Print gears and pinions at
-100 % infill. Everything else: 4 walls, 15 % infill (like the other prints), unless you choose otherwise.
+**Material (2026-12-17): gears in PETG, everything else in PLA+, Fin Ray tips in TPU 95A.**
+
+- **PETG, 100 % infill:** every gear and pinion: 01, 03, 06, 10, 13, 18, 19, 28 (~78 cm3, **~100 g per arm**, ~200 g for
+  both). PETG teeth bend where PLA teeth snap (crash, stall), and it stays firm next to a warm servo (PLA softens from
+  ~55 °C, PETG ~70 °C).
+- **PLA+, 4 walls, 15 % infill:** all other parts (~480 cm3 solid, **~500 g per arm** with supports). PLA+ is stronger and
+  stiffer than PETG, and the clamp, bearing-seat and hub fits come from your PLA+ follower and leader prints. Keep the
+  robot out of hot places (car, sun): PLA creeps under load when warm.
+- **TPU 95A:** 24, 25 (~14 g per arm).
+
+The FEA used PETG values (30 MPa along the layers, 15 MPa across), so the PLA+ parts have more margin than it shows.
 
 The files in `print_ready_stl/` are already turned for printing (the layer direction chosen for strength, the flattest
 face on the bed). Most parts need supports under the servo clamps and bearing seats. Every part fits the A1 (largest:
-the upper arm, 146 x 66 x 70 mm).
+the upper arm, 144 x 73 x 70 mm).
 
 | # | Part | Size (mm) | cm3 | Notes |
 |---|---|---|---|---|
-| 01 | pinion_shoulder | 33 x 33 x 14 | 6.8 | 20 T m1.5, 100 % infill |
+| 01 | pinion_shoulder | 33 x 33 x 14 | 6.8 | **PETG**, 20 T m1.5, 100 % infill |
 | 02 | shoulder_hub | 52 x 52 x 37 | 29.4 | pitch hub + flange (6 inserts) |
-| 03 | gear40_shoulder | 63 x 63 x 15 | 19.2 | 40 T m1.5, 100 % infill |
+| 03 | gear40_shoulder | 63 x 63 x 15 | 19.2 | **PETG**, 40 T m1.5, 100 % infill |
 | 04 | hub_ring_shoulder | 44 x 44 x 3 | 2.8 | |
 | 05 | shoulder_frame | 114 x 67 x 86 | 100.9 | roll bearings + roll servo clamp, cable hole + clip |
-| 06 | pinion_roll | 33 x 33 x 14 | 6.8 | 20 T m1.5, 100 % infill |
+| 06 | pinion_roll | 33 x 33 x 14 | 6.8 | **PETG**, 20 T m1.5, 100 % infill |
 | 07 | roll_pin_a | 44 x 44 x 10 | 6.9 | 100 % infill |
 | 08 | roll_pin_b | 44 x 44 x 10 | 6.9 | 100 % infill |
-| 09 | upper_arm | 146 x 66 x 70 | 90.3 | roll core + 40 T sector, elbow servo clamp, 2 elbow bearing plates; sector teeth 100 % (modifier) |
-| 10 | pinion_elbow | 33 x 33 x 14 | 6.8 | 100 % infill |
+| 09 | upper_arm | 144 x 73 x 70 | 92.1 | roll core + sector flange (3 inserts), elbow servo clamp, 2 elbow bearing plates |
+| 10 | pinion_elbow | 33 x 33 x 14 | 6.8 | **PETG**, 100 % infill |
 | 11 | forearm | 107 x 62 x 40 | 59.0 | hub + inner cheek + roll servo clamp |
 | 12 | forearm_cheek | 106 x 62 x 13 | 25.9 | outer cheek, outer face up (2 cable clips) |
-| 13 | gear40_elbow | 63 x 63 x 16 | 19.4 | 100 % infill |
+| 13 | gear40_elbow | 63 x 63 x 16 | 19.4 | **PETG**, 100 % infill |
 | 14 | wrist_block | 28 x 29 x 43 | 12.9 | on the roll horn, holds the wrist pitch servo, cable clip |
 | 15 | wrist_fork | 90 x 67 x 36 | 31.0 | holds the wrist pan servo, cable clip |
 | 16 | hand | 90 x 86 x 85 | 58.6 | fork on the wrist-pan servo + gripper servo clamp + palm with 5 inserts, cable clip |
 | 17 | front_cover | 49 x 70 x 53 | 18.0 | holds the 3 pivot pins at the front + the 2 cheeks of the camera tilt |
-| 18 | crank_a | 52 x 21 x 7 | 4.4 | gear sector + crank, 100 % infill |
-| 19 | crank_b | 52 x 25 x 16 | 6.4 | gear sector + crank on the servo horn, 100 % infill |
+| 18 | crank_a | 52 x 21 x 7 | 4.4 | **PETG**, gear sector + crank, 100 % infill |
+| 19 | crank_b | 52 x 25 x 16 | 6.4 | **PETG**, gear sector + crank on the servo horn, 100 % infill |
 | 20 | rocker_a | 48 x 12 x 6 | 3.2 | parallel link (same shape as rocker_b) |
 | 21 | rocker_b | 48 x 12 x 6 | 3.2 | parallel link |
 | 22 | finger_a | 28 x 30 x 24 | 10.8 | rigid finger: 2 pin inserts + tongue with 2 inserts |
@@ -201,10 +211,11 @@ the upper arm, 146 x 66 x 70 mm).
 | 25 | finray_b | 52 x 18 x 22 | 7.0 | **TPU 95A** |
 | 26 | camera_cradle | 24 x 37 x 41 | 8.4 | holds the camera board; pivot tube with 2 nut slots |
 | 27 | elbow_washer | 44 x 44 x 2 | 1.8 | 2 mm washer under the outer cheek |
+| 28 | roll_sector | 44 x 48 x 15 | 8.4 | **PETG**, 100 % infill: 40 T roll sector, 3 x M3 x 16 into the upper arm's flange |
 
-About 565 cm3 per arm (solid; ~600 g of PETG at these settings with supports, + 14 g TPU). `print_list.csv` has the same list.
+About 575 cm3 per arm (solid): ~100 g PETG + ~500 g PLA+ + ~14 g TPU at these settings, with supports. `print_list.csv` has the same list.
 
-**Before the real prints:** print the roll frame's clamp and one 6808 seat as a test (the clamp and seat fits are
+**Before the real prints:** print the roll frame (05) as a fit test: servo clamp, 2 x 6808 seats, cable hole and clip (the clamp and seat fits are
 the leader's and the follower's, but on a new printer profile they can still be tight).
 
 ## Assembly (each arm)
@@ -230,10 +241,12 @@ Order matters: some screws can't be reached later.
 3. **Upper arm:**
    1. Press the 2 elbow bearings into the plates from the gap (lips outside). Put the elbow servo into its clamp (rear
       end first), 4 x M2 x 6, then the 20 T pinion on its output horn (4 x M3 x 6).
-   2. With the roll servo at its zero position (table below), lift the upper arm up between the frame's side plates
+   2. Melt the 3 inserts into the core flange. Set the PETG roll sector on the core from above (it covers less than half
+      the core, so it drops on) and screw it to the flange: 3 x M3 x 16, heads sunk in the sector.
+   3. With the roll servo at its zero position (table below), lift the upper arm up between the frame's side plates
       from below: the gear sector meshes with the pinion, the core lines up with the bearings.
-   3. Push the two roll pins in from outside through the bearings and screw them into the core (3 x M3 x 12 each).
-   4. Cable: down the outer side plate into the clip on its tab, past the end of the +x roll pin (on the roll axis), down
+   4. Push the two roll pins in from outside through the bearings and screw them into the core (3 x M3 x 12 each).
+   5. Cable: down the outer side plate into the clip on its tab, past the end of the +x roll pin (on the roll axis), down
       the outside of the upper arm and round to the elbow servo.
 4. **Elbow:** put the 40 T gear into the gap between the plates (keys lined up, forearm hanging straight). Push the
    forearm's hub in from the inner side. Put the 2 mm washer and the outer cheek on (clips outside) and screw them to the

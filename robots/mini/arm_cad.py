@@ -54,6 +54,10 @@ NOTCH_Z = -58.0                             # back plate corner cut (outer end) 
                                             # back plate's bottom strip: cutting it for -30 dropped the crash SF 3.4 -> 1.8
 RSEC_W = 14.0                               # sector teeth beyond the pinion's travel (deg)
 ROLL_HOLE = (45.0, 17.0)                    # roll -> elbow cable hole through the outer strut (shoulder y, z)
+SECF = (-23.0, -17.0, 29.5)                 # flange on the upper arm core for the separate PETG roll sector: x0, x1, r (past the
+                                            # roll pinion, which ends at x -24, so it may be bigger than the pinion's tip circle 28.5)
+SEC_SCREWS = (-90.0, -40.0, 10.0)           # sector screw angles b (as sector_cs), at r SEC_SR
+SEC_SR = 25.2
 RSEC_PHASE = 4.5                            # sector teeth phase (deg), set by mesh_phase()
 EZ, FA, FR, PP, GZ = 85.0, 130.0, 84.0, 62.0, 62.0   # FR 88 -> 84 (no kinematic effect: roll joint along its own axis)
 WRZ = -(FA - FR)                            # wrist pitch below the roll joint (-46)
@@ -107,7 +111,7 @@ def sf_pt(F, p):
 # print orientation: layer normal (link frame axis) per printed part; the side that goes UP is chosen by print_up() (the face
 # with the most area at the bottom goes on the bed). Clamps get the leader's 0.5 mm ROOF play on the side that is up in print.
 LAYER = {'shoulder_hub': 'y', 'shoulder_frame': 'x', 'gear40_shoulder': 'y', 'hub_ring_shoulder': 'y', 'pinion_shoulder': 'S1',
-         'pinion_roll': 'S2', 'roll_pin_a': 'x', 'roll_pin_b': 'x', 'upper_arm': 'x',
+         'pinion_roll': 'S2', 'roll_sector': 'x', 'roll_pin_a': 'x', 'roll_pin_b': 'x', 'upper_arm': 'x',
          'pinion_elbow': 'S3', 'forearm': 'y', 'forearm_cheek': 'y', 'elbow_washer': 'y', 'gear40_elbow': 'y', 'wrist_block': 'y', 'wrist_fork': 'x',
          'hand': 'x', 'front_cover': 'x', 'crank_a': 'x', 'crank_b': 'x', 'rocker_a': 'x', 'rocker_b': 'x',
          'finger_a': 'x', 'finger_b': 'x', 'finray_a': 'x', 'finray_b': 'x', 'camera_cradle': 'y'}
@@ -328,6 +332,24 @@ def sector_cs(phase=None):
     return g ^ CS([pts])
 
 
+def fan_cs(r):
+    """the sector's fan outline (same angles as its teeth) at radius r, gear build frame"""
+    return CS([[(0.0, 0.0)] + [(-r * math.cos(math.radians(b)), -r * math.sin(math.radians(b)))
+                               for b in np.linspace(-100.0 - RSEC_W, ROLL_IN + RSEC_W, 30)]])
+
+
+def roll_sector():
+    """separate 40 T roll sector (PETG, user 2026-12-17: gears PETG, the rest PLA+): teeth x RSEC, a web on to the core flange,
+    seated on the core from above (148 deg fan), 3 x M3 x 16 (heads sunk) into inserts in the flange. Upper arm frame."""
+    teeth = xf(sector_cs().extrude(RSEC[1] - RSEC[0]), onX(0, 0) @ T(0, 0, RSEC[0]))
+    web = xf(fan_cs(28.0).extrude(SECF[0] - RSEC[0]), onX(0, 0) @ T(0, 0, RSEC[0]))
+    c0 = RPL[0][1]
+    bore = union([xcyl(COLLAR_R + 0.25, RSEC[0] - 1.0, c0 + 8.0), xcyl(18.25, c0 + 7.9, SECF[0] + 1.0)])
+    sc = union([screw_cut((RSEC[0] + 3.5, -SEC_SR * math.sin(math.radians(b)), SEC_SR * math.cos(math.radians(b))), (1, 0, 0), 'M3', 16.0, cb=10.0)
+                for b in SEC_SCREWS])
+    return union([teeth, web]) - bore - sc
+
+
 def mesh_phase():
     """sector phase with the least overlap against the roll pinion at roll 0 (teeth in each other's gaps)"""
     F = frames(); S2u = T(*[-v for v in ROLL]) @ F['S2'][1]
@@ -416,19 +438,22 @@ def upper_arm(F):
     corez = union([cyl(COLLAR_R, c0, c0 + 8.0), cyl(18.0, c0 + 7.99, c1 - 7.99), cyl(COLLAR_R, c1 - 8.0, c1)])
     corez = corez - cyl(HUB_RI, c0 - 1, c1 + 1, hole=True) - hub_inserts(c0, +1, a0=30.0) - hub_inserts(c1, -1, a0=30.0)
     core = xf(corez, onX(0, 0))
-    sector = xf(sector_cs().extrude(RSEC[1] - RSEC[0]), onX(0, 0) @ T(0, 0, RSEC[0]))
+    flange = xcyl(SECF[2], SECF[0], SECF[1]) - union([insert_cut((SECF[0], -SEC_SR * math.sin(math.radians(b)), SEC_SR * math.cos(math.radians(b))),
+                                                                  (1, 0, 0), 'M3', length=5.5) for b in SEC_SCREWS])
     cs, cc = clamp(S3, part='upper_arm')
     xb = (CL['x'][0], -18.7)                                   # spine x: clamp rear .. (as v16)
     spine = bx(*xb, EPL[0][0], 7.8, -54.5, -14.0) + bx(*xb, 7.8, 43.6, -54.5, -25.5)
     inner = bx(CL['x'][0], 12.0, EPL[0][0], EPL[0][1], -56.0, -14.0)       # inner side wall: core -> inner elbow plate
     plates = [hull(ycyl(30.0, y0, y1, 0, -EZ), bx(*xb, y0, y1, -56.0, -54.5)) for (y0, y1) in EPL]
     plates[0] = hull(ycyl(30.0, *EPL[0], 0, -EZ), bx(CL['x'][0], 12.0, *EPL[0], -56.0, -54.5))
-    body = union([core, sector, cs, spine, inner] + plates)
+    body = union([core, flange, cs, spine, inner] + plates)
     cuts = [cc, sv(S3), xf(seat(EPL[0][0], EPL[0][1], -1), onY(0, -EZ)), xf(seat(EPL[1][0], EPL[1][1], +1), onY(0, -EZ)),
             ycyl(LIP_R, -30, 30, 0, -EZ), xcyl(HUB_RI, c0 - 1, c1 + 1),
             bx(14.0, 20.0, -4.0, 4.0, -30.0, 0.0)]                         # cable: core bore -> down to the elbow servo
     body = body - union(cuts)
-    add('upper_arm', 'upper_arm', body, note='core on the 2 roll bearings + 40 T roll sector + elbow-servo clamp + 2 elbow bearing plates')
+    add('upper_arm', 'upper_arm', body, note='core on the 2 roll bearings + sector flange + elbow-servo clamp + 2 elbow bearing plates')
+    add('upper_arm', 'roll_sector', roll_sector(), note='40 T roll sector, PETG 100 %; 3 x M3 x 16 into the core flange')
+    fast('insert', 'M3', 5.7, 3, 'upper arm sector flange'); fast('SHCS', 'M3', 16, 3, 'roll sector to the core flange')
     for k in (0, 1):
         add('upper_arm', f'roll_pin_{"ab"[k]}', roll_pin(k), note='pin through a roll 6808, 3 x M3 x 12 into the core end')
     fast('insert', 'M3', 5.7, 6, 'upper arm core ends'); fast('SHCS', 'M3', 12, 6, 'roll pins to the core')

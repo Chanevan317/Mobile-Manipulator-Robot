@@ -7,7 +7,7 @@ file,part,link,qty_per_arm,qty_two_arms,size_mm,volume_cm3,grams_petg_solid,orie
 06_pinion_roll_left.stl / _right.stl,pinion_roll,shoulder,1,2,33 x 33 x 14,6.8,9.0,gear axis,"20 T m1.5 on the roll output horn, 4 x M3 x 6"
 07_roll_pin_a_left.stl / _right.stl,roll_pin_a,upper_arm,1,2,44 x 44 x 10,6.9,9.0,layers normal to link x,"pin through a roll 6808, 3 x M3 x 12 into the core end"
 08_roll_pin_b_left.stl / _right.stl,roll_pin_b,upper_arm,1,2,44 x 44 x 10,6.9,9.0,layers normal to link x,"pin through a roll 6808, 3 x M3 x 12 into the core end"
-09_upper_arm_left.stl / _right.stl,upper_arm,upper_arm,1,2,146 x 66 x 70,91.4,116.0,layers normal to link x,core on the 2 roll bearings + 40 T roll sector + elbow-servo clamp + 2 elbow bearing plates
+09_upper_arm_left.stl / _right.stl,upper_arm,upper_arm,1,2,144 x 73 x 70,92.1,117.0,layers normal to link x,core on the 2 roll bearings + sector flange + elbow-servo clamp + 2 elbow bearing plates
 10_pinion_elbow_left.stl / _right.stl,pinion_elbow,upper_arm,1,2,33 x 33 x 14,6.8,9.0,gear axis,20 T m1.5 on the elbow output horn
 11_forearm_left.stl / _right.stl,forearm,forearm,1,2,107 x 62 x 40,59.0,75.0,layers normal to link y,hub (in the elbow bearings) + inner cheek + forearm-roll servo clamp (one print)
 12_forearm_cheek_left.stl / _right.stl,forearm_cheek,forearm,1,2,106 x 62 x 13,25.9,33.0,layers normal to link y,outer cheek: screwed to the hub end (3 x M3) and the forearm (3 x M3); 2 cable clips outside
@@ -26,3 +26,4 @@ file,part,link,qty_per_arm,qty_two_arms,size_mm,volume_cm3,grams_petg_solid,orie
 25_finray_b_left.stl / _right.stl,finray_b,finger_b,1,2,52 x 18 x 22,7.0,9.0,layers normal to link x,"Fin Ray finger, TPU (95A), bright colour; slides on the tongue, 2 x M3 x 12"
 26_camera_cradle_left.stl / _right.stl,camera_cradle,hand,1,2,24 x 37 x 41,8.4,11.0,layers normal to link y,holds the 32 x 32 camera board; tilts on 2 x M3 x 10 into nuts in its tube
 27_elbow_washer_left.stl / _right.stl,elbow_washer,forearm,1,2,44 x 44 x 2,1.8,2.0,layers normal to link y,"2 mm washer on the outer bearing's inner race, under the outer cheek (the hub-end screws pass through)"
+28_roll_sector_left.stl / _right.stl,roll_sector,upper_arm,1,2,44 x 48 x 15,8.4,11.0,layers normal to link x,"40 T roll sector, PETG 100 %; 3 x M3 x 16 into the core flange"

@@ -20,7 +20,7 @@ COL = {'print': (0.90, 0.90, 0.89), 'gear': (0.10, 0.10, 0.11), 'part': (0.72, 0
 ORDER = ['pinion_shoulder', 'shoulder_hub', 'gear40_shoulder', 'hub_ring_shoulder', 'shoulder_frame', 'pinion_roll', 'roll_pin_a',
          'roll_pin_b', 'upper_arm', 'pinion_elbow', 'forearm', 'forearm_cheek', 'gear40_elbow', 'wrist_block', 'wrist_fork', 'hand',
          'front_cover', 'crank_a', 'crank_b', 'rocker_a', 'rocker_b', 'finger_a', 'finger_b', 'finray_a', 'finray_b', 'camera_cradle',
-         'elbow_washer']
+         'elbow_washer', 'roll_sector']
 CHAIN = {'torso': np.eye(4)}
 
 

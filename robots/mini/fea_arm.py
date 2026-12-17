@@ -92,8 +92,9 @@ def setups(P, F):
         'shoulder_bracket': dict(link='shoulder', parts=['shoulder_hub', 'shoulder_frame'], urdf='left_shoulder', child='left_upper_arm', O=A.ROLL,
                                  fixed=hub_fix([(A.RIBS[0][0] - yo, A.RIBS[0][1] - yo), (A.RIBS[1][0] - yo, A.RIBS[1][1] - yo)]),
                                  load=[brgx(A.RPL[0][0] + 1.0), brgx(A.RPL[1][0]), sv('S2')]),
-        'upper_arm': dict(link='upper_arm', parts=['upper_arm'], urdf='left_upper_arm', child='left_forearm', O=(0, 0, -A.EZ),
-                          # held at the core's end faces (on the bearing inner races) and at the sector teeth that mesh at roll 0
+        'upper_arm': dict(link='upper_arm', parts=['upper_arm', 'roll_sector'], urdf='left_upper_arm', child='left_forearm', O=(0, 0, -A.EZ),
+                          # + the screwed PETG roll sector (modelled as one; PETG values throughout). Held at the core's end faces (on the
+                          # bearing inner races) and at the sector teeth that mesh at roll 0
                           fixed=lambda X: ((np.hypot(X[:, 1], X[:, 2]) <= A.COLLAR_R + 0.5) & ((X[:, 0] <= A.RPL[0][1] + 1.6 * h) | (X[:, 0] >= A.RPL[1][0] - 1.6 * h))) |
                                           ((np.hypot(X[:, 1], X[:, 2]) >= 28.0) & (X[:, 2] > 0) & (np.abs(X[:, 1]) <= 6.0)),
                           load=[brg(A.EPL[0][1] - A.BRG_W, A.EPL[0][1], 0, -A.EZ), brg(A.EPL[1][0], A.EPL[1][0] + A.BRG_W, 0, -A.EZ)],
