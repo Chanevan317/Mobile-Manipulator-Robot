@@ -17,8 +17,7 @@ PETG, PETG_Z, STIFF, G, DYN_G, DYN_A, PAY = 30.0, 15.0, 50.0, 9.81, 1.3, 3.0, 0.
 h = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0
 t0 = time.time()
 # ---------------------------------------------------------------- geometry (mm, torso frame)
-names = [v.get('name') for v in B.LINKS['torso'].findall('visual')]
-blk = B.GEOM['torso'][names.index('shoulder_block_0')][0].scale((1000, 1000, 1000))
+blk = B.NAMED[('torso', 'shoulder_block_0')].scale((1000, 1000, 1000))   # by name (was an index into GEOM: broke when the cable visuals came)
 sy = 1
 # v16: the servo's OUTPUT faces the gear (arm_cad frame S1); stand-in = servo + its sleeve's pocket filled (0.2 mm play)
 _F1 = B.AC.frames()['S1'][1]

@@ -58,8 +58,10 @@ def link(name, mass, com=(0, 0, 0), size=(0.05, 0.05, 0.05)):
         ET.SubElement(i, 'inertia', ixx=f'{mass * (b * b + c * c) / 12:.3e}', iyy=f'{mass * (a * a + c * c) / 12:.3e}',
                       izz=f'{mass * (a * a + b * b) / 12:.3e}', ixy='0', ixz='0', iyz='0')
     return l
+NAMED = {}                                                   # (link, visual name) -> manifold (every mesh visual)
 def vis(l, name, man, rgba, coll=False):
     """mesh visual (unique name per link: the Isaac importer nests same-named visuals); optional box collision"""
+    NAMED[(l.get('name'), name)] = man                                            # by name (GEOM has no entry for pure visuals)
     path = os.path.join(MESH, f'{l.get("name")}__{name}.stl'); write_stl(man, path)
     v = ET.SubElement(l, 'visual', name=name); ET.SubElement(v, 'origin', xyz='0 0 0', rpy='0 0 0')
     ET.SubElement(ET.SubElement(v, 'geometry'), 'mesh', filename=os.path.relpath(path, HERE))   # relative: the folder can move
