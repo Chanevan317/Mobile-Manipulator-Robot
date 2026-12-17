@@ -32,7 +32,9 @@ Masses are estimates: PLA at 0.781 g/cm3 effective, servos 55 g.
 | File | What it does |
 |---|---|
 | `build_mini.py` | builds the robot: writes `mini.urdf` and `meshes/` (about 1 min) |
-| `view_mini.py` | opens it in Isaac Sim (fixed base, a set pose) |
+| `view_mini.py [--demo]` | opens it in Isaac Sim (fixed base, a set pose; `--demo`: both arms move in a loop, gripper opening / closing) |
+| `isaac_test_mini.py [--hold]` | Isaac Sim tests, base fixed: every joint swept to its limits (-> `isaac_sweep_report.csv`), or 4 poses held 30 s under gravity (-> `isaac_hold_report.csv`). Ask before running: a few minutes each |
+| `mini_drives.py` | drive gains for Isaac (THE place): C001 direct 20 N m/rad / 1.9 N m, the 2:1 geared joints x 4 / 3.8 N m |
 | `check_mini.py` | full check, slow (~17 min): masses, print sizes, torques, joint sweeps, cable runs |
 | `check_quick.py` | quicker: masses, joint sweeps, torso inside, arm against torso |
 | `check_chain.py` | drag chain and cables against the robot at 4 lift heights |

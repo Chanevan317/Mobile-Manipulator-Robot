@@ -1,0 +1,61 @@
+pose,joint,unit,target,error,drift,status
+zero (arms hanging),lift,mm,0.0,0.0,0.0,OK
+zero (arms hanging),head_pan,deg,0.0,0.0,0.0,OK
+zero (arms hanging),left_shoulder_pitch,deg,0.0,0.022,0.0,OK
+zero (arms hanging),right_shoulder_pitch,deg,0.0,0.022,0.0,OK
+zero (arms hanging),head_tilt,deg,0.0,0.0,0.0,OK
+zero (arms hanging),left_shoulder_roll,deg,0.0,0.0,0.0,OK
+zero (arms hanging),right_shoulder_roll,deg,0.0,0.0,0.0,OK
+zero (arms hanging),left_elbow_pitch,deg,0.0,0.007,0.0,OK
+zero (arms hanging),right_elbow_pitch,deg,0.0,0.007,0.0,OK
+zero (arms hanging),left_forearm_roll,deg,0.0,0.0,0.0,OK
+zero (arms hanging),right_forearm_roll,deg,0.0,0.0,0.0,OK
+zero (arms hanging),left_wrist_pitch,deg,0.0,0.032,0.0,OK
+zero (arms hanging),right_wrist_pitch,deg,0.0,0.032,0.0,OK
+zero (arms hanging),left_wrist_pan,deg,0.0,0.058,0.0,OK
+zero (arms hanging),right_wrist_pan,deg,0.0,0.059,0.0,OK
+stretched forward (lift top),lift,mm,871.0,0.337,0.0,OK
+stretched forward (lift top),head_pan,deg,0.0,0.0,0.0,OK
+stretched forward (lift top),left_shoulder_pitch,deg,-90.0,1.17,0.0,OK
+stretched forward (lift top),right_shoulder_pitch,deg,-90.0,1.177,0.0,OK
+stretched forward (lift top),head_tilt,deg,0.0,0.003,0.0,OK
+stretched forward (lift top),left_shoulder_roll,deg,0.0,0.0,0.0,OK
+stretched forward (lift top),right_shoulder_roll,deg,0.0,0.0,0.0,OK
+stretched forward (lift top),left_elbow_pitch,deg,0.0,0.002,0.0,OK
+stretched forward (lift top),right_elbow_pitch,deg,0.0,0.002,0.0,OK
+stretched forward (lift top),left_forearm_roll,deg,0.0,0.075,0.0,OK
+stretched forward (lift top),right_forearm_roll,deg,0.0,0.075,0.0,OK
+stretched forward (lift top),left_wrist_pitch,deg,0.0,0.746,0.0,OK
+stretched forward (lift top),right_wrist_pitch,deg,0.0,0.747,0.0,OK
+stretched forward (lift top),left_wrist_pan,deg,0.0,0.001,0.0,OK
+stretched forward (lift top),right_wrist_pan,deg,0.0,0.002,0.0,OK
+out to the side (roll 90),lift,mm,300.0,0.332,0.0,OK
+out to the side (roll 90),head_pan,deg,0.0,0.0,0.0,OK
+out to the side (roll 90),left_shoulder_pitch,deg,0.0,0.023,0.0,OK
+out to the side (roll 90),right_shoulder_pitch,deg,0.0,0.025,0.0,OK
+out to the side (roll 90),head_tilt,deg,0.0,0.002,0.0,OK
+out to the side (roll 90),left_shoulder_roll,deg,90.0,0.864,0.0,OK
+out to the side (roll 90),right_shoulder_roll,deg,-90.0,0.868,0.0,OK
+out to the side (roll 90),left_elbow_pitch,deg,0.0,0.0,0.0,OK
+out to the side (roll 90),right_elbow_pitch,deg,0.0,0.0,0.0,OK
+out to the side (roll 90),left_forearm_roll,deg,0.0,0.041,0.0,OK
+out to the side (roll 90),right_forearm_roll,deg,0.0,0.039,0.0,OK
+out to the side (roll 90),left_wrist_pitch,deg,0.0,0.004,0.0,OK
+out to the side (roll 90),right_wrist_pitch,deg,0.0,0.003,0.0,OK
+out to the side (roll 90),left_wrist_pan,deg,0.0,0.348,0.0,OK
+out to the side (roll 90),right_wrist_pan,deg,0.0,0.342,0.0,OK
+"folded (elbow -100, wrist pitched)",lift,mm,300.0,0.334,0.0,OK
+"folded (elbow -100, wrist pitched)",head_pan,deg,0.0,0.0,0.0,OK
+"folded (elbow -100, wrist pitched)",left_shoulder_pitch,deg,-60.0,0.72,0.0,OK
+"folded (elbow -100, wrist pitched)",right_shoulder_pitch,deg,-60.0,0.736,0.0,OK
+"folded (elbow -100, wrist pitched)",head_tilt,deg,0.0,0.002,0.0,OK
+"folded (elbow -100, wrist pitched)",left_shoulder_roll,deg,0.0,0.065,0.0,OK
+"folded (elbow -100, wrist pitched)",right_shoulder_roll,deg,0.0,0.068,0.0,OK
+"folded (elbow -100, wrist pitched)",left_elbow_pitch,deg,-100.0,0.269,0.0,OK
+"folded (elbow -100, wrist pitched)",right_elbow_pitch,deg,-100.0,0.281,0.0,OK
+"folded (elbow -100, wrist pitched)",left_forearm_roll,deg,45.0,0.183,0.0,OK
+"folded (elbow -100, wrist pitched)",right_forearm_roll,deg,45.0,0.142,0.0,OK
+"folded (elbow -100, wrist pitched)",left_wrist_pitch,deg,60.0,0.71,0.0,OK
+"folded (elbow -100, wrist pitched)",right_wrist_pitch,deg,60.0,0.716,0.0,OK
+"folded (elbow -100, wrist pitched)",left_wrist_pan,deg,0.0,0.076,0.0,OK
+"folded (elbow -100, wrist pitched)",right_wrist_pan,deg,0.0,0.103,0.0,OK

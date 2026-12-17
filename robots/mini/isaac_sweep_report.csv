@@ -1,0 +1,18 @@
+joint,unit,limit_lo,limit_hi,reached_lo,reached_hi,max_tracking_error,final_error,status
+lift,mm,0.0,871.0,0.0,870.7,1.35,0.0,OK
+head_pan,deg,-90.0,90.0,-90.0,90.0,6.04,0.0,OK
+left_shoulder_pitch,deg,-145.0,25.0,-144.3,24.5,4.55,0.02,OK
+right_shoulder_pitch,deg,-145.0,25.0,-144.3,24.5,4.55,0.02,OK
+head_tilt,deg,-20.0,60.0,-20.0,60.0,2.7,0.0,OK
+left_shoulder_roll,deg,-5.0,100.0,-4.9,99.1,4.07,0.0,OK
+right_shoulder_roll,deg,-100.0,5.0,-99.1,4.9,3.97,0.0,OK
+left_elbow_pitch,deg,-110.0,0.0,-109.4,-0.0,3.93,0.01,OK
+right_elbow_pitch,deg,-110.0,0.0,-109.4,-0.0,3.93,0.01,OK
+left_forearm_roll,deg,-120.0,120.0,-120.0,120.0,7.0,0.0,OK
+right_forearm_roll,deg,-120.0,120.0,-120.0,120.0,7.0,0.0,OK
+left_wrist_pitch,deg,-100.0,100.0,-99.3,99.3,6.76,0.03,OK
+right_wrist_pitch,deg,-100.0,100.0,-99.3,99.3,6.76,0.03,OK
+left_wrist_pan,deg,-90.0,55.0,-89.7,54.8,4.7,0.06,OK
+right_wrist_pan,deg,-55.0,90.0,-54.8,89.7,5.01,0.06,OK
+left_gripper (6 joints),deg,0.0,47.8,0.0,47.8,1.65,0.0,OK
+right_gripper (6 joints),deg,0.0,47.8,0.0,47.8,1.65,0.0,OK

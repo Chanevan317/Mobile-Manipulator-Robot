@@ -1,6 +1,6 @@
 """Isaac viewer for mini v0 (experiment). Foot pinned; force drives hold a display pose.
 Run: OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python view_mini.py
-Options: --headless --duration S (stability check), --zero (all joints at 0)."""
+Options: --headless --duration S (stability check), --zero (all joints at 0), --demo (arms move in a loop)."""
 import argparse, os, sys, math
 import xml.etree.ElementTree as ET
 here = os.path.dirname(os.path.abspath(__file__))
@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 ap = argparse.ArgumentParser()
 ap.add_argument('--headless', action='store_true'); ap.add_argument('--duration', type=float, default=0.0)
 ap.add_argument('--zero', action='store_true')
+ap.add_argument('--demo', action='store_true', help='both arms run through a loop of moves (gripper opens / closes)')
 args = ap.parse_args()
 import sim_app
 app = sim_app.start(args.headless)
@@ -16,6 +17,7 @@ from pxr import Usd, UsdLux, UsdPhysics, UsdShade, Sdf, Gf
 from isaacsim.asset.importer.urdf import _urdf
 from isaacsim.core.api import World
 from isaacsim.core.prims import SingleArticulation as Articulation
+from isaacsim.core.utils.types import ArticulationAction
 
 DEG = math.pi / 180
 # display pose (degrees / metres): lift up a bit, left arm reaching forward to a shelf, right arm resting, head tilted down
@@ -25,12 +27,8 @@ POSE = {} if args.zero else {
     **{'left_' + g: 25 for g in ('crank_a', 'crank_b', 'finger_a', 'finger_b', 'rocker_a', 'rocker_b')},   # gripper half open
     'right_shoulder_pitch': -25, 'right_shoulder_roll': -6, 'right_elbow_pitch': -80, 'right_wrist_pitch': -40, 'right_wrist_pan': -20,
     'head_pan': 10, 'head_tilt': 35}
-def gains(n):            # (kind, kp, kd, fmax) SI, STS3215 values from the repo's drives.py; shoulder pitch = 2:1 belt
-    if 'roller' in n: return ('angular', 0., 0., 0.)          # passive mecanum rollers (repo drives.py)
-    if n.startswith('wheel'): return ('angular', 0., 2., 6.)   # wheels: velocity-driven; here just held by damping
-    if n == 'lift': return ('linear', 100000., 2000., 2000.)
-    if n.endswith('shoulder_pitch'): return ('angular', 80., 3., 3.8)
-    return ('angular', 20., 0.8, 1.9)
+sys.path.insert(0, here)
+import mini_drives                                             # gains: THE place (geared joints 3.8 N m)
 
 world = World(stage_units_in_meters=1.0, physics_dt=1 / 240.0, rendering_dt=1 / 60.0)
 world.scene.add_ground_plane()
@@ -48,15 +46,7 @@ top = '/mini'
 add_reference_to_stage(usd_path=usd, prim_path=top)
 roots = [str(p.GetPath()) for p in stage.Traverse() if str(p.GetPath()).startswith(top + '/') and p.HasAPI(UsdPhysics.ArticulationRootAPI)]
 assert len(roots) == 1, roots
-n = 0
-for prim in stage.Traverse():
-    if not str(prim.GetPath()).startswith(top + '/'): continue
-    if not (prim.IsA(UsdPhysics.RevoluteJoint) or prim.IsA(UsdPhysics.PrismaticJoint)): continue
-    kind, kp, kd, fm = gains(prim.GetName())
-    if kind == 'angular': kp, kd = kp * DEG, kd * DEG
-    d = UsdPhysics.DriveAPI.Apply(prim, kind); d.CreateTypeAttr().Set('force')
-    d.CreateStiffnessAttr().Set(kp); d.CreateDampingAttr().Set(kd); d.CreateMaxForceAttr().Set(fm)
-    d.CreateTargetPositionAttr().Set(float(POSE.get(prim.GetName(), 0.0))); n += 1
+n = mini_drives.apply(stage, top, POSE)
 print('drives', n)
 for prim in stage.Traverse():
     if prim.GetName() in ('left_elbow_pitch', 'left_shoulder_pitch') and (prim.IsA(UsdPhysics.RevoluteJoint)):
@@ -109,8 +99,45 @@ robot.set_joint_positions(q0)
 if not args.headless:
     from isaacsim.core.utils.viewports import set_camera_view
     set_camera_view(eye=[1.6, -1.2, 1.25], target=[0.05, 0.0, 0.75])
+# demo loop: keyframes for the LEFT arm (deg; lift m; 'jaw' = gripper opening), the right arm mirrors them half a loop later
+GR = ('crank_a', 'crank_b', 'rocker_a', 'rocker_b', 'finger_a', 'finger_b')
+KEYS = [  # (seconds to get there, pose)
+    (2.0, dict(lift=0.35)),
+    (2.5, dict(lift=0.35, shoulder_pitch=-70, shoulder_roll=8, elbow_pitch=-45, wrist_pitch=-20, wrist_pan=10, jaw=40)),
+    (1.2, dict(lift=0.35, shoulder_pitch=-70, shoulder_roll=8, elbow_pitch=-45, wrist_pitch=-20, wrist_pan=10, jaw=8)),
+    (2.5, dict(lift=0.50, shoulder_pitch=-110, shoulder_roll=15, elbow_pitch=-20, forearm_roll=60, wrist_pitch=-40, jaw=8)),
+    (2.5, dict(lift=0.50, shoulder_pitch=-30, shoulder_roll=85, elbow_pitch=-60, forearm_roll=90, wrist_pitch=30, wrist_pan=40, jaw=8)),
+    (2.5, dict(lift=0.40, shoulder_pitch=-60, shoulder_roll=0, elbow_pitch=-100, forearm_roll=-45, wrist_pitch=60, wrist_pan=-30, jaw=8)),
+    (1.2, dict(lift=0.40, shoulder_pitch=-60, shoulder_roll=0, elbow_pitch=-100, forearm_roll=-45, wrist_pitch=60, wrist_pan=-30, jaw=40)),
+    (2.5, dict(lift=0.35, jaw=0)),
+]
+T_LOOP = sum(t for t, _ in KEYS)
+def arm_at(t):
+    t = t % T_LOOP
+    prev = KEYS[-1][1]
+    for dt, p in KEYS:
+        if t <= dt:
+            a = 0.5 - 0.5 * math.cos(math.pi * t / dt)
+            ks = set(prev) | set(p)
+            return {k_: prev.get(k_, 0.0) + (p.get(k_, 0.0) - prev.get(k_, 0.0)) * a for k_ in ks}
+        t -= dt; prev = p
+    return KEYS[-1][1]
+def demo_targets(t):
+    q = q0.copy()
+    for side, sg, ph in (('left', 1, 0.0), ('right', -1, T_LOOP / 2)):
+        p = arm_at(t + ph)
+        for j, v in p.items():
+            if j == 'lift': continue
+            for jn in ([f'{side}_{g}' for g in GR] if j == 'jaw' else [f'{side}_{j}']):
+                if jn in names: q[names.index(jn)] = v * DEG * (sg if j in ('shoulder_roll', 'wrist_pan') else 1)
+    if 'lift' in names: q[names.index('lift')] = arm_at(t)['lift']
+    if 'head_pan' in names: q[names.index('head_pan')] = 25 * DEG * math.sin(2 * math.pi * t / T_LOOP)
+    if 'head_tilt' in names: q[names.index('head_tilt')] = 35 * DEG
+    return q
 k, steps = 0, int(args.duration * 60)
 while app.is_running() and (steps <= 0 or k < steps):
+    if args.demo:
+        robot.apply_action(ArticulationAction(joint_positions=demo_targets(k / 60.0), joint_indices=np.arange(len(names))))
     if args.headless:
         for _ in range(4): world.step(render=False)
     else:
