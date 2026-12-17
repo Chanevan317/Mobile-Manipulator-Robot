@@ -359,14 +359,14 @@ def arm(side, sy):
     ac_put(l1, 'shoulder', sy)
     # J2 shoulder roll (axis x): fork on the roll servo; v5: arm 6 mm off the torso side, no inward roll
     l2 = link(p + 'upper_arm', 0.2)
-    joint(p + 'shoulder_roll', 'revolute', p + 'shoulder', p + 'upper_arm', (0, sy * 0.035, -0.040), axis='1 0 0',
-          lo=D(0) if sy > 0 else D(-60), hi=D(60) if sy > 0 else D(0))
-    # 2026-12-17: 0..60 (the parts allow 0..100): on the C001 (1.9 N m) with up to 100 g in the hand, the roll needs at most
-    # 73 % of stall within 60 deg, 86 % at 100 deg (arm straight out sideways). Widen it here if a task needs it.
+    # v17: geared 2:1 like the pitch / elbow (only C001 7.4 V servos: direct, the roll needed up to 107 % of stall), axis 7 mm further out
+    joint(p + 'shoulder_roll', 'revolute', p + 'shoulder', p + 'upper_arm', (0, sy * AC.ROLL[1] / 1000, AC.ROLL[2] / 1000), axis='1 0 0',
+          lo=D(0) if sy > 0 else D(-100), hi=D(100) if sy > 0 else D(0), effort=3.8, vel=2.35)
     ac_put(l2, 'upper_arm', sy)
     # J3 elbow (axis y), geared 2:1 like the shoulder: 3.8 N m, 2.35 rad/s
     l3 = link(p + 'forearm', 0.15)
-    joint(p + 'elbow_pitch', 'revolute', p + 'upper_arm', p + 'forearm', (0, 0, -EZ), axis='0 1 0', lo=D(-115), hi=D(0), effort=3.8, vel=2.35)
+    # v17: -110 (was -115): folded further, the forearm reaches the roll frame's bearing plate
+    joint(p + 'elbow_pitch', 'revolute', p + 'upper_arm', p + 'forearm', (0, 0, -EZ), axis='0 1 0', lo=D(-110), hi=D(0), effort=3.8, vel=2.35)
     ac_put(l3, 'forearm', sy)
     # J4 forearm roll (axis z)
     l4 = link(p + 'forearm_lower', 0.12)

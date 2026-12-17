@@ -15,23 +15,34 @@ low-gear **C046 (pan) / C044 (tilt)**; the camera is light. All are 7.4 V, so th
 
 **Payload: up to 100 g in the hand** (for validating the next steps with real actuators).
 
-| Joint | Servo | Drive | Highest load (100 g in the hand, gravity, 20,000 poses) | Torque limit to set |
+| Joint | Servo | Drive | Highest load (100 g in the hand, gravity, 3,000-6,000 random poses) | Torque limit to set |
 |---|---|---|---|---|
-| shoulder pitch | C001 | 2:1 gears (3.8 N m) | 48 % | 65 % (protects the printed teeth) |
-| shoulder roll | C001 | direct | 70 % (95 % of poses: under 43 %) | none |
-| elbow | C001 | 2:1 gears (3.8 N m) | 26 % | 65 % |
-| forearm roll | C001 | direct | 23 % | none |
-| wrist pitch | C001 | direct | 23 % | none |
+| shoulder pitch | C001 | 2:1 gears (3.8 N m) | 49 % | 65 % (protects the printed teeth) |
+| shoulder roll | C001 | **2:1 gears (3.8 N m)** | 41 % (95 % of poses: under 29 %) | 65 % |
+| elbow | C001 | 2:1 gears (3.8 N m) | 28 % | 65 % |
+| forearm roll | C001 | direct | 24 % | none |
+| wrist pitch | C001 | direct | 24 % | none |
 | wrist pan | C001 | direct | 13 % | none |
 | gripper | C001 | parallel twin claw (geared cranks) | grip force | 50 % (~13-17 N per jaw; protects the printed gear sectors) |
 | head pan / tilt | C046 / C044 | direct | small | none |
 
-**Shoulder roll range: 0..60° in the URDF** (the printed parts allow 0..100°). The roll is the weakest joint: with the arm
-lifted straight out sideways and 100 g in the hand it would need 86 % of the C001's stall; within 60° it needs at most
-70 %. If a task needs more, widen the limit in `build_mini.py`, but don't hold the arm out sideways for long (the servo
-gets hot and its overload protection cuts the torque). For more payload later, the roll would need a 2:1 gear like the
-pitch and elbow (designed and checked on 2026-12-17 as v17, then dropped as too bulky for now; it is in the git history,
-commit 80a7882).
+**Shoulder roll: geared 2:1, range 0..100°** (2026-12-17). Driven directly it needed up to 86 % of the C001's stall with
+the arm out sideways and 100 g in the hand, so it was limited to 0..60°. With the gear it needs at most 41 % of 3.8 N m over
+the full 0..100°.
+
+**How much the arm can carry** (gravity only, worst pose over the whole range, % of 3.8 N m):
+
+| In the hand | Shoulder pitch | Shoulder roll |
+|---|---|---|
+| 0 g | 38 % | 31 % |
+| 100 g | 49 % | 41 % |
+| 200 g | 61 % | 51 % |
+| 300 g | 72 % | 61 % |
+| 400 g | 84 % | 71 % |
+| 500 g | 95 % | 82 % |
+
+The shoulder pitch is now the limit: at the 65 % torque limit (printed teeth) it holds about **230 g** in every pose.
+**Recommended: 100-150 g**, which leaves margin for fast moves. The other joints stay under 41 % up to 400 g.
 
 The C044 / C046 are weaker (~1.0 / ~0.8 N m, estimated from their gear ratios), so they stay off the arm. **Spare:** if a
 C001 breaks, the wrist pan (13 %) can run on a C044 for a while.
@@ -55,11 +66,19 @@ The sim model had real-life problems. They are fixed in this CAD:
 4. **Gears and hubs held in place.** Each 40-tooth gear sits on keys on a hollow printed hub (39.9 mm, the SCARA arm's
    fit) that turns in two 6808 bearings. The stack (collar, bearing, gear, bearing, ring or cheek) is clamped by
    3 x M3 x 6 into heat-set inserts in the hub end. Each bearing seat has a 1 mm lip, so the bearings can't walk out.
-5. **Stiffer upper arm.** The first FEA showed the upper arm bending 1.5 mm under normal loads (it hung on one 8 mm
+5. **Stiffer upper arm** (v16 fork; the geared roll in item 7 replaced the fork with a core on 2 bearings). The first FEA showed the upper arm bending 1.5 mm under normal loads (it hung on one 8 mm
    prong). Now the output prong is 19 mm thick and a second web ties both prongs into a box: 0.7 mm.
 6. The forearm roll joint moved 4 mm up (no change to the arm's motion: it turns about its own axis), to make room for
    the wrist block's horn screws.
-7. **Gripper: parallel twin claw** (2026-12-17; was a rack-and-pinion gripper on an MGN9 rail, and you have one rail for
+7. **Geared shoulder roll** (2026-12-17, the v17 design brought back). The roll servo sits 45 mm above the roll axis in
+   a shoulder frame; its 20 T pinion drives a 40 T gear sector printed on the upper arm. The upper arm turns on 2 x 6808
+   in the frame's side plates, on two printed pins. Because of it:
+   - the shoulder is two printed parts: the pitch hub (in the torso bearings) and the roll frame, joined by 6 x M3;
+   - the roll axis is 7 mm further out (the gear sector stays clear of the torso side when it swings in), so the arms
+     are 14 mm further apart;
+   - the elbow folds to -110° (was -115°): further, the forearm would touch the frame's bearing plate;
+   - the moving arm is about 150 g heavier (~900 g from the shoulder hub on: 2 bearings, the frame, the pins).
+8. **Gripper: parallel twin claw** (2026-12-17; was a rack-and-pinion gripper on an MGN9 rail, and you have one rail for
    two arms). See the picture `preview_gripper.png` and the next section.
 
 ## The gripper: parallel twin claw
@@ -122,11 +141,11 @@ Per arm (x 2 for the robot):
 | Part | Qty / arm | Where | Status |
 |---|---|---|---|
 | STS3215 C001 servo | 7 | every joint (the shoulder pitch one sits in the torso) | you have 14 |
-| 6808-2RS bearing 40 x 52 x 7 | 4 | 2 shoulder (in the torso block), 2 elbow | you have 16 |
-| M3 heat-set inserts (your kit, 5.0 mm OD) | 22 | hub ends, forearm, gripper palm (5) and fingers (8) | have |
-| M3 x 6 socket head | 49 | horns, pinions, gripper crank, hub rings, cheek | buy |
+| 6808-2RS bearing 40 x 52 x 7 | 6 | 2 shoulder pitch (in the torso block), 2 shoulder roll, 2 elbow | you have 16 (12 used) |
+| M3 heat-set inserts (your kit, 5.0 mm OD) | 32 | hub ends, hub flange (6), upper arm core (6), forearm, gripper palm (5) and fingers (8) | have |
+| M3 x 6 socket head | 51 | horns, pinions, gripper crank, hub rings, roll frame, cheek | buy |
 | M3 x 25 socket head (DIN 912) | 9 | gripper pins (7) + front cover (2) | buy |
-| M3 x 12 socket head | 4 | Fin Ray fingers onto their tongues | buy |
+| M3 x 12 socket head | 10 | roll pins into the upper arm (6), Fin Ray fingers onto their tongues (4) | buy |
 | M2 x 8 self-tapping | 4 | wrist camera board | buy (or the camera's own screws) |
 | M3 x 10 socket head + M3 nut | 2 + 2 | wrist camera tilt lock | buy |
 | HD USB Camera, 32 x 32 board | 1 | wrist | have |
@@ -144,37 +163,41 @@ Material: not chosen yet. The FEA assumed PETG (30 MPa along the layers, 15 MPa 
 
 The files in `print_ready_stl/` are already turned for printing (the layer direction chosen for strength, the flattest
 face on the bed). Most parts need supports under the servo clamps and bearing seats. Every part fits the A1 (largest:
-the upper arm, 128 x 60 x 78 mm).
+the upper arm, 146 x 66 x 70 mm).
 
 | # | Part | Size (mm) | cm3 | Notes |
 |---|---|---|---|---|
 | 01 | pinion_shoulder | 33 x 33 x 14 | 6.8 | 20 T m1.5, 100 % infill |
-| 02 | shoulder_bracket | 48 x 48 x 80 | 60.5 | hub + flange + roll servo clamp |
+| 02 | shoulder_hub | 52 x 52 x 37 | 29.4 | pitch hub + flange (6 inserts) |
 | 03 | gear40_shoulder | 63 x 63 x 15 | 19.2 | 40 T m1.5, 100 % infill |
 | 04 | hub_ring_shoulder | 44 x 44 x 3 | 2.8 | |
-| 05 | upper_arm | 128 x 60 x 78 | 64.5 | fork, elbow servo clamp, 2 bearing plates, cable clip |
-| 06 | pinion_elbow | 33 x 33 x 14 | 6.8 | 100 % infill |
-| 07 | forearm | 107 x 62 x 40 | 59.0 | hub + inner cheek + roll servo clamp |
-| 08 | forearm_cheek | 106 x 62 x 13 | 25.9 | outer cheek, outer face up (2 cable clips) |
-| 23 | elbow_washer | 44 x 44 x 2 | 1.8 | 2 mm washer under the outer cheek (was the cheek's collar) |
-| 09 | gear40_elbow | 63 x 63 x 16 | 19.4 | 100 % infill |
-| 10 | wrist_block | 28 x 29 x 43 | 12.9 | on the roll horn, holds the wrist pitch servo, cable clip |
-| 11 | wrist_fork | 90 x 67 x 36 | 31.0 | holds the wrist pan servo, cable clip |
-| 12 | hand | 90 x 86 x 85 | 58.6 | fork on the wrist-pan servo + gripper servo clamp + palm with 5 inserts, cable clip |
-| 13 | front_cover | 49 x 70 x 53 | 18.0 | holds the 3 pivot pins at the front + the 2 cheeks of the camera tilt |
-| 22 | camera_cradle | 24 x 37 x 41 | 8.4 | holds the camera board; pivot tube with 2 nut slots |
-| 14 | crank_a | 52 x 21 x 7 | 4.4 | gear sector + crank, 100 % infill |
-| 15 | crank_b | 52 x 25 x 16 | 6.4 | gear sector + crank on the servo horn, 100 % infill |
-| 16 | rocker_a | 48 x 12 x 6 | 3.2 | parallel link (same shape as rocker_b) |
-| 17 | rocker_b | 48 x 12 x 6 | 3.2 | parallel link |
-| 18 | finger_a | 28 x 30 x 24 | 10.8 | rigid finger: 2 pin inserts + tongue with 2 inserts |
-| 19 | finger_b | 28 x 30 x 24 | 10.8 | rigid finger |
-| 20 | finray_a | 52 x 18 x 22 | 7.0 | **TPU 95A**, bright colour, no supports (profile flat on the bed) |
-| 21 | finray_b | 52 x 18 x 22 | 7.0 | **TPU 95A** |
+| 05 | shoulder_frame | 114 x 67 x 86 | 100.9 | roll bearings + roll servo clamp, cable hole + clip |
+| 06 | pinion_roll | 33 x 33 x 14 | 6.8 | 20 T m1.5, 100 % infill |
+| 07 | roll_pin_a | 44 x 44 x 10 | 6.9 | 100 % infill |
+| 08 | roll_pin_b | 44 x 44 x 10 | 6.9 | 100 % infill |
+| 09 | upper_arm | 146 x 66 x 70 | 90.3 | roll core + 40 T sector, elbow servo clamp, 2 elbow bearing plates; sector teeth 100 % (modifier) |
+| 10 | pinion_elbow | 33 x 33 x 14 | 6.8 | 100 % infill |
+| 11 | forearm | 107 x 62 x 40 | 59.0 | hub + inner cheek + roll servo clamp |
+| 12 | forearm_cheek | 106 x 62 x 13 | 25.9 | outer cheek, outer face up (2 cable clips) |
+| 13 | gear40_elbow | 63 x 63 x 16 | 19.4 | 100 % infill |
+| 14 | wrist_block | 28 x 29 x 43 | 12.9 | on the roll horn, holds the wrist pitch servo, cable clip |
+| 15 | wrist_fork | 90 x 67 x 36 | 31.0 | holds the wrist pan servo, cable clip |
+| 16 | hand | 90 x 86 x 85 | 58.6 | fork on the wrist-pan servo + gripper servo clamp + palm with 5 inserts, cable clip |
+| 17 | front_cover | 49 x 70 x 53 | 18.0 | holds the 3 pivot pins at the front + the 2 cheeks of the camera tilt |
+| 18 | crank_a | 52 x 21 x 7 | 4.4 | gear sector + crank, 100 % infill |
+| 19 | crank_b | 52 x 25 x 16 | 6.4 | gear sector + crank on the servo horn, 100 % infill |
+| 20 | rocker_a | 48 x 12 x 6 | 3.2 | parallel link (same shape as rocker_b) |
+| 21 | rocker_b | 48 x 12 x 6 | 3.2 | parallel link |
+| 22 | finger_a | 28 x 30 x 24 | 10.8 | rigid finger: 2 pin inserts + tongue with 2 inserts |
+| 23 | finger_b | 28 x 30 x 24 | 10.8 | rigid finger |
+| 24 | finray_a | 52 x 18 x 22 | 7.0 | **TPU 95A**, bright colour, no supports (profile flat on the bed) |
+| 25 | finray_b | 52 x 18 x 22 | 7.0 | **TPU 95A** |
+| 26 | camera_cradle | 24 x 37 x 41 | 8.4 | holds the camera board; pivot tube with 2 nut slots |
+| 27 | elbow_washer | 44 x 44 x 2 | 1.8 | 2 mm washer under the outer cheek |
 
-About 420 cm3 per arm. `print_list.csv` has the same list.
+About 565 cm3 per arm (solid; ~600 g of PETG at these settings with supports, + 14 g TPU). `print_list.csv` has the same list.
 
-**Before the real prints:** print the shoulder bracket's clamp and one 6808 seat as a test (the clamp and seat fits are
+**Before the real prints:** print the roll frame's clamp and one 6808 seat as a test (the clamp and seat fits are
 the leader's and the follower's, but on a new printer profile they can still be tight).
 
 ## Assembly (each arm)
@@ -186,16 +209,25 @@ Order matters: some screws can't be reached later.
       outside).
    2. Slide the shoulder-pitch servo into its sleeve from the inside (sockets toward the robot's middle), 2 x M2 x 6
       through the lip into the output face. Screw the 20 T pinion onto the output horn (4 x M3 x 6).
-   3. Drop the 40 T gear into the gap, keys lined up. Push the shoulder bracket's hub in from outside through the outer
-      bearing, the gear and the inner bearing. Mesh: the teeth line up when the arm hangs straight down.
+   3. Drop the 40 T gear into the gap, keys lined up. Push the shoulder hub in from outside through the outer bearing,
+      the gear and the inner bearing. Mesh: the teeth line up when the arm hangs straight down.
    4. Screw the hub ring onto the hub end from inside (3 x M3 x 6 into the inserts).
-2. **Shoulder roll:** slide the roll servo into the bracket's clamp from below (rear end first), 4 x M2 x 6. Run its
-   cable through the hub (from the torso) before.
+2. **Roll frame:**
+   1. Press the two roll 6808 bearings into the frame's side plates from the inside (lips outside).
+   2. Screw the 20 T pinion onto the roll servo's output horn (4 x M3 x 6), then slide the servo up into the frame's
+      clamp from below (rear end first, output toward the gear side), 4 x M2 x 6.
+   3. Run the pitch servo's cable out of the hub bore through the hole in the frame's back plate, then screw the frame
+      onto the hub flange (6 x M3 x 6 from outside). Plug the cable into the roll servo.
+   4. Plug the roll → elbow cable into the roll servo and push its other end out through the 10 mm hole in the outer
+      side strut (+x side).
 3. **Upper arm:**
    1. Press the 2 elbow bearings into the plates from the gap (lips outside). Put the elbow servo into its clamp (rear
       end first), 4 x M2 x 6, then the 20 T pinion on its output horn (4 x M3 x 6).
-   2. Hang the upper arm on the roll servo: the thick prong on the output horn, the other on the idler disc (4 + 4 x
-      M3 x 6 from outside).
+   2. With the roll servo at its zero position (table below), lift the upper arm up between the frame's side plates
+      from below: the gear sector meshes with the pinion, the core lines up with the bearings.
+   3. Push the two roll pins in from outside through the bearings and screw them into the core (3 x M3 x 12 each).
+   4. Cable: down the outer side plate into the clip on its tab, past the end of the +x roll pin (on the roll axis), down
+      the outside of the upper arm and round to the elbow servo.
 4. **Elbow:** put the 40 T gear into the gap between the plates (keys lined up, forearm hanging straight). Push the
    forearm's hub in from the inner side. Put the 2 mm washer and the outer cheek on (clips outside) and screw them to the
    hub end (3 x M3 x 6) and the cheek to the forearm (3 x M3 x 6).
@@ -223,7 +255,8 @@ down, jaws closed) lands at these servo positions:
 | Joint | Joint range | Servo turns | Servo position at the zero pose |
 |---|---|---|---|
 | shoulder pitch (2:1) | -145° .. 25° | 340° | 60° (position 683) from the servo's end on the side 'arm back' turns it: arm back then uses 50°, arm up 290°, 10° spare at each end |
-| elbow (2:1) | -115° .. 0° | 230° | 65° (position 740) from the servo's end on the side 'forearm back' would turn it (65° spare at each end) |
+| shoulder roll (2:1) | 0° .. 100° | 200° | 80° (position 910) from the servo's end on the side 'arm in' would turn it (80° spare at each end) |
+| elbow (2:1) | -110° .. 0° | 220° | 70° (position 796) from the servo's end on the side 'forearm back' would turn it (70° spare at each end) |
 | gripper | 0 (closed) .. 48° (open) | 48° | closed jaws 24° (273 steps) to one side of the middle (2048), so the stroke is centred |
 | every direct joint | as in the URDF | = joint | the middle (2048) |
 
@@ -246,7 +279,9 @@ USB cable (~3 mm) runs beside them from the hand to the USB hub in the torso. Th
 
 - **Shoulder pitch:** through the hollow shoulder hub, on the axis (the cable only twists).
 - **Elbow:** over the open end of the elbow hub on the outer cheek, on the axis, to a clip just under it.
-- **Roll joints and the wrist (shoulder roll, wrist pitch, wrist pan):** the plugs sit in the 8 mm gap between the
+- **Shoulder roll:** out of the roll servo's gap through a hole in the frame's outer strut, down the side plate to a
+  clip, then past the end of the roll pin, on the roll axis (no loop needed), and down the outside of the upper arm.
+- **Wrist joints (wrist pitch, wrist pan):** the plugs sit in the 8 mm gap between the
   servo's socket face and the fork prong. The cable leaves the gap on the side the fork never sweeps, and a short loop
   goes to a clip near the axis.
 - **Forearm roll (±120°):** a loop round the roll servo, from a clip low on the outer cheek to a clip on the wrist block.
@@ -254,13 +289,13 @@ USB cable (~3 mm) runs beside them from the hand to the USB hub in the torso. Th
 
 | Hop | Crosses | Route | Longest run (+8 % for bends) | Cable |
 |---|---|---|---|---|
-| shoulder pitch → shoulder roll | shoulder pitch | up inside the torso, through the shoulder hub, out of the bracket's channel, down into the roll servo's gap | 191 mm | 20 cm (tightest) |
-| shoulder roll → elbow | shoulder roll | out of the gap on the +y side, loop to the clip on the upper arm's prong, down the prong to the elbow servo | 138 mm | 20 cm |
+| shoulder pitch → shoulder roll | shoulder pitch | up inside the torso, through the shoulder hub, out of the frame's back plate, up to the roll servo's sockets | 192 mm | 20 cm (tight) |
+| shoulder roll → elbow | shoulder roll | through the hole in the frame's outer strut, down the side plate to its clip, past the roll pin's end (on the axis), down the outside of the upper arm round to the elbow servo | 200 mm | 20 cm (**tightest, no spare**: keep a 25-30 cm cable at hand) |
 | elbow → forearm roll | elbow | down over the elbow axis to the clip under it, down the outer cheek, round its front edge into the gap over the roll servo | 170 mm | 20 cm |
 | forearm roll → wrist pitch | forearm roll | out of the gap, round the cheek, clip low on the cheek, loop round the roll servo to the wrist block's clip, into the pitch servo's gap from above | 189 mm | 20 cm (tight) |
 | wrist pitch → wrist pan | wrist pitch | out of the top of the gap, over the prong's face to the clip just under the axis, down the prong into the pan servo's gap | 145 mm | 20 cm |
 | wrist pan → gripper | wrist pan | down the gap and under the pan servo, loop to the palm clip, over the palm to the gripper servo at the back of the hand | 178 mm | 20 cm |
-| wrist camera → torso USB hub | all six | out of the cradle's free end, over the pivot tube beside the hand's prong, under the pan servo, then with the servo cables (through each socket gap beside the plugs, the shoulder hub) | 911 mm | **at least 1 m** |
+| wrist camera → torso USB hub | all six | out of the cradle's free end, over the pivot tube beside the hand's prong, under the pan servo, then with the servo cables (through each socket gap beside the plugs, the strut hole, the shoulder hub) | 976 mm | **at least 1 m** |
 
 **Clips** (6 per arm, printed with the parts, the SO-100 cable holder): a U 6 mm wide and 5.8 mm deep, with two lips at the top
 that leave a 3.4 mm opening. Press the servo cable in (flat, on the bottom), then the camera cable on top, and put a strip
@@ -269,7 +304,7 @@ supports are needed:
 
 | Clip | On | Holds |
 |---|---|---|
-| upper_arm_prong | upper arm, outer face of the idler prong | roll → elbow, camera |
+| roll_side | roll frame, tab on the outer side plate, above the roll pin | roll → elbow, camera |
 | elbow_axis | outer cheek, just under the elbow axis | elbow → forearm roll, camera |
 | forearm_cheek_low | outer cheek, low | forearm roll → wrist pitch, camera |
 | wrist_block | wrist block, outer face | forearm roll → wrist pitch, camera |
@@ -284,7 +319,7 @@ supports are needed:
 **Leave slack in every loop:** with the joint at mid-range, push the cable so the loop is loose (about 1.5 times the
 straight span), then tape it. Move each joint through its full range by hand before switching on, and watch that no loop
 gets pulled tight or caught in a gear. Not checked: the cables against each other inside the socket gaps (two plugs +
-the camera cable), the curled-up poses where the arm already touches itself (elbow -115° with the wrist at -100°), and
+the camera cable), the curled-up poses where the arm already touches itself (elbow -110° with the wrist at -100°), and
 the camera cable's route inside the torso.
 
 ## Checks (all without the simulator)
@@ -293,8 +328,8 @@ Run from `robots/mini` with the `env_isaaclab` conda env.
 
 | Script | What | Result (2026-12-17) |
 |---|---|---|
-| `check_arm.py` | every part against every other part at the zero pose; every joint over its whole range (gears turning with it, the gripper over its stroke with its gear sectors meshing); 96 shoulder / roll / elbow and 400 wrist joint combinations | no contacts at the zero pose or in any single-joint sweep; shoulder / roll / elbow combinations 0 / 96. Wrist combinations 16 / 400, all with the elbow fully bent (-115°) and the wrist pitched -100°: the hand curls back into the torso. The planner has to avoid that, it is not a design fault |
-| `fea_arm.py` | voxel FEA of the 6 load-carrying parts: 1.3 g + 3 m/s2 braking with 300 g in the hand, a 50 N crash on the stretched hand, the elbow stalling | lowest safety factor in the print orientation: normal loads 6.9 (upper arm) to 37; 50 N crash: shoulder bracket 3.8, upper arm 2.2, forearm 4.6, wrist block 5.4, wrist fork 3.7, hand 2.6 (the twin-claw palm; long Fin Ray fingers = longer lever) |
+| `check_arm.py` | every part against every other part at the zero pose; every joint over its whole range (gears turning with it, the gripper over its stroke with its gear sectors meshing); 96 shoulder / roll / elbow and 400 wrist joint combinations | no contacts at the zero pose or in any single-joint sweep; shoulder / roll / elbow combinations 0 / 96. Wrist combinations 12 / 400, all with the elbow fully bent (-110°) and the wrist pitched -100°: the hand curls back into the torso. The planner has to avoid that, it is not a design fault |
+| `fea_arm.py` | voxel FEA of the 6 load-carrying parts: 1.3 g + 3 m/s2 braking with 300 g in the hand, a 50 N crash on the stretched hand, the elbow stalling | lowest safety factor in the print orientation: normal loads 6.9 or more; 50 N crash: shoulder (hub + roll frame) 3.4, upper arm 3.4, forearm 4.6, wrist block 5.4, wrist fork 3.7, hand 2.6 (the twin-claw palm; long Fin Ray fingers = longer lever) |
 | `fea_shoulder_block.py` | the torso's shoulder block (now with the turned-over servo) | crash SF 2.4 (on its side), normal loads SF > 20 |
 | `torque_scan.py mini.urdf 0.1` | gravity torque of every joint over 20,000 random poses, 100 g in the hand | see the servo table |
 | `check_quick.py` | the whole robot (old sweep without turning gears: the gear-tooth overlaps it lists are expected) | arm against torso clear |

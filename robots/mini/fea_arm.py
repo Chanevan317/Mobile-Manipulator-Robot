@@ -19,9 +19,9 @@ args = [a for a in sys.argv[1:]]
 h = float(args.pop(0)) if args and args[0].replace('.', '').isdigit() else 1.5
 ONLY = set(args)
 # print orientation (layer normal, link frame) as listed in the README
-PRINT_N = {'shoulder_bracket': 'y', 'upper_arm': 'x', 'forearm': 'y', 'wrist_fork': 'x', 'hand': 'x', 'wrist_block': 'y'}
+PRINT_N = {'shoulder_frame': 'x', 'upper_arm': 'x', 'forearm': 'y', 'wrist_fork': 'x', 'hand': 'x', 'wrist_block': 'y'}
 # a crash cannot put more than the joint's back-drive torque (~2 x stall) about the axis of the servo that loads the part
-CAP = {'shoulder_bracket': (0, 3800.0), 'forearm': (2, 3800.0), 'wrist_block': (1, 3800.0), 'wrist_fork': (0, 3800.0), 'upper_arm': (1, 7600.0)}
+CAP = {'shoulder_bracket': (0, 7600.0), 'forearm': (2, 3800.0), 'wrist_block': (1, 3800.0), 'wrist_fork': (0, 3800.0), 'upper_arm': (1, 7600.0)}
 
 # ---------------------------------------------------------------- URDF statics
 R_ = ET.parse(os.path.join(HERE, 'mini.urdf')).getroot()
@@ -86,12 +86,16 @@ def setups(P, F):
     hub_fix = lambda zones: (lambda X: np.any([(X[:, 1] >= a - 0.01) & (X[:, 1] <= b + 0.01) for a, b in zones], 0) &
                              (np.abs(np.hypot(X[:, 0], X[:, 2]) - A.HUB_R) <= 1.6 * h))   # the hub's outer skin only
     yo = A.SHY
+    brgx = lambda x0: xf(ring(20.0, 26.0, 0, A.BRG_W), A.onX(A.ROLL[1], A.ROLL[2]) @ A.T(0, 0, x0))
     return {
-        'shoulder_bracket': dict(link='shoulder', parts=['shoulder_bracket'], urdf='left_shoulder', child='left_upper_arm', O=A.ROLL,
+        # v17: hub + roll frame (screwed: modelled as one); the upper arm's loads enter through the 2 roll bearings + the roll servo
+        'shoulder_bracket': dict(link='shoulder', parts=['shoulder_hub', 'shoulder_frame'], urdf='left_shoulder', child='left_upper_arm', O=A.ROLL,
                                  fixed=hub_fix([(A.RIBS[0][0] - yo, A.RIBS[0][1] - yo), (A.RIBS[1][0] - yo, A.RIBS[1][1] - yo)]),
-                                 load=[sv('S2')]),
+                                 load=[brgx(A.RPL[0][0] + 1.0), brgx(A.RPL[1][0]), sv('S2')]),
         'upper_arm': dict(link='upper_arm', parts=['upper_arm'], urdf='left_upper_arm', child='left_forearm', O=(0, 0, -A.EZ),
-                          fixed=lambda X: (np.hypot(X[:, 1], X[:, 2]) <= 10.0) & (((X[:, 0] >= A.PR_B[0]) & (X[:, 0] <= A.PR_B[1])) | ((X[:, 0] >= A.PR_T[0]) & (X[:, 0] <= A.PR_T[1]))),
+                          # held at the core's end faces (on the bearing inner races) and at the sector teeth that mesh at roll 0
+                          fixed=lambda X: ((np.hypot(X[:, 1], X[:, 2]) <= A.COLLAR_R + 0.5) & ((X[:, 0] <= A.RPL[0][1] + 1.6 * h) | (X[:, 0] >= A.RPL[1][0] - 1.6 * h))) |
+                                          ((np.hypot(X[:, 1], X[:, 2]) >= 28.0) & (X[:, 2] > 0) & (np.abs(X[:, 1]) <= 6.0)),
                           load=[brg(A.EPL[0][1] - A.BRG_W, A.EPL[0][1], 0, -A.EZ), brg(A.EPL[1][0], A.EPL[1][0] + A.BRG_W, 0, -A.EZ)],
                           gear=dict(servo=sv('S3'), mesh=(0, (A.EG[0] + A.EG[1]) / 2, -A.EZ + 30.0), sign=+1)),
         'forearm': dict(link='forearm', parts=['forearm', 'forearm_cheek'], urdf='left_forearm', child='left_forearm_lower', O=(0, 0, -A.FR),

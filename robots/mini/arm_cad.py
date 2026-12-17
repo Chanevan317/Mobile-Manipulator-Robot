@@ -40,7 +40,16 @@ DENS = 1.27e-3                    # g/mm3 PETG (solid); printed mass ~0.75 x thi
 SHX, SHY, SHZ = 60.0, 81.0, 140.0
 RIBS = ((50.0, 57.0), (72.0, 79.0))         # torso bearing ribs |y|
 GY = (58.0, 70.0)                           # shoulder gear plane |y|
-ROLL = (0.0, 35.0, -40.0)                   # shoulder roll axis in the shoulder link
+ROLL = (0.0, 42.0, -40.0)                   # shoulder roll axis in the shoulder link (v17: y 35 -> 42, so the roll gear sector clears
+                                            # the torso side when it swings inward)
+# v17 geared roll (user 2026-12-17: only C001 7.4 V servos, 14 of them): 20 T on the roll servo, 40 T SECTOR on the upper arm,
+# the upper arm turns on 2 x 6808 in the side plates of a new shoulder frame
+XS2 = -5.0                                  # roll servo origin x (its output faces -x)
+RPL = ((-47.5, -39.5), (24.0, 32.0))        # roll bearing plates x, each = 7 mm seat + 1 mm lip on the OUTER side
+RSEC = (XS2 - 33.0, XS2 - 20.4)             # roll sector teeth x
+RSEC_W = 14.0                               # sector teeth beyond the pinion's travel (deg)
+ROLL_HOLE = (45.0, 17.0)                    # roll -> elbow cable hole through the outer strut (shoulder y, z)
+RSEC_PHASE = 4.5                            # sector teeth phase (deg), set by mesh_phase()
 EZ, FA, FR, PP, GZ = 85.0, 130.0, 84.0, 62.0, 62.0   # FR 88 -> 84 (no kinematic effect: roll joint along its own axis)
 WRZ = -(FA - FR)                            # wrist pitch below the roll joint (-46)
 TCP_Z = -(GZ + 42.0)
@@ -92,7 +101,8 @@ def sf_pt(F, p):
 # ------------------------------------------------------------------ servo seats (servo frame, then placed)
 # print orientation: layer normal (link frame axis) per printed part; the side that goes UP is chosen by print_up() (the face
 # with the most area at the bottom goes on the bed). Clamps get the leader's 0.5 mm ROOF play on the side that is up in print.
-LAYER = {'shoulder_bracket': 'y', 'gear40_shoulder': 'y', 'hub_ring_shoulder': 'y', 'pinion_shoulder': 'S1', 'upper_arm': 'x',
+LAYER = {'shoulder_hub': 'y', 'shoulder_frame': 'x', 'gear40_shoulder': 'y', 'hub_ring_shoulder': 'y', 'pinion_shoulder': 'S1',
+         'pinion_roll': 'S2', 'roll_pin_a': 'x', 'roll_pin_b': 'x', 'upper_arm': 'x',
          'pinion_elbow': 'S3', 'forearm': 'y', 'forearm_cheek': 'y', 'elbow_washer': 'y', 'gear40_elbow': 'y', 'wrist_block': 'y', 'wrist_fork': 'x',
          'hand': 'x', 'front_cover': 'x', 'crank_a': 'x', 'crank_b': 'x', 'rocker_a': 'x', 'rocker_b': 'x',
          'finger_a': 'x', 'finger_b': 'x', 'finray_a': 'x', 'finray_b': 'x', 'camera_cradle': 'y'}
@@ -235,7 +245,7 @@ def frames():
     """servo frames (mm) in their link frames"""
     return dict(
         S1=('torso', SF((0, -1, 0), (0, 0, -1), (SHX, GY[0] - 2.0 - OUT_F, SHZ - GEAR_C))),     # output face at |y| 56
-        S2=('shoulder', SF((1, 0, 0), (0, 0, 1), (0, 0, 0)) if False else SF((1, 0, 0), (0, 0, 1), ROLL)),
+        S2=('shoulder', SF((1, 0, 0), (0, 0, 1), (XS2, ROLL[1], ROLL[2] + GEAR_C))),            # 45 mm above the roll axis
         S3=('upper_arm', SF((0, 1, 0), (-1, 0, 0), (0, EG[1] + 2.0 + OUT_F, -EZ + GEAR_C))),
         S4=('forearm', SF((0, 0, 1), (1, 0, 0), (0, 0, -FR + OUT_F))),
         S5=('forearm_lower', SF((0, 1, 0), (0, 0, 1), (0, 0, WRZ))),
@@ -302,65 +312,125 @@ def F_S1():
     return frames()['S1'][1]
 
 
-# ------------------------------------------------------------------ shoulder (pitch output -> roll servo)
+# ------------------------------------------------------------------ shoulder (pitch hub + roll frame)
+def sector_cs(phase=None):
+    """40 T roll sector outline in the gear build frame (build x = link -z, build y = link y, see onX): teeth only where the
+    pinion meshes over the roll range 0..100 (+- RSEC_W). Angle b from link +z toward link -y: the pinion meets b = -roll."""
+    ph = RSEC_PHASE if phase is None else phase
+    g = _offset(involute_gear(40, GM), -GEAR_PLAY / 4).rotate(ph)
+    pts = [(0.0, 0.0)] + [(-40.0 * math.cos(math.radians(b)), -40.0 * math.sin(math.radians(b)))
+                          for b in np.linspace(-100.0 - RSEC_W, RSEC_W, 24)]
+    return g ^ CS([pts])
+
+
+def mesh_phase():
+    """sector phase with the least overlap against the roll pinion at roll 0 (teeth in each other's gaps)"""
+    F = frames(); S2u = T(*[-v for v in ROLL]) @ F['S2'][1]
+    pin = xf(pinion20(-OUT_F, -OUT_F - 2.0 - GW), S2u)
+    best = None
+    for ph in np.arange(0.0, 9.0, 0.25):
+        sec = xf(sector_cs(ph).extrude(RSEC[1] - RSEC[0]), onX(0, 0) @ T(0, 0, RSEC[0]))
+        v = (sec ^ pin).volume()
+        if best is None or v < best[0] - 1e-9: best = (v, ph)
+    return best
+
+
 def shoulder(F):
     S2 = F['S2'][1]
     o = SHY                                   # torso |y| -> shoulder y: y = t - SHY
     r_in, r_out = (RIBS[0][0] - o, RIBS[0][1] - o), (RIBS[1][0] - o, RIBS[1][1] - o)    # (-31, -24), (-9, -2)
     g0, g1 = GY[0] - o, GY[1] - o                                                       # (-23, -11)
     hub_end = r_in[0] + 0.3
-    # hub + collar + flange, built along Z (= link y)
-    hubz = union([cyl(HUB_R, hub_end, r_out[1] + 0.01), cyl(COLLAR_R, r_out[1], 0.01), cyl(24.0, 0.0, 6.0)])
+    Ay, Az = ROLL[1], ROLL[2]
+    # (1) pitch hub: hub + collar + flange (r 26, y 0..6, inside the torso side hole r 28), printed with the hub axis vertical
+    hubz = union([cyl(HUB_R, hub_end, r_out[1] + 0.01), cyl(COLLAR_R, r_out[1], 0.01), cyl(26.0, 0.0, 6.0)])
     hubz = hubz - hub_grooves(r_in[1], r_out[0]) - hub_inserts(hub_end, +1, a0=0.0)
-    hub = xf(hubz, onY(0, 0))
-    # web: flange -> roll-servo clamp; clamp on S2's rear end (servo slides in from below, rear end up)
-    cs, cc = clamp(S2, part='shoulder_bracket')
-    fl_edge = ycyl(24.0, 4.0, 6.0) ^ box(-CL['z'], CL['z'], -1, 10, -30, 30)
-    web = hull(fl_edge, cs)
-    body = union([hub, web, cs])
-    chan = union([ycyl(HUB_RI, -40, 9.0), rbox(0.0, CL['z'] + 1, 3.0, 13.0, -6.0, 6.0, 1.5)])     # cable: bore -> +x face
-    body = body - ycyl(HUB_RI, -40, 6.0) - chan - cc - sv(S2)
-    add('shoulder', 'shoulder_bracket', body, note='hub + flange + roll-servo clamp; hub turns in the 2 x 6808 of the torso block')
+    hubz = hubz - union([insert_cut((22.0 * math.cos(math.radians(a)), 22.0 * math.sin(math.radians(a)), 6.0), (0, 0, -1), 'M3', length=5.5)
+                         for a in (0, 60, 120, 180, 240, 300)])
+    hub = xf(hubz, onY(0, 0)) - ycyl(HUB_RI, -40, 10.0)
+    add('shoulder', 'shoulder_hub', hub, note='pitch hub (in the torso 6808s) + flange; the roll frame screws onto its flange (6 x M3 x 6)')
+    # (2) roll frame: back plate (y 6..11, 2 mm off the torso side), 2 side plates with the roll 6808 seats, roof with the roll
+    # servo clamp; printed with the roll axis vertical (round seats)
+    cs, cc = clamp(S2, part='shoulder_frame')
+    zt = cs.bounding_box()[5]                                          # clamp top (servo rear end)
+    X0, X1 = RPL[0][0], RPL[1][1]
+    # lightened after the first FEA (crash SF 4.3, 0.2 mm): struts 5 mm (8 at the bearing rings), roof 6 mm, roof windows between
+    # the back plate and the clamp. A window in the back plate under the flange dropped the crash SF to 2.0 (3.6 mm): kept solid
+    back = rbox(X0, X1, 6.0, 11.0, Az - 31.0, zt, 3.0)
+    roof = rbox(X0, X1, 6.0, Ay + 14.5, zt - 6.0, zt, 2.0)
+    sides = []
+    for (x0, x1) in RPL:
+        xi = (x1 - 5.0, x1) if x0 < 0 else (x0, x0 + 5.0)          # strut on the inner side of the plate
+        sides.append(xcyl(31.0, x0, x1, Ay, Az))
+        sides.append(hull(xcyl(31.0, *xi, Ay, Az), bx(*xi, 6.0, 11.0, Az - 31.0, zt), bx(*xi, 6.0, Ay + 14.5, zt - 6.0, zt)))
+    sides.append(bx(RPL[1][0], RPL[1][1], Ay - 6.0, Ay + 6.0, Az + 26.0, Az + 40.0))   # tab for the cable clip (outer plate)
+    frame = union([back, roof, cs] + sides)
+    frame = frame - union([rbox(xa, xb_, 13.0, Ay - 16.5, zt - 8.0, zt + 1.0, 2.0) for xa, xb_ in
+                           ((RPL[0][1] + 2.0, XS2 - 20.0), (XS2 + 20.0, RPL[1][0] - 2.0))])     # roof windows
+    cuts = [cc, sv(S2), xf(seat(RPL[0][0] + 1.0, RPL[0][1], -1), onX(Ay, Az)), xf(seat(RPL[1][0], RPL[1][1] - 1.0, +1), onX(Ay, Az)),
+            bx(RSEC[0] - 1.0, RSEC[1] + 1.0, 5.0, 12.0, Az - 17.0, Az + 17.0),           # the sector passes the back plate here
+            ycyl(HUB_RI, 0.0, 12.0)]                                                       # cable: hub bore -> outside of the back plate
+    cuts.append(xcyl(5.0, RPL[1][0] - 2.0, RPL[1][1] + 1.0, ROLL_HOLE[0], ROLL_HOLE[1]))    # cables: roll servo + camera -> outer side (dia 10: a servo plug passes)
+    cuts += [screw_cut((22.0 * math.cos(math.radians(a)), 9.0, -22.0 * math.sin(math.radians(a))), (0, -1, 0), 'M3', 6.0, cb=20.0)
+             for a in (0, 60, 120, 180, 240, 300)]
+    frame = frame - union(cuts)
+    add('shoulder', 'shoulder_frame', frame, note='roll frame: 2 x 6808 for the upper arm + roll servo clamp; 6 x M3 x 6 into the hub flange')
+    add('shoulder', 'pinion_roll', xf(pinion20(-OUT_F, -OUT_F - 2.0 - GW), S2), note='20 T m1.5 on the roll output horn, 4 x M3 x 6')
+    for k, (x0, x1) in enumerate(RPL):
+        b0 = x0 + 1.0 if k == 0 else x0
+        add('shoulder', f'bearing_6808_roll{k}', xf(bearing(b0), onX(Ay, Az)), 'part', '6808-2RS')
     gz = xf(gear40(g0, g1, r_in[1], r_out[0]), onY(0, 0))
     add('shoulder', 'gear40_shoulder', gz, note='40 T m1.5, keyed on the hub')
     rz = cyl(COLLAR_R, r_in[0] - 3.0, r_in[0]) - cyl(HUB_RI, -100, 100, hole=True) - ring_screws(r_in[0] - 3.0, +1)
     add('shoulder', 'hub_ring_shoulder', xf(rz, onY(0, 0)), note='clamps the hub stack, 3 x M3 x 6 into inserts')
     fast('insert', 'M3', 5.7, 3, 'shoulder hub end'); fast('SHCS', 'M3', 6, 3, 'shoulder hub ring')
-    fast('selftap', 'M2', 6, 4, 'roll servo clamp')
+    fast('insert', 'M3', 5.7, 6, 'shoulder hub flange'); fast('SHCS', 'M3', 6, 6, 'roll frame to the hub flange')
+    fast('SHCS', 'M3', 6, 4, 'roll pinion'); fast('selftap', 'M2', 6, 4, 'roll servo clamp')
 
 
-# ------------------------------------------------------------------ upper arm (fork on the roll servo, elbow servo, elbow plates)
+def roll_pin(k):
+    """pin through a roll bearing, screwed into the upper arm's core end (upper arm frame): flange outside the inner race"""
+    if k == 0:
+        f0, f1, h0, h1, d = RPL[0][0] - 2.0, RPL[0][0] + 1.0, RPL[0][0] + 1.0, RPL[0][1] - 0.3, +1
+    else:
+        f0, f1, h0, h1, d = RPL[1][1] - 1.0, RPL[1][1] + 2.0, RPL[1][0] + 0.3, RPL[1][1] - 1.0, -1
+    z = union([cyl(COLLAR_R, f0, f1), cyl(HUB_R, h0, h1)]) - cyl(HUB_RI, -200, 200, hole=True)
+    seat_z = f1 if d > 0 else f0
+    z = z - union([screw_cut((x, y, seat_z), (0, 0, d), 'M3', 12.0, cb=30.0) for x, y in _ipts(3, 30.0)])
+    return xf(z, onX(0, 0))
+
+
+# ------------------------------------------------------------------ upper arm (core on the roll bearings, sector, elbow servo, elbow plates)
 def upper_arm(F):
-    S2 = xf_frame(F['S2'][1], T(*[-v for v in ROLL]))        # roll servo seen from the upper arm (origin on its axis)
+    S2u = T(*[-v for v in ROLL]) @ F['S2'][1]                  # roll servo seen from the upper arm (at roll 0)
     S3 = F['S3'][1]
-    ps, pc = prongs(S2)
-    WEB = dict(y=(6.0, 16.0), z=(-26.0, -16.0))
-    out_arm = hull(xcyl(13.0, PR_B[0], PR_B[1]), bx(PR_B[0], PR_B[1], *WEB['y'], *WEB['z']))
-    idl_arm = hull(xcyl(13.0, PR_T[0], PR_T[1]), bx(PR_T[0], PR_T[1], *WEB['y'], *WEB['z']))
-    web = hull(bx(PR_B[0], PR_T[1], WEB['y'][0], WEB['y'][1] - 6.0, *WEB['z']), bx(PR_B[0], PR_T[1], WEB['y'][0], WEB['y'][1], WEB['z'][0], WEB['z'][1] - 6.0))
+    c0, c1 = RPL[0][1], RPL[1][0]                              # core ends = the inner faces of the bearings
+    # core: full r 22 for 8 mm at each end (inserts, collar on the inner race), r 18 between (lighter; FEA v17a crash SF 3.5)
+    corez = union([cyl(COLLAR_R, c0, c0 + 8.0), cyl(18.0, c0 + 7.99, c1 - 7.99), cyl(COLLAR_R, c1 - 8.0, c1)])
+    corez = corez - cyl(HUB_RI, c0 - 1, c1 + 1, hole=True) - hub_inserts(c0, +1, a0=30.0) - hub_inserts(c1, -1, a0=30.0)
+    core = xf(corez, onX(0, 0))
+    sector = xf(sector_cs().extrude(RSEC[1] - RSEC[0]), onX(0, 0) @ T(0, 0, RSEC[0]))
     cs, cc = clamp(S3, part='upper_arm')
-    xb = (CL['x'][0], PR_B[1])                                  # spine x: clamp rear .. output prong inner face
-    spine = bx(*xb, EPL[0][0], 7.8, -54.5, WEB['z'][1]) + bx(*xb, 7.8, 43.6, -54.5, -25.5)
-    plates = []
-    for (y0, y1) in EPL:
-        plates.append(hull(ycyl(30.0, y0, y1, 0, -EZ), bx(*xb, y0, y1, -56.0, -54.5)))
-    # FEA 2026-12-16: hung on an 8 mm output prong, the arm bent 1.5 mm under normal loads. Front columns (idler side -> plates)
-    # were tried: the folded forearm's servo needs that space (elbow -115). Instead: the output prong is as thick as the spine
-    # (x -37.5..-18.7: nothing else turns behind it) and a 2nd web on the inner side ties the two prongs into a box.
-    thick = hull(xcyl(13.0, CL['x'][0], PR_B[1]), bx(*xb, -13.0, 16.0, WEB['z'][1] - 2.0, WEB['z'][1] - 1.0))
-    top_in = bx(PR_B[0], PR_T[1], EPL[0][0], EPL[0][1], WEB['z'][0], WEB['z'][1])
-    body = union([ps, out_arm, idl_arm, web, cs, spine, top_in, thick] + plates)
-    cuts = [pc, xf(LD.horn_cut(OUT_F, -CL['x'][0] - OUT_F + 1.0, LD.HORN_SCREW), S2), cc, sv(S2), sv(S3), xf(seat(EPL[0][0], EPL[0][1], -1), onY(0, -EZ)), xf(seat(EPL[1][0], EPL[1][1], +1), onY(0, -EZ)),
-            ycyl(LIP_R, -30, 30, 0, -EZ)]
+    xb = (CL['x'][0], -18.7)                                   # spine x: clamp rear .. (as v16)
+    spine = bx(*xb, EPL[0][0], 7.8, -54.5, -14.0) + bx(*xb, 7.8, 43.6, -54.5, -25.5)
+    inner = bx(CL['x'][0], 12.0, EPL[0][0], EPL[0][1], -56.0, -14.0)       # inner side wall: core -> inner elbow plate
+    plates = [hull(ycyl(30.0, y0, y1, 0, -EZ), bx(*xb, y0, y1, -56.0, -54.5)) for (y0, y1) in EPL]
+    plates[0] = hull(ycyl(30.0, *EPL[0], 0, -EZ), bx(CL['x'][0], 12.0, *EPL[0], -56.0, -54.5))
+    body = union([core, sector, cs, spine, inner] + plates)
+    cuts = [cc, sv(S3), xf(seat(EPL[0][0], EPL[0][1], -1), onY(0, -EZ)), xf(seat(EPL[1][0], EPL[1][1], +1), onY(0, -EZ)),
+            ycyl(LIP_R, -30, 30, 0, -EZ), xcyl(HUB_RI, c0 - 1, c1 + 1),
+            bx(14.0, 20.0, -4.0, 4.0, -30.0, 0.0)]                         # cable: core bore -> down to the elbow servo
     body = body - union(cuts)
-    add('upper_arm', 'upper_arm', body, note='fork on the roll servo + elbow-servo clamp + 2 elbow bearing plates (one print)')
+    add('upper_arm', 'upper_arm', body, note='core on the 2 roll bearings + 40 T roll sector + elbow-servo clamp + 2 elbow bearing plates')
+    for k in (0, 1):
+        add('upper_arm', f'roll_pin_{"ab"[k]}', roll_pin(k), note='pin through a roll 6808, 3 x M3 x 12 into the core end')
+    fast('insert', 'M3', 5.7, 6, 'upper arm core ends'); fast('SHCS', 'M3', 12, 6, 'roll pins to the core')
     pin = xf(pinion20(-OUT_F, -OUT_F - 2.0 - GW), S3)
     add('upper_arm', 'pinion_elbow', pin, note='20 T m1.5 on the elbow output horn')
     for (y0, y1) in EPL:
         b0 = y1 - BRG_W if y0 < 0 else y0
         add('upper_arm', f'bearing_6808_{int(y0)}', xf(bearing(b0), onY(0, -EZ)), 'part', '6808-2RS')
-    fast('SHCS', 'M3', 6, 8, 'roll fork to roll servo horns (output + idler)'); fast('SHCS', 'M3', 6, 4, 'elbow pinion')
-    fast('selftap', 'M2', 6, 4, 'elbow servo clamp')
+    fast('SHCS', 'M3', 6, 4, 'elbow pinion'); fast('selftap', 'M2', 6, 4, 'elbow servo clamp')
 
 
 def xf_frame(Fm, A):

@@ -11,13 +11,16 @@ strip of tape over the top. Two cables fit (servo cable 5 x 2.6 flat + camera ca
 import math, numpy as np
 import arm_cad as A
 
-ORIGIN = {'torso': (0, 0, 0), 'shoulder': (A.SHX, A.SHY, A.SHZ), 'upper_arm': (60, 116, 100), 'forearm': (60, 116, 15),
-          'forearm_lower': (60, 116, -69), 'wrist': (60, 116, -115), 'hand': (60, 116, -177)}
+_UA = (A.SHX + A.ROLL[0], A.SHY + A.ROLL[1], A.SHZ + A.ROLL[2])
+ORIGIN = {'torso': (0, 0, 0), 'shoulder': (A.SHX, A.SHY, A.SHZ), 'upper_arm': _UA, 'forearm': (_UA[0], _UA[1], _UA[2] - A.EZ),
+          'forearm_lower': (_UA[0], _UA[1], _UA[2] - A.EZ - A.FR), 'wrist': (_UA[0], _UA[1], _UA[2] - A.EZ - A.FR + A.WRZ),
+          'hand': (_UA[0], _UA[1], _UA[2] - A.EZ - A.FR + A.WRZ - A.PP)}
+
 AXIS = {'shoulder': 1, 'upper_arm': 0, 'forearm': 1, 'forearm_lower': 2, 'wrist': 1, 'hand': 0}    # joint axis (x / y / z) of each child
 PARENT = {'shoulder': 'torso', 'upper_arm': 'shoulder', 'forearm': 'upper_arm', 'forearm_lower': 'forearm', 'wrist': 'forearm_lower', 'hand': 'wrist'}
 JOINT = {'shoulder': 'shoulder_pitch', 'upper_arm': 'shoulder_roll', 'forearm': 'elbow', 'forearm_lower': 'forearm_roll',
          'wrist': 'wrist_pitch', 'hand': 'wrist_pan'}
-RANGE = {'shoulder_pitch': (-145, 25), 'shoulder_roll': (0, 60), 'elbow': (-115, 0), 'forearm_roll': (-120, 120),
+RANGE = {'shoulder_pitch': (-145, 25), 'shoulder_roll': (0, 100), 'elbow': (-110, 0), 'forearm_roll': (-120, 120),
          'wrist_pitch': (-100, 100), 'wrist_pan': (-90, 55)}
 CHORD = {'wrist_pitch', 'elbow'}   # the cable crosses over the prong face near the axis (straight span), not round it
 CABLE_MM = 200.0          # stock servo cable, plug face to plug face
@@ -49,12 +52,12 @@ def P(link, *pts):
 
 # clips: name -> (link, part it is printed on, surface point, outward normal, cable direction); the cable runs 3 mm over the surface
 CLIPS = {
-    'upper_arm_prong': ('upper_arm', 'upper_arm', (93.7, 127.0, 88.0), (1, 0, 0), (0, 0.47, -0.88)),
-    'elbow_axis': ('forearm', 'forearm_cheek', (60.0, 138.7, -8.0), (0, 1, 0), (0.45, 0, -0.9)),   # just under the open hub bore
-    'forearm_cheek_low': ('forearm', 'forearm_cheek', (62.0, 138.7, -58.0), (0, 1, 0), (0.71, 0, 0.71)),
-    'wrist_block': ('forearm_lower', 'wrist_block', (60.0, 133.9, -80.0), (0, 1, 0), (0, 0, -1)),
-    'wrist_prong': ('wrist', 'wrist_fork', (60.0, 149.7, -129.0), (0, 1, 0), (1, 0, 0)),    # 14 mm under the axis: clear of the horn screws
-    'hand_palm': ('hand', 'hand', (66.0, 98.0, -206.0), (0, 0, 1), (-1, 0, 0)),
+    'roll_side': ('shoulder', 'shoulder_frame', (92.0, 123.0, 133.0), (1, 0, 0), (0, 0, -1)),   # tab on the outer roll plate, above the pin
+    'elbow_axis': ('forearm', 'forearm_cheek', (60.0, 145.7, -8.0), (0, 1, 0), (0.45, 0, -0.9)),   # just under the open hub bore
+    'forearm_cheek_low': ('forearm', 'forearm_cheek', (62.0, 145.7, -58.0), (0, 1, 0), (0.71, 0, 0.71)),
+    'wrist_block': ('forearm_lower', 'wrist_block', (60.0, 140.9, -80.0), (0, 1, 0), (0, 0, -1)),
+    'wrist_prong': ('wrist', 'wrist_fork', (60.0, 156.7, -129.0), (0, 1, 0), (1, 0, 0)),    # 14 mm under the axis: clear of the horn screws
+    'hand_palm': ('hand', 'hand', (66.0, 105, -206.0), (0, 0, 1), (-1, 0, 0)),
 }
 
 
@@ -65,39 +68,41 @@ def CL(name):
 
 ROUTES = {
     # shoulder servo (torso) -> roll servo: up inside the torso, through the hollow shoulder hub (on the axis), out of the
-    # bracket's channel and down into the roll servo's socket gap
+    # back plate's hole into the roll frame and up to the roll servo's sockets (on top of the frame)
     'S1-S2': START('S1', 0) + P('torso', (64.8, 12, 81), (62, 12, 106), (60, 40, 140), (60, 50, 140))
-             + P('shoulder', (60, 50, 140), (60, 84, 139), (79.8, 91, 136), (83, 106, 123), (83, 111.2, 117))
+             + P('shoulder', (60, 50, 140), (60, 84, 139), (60, 96, 140), (66, 104, 150), (77, 108, 155), (79, 118, 160))
              + END('S2', 0),
-    # roll servo -> elbow servo: out of the socket gap on the +y side, loop to a clip on the upper arm's prong, down to the
-    # elbow servo on the outer side
-    'S2-S3': START('S2', 1) + P('shoulder', (83, 120.8, 112), (83, 130, 104)) + CL('upper_arm_prong')
-             + P('upper_arm', (96.7, 131, 80), (90, 150, 72), (50, 168, 68), (45.8, 167, 66)) + END('S3', 0),
+    # roll servo -> elbow servo: out of the socket gap through a hole in the frame's outer strut, down the outer side plate to a
+    # clip, past the roll pin's end (on the roll axis: no loop needed), down the outside of the upper arm round to the elbow servo
+    'S2-S3': START('S2', 1) + P('shoulder', (88, 124.5, 157), (98, 124, 144)) + CL('roll_side')
+             + P('shoulder', (99, 123, 102)) + P('upper_arm', (99, 123, 98), (99, 152, 68), (72, 172, 64), (50, 172, 65))
+             + END('S3', 0),
     # elbow servo -> forearm-roll servo: down over the elbow axis (the outer cheek's open hub end) to a clip just under it,
     # down the cheek, round its front edge into the gap over the roll servo
-    'S3-S4': START('S3', 1) + P('upper_arm', (45.8, 167, 54), (52, 160, 35)) + CL('elbow_axis')
-             + P('forearm', (70, 141.7, -26), (90, 141.7, -26), (92, 125, -25), (80, 120.8, -27)) + END('S4', 0),
+    'S3-S4': START('S3', 1) + P('upper_arm', (45.8, 174, 54), (52, 167, 35)) + CL('elbow_axis')
+             + P('forearm', (70, 148.7, -26), (90, 148.7, -26), (92, 132, -25), (80, 127.8, -27)) + END('S4', 0),
     # forearm-roll servo -> wrist-pitch servo: out of the gap, round the cheek, clip low on the cheek, loop round the roll
     # servo to a clip on the wrist block, into the pitch servo's socket gap from above
-    'S4-S5': START('S4', 1) + P('forearm', (80, 111.2, -27), (92, 111.2, -24), (92, 141.7, -30)) + CL('forearm_cheek_low')
-             + CL('wrist_block') + P('forearm_lower', (55.2, 139, -92)) + END('S5', 1),
+    'S4-S5': START('S4', 1) + P('forearm', (80, 118.2, -27), (92, 118.2, -24), (92, 148.7, -30)) + CL('forearm_cheek_low')
+             + CL('wrist_block') + P('forearm_lower', (55.2, 146, -92)) + END('S5', 1),
     # wrist-pitch servo -> wrist-pan servo: out of the TOP of the gap (the fork never sweeps there), over the prong's outer
     # face to a clip just under the axis, down the prong into the pan servo's socket gap from above
-    'S5-S6': START('S5', 0) + P('forearm_lower', (66, 139, -96), (66, 139, -91)) + P('wrist', (52, 152.7, -129)) + CL('wrist_prong')
-             + P('wrist', (68, 152.7, -131), (76, 152.7, -150), (81, 152, -153), (82, 140, -160), (83, 130.2, -168)) + END('S6', 0),
+    'S5-S6': START('S5', 0) + P('forearm_lower', (66, 146, -96), (66, 146, -91)) + P('wrist', (52, 159.7, -129)) + CL('wrist_prong')
+             + P('wrist', (68, 159.7, -131), (76, 159.7, -150), (81, 159, -153), (82, 147, -160), (83, 137.2, -168)) + END('S6', 0),
     # wrist-pan servo -> gripper servo: down the socket gap and under the servo (inside the hand's fork), loop to a clip on
     # the palm, over the palm to the gripper servo's socket at the back of the hand
-    'S6-S7': START('S6', 1) + P('wrist', (83, 128, -187), (82, 112, -193)) + CL('hand_palm')
-             + P('hand', (41, 92, -202.5), (35, 92, -206.5), (29, 92, -209.5), (17, 90, -216.5), (2, 88.8, -226), (2, 88.8, -234.2)) + END('S7', 0),
+    'S6-S7': START('S6', 1) + P('wrist', (83, 135, -187), (82, 119, -193)) + CL('hand_palm')
+             + P('hand', (41, 99, -202.5), (35, 99, -206.5), (29, 99, -209.5), (17, 97, -216.5), (2, 95.8, -226), (2, 95.8, -234.2)) + END('S7', 0),
     # wrist camera USB cable (~3 mm): out of the cradle's free end, up over the pivot tube beside the hand's prong, under the
     # wrist-pan servo, then with the servo cables to the torso (through the socket gaps beside the plugs, the shoulder hub) and
     # down inside the torso to the USB hub
-    'camera': P('hand', (112.5, 116, -224), (119.5, 116, -223), (121, 108, -212), (118, 100, -199), (96, 100, -199), (88, 102, -197))
-              + P('wrist', (83, 106, -191), (83, 128, -187), (83, 138, -178), (83, 140, -162), (81, 152, -153), (76, 152.7, -150), (68, 152.7, -131))
-              + CL('wrist_prong') + P('wrist', (52, 152.7, -129)) + P('forearm_lower', (61, 139.5, -92)) + CL('wrist_block')
-              + CL('forearm_cheek_low') + P('forearm', (92, 141.7, -30), (90, 141.7, -27), (70, 141.7, -27)) + CL('elbow_axis')
-              + P('upper_arm', (52, 160, 35), (45.8, 170, 54), (45.8, 170, 66), (50, 168, 68), (90, 150, 72), (96.7, 131, 80))
-              + CL('upper_arm_prong') + P('shoulder', (83, 130, 104), (83, 128, 112), (83, 124, 124), (79.8, 91, 136), (60, 84, 139), (60, 50, 140))
+    'camera': P('hand', (112.5, 123, -224), (119.5, 123, -223), (121, 115, -212), (118, 107, -199), (96, 107, -199), (88, 109, -197))
+              + P('wrist', (83, 113, -191), (83, 135, -187), (83, 145, -178), (83, 147, -162), (81, 159, -153), (76, 159.7, -150), (68, 159.7, -131))
+              + CL('wrist_prong') + P('wrist', (52, 159.7, -129)) + P('forearm_lower', (61, 146.5, -92)) + CL('wrist_block')
+              + CL('forearm_cheek_low') + P('forearm', (92, 148.7, -30), (90, 148.7, -27), (70, 148.7, -27)) + CL('elbow_axis')
+              + P('upper_arm', (52, 167, 35), (45.8, 177, 54), (45.8, 177, 64), (73, 175, 63), (101, 154, 66), (101, 125, 98))
+              + P('shoulder', (101, 125, 102)) + CL('roll_side') + P('shoulder', (99, 127, 144), (88, 127.5, 157), (80, 128, 159),
+                  (80, 118, 162), (77, 106, 155), (66, 102, 150), (60, 96, 140), (60, 84, 139), (60, 50, 140))
               + P('torso', (60, 50, 140), (60, 40, 140), (62, 12, 106), (60, 8, 70), (30, 0, 40), (26, 0, 32)),
 }
 
@@ -133,6 +138,19 @@ def clips():
         ln, part, M_ = clip_frame(name)
         out.setdefault((ln, part), []).append(xf(clip_solid(), M_))
     return out
+
+
+def tubes():
+    """cable runs as tubes for the URDF visuals: {link: solid in the link frame (mm)}; segments that cross a joint are left out"""
+    from lib import M, union
+    out = {}
+    for k, r in ROUTES.items():
+        rad = 1.5 if k == 'camera' else 1.6
+        for (la, a, _), (lb, b, _) in zip(r, r[1:]):
+            if la != lb: continue
+            t = M.batch_hull([M.sphere(rad, 12).translate(tuple(to_link(la, p))) for p in (a, b)])
+            out.setdefault(la, []).append(t)
+    return {ln: union(ts) for ln, ts in out.items()}
 
 
 def to_link(ln, p):
@@ -186,9 +204,9 @@ def check():
     from lib import M
     P = A.build(); P.update(C.torso_meshes()); F = A.frames()
     poses = [{}] + [{j: v} for j, (lo, hi) in RANGE.items() for v in (lo, hi)]
-    poses += [{'elbow': -115, 'wrist_pitch': 100}, {'elbow': -115, 'shoulder_roll': 60}, {'elbow': -60, 'wrist_pitch': 100, 'wrist_pan': -90},
+    poses += [{'elbow': -110, 'wrist_pitch': 100}, {'elbow': -110, 'shoulder_roll': 100}, {'elbow': -60, 'wrist_pitch': 100, 'wrist_pan': -90},
               {'elbow': -60, 'wrist_pitch': -100, 'wrist_pan': 55}, {'forearm_roll': 120, 'wrist_pitch': 100},
-              {'forearm_roll': -120, 'wrist_pitch': -100}, {'shoulder_pitch': -145, 'elbow': -115}]
+              {'forearm_roll': -120, 'wrist_pitch': -100}, {'shoulder_pitch': -145, 'elbow': -110}]
     bad = {}
     for q in poses:
         W = C.link_frames(q); world = C.world(P, q, F)
