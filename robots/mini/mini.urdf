@@ -3580,9 +3580,9 @@
   </joint>
   <link name="left_shoulder">
     <inertial>
-      <origin xyz="-0.00016 0.01620 -0.01299" rpy="0 0 0" />
-      <mass value="0.1194" />
-      <inertia ixx="8.138e-05" iyy="6.329e-05" izz="6.517e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00628 0.02738 -0.00669" rpy="0 0 0" />
+      <mass value="0.2392" />
+      <inertia ixx="2.910e-04" iyy="2.297e-04" izz="2.125e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="roll_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -3593,21 +3593,63 @@
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="shoulder_bracket">
+    <visual name="shoulder_hub">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/left_shoulder__shoulder_bracket.stl" />
+        <mesh filename="meshes/left_shoulder__shoulder_hub.stl" />
       </geometry>
-      <material name="left_shoulder_shoulder_bracket_m">
+      <material name="left_shoulder_shoulder_hub_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="shoulder_bracket_c">
-      <origin xyz="0.00000 0.00940 0.00000" rpy="0 0 0" />
+    <collision name="shoulder_hub_c">
+      <origin xyz="0.00000 -0.01235 0.00000" rpy="0 0 0" />
       <geometry>
-        <box size="0.04800 0.08020 0.04800" />
+        <box size="0.05200 0.03670 0.05200" />
       </geometry>
     </collision>
+    <visual name="shoulder_frame">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_shoulder__shoulder_frame.stl" />
+      </geometry>
+      <material name="left_shoulder_shoulder_frame_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="shoulder_frame_c">
+      <origin xyz="-0.00775 0.03950 -0.01425" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07950 0.06700 0.11350" />
+      </geometry>
+    </collision>
+    <visual name="pinion_roll">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_shoulder__pinion_roll.stl" />
+      </geometry>
+      <material name="left_shoulder_pinion_roll_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+    <visual name="bearing_6808_roll0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_shoulder__bearing_6808_roll0.stl" />
+      </geometry>
+      <material name="left_shoulder_bearing_6808_roll0_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="bearing_6808_roll1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_shoulder__bearing_6808_roll1.stl" />
+      </geometry>
+      <material name="left_shoulder_bearing_6808_roll1_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
     <visual name="gear40_shoulder">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -3643,9 +3685,9 @@
   </joint>
   <link name="left_upper_arm">
     <inertial>
-      <origin xyz="-0.00815 0.00860 -0.05479" rpy="0 0 0" />
-      <mass value="0.1706" />
-      <inertia ixx="1.716e-04" iyy="1.830e-04" izz="7.509e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00891 0.00713 -0.04630" rpy="0 0 0" />
+      <mass value="0.2017" />
+      <inertia ixx="2.615e-04" iyy="2.864e-04" izz="1.157e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="elbow_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -3666,9 +3708,39 @@
       </material>
     </visual>
     <collision name="upper_arm_c">
-      <origin xyz="-0.00190 0.01380 -0.05100" rpy="0 0 0" />
+      <origin xyz="-0.00475 0.01080 -0.04180" rpy="0 0 0" />
       <geometry>
-        <box size="0.07120 0.05960 0.12800" />
+        <box size="0.06950 0.06560 0.14639" />
+      </geometry>
+    </collision>
+    <visual name="roll_pin_a">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_upper_arm__roll_pin_a.stl" />
+      </geometry>
+      <material name="left_upper_arm_roll_pin_a_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="roll_pin_a_c">
+      <origin xyz="-0.04465 0.00000 0.00000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.00970 0.04400 0.04400" />
+      </geometry>
+    </collision>
+    <visual name="roll_pin_b">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_upper_arm__roll_pin_b.stl" />
+      </geometry>
+      <material name="left_upper_arm_roll_pin_b_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="roll_pin_b_c">
+      <origin xyz="0.02915 0.00000 0.00000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.00970 0.04400 0.04400" />
       </geometry>
     </collision>
     <visual name="pinion_elbow">
@@ -3702,9 +3774,9 @@
   <joint name="left_shoulder_roll" type="revolute">
     <parent link="left_shoulder" />
     <child link="left_upper_arm" />
-    <origin xyz="0.00000 0.03500 -0.04000" rpy="0 0 0" />
+    <origin xyz="0.00000 0.04200 -0.04000" rpy="0 0 0" />
     <axis xyz="1 0 0" />
-    <limit lower="0.00000" upper="1.74533" effort="1.9" velocity="4.7" />
+    <limit lower="0.00000" upper="1.74533" effort="3.8" velocity="2.35" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="left_forearm">
@@ -3767,7 +3839,7 @@
     <child link="left_forearm" />
     <origin xyz="0.00000 0.00000 -0.08500" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-2.00713" upper="0.00000" effort="3.8" velocity="2.35" />
+    <limit lower="-1.91986" upper="0.00000" effort="3.8" velocity="2.35" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="left_forearm_lower">
@@ -3997,9 +4069,9 @@
   </joint>
   <link name="right_shoulder">
     <inertial>
-      <origin xyz="-0.00016 -0.01620 -0.01299" rpy="0 0 0" />
-      <mass value="0.1194" />
-      <inertia ixx="8.138e-05" iyy="6.329e-05" izz="6.517e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00628 -0.02738 -0.00669" rpy="0 0 0" />
+      <mass value="0.2392" />
+      <inertia ixx="2.910e-04" iyy="2.297e-04" izz="2.125e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="roll_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4010,21 +4082,63 @@
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="shoulder_bracket">
+    <visual name="shoulder_hub">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/right_shoulder__shoulder_bracket.stl" />
+        <mesh filename="meshes/right_shoulder__shoulder_hub.stl" />
       </geometry>
-      <material name="right_shoulder_shoulder_bracket_m">
+      <material name="right_shoulder_shoulder_hub_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="shoulder_bracket_c">
-      <origin xyz="0.00000 -0.00940 0.00000" rpy="0 0 0" />
+    <collision name="shoulder_hub_c">
+      <origin xyz="0.00000 0.01235 0.00000" rpy="0 0 0" />
       <geometry>
-        <box size="0.04800 0.08020 0.04800" />
+        <box size="0.05200 0.03670 0.05200" />
       </geometry>
     </collision>
+    <visual name="shoulder_frame">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_shoulder__shoulder_frame.stl" />
+      </geometry>
+      <material name="right_shoulder_shoulder_frame_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="shoulder_frame_c">
+      <origin xyz="-0.00775 -0.03950 -0.01425" rpy="0 0 0" />
+      <geometry>
+        <box size="0.07950 0.06700 0.11350" />
+      </geometry>
+    </collision>
+    <visual name="pinion_roll">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_shoulder__pinion_roll.stl" />
+      </geometry>
+      <material name="right_shoulder_pinion_roll_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
+    <visual name="bearing_6808_roll0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_shoulder__bearing_6808_roll0.stl" />
+      </geometry>
+      <material name="right_shoulder_bearing_6808_roll0_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="bearing_6808_roll1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_shoulder__bearing_6808_roll1.stl" />
+      </geometry>
+      <material name="right_shoulder_bearing_6808_roll1_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
     <visual name="gear40_shoulder">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -4060,9 +4174,9 @@
   </joint>
   <link name="right_upper_arm">
     <inertial>
-      <origin xyz="-0.00815 -0.00860 -0.05479" rpy="0 0 0" />
-      <mass value="0.1706" />
-      <inertia ixx="1.716e-04" iyy="1.830e-04" izz="7.509e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00891 -0.00713 -0.04630" rpy="0 0 0" />
+      <mass value="0.2017" />
+      <inertia ixx="2.615e-04" iyy="2.864e-04" izz="1.157e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="elbow_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4083,9 +4197,39 @@
       </material>
     </visual>
     <collision name="upper_arm_c">
-      <origin xyz="-0.00190 -0.01380 -0.05100" rpy="0 0 0" />
+      <origin xyz="-0.00475 -0.01080 -0.04180" rpy="0 0 0" />
       <geometry>
-        <box size="0.07120 0.05960 0.12800" />
+        <box size="0.06950 0.06560 0.14639" />
+      </geometry>
+    </collision>
+    <visual name="roll_pin_a">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_upper_arm__roll_pin_a.stl" />
+      </geometry>
+      <material name="right_upper_arm_roll_pin_a_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="roll_pin_a_c">
+      <origin xyz="-0.04465 0.00000 0.00000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.00970 0.04400 0.04400" />
+      </geometry>
+    </collision>
+    <visual name="roll_pin_b">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_upper_arm__roll_pin_b.stl" />
+      </geometry>
+      <material name="right_upper_arm_roll_pin_b_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <collision name="roll_pin_b_c">
+      <origin xyz="0.02915 0.00000 0.00000" rpy="0 0 0" />
+      <geometry>
+        <box size="0.00970 0.04400 0.04400" />
       </geometry>
     </collision>
     <visual name="pinion_elbow">
@@ -4119,9 +4263,9 @@
   <joint name="right_shoulder_roll" type="revolute">
     <parent link="right_shoulder" />
     <child link="right_upper_arm" />
-    <origin xyz="0.00000 -0.03500 -0.04000" rpy="0 0 0" />
+    <origin xyz="0.00000 -0.04200 -0.04000" rpy="0 0 0" />
     <axis xyz="1 0 0" />
-    <limit lower="-1.74533" upper="0.00000" effort="1.9" velocity="4.7" />
+    <limit lower="-1.74533" upper="0.00000" effort="3.8" velocity="2.35" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="right_forearm">
@@ -4184,7 +4328,7 @@
     <child link="right_forearm" />
     <origin xyz="0.00000 0.00000 -0.08500" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-2.00713" upper="0.00000" effort="3.8" velocity="2.35" />
+    <limit lower="-1.91986" upper="0.00000" effort="3.8" velocity="2.35" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="right_forearm_lower">
@@ -4448,7 +4592,7 @@
     <child link="neck" />
     <origin xyz="0.04000 0.00000 0.17800" rpy="0 0 0" />
     <axis xyz="0 0 1" />
-    <limit lower="-1.57080" upper="1.57080" effort="1.9" velocity="4.7" />
+    <limit lower="-1.57080" upper="1.57080" effort="0.8" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="head">
@@ -4493,7 +4637,7 @@
     <child link="head" />
     <origin xyz="0.00000 0.00000 0.04500" rpy="0 0 0" />
     <axis xyz="0 1 0" />
-    <limit lower="-0.34907" upper="1.04720" effort="1.9" velocity="4.7" />
+    <limit lower="-0.34907" upper="1.04720" effort="1.0" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="head_camera">

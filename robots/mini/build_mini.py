@@ -348,12 +348,14 @@ def arm(side, sy):
     ac_put(l1, 'shoulder', sy)
     # J2 shoulder roll (axis x): fork on the roll servo; v5: arm 6 mm off the torso side, no inward roll
     l2 = link(p + 'upper_arm', 0.2)
-    joint(p + 'shoulder_roll', 'revolute', p + 'shoulder', p + 'upper_arm', (0, sy * 0.035, -0.040), axis='1 0 0',
-          lo=D(0) if sy > 0 else D(-100), hi=D(100) if sy > 0 else D(0))
+    # v17: geared 2:1 like the pitch / elbow (only C001 7.4 V servos: direct, the roll needed up to 107 % of stall), axis 7 mm further out
+    joint(p + 'shoulder_roll', 'revolute', p + 'shoulder', p + 'upper_arm', (0, sy * AC.ROLL[1] / 1000, AC.ROLL[2] / 1000), axis='1 0 0',
+          lo=D(0) if sy > 0 else D(-100), hi=D(100) if sy > 0 else D(0), effort=3.8, vel=2.35)
     ac_put(l2, 'upper_arm', sy)
     # J3 elbow (axis y), geared 2:1 like the shoulder: 3.8 N m, 2.35 rad/s
     l3 = link(p + 'forearm', 0.15)
-    joint(p + 'elbow_pitch', 'revolute', p + 'upper_arm', p + 'forearm', (0, 0, -EZ), axis='0 1 0', lo=D(-115), hi=D(0), effort=3.8, vel=2.35)
+    # v17: -110 (was -115): folded further, the forearm reaches the roll frame's bearing plate
+    joint(p + 'elbow_pitch', 'revolute', p + 'upper_arm', p + 'forearm', (0, 0, -EZ), axis='0 1 0', lo=D(-110), hi=D(0), effort=3.8, vel=2.35)
     ac_put(l3, 'forearm', sy)
     # J4 forearm roll (axis z)
     l4 = link(p + 'forearm_lower', 0.12)
@@ -385,7 +387,9 @@ PANX, TZ = 0.040, 0.045                                      # pan axis x (torso
 # the camera's centre, the tilt servo beside the camera's +y end (body back), one-sided cradle on its horn; the torso front edge
 # hides only rays steeper than ~55 deg down; tilt -20 (up) .. +60 (down)
 nk = link('neck', 0.05)
-joint('head_pan', 'revolute', 'torso', 'neck', (PANX, 0, TZ1), axis='0 0 1', lo=D(-90), hi=D(90), effort=1.9, vel=4.7)
+# head servos: STS3215 C046 (pan) / C044 (tilt), the low-gear versions (~0.8 / ~1.0 N m estimated from the gear ratios); the
+# 14 C001 all go to the arms
+joint('head_pan', 'revolute', 'torso', 'neck', (PANX, 0, TZ1), axis='0 0 1', lo=D(-90), hi=D(90), effort=0.8, vel=4.7)
 YH = 0.0447 + 0.0053                                         # tilt horn face (y): camera end 44.7 + cradle cheek 4 + 1.3 gap
 MT = place((0, -1, 0), (-1, 0, 0), (0, YH + 0.0194, TZ))     # shaft along -y (horn toward the camera), body back
 servo_in(nk, 'tilt_servo', MT)
@@ -393,7 +397,7 @@ neck = cyl('z', (0, 0, 0), 0.020, -0.0028, 0.006) + box(-0.015, 0.015, -0.012, Y
        box(-0.0352 - W, 0.0102 + W, YH + 0.0007, YH + 0.0387, 0.002, TZ - 0.012, 0.003) + env(MT)
 printed(nk, 'tilt_bracket', neck - SERVO.transform(MT))
 hd = link('head', 0.1)
-joint('head_tilt', 'revolute', 'neck', 'head', (0, 0, TZ), axis='0 1 0', lo=D(-20), hi=D(60), effort=1.9, vel=4.7)
+joint('head_tilt', 'revolute', 'neck', 'head', (0, 0, TZ), axis='0 1 0', lo=D(-20), hi=D(60), effort=1.0, vel=4.7)
 CAMX = 0.0
 cradle = box(-0.0151 - 0.004, -0.0151, -0.035, YH, -0.010, 0.010, 0.002) + cyl('y', (0, 0, 0), 0.014, YH - 0.004, YH) + \
          box(-0.0191, 0.0, YH - 0.004, YH, -0.008, 0.008)
