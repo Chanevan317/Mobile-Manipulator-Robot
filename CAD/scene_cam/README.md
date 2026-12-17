@@ -38,7 +38,7 @@ the part below, on a 28 × 34 mm pattern. So a different set-up is one replaceme
 The mounts are part of the robot's own prints (re-exported with this change):
 - two-arm: `../dual_holder/D01 / D02`: a 2 mm pocket across the front bridge top for the flange, 4 inserts in its floor;
 - one-arm: `../mono_holder/H01_holder.stl`: the same 2 mm pocket on its bar over the arm, 4 inserts in its floor (the
-  parked ring robot used a pedestal on its clamp, `../mono_ring/M03_clamp_ring.stl`, with the 173 mm mast).
+  parked ring robot used a pedestal on its clamp, `M03_clamp_ring.stl` of the deleted mono ring (git history), with the 173 mm mast).
 
 All PETG. Print orientations: masts **lying on their front face** (the box front is flush with both flanges, the cavity
 is peaked at the back, so no supports; bending then runs along the layers, which is stiffer and stronger than across

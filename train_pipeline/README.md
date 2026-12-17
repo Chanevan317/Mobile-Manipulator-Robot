@@ -26,7 +26,8 @@ train_pipeline/
   record/teleop_sim.py   Isaac window: a person does them with the leader arm (same files)
   record/episode_writer.py  one episode -> one HDF5 file (used by both recorders)
   record/domain_rand.py  --dr: random lights, floor, camera tilt and other products per episode
-  compare_v0/            policy comparison on scene_v0 (ACT, PocketDP3, SmolVLA, with / without IK): results in REPORT.md
+  compare_v0/            results of the policy comparison on scene_v0 (ACT, PocketDP3, SmolVLA): REPORT.md. Its scripts,
+                         data and models were deleted on 2026-12-17 (they are in the git history)
   tools/inspect_raw.py   list episodes, contact sheet of one episode (no Isaac)
   tools/replay_episode.py  Isaac: replay the recorded actions from the saved start, check the result
   convert/to_lerobot.py  raw HDF5 -> LeRobotDataset (AV1 videos)
@@ -206,7 +207,8 @@ OMNI_KIT_ACCEPT_EULA=YES python train_pipeline/record/teleop_sim.py --scene v0 -
 - The episode is saved OK when the milk is more than 15 mm up, more than 50 mm out, tilted less than 30 deg, and
   nothing else moved. The panel shows these numbers live while you record.
 - Then **Stop teleop** and **Go to station** again. The milk in the hand is put back by itself.
-- Convert for `act_pc` the same way as the planner demos:
+- Convert for `act_pc` the same way as the planner demos (training `act_pc` needs the `act_depth` package, deleted with
+  the comparison scripts on 2026-12-17: restore `train_pipeline/compare_v0/act_depth` from git first):
   `python train_pipeline/convert/to_lerobot.py --raw v0cmp_teleop --out v0cmp_teleop_pc --pointcloud --cameras wrist --depth_noise`
 
 The recorded action is the leader's pose limited to the real servo speeds, the same rule as the planner's. Each

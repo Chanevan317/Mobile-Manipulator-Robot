@@ -36,7 +36,6 @@ robot itself. Run them from the repository root, for example `python scripts/rob
 | `../scripts/ros/ros_joint_check.py` | ROS 2: checks joint limits, the zero pose and the direction of every joint, through TF |
 | `arm_link_masses.json` | Mass and centre of mass of each arm link |
 | `preview_prototype_mono.png`, `preview_prototype_dual.png` | Pictures of the two robots (reaching forward / hand in the tote). `generator/render_robot.py` draws any layout from its URDF |
-| `preview_piper_mono.png`, `preview_piper_dual.png` | Pictures only: our body with AgileX PiPER arms instead of the SCARA arms. Mono: one PiPER on a plate on our shoulder ring, so it turns around the column (facing the front / turned 150° toward the tote). Dual: one on each side bracket, each base on a 30° wedge so the arm leans out to its side, away from the lift, each in a different pose (≥ 49 mm from the column and carriage, 136 mm between the arms). PiPER model from agilexrobotics/piper_ros (MIT); not part of this package |
 
 ## Layouts (since 2026-12-16)
 
@@ -409,7 +408,7 @@ column**, so the arm can swing all the way round the robot (front, both sides, t
 Links: `left_base` = the fixed ring parts (on the carriage), `left_upper_arm` = the rotor + cable tray, `left_arm_base` =
 the prototype arm base (fixed to the rotor), `left_forearm` = the 130 mm link with the wrist-pan servo.
 
-**The ring** is the printable design in `../CAD/mono_ring/` (README there: parts, assembly, strength). The URDF uses
+**The ring** was the printable design in `../CAD/mono_ring/` (deleted 2026-12-17, in git history) (README there: parts, assembly, strength). The URDF uses
 those parts directly; the L bracket bolts through four of the real gantry plate's holes.
 
 **Reach** (`reach_test.py --layout prototype_mono_ring`, hand down on tables / level into shelves):

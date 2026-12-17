@@ -2,7 +2,7 @@
 
 Holds the **one arm's base** (your printed parts **01 base_top + 02 base_bottom**, with the shoulder servo) and the
 **scene camera** on the C-Beam XLarge's gantry plate. Printed in **PETG**, one piece. It replaces the shoulder ring
-(`../mono_ring/`, now parked): the arm keeps its own shoulder servo (±115°).
+(deleted 2026-12-17, in git history): the arm keeps its own shoulder servo (±115°).
 
 ![mono holder](preview_mono_holder.png)
 

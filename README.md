@@ -29,8 +29,9 @@ All four stand on the same bought EasyMech mecanum chassis.
 | `CAD/mono_holder/` | one-arm robot: printed holder for the arm base and the scene camera mast on the C-Beam carriage |
 | `CAD/dual_holder/` | two-arm robot: printed holder for both arm bases on the C-Beam carriage (and the scene camera mast) |
 | `CAD/scene_cam/` | scene camera: Orbbec Gemini 2 on a pitch servo, on a swappable printed mast on the carriage |
-| `CAD/mono_ring/` | PARKED (replaced by the mono holder on 2026-11-23): the shoulder ring around the lift column |
 | `CAD/leader_arm/` | the leader arm for teleoperation |
+| `CAD/mini_arm/` | the mini robot's arms: print files, build guide, which servo on each joint |
+| `CAD/easymech_build/` | parts to fit the lift, lidars and electronics onto the EasyMech chassis |
 | `mobile_manipulator_description/` | the one-arm and two-arm robot models (URDF, meshes) and the CAD generator |
 | `robots/mini/`, `robots/final/` | the mini robot (builder, checks, viewer) and the final product design (URDF, meshes, viewer) |
 | `scenes/` | simulation scenes: `scene_v0/` one shelf with the robot standing still (arm test bench), `scene_v1/` store scene for the one-arm prototype (saved USD, robot stations), downloaded assets in `assets/` (not in git) |
