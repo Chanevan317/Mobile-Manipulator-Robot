@@ -1,20 +1,16 @@
 file,part,link,qty_per_arm,qty_two_arms,size_mm,volume_cm3,grams_petg_solid,orientation,note
 01_pinion_shoulder_left.stl / _right.stl,pinion_shoulder,torso,1,2,33 x 33 x 14,6.8,9.0,gear axis,"20 T m1.5 on the shoulder-pitch output horn, 4 x M3 x 6"
-02_shoulder_hub_left.stl / _right.stl,shoulder_hub,shoulder,1,2,52 x 52 x 37,29.4,37.0,layers normal to link y,pitch hub (in the torso 6808s) + flange; the roll frame screws onto its flange (6 x M3 x 6)
+02_shoulder_bracket_left.stl / _right.stl,shoulder_bracket,shoulder,1,2,48 x 48 x 80,60.5,77.0,layers normal to link y,hub + flange + roll-servo clamp; hub turns in the 2 x 6808 of the torso block
 03_gear40_shoulder_left.stl / _right.stl,gear40_shoulder,shoulder,1,2,63 x 63 x 15,19.2,24.0,layers normal to link y,"40 T m1.5, keyed on the hub"
 04_hub_ring_shoulder_left.stl / _right.stl,hub_ring_shoulder,shoulder,1,2,44 x 44 x 3,2.8,4.0,layers normal to link y,"clamps the hub stack, 3 x M3 x 6 into inserts"
-05_shoulder_frame_left.stl / _right.stl,shoulder_frame,shoulder,1,2,114 x 67 x 80,100.8,128.0,layers normal to link x,roll frame: 2 x 6808 for the upper arm + roll servo clamp; 6 x M3 x 6 into the hub flange
-06_pinion_roll_left.stl / _right.stl,pinion_roll,shoulder,1,2,33 x 33 x 14,6.8,9.0,gear axis,"20 T m1.5 on the roll output horn, 4 x M3 x 6"
-07_roll_pin_a_left.stl / _right.stl,roll_pin_a,upper_arm,1,2,44 x 44 x 10,6.9,9.0,layers normal to link x,"pin through a roll 6808, 3 x M3 x 12 into the core end"
-08_roll_pin_b_left.stl / _right.stl,roll_pin_b,upper_arm,1,2,44 x 44 x 10,6.9,9.0,layers normal to link x,"pin through a roll 6808, 3 x M3 x 12 into the core end"
-09_upper_arm_left.stl / _right.stl,upper_arm,upper_arm,1,2,146 x 66 x 70,90.3,115.0,layers normal to link x,core on the 2 roll bearings + 40 T roll sector + elbow-servo clamp + 2 elbow bearing plates
-10_pinion_elbow_left.stl / _right.stl,pinion_elbow,upper_arm,1,2,33 x 33 x 14,6.8,9.0,gear axis,20 T m1.5 on the elbow output horn
-11_forearm_left.stl / _right.stl,forearm,forearm,1,2,107 x 62 x 40,59.0,75.0,layers normal to link y,hub (in the elbow bearings) + inner cheek + forearm-roll servo clamp (one print)
-12_forearm_cheek_left.stl / _right.stl,forearm_cheek,forearm,1,2,106 x 62 x 8,27.4,35.0,layers normal to link y,outer cheek: screwed to the hub end (3 x M3) and the forearm (3 x M3)
-13_gear40_elbow_left.stl / _right.stl,gear40_elbow,forearm,1,2,63 x 63 x 16,19.4,25.0,layers normal to link y,"40 T m1.5, keyed on the forearm hub"
-14_wrist_block_left.stl / _right.stl,wrist_block,forearm_lower,1,2,28 x 29 x 36,12.8,16.0,layers normal to link y,"on the forearm-roll output horn (4 x M3 x 6, from inside the empty clamp) + wrist-pitch servo clamp"
-15_wrist_fork_left.stl / _right.stl,wrist_fork,wrist,1,2,90 x 64 x 36,30.8,39.0,layers normal to link x,fork on the wrist-pitch servo + wrist-pan servo clamp
-16_hand_left.stl / _right.stl,hand,hand,1,2,120 x 60 x 99,66.3,84.0,layers normal to link z,fork on the wrist-pan servo + gripper servo clamp + rail plate
-17_pinion_gripper_left.stl / _right.stl,pinion_gripper,hand,1,2,26 x 26 x 10,2.6,3.0,gear axis,24 T m1 (follower design) on the gripper output horn
-18_carrier_a_left.stl / _right.stl,carrier_a,finger_a,1,2,80 x 73 x 43,16.5,21.0,layers normal to link x,jaw: plate on its MGN9C + upright + printed rack (m1) + finger with a pad pocket
-19_carrier_b_left.stl / _right.stl,carrier_b,finger_b,1,2,49 x 73 x 43,12.7,16.0,layers normal to link x,jaw: plate on its MGN9C + upright + printed rack (m1) + finger with a pad pocket
+05_upper_arm_left.stl / _right.stl,upper_arm,upper_arm,1,2,128 x 60 x 71,64.4,82.0,layers normal to link x,fork on the roll servo + elbow-servo clamp + 2 elbow bearing plates (one print)
+06_pinion_elbow_left.stl / _right.stl,pinion_elbow,upper_arm,1,2,33 x 33 x 14,6.8,9.0,gear axis,20 T m1.5 on the elbow output horn
+07_forearm_left.stl / _right.stl,forearm,forearm,1,2,107 x 62 x 40,59.0,75.0,layers normal to link y,hub (in the elbow bearings) + inner cheek + forearm-roll servo clamp (one print)
+08_forearm_cheek_left.stl / _right.stl,forearm_cheek,forearm,1,2,106 x 62 x 8,27.4,35.0,layers normal to link y,outer cheek: screwed to the hub end (3 x M3) and the forearm (3 x M3)
+09_gear40_elbow_left.stl / _right.stl,gear40_elbow,forearm,1,2,63 x 63 x 16,19.4,25.0,layers normal to link y,"40 T m1.5, keyed on the forearm hub"
+10_wrist_block_left.stl / _right.stl,wrist_block,forearm_lower,1,2,28 x 29 x 36,12.8,16.0,layers normal to link y,"on the forearm-roll output horn (4 x M3 x 6, from inside the empty clamp) + wrist-pitch servo clamp"
+11_wrist_fork_left.stl / _right.stl,wrist_fork,wrist,1,2,90 x 64 x 36,30.8,39.0,layers normal to link x,fork on the wrist-pitch servo + wrist-pan servo clamp
+12_hand_left.stl / _right.stl,hand,hand,1,2,120 x 60 x 99,66.3,84.0,layers normal to link z,fork on the wrist-pan servo + gripper servo clamp + rail plate
+13_pinion_gripper_left.stl / _right.stl,pinion_gripper,hand,1,2,26 x 26 x 10,2.6,3.0,gear axis,24 T m1 (follower design) on the gripper output horn
+14_carrier_a_left.stl / _right.stl,carrier_a,finger_a,1,2,80 x 73 x 43,16.5,21.0,layers normal to link x,jaw: plate on its MGN9C + upright + printed rack (m1) + finger with a pad pocket
+15_carrier_b_left.stl / _right.stl,carrier_b,finger_b,1,2,49 x 73 x 43,12.7,16.0,layers normal to link x,jaw: plate on its MGN9C + upright + printed rack (m1) + finger with a pad pocket

@@ -1,6 +1,5 @@
 kind,size,length_mm,qty_per_arm,qty_two_arms,where
-SHCS,M3,6,55,110,shoulder pinion to horn (servo kit screws); shoulder hub ring; roll frame to the hub flange; roll pinion; elbow pinion; outer cheek; wrist block to roll horn; wrist fork to pitch servo horns; hand fork to pan servo horns; carriers to MGN9C (4 each)
+SHCS,M3,6,53,106,shoulder pinion to horn (servo kit screws); shoulder hub ring; roll fork to roll servo horns (output + idler); elbow pinion; outer cheek; wrist block to roll horn; wrist fork to pitch servo horns; hand fork to pan servo horns; carriers to MGN9C (4 each)
 SHCS,M3,8,7,14,MGN9 rail to the hand (head in the rail counterbore)
-SHCS,M3,12,6,12,roll pins to the core
-insert,M3,5.7,26,52,shoulder hub end; shoulder hub flange; upper arm core ends; forearm hub end (3) + forearm rear bridge (1); rail plate
+insert,M3,5.7,14,28,shoulder hub end; forearm hub end (3) + forearm rear bridge (1); rail plate
 selftap,M2,6,26,52,shoulder-pitch servo to the shoulder block (output-face lip); roll servo clamp; elbow servo clamp; forearm-roll servo clamp; wrist-pitch servo clamp; wrist-pan servo clamp; gripper servo clamp

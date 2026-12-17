@@ -8,13 +8,13 @@ It moved here from `~/Documents/experiments/mini_v0_2026-12-16`, where the older
 - **Lift:** our real C-Beam XLarge, on a 4040 post.
 - **Torso:** a printed shell on the carriage, open at the front. Inside: the 2 shoulder blocks, the Waveshare servo board, a
   USB hub and a 24 V → 7.4 V DC-DC. Power (24 V) and one USB come up the lift in a drag chain.
-- **Arms (2 x 6 joints + gripper, every joint an STS3215 C001, 7.4 V):**
+- **Arms (2 x 6 joints + gripper, every joint an STS3215 C001, 7.4 V; up to 100 g in the hand):**
 
   | Joint | Drive |
   |---|---|
   | shoulder pitch | 2:1 printed gears, 2 x 6808 bearings, in the torso |
-  | shoulder roll | 2:1 printed gears (40 T sector on the upper arm), 2 x 6808 bearings |
-  | elbow pitch | 2:1 printed gears, 2 x 6808 bearings (folds to -110°) |
+  | shoulder roll | servo direct (0..60° in the URDF: the weakest joint) |
+  | elbow pitch | 2:1 printed gears, 2 x 6808 bearings |
   | forearm roll | servo direct, in the middle of the forearm |
   | wrist pitch | servo direct |
   | wrist pan | servo direct |
