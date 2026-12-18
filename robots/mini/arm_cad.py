@@ -119,7 +119,7 @@ def sf_pt(F, p):
 # with the most area at the bottom goes on the bed). Clamps get the leader's 0.5 mm ROOF play on the side that is up in print.
 LAYER = {'shoulder_hub': 'y', 'shoulder_frame': 'x', 'gear40_shoulder': 'y', 'hub_ring_shoulder': 'y', 'pinion_shoulder': 'S1',
          'pinion_roll': 'S2', 'roll_sector': 'x', 'roll_pin_a': 'x', 'roll_pin_b': 'x', 'upper_arm': 'x',
-         'pinion_elbow': 'S3', 'forearm': 'y', 'forearm_cheek': 'y', 'elbow_washer': 'y', 'gear40_elbow': 'y', 'wrist_block': 'y', 'wrist_fork': 'x',
+         'pinion_elbow': 'S3', 'forearm': 'y', 'forearm_cheek': 'y', 'elbow_washer': 'y', 'gear40_elbow': 'y', 'gear_washer_shoulder': 'y', 'gear_washer_elbow': 'y', 'wrist_block': 'y', 'wrist_fork': 'x',
          'hand': 'x', 'front_cover': 'x', 'crank_a': 'x', 'crank_b': 'x', 'rocker_a': 'x', 'rocker_b': 'x',
          'finger_a': 'x', 'finger_b': 'x', 'finray_a': 'x', 'finray_b': 'x', 'camera_cradle': 'y'}
 UP = {}                                      # part -> up vector (link frame), filled by build()
@@ -134,12 +134,24 @@ def roof_side(F, part):
     return ('+' if v[i] > 0 else '-') + 'xyz'[i]
 
 
-def clamp(F, roof=None, part=None):
-    """Leader clamp on the servo's rear end: (solid, cut) in the link frame."""
+def clamp(F, roof=None, part=None, cb=20.0):
+    """Leader clamp on the servo's rear end: (solid, cut) in the link frame. cb = case-screw head hole length."""
     if part is not None: roof = roof_side(F, part)
     s = box(CL['x'][0], CL['x'][1], -CL['y'], CL['y'], -CL['z'], CL['z'])
-    c = union([LD.clamp_pocket(roof), LD.clamp_screws(), LD.plug_room()])
+    c = union([LD.clamp_pocket(roof), clamp_screws(cb), LD.plug_room()])
     return xf(s, F), xf(c, F)
+
+
+def clamp_screws(cb=20.0):
+    """LD.clamp_screws with head holes cb long (leader: 20). The shoulder frame (roll servo) and the upper arm (elbow
+    servo) use 26: their wall round the clamp is thicker, and 20 left a 1.5..3.8 mm skin over the head (check_access.py,
+    2026-12-18). Only there: 26 everywhere cut into the forearm's loaded wall (crash SF 4.6 -> 2.6)."""
+    S = LD.SO100; cut = []
+    for (x, y) in S['horn']:
+        cut.append(case_screw((x, y, LD.RIM + S['wall']), (0, 0, -1), None, cb=cb))
+    for (x, y) in S['idler']:
+        cut.append(case_screw((x, y, -LD.RIM - S['cz_idler'] - S['wall']), (0, 0, 1), None, cb=cb))
+    return union(cut)
 
 
 def sleeve_output_cut():
@@ -183,11 +195,18 @@ def keyed_bore(r, play=0.15):
 
 
 def gear40(z0, z1, c0, c1, phase=4.5):
-    """40 T on the keyed hub: teeth z0..z1, collars (r COLLAR_R) out to c0 / c1 (touch the inner races); teeth turned by
-    `phase` (mesh timing), key ribs stay on the hub's grooves."""
+    """40 T on the keyed hub: teeth z0..z1, collar (r COLLAR_R) out to c1 (touches an inner race); teeth turned by `phase`
+    (mesh timing), key ribs stay on the hub's grooves. The c0 side has NO collar: it is the separate gear_washer (keyed,
+    c0..z0), so the gear prints teeth face down with no support (with both collars the toothed ring hung 1 mm over the
+    bed: 1262 mm2 of support under the teeth; check_print.py, 2026-12-18)."""
     g = _offset(involute_gear(40, GM), -GEAR_PLAY / 4).rotate(phase)
-    s = union([g.extrude(z1 - z0).translate((0, 0, z0)), cyl(COLLAR_R, c0, z0 + 0.01), cyl(COLLAR_R, z1 - 0.01, c1)])
+    s = union([g.extrude(z1 - z0).translate((0, 0, z0)), cyl(COLLAR_R, z1 - 0.01, c1)])
     return s - keyed_bore(HUB_R).extrude(400).translate((0, 0, -200))
+
+
+def gear_washer(c0, z0):
+    """the 40 T gear's collar on its c0 side as a separate keyed washer (c0..z0): spacer between the gear and an inner race"""
+    return cyl(COLLAR_R, c0, z0) - keyed_bore(HUB_R).extrude(400).translate((0, 0, -200))
 
 
 def hub_grooves(k0, k1):
@@ -390,7 +409,7 @@ def shoulder(F):
     add('shoulder', 'shoulder_hub', hub, note='pitch hub (in the torso 6808s) + flange; the roll frame screws onto its flange (6 x M3 x 6)')
     # (2) roll frame: back plate (y 6..11, 2 mm off the torso side), 2 side plates with the roll 6808 seats, roof with the roll
     # servo clamp; printed with the roll axis vertical (round seats)
-    cs, cc = clamp(S2, part='shoulder_frame')
+    cs, cc = clamp(S2, part='shoulder_frame', cb=26.0)
     zt = cs.bounding_box()[5]                                          # clamp top (servo rear end)
     X0, X1 = RPL[0][0], RPL[1][1]
     # lightened after the first FEA (crash SF 4.3, 0.2 mm): struts 5 mm (8 at the bearing rings), roof 6 mm, roof windows between
@@ -422,6 +441,8 @@ def shoulder(F):
         add('shoulder', f'bearing_6808_roll{k}', xf(bearing(b0), onX(Ay, Az)), 'part', '6808-2RS')
     gz = xf(gear40(g0, g1, r_in[1], r_out[0]), onY(0, 0))
     add('shoulder', 'gear40_shoulder', gz, note='40 T m1.5, keyed on the hub')
+    add('shoulder', 'gear_washer_shoulder', xf(gear_washer(r_in[1], g0), onY(0, 0)),
+        note='1 mm keyed washer between the 40 T gear and the inner bearing (the gear\'s collar, split off: the gear prints with no support)')
     rz = cyl(COLLAR_R, r_in[0] - 3.0, r_in[0]) - cyl(HUB_RI, -100, 100, hole=True) - ring_screws(r_in[0] - 3.0, +1)
     add('shoulder', 'hub_ring_shoulder', xf(rz, onY(0, 0)), note='clamps the hub stack, 3 x M3 x 6 into inserts')
     fast('insert', 'M3', 5.7, 3, 'shoulder hub end'); fast('SHCS', 'M3', 6, 3, 'shoulder hub ring')
@@ -448,13 +469,13 @@ def upper_arm(F):
     c0, c1 = RPL[0][1], RPL[1][0]                              # core ends = the inner faces of the bearings
     # core: full r 22 for 8 mm at each end (inserts, collar on the inner race), r 18 between (lighter; FEA v17a crash SF 3.5)
     corez = union([cyl(COLLAR_R, c0, c0 + 8.0), cyl(18.0, c0 + 7.99, c1 - 7.99), cyl(COLLAR_R, c1 - 8.0, c1)])
-    corez = corez - cyl(HUB_RI, c0 - 1, c1 + 1, hole=True) - hub_inserts(c0, +1, a0=30.0) - hub_inserts(c1, -1, a0=30.0)
+    corez = corez - cyl(HUB_RI, c0 - 1, c1 + 1, hole=True)
     core = xf(corez, onX(0, 0))
     # sector screws: M3 x 6 from the +x face of the 6 mm flange (head sunk 3 mm, 3 mm of flange under it, 3 mm into the
     # sector's insert); a 2.5 mm hex key reaches them along +x past the core (checked: clear for 80 mm)
     flange = xcyl(SECF[2], SECF[0], SECF[1]) - union([screw_cut((SECF[0] + 3.0, *_secpt(b)), (-1, 0, 0), 'M3', 6.0, cb=10.0)
                                                       for b in SEC_SCREWS])
-    cs, cc = clamp(S3, part='upper_arm')
+    cs, cc = clamp(S3, part='upper_arm', cb=26.0)
     xb = (CL['x'][0], -18.7)                                   # spine x: clamp rear .. (as v16)
     spine = bx(*xb, EPL[0][0], 7.8, -54.5, -14.0) + bx(*xb, 7.8, 43.6, -54.5, -25.5)
     inner = bx(CL['x'][0], 12.0, EPL[0][0], EPL[0][1], -56.0, -14.0)       # inner side wall: core -> inner elbow plate
@@ -464,6 +485,9 @@ def upper_arm(F):
     cuts = [cc, sv(S3), xf(seat(EPL[0][0], EPL[0][1], -1), onY(0, -EZ)), xf(seat(EPL[1][0], EPL[1][1], +1), onY(0, -EZ)),
             ycyl(LIP_R, -30, 30, 0, -EZ), xcyl(HUB_RI, c0 - 1, c1 + 1),
             bx(14.0, 20.0, -4.0, 4.0, -30.0, 0.0)]                         # cable: core bore -> down to the elbow servo
+    # roll-pin inserts in the core ends: cut AFTER the union (cut in the core alone, the spine refilled one hole at the
+    # c0 end with 12.6 mm3 of plastic from 2 mm deep: the insert would not go in; found by the insert check 2026-12-18)
+    cuts += [xf(hub_inserts(c0, +1, a0=30.0), onX(0, 0)), xf(hub_inserts(c1, -1, a0=30.0), onX(0, 0))]
     body = body - union(cuts)
     add('upper_arm', 'upper_arm', body, note='core on the 2 roll bearings + sector flange + elbow-servo clamp + 2 elbow bearing plates')
     add('upper_arm', 'roll_sector', roll_sector(), note='40 T roll sector, PETG 100 %; 3 inserts, 3 x M3 x 6 from the core flange')
@@ -515,6 +539,8 @@ def forearm(F):
     add('forearm', 'elbow_washer', wsh, note='2 mm washer on the outer bearing\'s inner race, under the outer cheek (the hub-end screws pass through)')
     gz = xf(gear40(EG[0], EG[1], EPL[0][1], EPL[1][0]), onY(0, 0))
     add('forearm', 'gear40_elbow', gz, note='40 T m1.5, keyed on the forearm hub')
+    add('forearm', 'gear_washer_elbow', xf(gear_washer(EPL[0][1], EG[0]), onY(0, 0)),
+        note='1 mm keyed washer between the 40 T gear and the inner elbow bearing (the gear\'s collar, split off)')
     fast('insert', 'M3', 5.7, 4, 'forearm hub end (3) + forearm rear bridge (1)'); fast('SHCS', 'M3', 6, 6, 'outer cheek')
     fast('selftap', 'M2', 6, 4, 'forearm-roll servo clamp')
 
@@ -525,7 +551,8 @@ def forearm_lower(F):
     S5 = F['S5'][1]
     cs, cc = clamp(S5, part='wrist_block')
     plate = rbox(-CL['y'], CL['y'], -CL['z'], CL['z'], WRZ + 18.0, 0.0, 3.0)
-    body = union([plate, cs]) - union([cc, xf(LD.horn_cut(OUT_F, 9.0, LD.HORN_SCREW), S4l), sv(S5)])
+    # horn screw head holes 12 deep: at 9 they stopped 1.5 mm short of the empty clamp (check_access.py, 2026-12-18)
+    body = union([plate, cs]) - union([cc, xf(LD.horn_cut(OUT_F, 12.0, LD.HORN_SCREW), S4l), sv(S5)])
     add('forearm_lower', 'wrist_block', body, note='on the forearm-roll output horn (4 x M3 x 6, from inside the empty clamp) + wrist-pitch servo clamp')
     fast('SHCS', 'M3', 6, 4, 'wrist block to roll horn'); fast('selftap', 'M2', 6, 4, 'wrist-pitch servo clamp')
 

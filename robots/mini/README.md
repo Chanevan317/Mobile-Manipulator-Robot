@@ -51,6 +51,9 @@ Masses are estimates: PLA at 0.781 g/cm3 effective, servos 55 g.
 | `cables.py` | cable routes + clips; prints every cable's longest run over its joint's range against the 20 cm cable |
 | `render_cables.py` | picture of the cable routes -> `CAD/mini_arm/preview_cables.png` |
 | `fea_arm.py [h_mm] [part ...]` | voxel FEA of the arm's load-carrying parts |
+| `check_inserts.py` | every heat-set insert hole: wall round it (1.2 mm) and that no later union filled it |
+| `check_print.py [part ...]` | support each printed part needs in its print orientation; flags support trapped where pliers can't reach |
+| `check_access.py` | every screw (97 per arm) in the build guide's order: can a hex key / driver reach its head |
 
 Run everything from this folder with the `env_isaaclab` conda env, for example:
 
