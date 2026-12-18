@@ -208,6 +208,7 @@ def cheeks(axis, r, below, half, z_end):
 # belt each (20T on the servo, 40T on the output shaft, bearing boss in the side wall), the head pan servo, the servo bus
 # board + USB hub. Sized to its contents (v3, user: "big enough, not too big"); the front is a framed opening (parts visible,
 # a cover can clip into the frame later).
+PANX = 0.056                                           # head pan axis x (v21 head v5: 10 mm in front of the torso centre, was 0.040; the USB plug clears the C-Beam)
 TW, SHX, SHZ, SHY = 0.085, 0.060, 0.140, 0.081        # half-width, shoulder-pitch axis x / z, shoulder flange |y| (v5: inside the wall, was 0.100)
 TD, TZ0, TZ1 = 0.092, 0.016, 0.178  # v17/18 (2026-12-18, DC-DC gone, user: "shorter from the bottom ... as light as possible"): bottom -30 -> +16 mm (boards on the side walls, hub flat on the floor);                   # v8: 25 mm shorter (Jetson / MCUs / power on the base)                   # depth (plate face -> front), bottom, top
 tor = link('torso', 1.0)
@@ -246,7 +247,7 @@ shell = shell - LOW
 for sy in (1, -1):                                     # side-wall opening round the shoulder axis (the shoulder's web turns in it)
     shell = shell - cyl('y', (SHX, 0, SHZ), 0.028, -TW - 0.01, TW + 0.01)
 shell = shell - prism(rrect(0.016, TDB - 0.016, TZ0 + 0.016, SHZ - 0.045, 0.010), -TW - 0.01, TW + 0.01).transform(np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0]], float))   # side windows (v7)
-shell = shell - cyl('z', (0.040, 0, 0), 0.0215, TZ1 - 0.01, TZ1 + 0.01)    # pan horn hole in the top
+shell = shell - cyl('z', (PANX, 0, 0), 0.0215, TZ1 - 0.01, TZ1 + 0.01)    # pan horn hole in the top
 shell = shell - cyl('z', (0.050, 0.069, 0), 0.007, TZ0 - 0.01, TZ0 + 0.01)   # cable hole in the floor (from the drag chain)
 # spare mounts (user 2026-12-18, DC-DC removed: "screw holders on each bottom side in case we add something later"): per
 # side 4 bosses (r 3.5, 5 mm over the floor) with M3 insert holes (blind, floor stays closed), pattern 20 x 16 mm at
@@ -299,7 +300,12 @@ SERVO_NAMES = {'S2': 'roll_servo', 'S3': 'elbow_servo', 'S4': 'forearm_roll_serv
 # v21 (2026-12-18, print CAD): behind the carriage plate the C-Beam is only 1.6 mm away, so a nut fits only beside the beam:
 # plate holes y +-50 at z +-30 (y 30 / 40: on the beam; y 10: inside its channel, no way to hold a nut). Each block: 2 x M5 x 16
 # FROM BEHIND (head behind the plate, L hex key from the side between the wheels) into M5 heat-set inserts in 13 mm bosses.
-BOLTS = ((0.050, -0.030), (0.050, 0.030))
+BOLTS = ((0.05075, -0.030), (0.05075, 0.030))
+# v22 (2026-12-18 night): the real plate's hole spacing is unsure (STEP: y +-50 = 100 mm; the printed mono holder's holes were
+# 1-2 mm too close on the real plate, so maybe ~101-102). Inserts centred on 101.5 mm; each block has 1.5 mm of room outward
+# (BLK_PLAY, the block is trimmed off the shell's inner corners) and > 2.5 mm inward, and the shell's back-wall holes are
+# y-slots (+-SLOT): the bolts pull each block to wherever its plate holes are (fits ~96.5 .. 104.5 mm)
+BLK_PLAY, SLOT = 0.0015, 0.002
 for k, sy in enumerate((1, -1)):
     # v16: the OUTPUT face (servo -Z) faces the gear (it was the socket / idler face): servo frame from arm_cad (mirrored for the right)
     Ms = place((0, sy, 0), (0, 0, -1), (SHX, sy * 0.0373, SHZ - GEAR_C))   # envelope only (symmetric along the shaft)
@@ -326,7 +332,7 @@ for k, sy in enumerate((1, -1)):
     # (trimming the back plate above the slab doubled the side-reach sag 0.46 -> 1.0 mm: kept full)
     for by, bz in BOLTS:                               # plate frame (y, z) -> torso z + PZ
         blk = blk + cyl('x', (0, sy * by, PZ + bz), 0.0065, WT, WT + 0.012)                   # boss round the insert
-        shell = shell - cyl('x', (0, sy * by, PZ + bz), 0.0028, -0.01, WT + 0.001)              # through the back wall
+        shell = shell - R.batch_hull([cyl('x', (0, sy * by + d, PZ + bz), 0.0028, -0.01, WT + 0.001) for d in (-SLOT, SLOT)])   # y-slot through the back wall
         part(tor, f'm5_{k}_{int(by*1000)}_{int(round(bz*1000))}', cyl('x', (0, sy * by, PZ + bz), 0.00425, -0.006 - 0.005, -0.006)
              + cyl('x', (0, sy * by, PZ + bz), 0.0025, -0.006, WT + 0.009), 0.005)              # M5 x 16 socket head behind the 6 mm plate
     gy = sorted((sy * GY[0], sy * GY[1]))
@@ -341,7 +347,7 @@ for k, sy in enumerate((1, -1)):
             web = web + R.batch_hull([box(0.034, 0.040, y0, y1, max(bb[2] - 0.025, ZB), max(bb[2] - 0.024, ZB + 0.001)), box(0.034, bb[0] + 0.001, y0, y1, bb[2], bb[2] + 0.003)])
         blk = blk + rib + web
         part(tor, f'bearing_6808_{k}_{int(r0*1000)}', cyl('y', (SHX, 0, SHZ), 0.026, y0, y1) - cyl('y', (SHX, 0, SHZ), 0.020, -1, 1), 0.030)
-    blk = blk ^ INNER   # fits the shell's inner rounds
+    blk = blk ^ INNER ^ INNER.translate((0, -sy * BLK_PLAY, 0))   # fits the shell's inner rounds; v22: 1.5 mm room outward (plate hole spacing unsure)
     # 6808 seats with a lip on each rib's OUTER side (bearings go in from the gear slot); servo sleeve open toward the centre
     seats = [cyl('y', (SHX, 0, SHZ), 0.026075, *sorted((sy * r0, sy * r1))) + cyl('y', (SHX, 0, SHZ), AC.LIP_R / 1000, *sorted((sy * (r0 - 0.003 if r0 < 0.06 else r1), sy * (r0 if r0 < 0.06 else r1 + 0.003))))
              for r0, r1 in RIBS]
@@ -350,7 +356,7 @@ for k, sy in enumerate((1, -1)):
     cuts = [cyl('x', (0, sy * by, PZ + bz), 0.0032, WT - 0.001, WT + 0.0105) for by, bz in BOLTS]      # M5 insert holes (6.4 mm, 10 deep)
     if sy > 0:                                         # chain bracket: 2 x M3 x 10 from behind into inserts in the back plate (+ bosses)
         for zc in (PZ - 0.009, PZ + 0.009):
-            blk = blk + (cyl('x', (0, 0.0695, zc), 0.0040, WT, WT + 0.010) ^ INNER)
+            blk = blk + (cyl('x', (0, 0.0695, zc), 0.0040, WT, WT + 0.010) ^ INNER ^ INNER.translate((0, -sy * BLK_PLAY, 0)))
             cuts.append(cyl('x', (0, 0.0695, zc), 0.00215, WT - 0.001, WT + 0.0062))
     blk = blk - R.batch_boolean(cuts, m3.OpType.Add)
     printed(tor, f'shoulder_block_{k}', blk - seats[0] - seats[1] - ac_solid(AC.shoulder_seat_cut(), sy))
@@ -372,11 +378,15 @@ for sy in (1, -1):
     strip = box(BRD_XC - 0.00915 - 0.003, BRD_X[1], *sorted((sy * BRD_YF, sy * TW)), BRD_ZC - 0.0125, BRD_ZC + 0.0125) ^ torso_solid(RT)
     shell = (shell + strip) - board_socket(sy) - board_corner(sy)
 shell = shell - R.batch_boolean([cyl('x', (0, 0.0695, zc), 0.0017, -0.01, WT + 0.001) for zc in (PZ - 0.009, PZ + 0.009)], m3.OpType.Add)
-Mp = place((0, 0, 1), (1, 0, 0), (0.040, 0, TZ1 - W - 0.0187 - 0.0005)); servo_in(tor, 'pan_servo', Mp)
+Mp = place((0, 0, 1), (-1, 0, 0), (PANX, 0, TZ1 - W - 0.0187 - 0.0005)); servo_in(tor, 'pan_servo', Mp)   # v21: body to the back (head v5)
 pb = env(Mp).bounding_box()                            # pan servo holder: sleeve + hangers to the top wall (case screws from below)
 # v21 (print CAD): the holder is part of the shell; a filler joins its back to the back wall, so with the shell printed on its
 # back the holder grows from the back wall (no overhang)
-ph = ((env(Mp) + box(pb[3] - 0.014, pb[3], pb[1], pb[4], pb[2], TZ1 - WT + 0.001) + box(WT - 0.0005, pb[0] + 0.001, pb[1], pb[4], pb[2], TZ1 - WT + 0.001)) ^ INNER) - SERVO.transform(Mp)
+# v22 (FEA, 50 N down on the camera: SF 1.3 where the holder's front hanger met the top wall at the pan hole's edge): a 6 mm
+# collar under the top wall round the hole (between the shoulder blocks, |y| <= 18.5) spreads the head's load and backs the
+# neck's bump-stop flange
+collar = (box(PANX - 0.034, PANX + 0.034, -0.0185, 0.0185, TZ1 - WT - 0.006, TZ1 - WT + 0.001) - cyl('z', (PANX, 0, 0), 0.0215, TZ1 - 0.05, TZ1 + 0.01))
+ph = ((env(Mp) + box(pb[3] - 0.014, pb[3], pb[1], pb[4], pb[2], TZ1 - WT + 0.001) + box(WT - 0.0005, pb[0] + 0.001, pb[1], pb[4], pb[2], TZ1 - WT + 0.001) + collar) ^ INNER) - SERVO.transform(Mp)
 # v21 (print CAD): the shell prints on its back, so the front rim round the window hangs over the inside: a 45 deg chamfer
 # under it (inside, between the shoulder blocks |y| < 47 mm) makes the top rim print without support
 _T = np.array([[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]], float)
@@ -482,31 +492,29 @@ arm('left', 1); arm('right', -1)
 # scene_cam.py, Orbbec drawing: 89.5 x 25 x 30, 97 g, 2 x M3 on the back 45 mm apart) on pan (torso top) + tilt
 import scene_cam as _SC
 GEM = _SC.gemini2_model().scale((0.001, 0.001, 0.001))      # camera frame: x forward (lenses), body x -0.0151..0.0151
-PANX, TZ = 0.040, 0.045                                      # pan axis x (torso centre 0.046), pan horn face -> tilt axis
-# v4 (user: "closer to the centre of the torso, as back as possible while still able to see down"): the tilt axis runs through
-# the camera's centre, the tilt servo beside the camera's +y end (body back), one-sided cradle on its horn; the torso front edge
-# hides only rays steeper than ~55 deg down; tilt -20 (up) .. +60 (down)
+PAN_LIM = (-90, 90)                                          # head pan range (deg), set by the column sweep
+# v5 (2026-12-18, head_cad.py): the v4 head (tilt servo beside the camera's end, 89 mm from the pan axis) hit the C-Beam from
+# pan +15 deg. Now the tilt servo sits UNDER the camera (shaft along y, body back, clamp on the neck) and the camera rides on a
+# fork hung on both tilt horns, with an L seat (2 x M3 on its back, optional 1/4-20 tripod screw)
+import head_cad as HC
+_HC = HC.build()
+TZ = HC.TZ / 1000.0
 nk = link('neck', 0.05)
 # head servos: STS3215 C046 (pan) / C044 (tilt), the low-gear versions (~0.8 / ~1.0 N m estimated from the gear ratios); the
 # 14 C001 all go to the arms
-joint('head_pan', 'revolute', 'torso', 'neck', (PANX, 0, TZ1), axis='0 0 1', lo=D(-90), hi=D(90), effort=0.8, vel=4.7)
-YH = 0.0447 + 0.0053                                         # tilt horn face (y): camera end 44.7 + cradle cheek 4 + 1.3 gap
-MT = place((0, -1, 0), (-1, 0, 0), (0, YH + 0.0194, TZ))     # shaft along -y (horn toward the camera), body back
-servo_in(nk, 'tilt_servo', MT)
-neck = cyl('z', (0, 0, 0), 0.020, -0.0028, 0.006) + box(-0.015, 0.015, -0.012, YH + 0.040, 0.002, 0.006, 0.003) + \
-       box(-0.0352 - W, 0.0102 + W, YH + 0.0007, YH + 0.0387, 0.002, TZ - 0.012, 0.003) + env(MT)
-printed(nk, 'tilt_bracket', neck - SERVO.transform(MT))
+joint('head_pan', 'revolute', 'torso', 'neck', (PANX, 0, TZ1), axis='0 0 1', lo=D(PAN_LIM[0]), hi=D(PAN_LIM[1]), effort=0.8, vel=4.7)
+mm = lambda x: x.scale((0.001, 0.001, 0.001))
+_ts = mm(_HC[('neck', 'tilt_servo')]['solid']); GEOM.setdefault('neck', []).append((_ts, 'servo')); vis(nk, 'tilt_servo', _ts, '0.10 0.10 0.11 1')
+printed(nk, 'neck', mm(_HC[('neck', 'neck')]['solid']))
 hd = link('head', 0.1)
 joint('head_tilt', 'revolute', 'neck', 'head', (0, 0, TZ), axis='0 1 0', lo=D(-20), hi=D(60), effort=1.0, vel=4.7)
-CAMX = 0.0
-cradle = box(-0.0151 - 0.004, -0.0151, -0.035, YH, -0.010, 0.010, 0.002) + cyl('y', (0, 0, 0), 0.014, YH - 0.004, YH) + \
-         box(-0.0191, 0.0, YH - 0.004, YH, -0.008, 0.008)
-cradle = cradle - cyl('x', (0, 0.0225, 0), 0.0017, -0.03, 0.0) - cyl('x', (0, -0.0225, 0), 0.0017, -0.03, 0.0)
-printed(hd, 'camera_cradle', cradle, MB)
-GEOM.setdefault('head', []).append((GEM.translate((CAMX, 0, 0)), 'part')); PARTS_KG['head'] = PARTS_KG.get('head', 0) + 0.097
-vis(hd, 'gemini2', GEM.translate((CAMX, 0, 0)), '0.08 0.08 0.09 1', coll=True)
+CAMZ = HC.CAMZ / 1000.0
+printed(hd, 'camera_fork', mm(_HC[('head', 'camera_fork')]['solid']))
+GEOM.setdefault('head', []).append((GEM.translate((0, 0, CAMZ)), 'part')); PARTS_KG['head'] = PARTS_KG.get('head', 0) + 0.097
+vis(hd, 'gemini2', GEM.translate((0, 0, CAMZ)), '0.08 0.08 0.09 1', coll=True)
+vis(hd, 'usb_plug', mm(_HC[('head', 'usb_plug')]['solid']), '0.05 0.05 0.05 1', coll=False)
 cam = link('head_camera', 0.001, size=(0.01, 0.01, 0.01))
-joint('head_camera_fixed', 'fixed', 'head', 'head_camera', (CAMX + 0.0151, 0.011, 0))   # colour lens (Orbbec: +11 mm)
+joint('head_camera_fixed', 'fixed', 'head', 'head_camera', (0.0151, 0.011, CAMZ))   # colour lens (Orbbec: +11 mm)
 
 # ------------------------------------------------------------------ POWER + USB UP THE LIFT (user 2026-12-16: "route power from the base")
 # 24 V (the base battery) + one USB (Jetson <-> torso hub) in a 15 x 30 mm drag chain hanging in a U loop BESIDE the column (+y side,

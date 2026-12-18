@@ -46,7 +46,10 @@ It moved here from `~/Documents/experiments/mini_v0_2026-12-16`, where the older
   Reach from the shoulder axis to the gripper point: 0.464 m (Fin Ray fingertips).
   The arms are built from the **print CAD** (`arm_cad.py`, print files in [`CAD/mini_arm`](../../CAD/mini_arm/README.md)):
   that page also says which STS3215 to use on each joint, the bought parts, the assembly order and the checks.
-- **Head:** an Orbbec Gemini 2 on pan (on the torso top) + tilt, on the low-gear STS3215 C046 / C044.
+- **Head (v5, 2026-12-18):** an Orbbec Gemini 2 on pan (on the torso top) + tilt, on the low-gear STS3215 C046 / C044.
+  The tilt servo sits under the camera and the camera rides on a fork on both its horns; the pan axis is 56 mm in front of
+  the torso's back. The old head (tilt servo beside the camera) hit the C-Beam from 15° of pan; this one turns ±90° at any
+  tilt and lift height. Print files and details: [`CAD/mini_head`](../../CAD/mini_head/README.md).
 
 Masses are estimates: PLA at 0.781 g/cm3 effective, servos 55 g.
 
@@ -67,7 +70,13 @@ Masses are estimates: PLA at 0.781 g/cm3 effective, servos 55 g.
 | `torque_check.py mini.urdf` | gravity torques with the arm stretched forward |
 | `torque_scan.py mini.urdf [payload_kg] [n]` | gravity torque of every arm joint over random poses |
 | `print_list.py` | every printed part's size and mass against the Bambu A1 bed |
-| `fea_shoulder_block.py` | voxel FEA of the shoulder block -> `fea_shoulder_block.png` |
+| `fea_shoulder_block.py` | voxel FEA of the shoulder block (PLA+) + its load capacity -> `fea_shoulder_block.png` |
+| `fea_shell.py [h_mm]` | voxel FEA of the torso shell carrying the head (PLA+) + the camera-push capacity |
+| `export_torso.py` | torso print files, lists, picture -> `CAD/mini_torso/` |
+| `head_cad.py` | the head's printable parts (neck, camera fork); run alone: tilt sweep |
+| `export_head.py` | head print files, lists, picture -> `CAD/mini_head/` |
+| `check_head.py [n]` | head against the column / carriage / drag chain (pan x tilt x lift), and arms against the head |
+| `fea_head.py [h_mm]` | voxel FEA of the camera fork and the neck (PLA+) |
 | `arm_cad.py` | the arm's printable parts (mm, in the URDF's link frames); `build_mini.py` uses them |
 | `export_arm.py` | print files, assembly, lists and picture -> `CAD/mini_arm/` |
 | `check_arm.py` | arm collisions: zero pose, every joint's range (gears turning), joint combinations |

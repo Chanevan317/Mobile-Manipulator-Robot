@@ -66,7 +66,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     with open(os.path.join(OUT, 'fasteners.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['kind', 'size', 'length_mm', 'qty', 'where'])
-        w.writerows([['SHCS', 'M5', 16, 4, 'shoulder blocks to the carriage plate, FROM BEHIND (plate holes y +-50, z +-30), through the shell back wall'],
+        w.writerows([['SHCS', 'M5', 16, 4, 'shoulder blocks to the carriage plate, FROM BEHIND (the outer plate holes, z +-30), through the slots in the shell back wall'],
                      ['washer', 'M5', '', 4, 'under those heads'],
                      ['heat-set insert', 'M5 (7 mm OD, ~8 long; hole 6.4 x 10.5)', '', 4, 'shoulder blocks, 2 each (BUY: not in the M3 kit)'],
                      ['SHCS', 'M3', 10, 2, 'chain bracket through the shell into the left shoulder block'],

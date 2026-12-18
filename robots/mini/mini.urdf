@@ -3295,9 +3295,9 @@
   </joint>
   <link name="torso">
     <inertial>
-      <origin xyz="0.04118 0.00062 0.09542" rpy="0 0 0" />
-      <mass value="0.8366" />
-      <inertia ixx="2.307e-03" iyy="2.021e-03" izz="2.133e-03" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.04061 0.00063 0.09489" rpy="0 0 0" />
+      <mass value="0.8276" />
+      <inertia ixx="2.282e-03" iyy="2.000e-03" izz="2.110e-03" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -5092,9 +5092,9 @@
   </joint>
   <link name="neck">
     <inertial>
-      <origin xyz="-0.01133 0.06390 0.03081" rpy="0 0 0" />
-      <mass value="0.1248" />
-      <inertia ixx="1.004e-04" iyy="4.604e-05" izz="9.660e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.01233 -0.00011 0.02160" rpy="0 0 0" />
+      <mass value="0.0772" />
+      <inertia ixx="2.021e-05" iyy="2.467e-05" izz="2.868e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="tilt_servo">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -5105,49 +5105,49 @@
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="tilt_bracket">
+    <visual name="neck">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/neck__tilt_bracket.stl" />
+        <mesh filename="meshes/neck__neck.stl" />
       </geometry>
-      <material name="neck_tilt_bracket_m">
+      <material name="neck_neck_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="tilt_bracket_c">
-      <origin xyz="-0.00910 0.03500 0.02880" rpy="0 0 0" />
+    <collision name="neck_c">
+      <origin xyz="-0.00475 0.00000 0.01860" rpy="0 0 0" />
       <geometry>
-        <box size="0.05820 0.11000 0.06320" />
+        <box size="0.06550 0.05600 0.04580" />
       </geometry>
     </collision>
   </link>
   <joint name="head_pan" type="revolute">
     <parent link="torso" />
     <child link="neck" />
-    <origin xyz="0.04000 0.00000 0.17800" rpy="0 0 0" />
+    <origin xyz="0.05600 0.00000 0.17800" rpy="0 0 0" />
     <axis xyz="0 0 1" />
     <limit lower="-1.57080" upper="1.57080" effort="0.8" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
   </joint>
   <link name="head">
     <inertial>
-      <origin xyz="0.00004 0.00132 -0.00000" rpy="0 0 0" />
-      <mass value="0.1042" />
-      <inertia ixx="5.085e-05" iyy="1.024e-05" izz="5.292e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00011 0.00042 0.03762" rpy="0 0 0" />
+      <mass value="0.1191" />
+      <inertia ixx="7.442e-05" iyy="3.377e-05" izz="5.471e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
-    <visual name="camera_cradle">
+    <visual name="camera_fork">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/head__camera_cradle.stl" />
+        <mesh filename="meshes/head__camera_fork.stl" />
       </geometry>
-      <material name="head_camera_cradle_m">
-        <color rgba="0.07 0.07 0.08 1" />
+      <material name="head_camera_fork_m">
+        <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="camera_cradle_c">
-      <origin xyz="-0.00255 0.00750 0.00000" rpy="0 0 0" />
+    <collision name="camera_fork_c">
+      <origin xyz="-0.00305 0.00000 0.01875" rpy="0 0 0" />
       <geometry>
-        <box size="0.03310 0.08500 0.02800" />
+        <box size="0.03210 0.06800 0.06350" />
       </geometry>
     </collision>
     <visual name="gemini2">
@@ -5160,16 +5160,25 @@
       </material>
     </visual>
     <collision name="gemini2_c">
-      <origin xyz="0.00007 0.00000 -0.00000" rpy="0 0 0" />
+      <origin xyz="0.00007 0.00000 0.04150" rpy="0 0 0" />
       <geometry>
         <box size="0.03035 0.08946 0.02500" />
       </geometry>
     </collision>
+    <visual name="usb_plug">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/head__usb_plug.stl" />
+      </geometry>
+      <material name="head_usb_plug_m">
+        <color rgba="0.05 0.05 0.05 1" />
+      </material>
+    </visual>
   </link>
   <joint name="head_tilt" type="revolute">
     <parent link="neck" />
     <child link="head" />
-    <origin xyz="0.00000 0.00000 0.04500" rpy="0 0 0" />
+    <origin xyz="0.00000 0.00000 0.02700" rpy="0 0 0" />
     <axis xyz="0 1 0" />
     <limit lower="-0.34907" upper="1.04720" effort="1.0" velocity="4.7" />
     <dynamics damping="0.0" friction="0.0" />
@@ -5184,6 +5193,6 @@
   <joint name="head_camera_fixed" type="fixed">
     <parent link="head" />
     <child link="head_camera" />
-    <origin xyz="0.01510 0.01100 0.00000" rpy="0 0 0" />
+    <origin xyz="0.01510 0.01100 0.04150" rpy="0 0 0" />
   </joint>
 </robot>

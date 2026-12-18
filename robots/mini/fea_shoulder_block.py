@@ -1,10 +1,10 @@
 """Voxel FEA of the mini's shoulder block (the left one; the right is its mirror), with the repo's voxel_fea.py.
-Model (torso frame, mm): block = PLA+ printed, checked with PETG values (E 1800, nu 0.35; the safe side) in h-mm voxels; the 2 x 6808 + hub = a stiff stand-in (x50) filling the
+Model (torso frame, mm): block = PLA+ (E 3200, nu 0.35) in h-mm voxels; the 2 x 6808 + hub = a stiff stand-in (x50) filling the
 bearing seats out to the shoulder flange; the shoulder servo = a stiff block in its sleeve. Fixed: the block's back face within 10 mm of
 its 2 M5 (B.BOLTS; the rest of the face may lift off). Loads: the arm's wrench (URDF masses, payload at the
 TCP, dynamic factors as the mono holder study: 1.3 g + 3 m/s2 braking) on the hub at the flange; the pitch torque goes the real
-way: gear mesh -> pinion -> servo -> sleeve (20 deg pressure angle, 40T pitch r 30 mm). Strength: PETG 30 MPa in the layers,
-15 MPa across them (PLA+ is stronger); reported for two print orientations (on its side = layers normal to y, on its back = normal to x).
+way: gear mesh -> pinion -> servo -> sleeve (20 deg pressure angle, 40T pitch r 30 mm). Strength: PLA+ 38 MPa in the layers,
+19 MPa across them; sustained loads <= 25 % (creep); reported for two print orientations (on its side = layers normal to y, on its back = normal to x).
     python fea_shoulder_block.py [h_mm]   (default 2.0) -> table + fea_shoulder_block.png"""
 import sys, os, io, math, time, contextlib, xml.etree.ElementTree as ET
 import numpy as np
@@ -13,9 +13,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import voxel_fea as VF
 with contextlib.redirect_stdout(io.StringIO()):
     import build_mini as B
-# the block is printed in PLA+ (user 2026-12-18: only gears are PETG); like fea_arm.py the limits stay the PETG ones
-# (30 / 15 MPa), so PLA+ has more margin than shown
-PETG, PETG_Z, STIFF, G, DYN_G, DYN_A, PAY = 30.0, 15.0, 50.0, 9.81, 1.3, 3.0, 0.3
+# 2026-12-18 night: PLA+ (user: only gears are PETG): E 3200 MPa, strength 38 / 19 MPa in / across the layers (~85 % of
+# typical PLA+ values); PLA creeps: sustained stress <= 25 % of the strength (CREEP). Names PETG / PETG_Z kept = the block's limits
+PETG, PETG_Z, STIFF, G, DYN_G, DYN_A, PAY = 38.0, 19.0, 50.0, 9.81, 1.3, 3.0, 0.3
+E_MAT, CREEP = 3200.0, 0.25
 h = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0
 t0 = time.time()
 # ---------------------------------------------------------------- geometry (mm, torso frame)
@@ -35,7 +36,7 @@ vh = VF.voxelize(hub, h, o); vh = vh[~np.isin(key(vh), key(vb))]
 vs = VF.voxelize(servo, h, o); vs = vs[~np.isin(key(vs), key(np.vstack([vb, vh])))]
 vox = np.vstack([vb, vh, vs]); nb = len(vb)
 scale = np.r_[np.ones(nb), np.full(len(vh) + len(vs), STIFF)]
-m = VF.Model(vox, h, o, scale=scale)
+m = VF.Model(vox, h, o, E=E_MAT, scale=scale)
 X = m.xyz
 print(f'h {h} mm: block {nb} voxels ({nb * h**3 / 1000:.0f} cm3, CAD {blk.volume() / 1000:.0f}), hub {len(vh)}, servo {len(vs)}, {3 * len(X)} DOF', flush=True)
 bnodes = np.unique(m.conn[:nb])
@@ -135,6 +136,38 @@ for lab, q, kw in CASES:
         print(f'    {nm:24s} {p99(vm):7.2f} {vm[s_].max():7.2f} {str(np.round(C[iv]).astype(int)):>16s} {p99(il_y):9.2f}/{il_y[s_].max():6.2f}   '
               f'{p99(il_x):9.2f}/{il_x[s_].max():6.2f}   {a_[0]:6.1f}/{a_[1]:5.1f}    {b_[0]:6.1f}/{b_[1]:5.1f}')
     res.append((lab, vm, il_y))
+# ---------------------------------------------------------------- CAPACITY (linear: stresses add): payload and crash force limits
+def tensor(q, pay, g=1.0, acc=(0, 0), crash=0.0):
+    global PAY
+    old = PAY; PAY = pay
+    F, M, O = wrench(dict(q, lift=0.4), g=g, acc=acc, crash=crash); PAY = old
+    Fx = M[1] / 0.030; Fr = abs(Fx) * math.tan(D(20)); Fg = np.array([Fx, 0.0, Fr])
+    P_ = np.array([AX, sy * (B.GY[0] + B.GY[1]) / 2 * 1000, AZ - 30.0])
+    Fn = np.zeros((len(X), 3))
+    Fn[hn] += VF.rbe3(X, hn, F + Fg, M * 1000.0 + np.cross(P_ - O * 1000, Fg), O * 1000)
+    Fn[sn] += VF.rbe3(X, sn, -Fg, np.zeros(3), P_)
+    return m.stress(m.solve(Fn))[:nb]
+def worst_sf(S):
+    il = np.sqrt(np.maximum(S[:, 1], 0) ** 2 + 3 * (S[:, 5] ** 2 + S[:, 3] ** 2))    # printed on its side
+    return min(PETG / VF.von_mises(S).max(), PETG_Z / max(il.max(), 1e-9)), min(PETG / np.percentile(VF.von_mises(S), 99), PETG_Z / max(np.percentile(il, 99), 1e-9))
+def solve_for(f, target, lo=0.0, hi=50.0):
+    if f(hi) > target: return float('inf')
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if f(mid) > target else (lo, mid)
+    return lo
+qf = {'left_shoulder_pitch': -D(90)}
+S0 = tensor(qf, 0.0); S1 = tensor(qf, 1.0) - S0                     # arm alone, + per kg at the TCP (static, arm straight out)
+Sd0 = tensor(qf, 0.0, g=DYN_G, acc=(DYN_A, 0)); Sd1 = tensor(qf, 1.0, g=DYN_G, acc=(DYN_A, 0)) - Sd0
+Sc0 = tensor(qf, PAY); Sc1 = tensor(qf, PAY, crash=1.0) - Sc0         # crash: per N down on the hand (with the 0.3 kg payload)
+print('\n--- CAPACITY of the shoulder block (PLA+, printed on its side, arm straight out = the worst lever)')
+print(f'    static payload where the sustained stress reaches the creep limit (25 %): {solve_for(lambda P: CREEP * worst_sf(S0 + P * S1)[0], 1.0):.2f} kg')
+print(f'    payload at worst SF 2 while braking (1.3 g + 3 m/s2):                    {solve_for(lambda P: worst_sf(Sd0 + P * Sd1)[0], 2.0):.2f} kg')
+print(f'    crash force on the hand at worst SF 1 (first yield at one spot):          {solve_for(lambda Fc: worst_sf(Sc0 + Fc * Sc1)[0], 1.0, hi=2000):.0f} N'
+      f'  (99 % of the part: {solve_for(lambda Fc: worst_sf(Sc0 + Fc * Sc1)[1], 1.0, hi=4000):.0f} N)')
+_PAY = PAY; PAY = 0.0; tau0 = abs(wrench(dict(qf, lift=0.4))[1][1]); PAY = 1.0; tau1 = abs(wrench(dict(qf, lift=0.4))[1][1]) - tau0; PAY = _PAY
+print(f'    compare, the shoulder-pitch servo (C001 1.9 N m x 2:1 gears, arm alone {tau0:.2f} N m): payload at stall {(3.8 - tau0) / tau1:.2f} kg, '
+      f'at the 65 % torque limit {(0.65 * 3.8 - tau0) / tau1:.2f} kg')
 # ---------------------------------------------------------------- picture: worst dynamic case, cuts through the outer rib and the servo
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 worst = max(res[:3], key=lambda t: t[1].max())
@@ -144,6 +177,6 @@ for A_, (title, mask, a, b_) in zip(ax, (('cut through the outer rib (y %.0f)' %
                                          ('back plate (x < 9), seen from the front', C[:, 0] < WTm + 6.1, 1, 2))):
     sc = A_.scatter(C[mask, a], C[mask, b_], c=np.clip(worst[1][mask] / PETG, 0, 0.4), s=30, marker='s', cmap='inferno', vmin=0, vmax=0.4)
     A_.set_aspect('equal'); A_.set_title(title); A_.set_xlabel('x (mm)' if a == 0 else 'y (mm)'); A_.set_ylabel('z (mm)')
-fig.colorbar(sc, ax=ax, shrink=0.7, label='von Mises / 30 MPa (0.33 = safety factor 3)')
+fig.colorbar(sc, ax=ax, shrink=0.7, label='von Mises / 38 MPa (0.33 = safety factor 3)')
 fig.suptitle(f'mini v0 shoulder block FEA: {worst[0]} (payload {PAY*1000:.0f} g), voxels {h} mm')
 out = os.path.join(HERE, 'fea_shoulder_block.png'); plt.savefig(out, dpi=80); print('\npicture', out, f'({time.time() - t0:.0f} s)')

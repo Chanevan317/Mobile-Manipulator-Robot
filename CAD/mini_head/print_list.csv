@@ -1,0 +1,3 @@
+file,part,qty,size_mm,up,support_mm2,trapped_mm2,volume_cm3,grams,material,note
+01_neck.stl,neck,1,46 x 56 x 66,+x,522,0,28.5,28,PLA+,disc on the pan horn + riser + tilt-servo clamp
+02_camera_fork.stl,camera_fork,1,64 x 68 x 32,+x,1147,0,28.4,28,PLA+,fork on both tilt-servo horns + L seat for the Gemini 2

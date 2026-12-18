@@ -31,21 +31,40 @@ The shell now includes the window frame and the pan-servo holder (one part). The
 3. Slide each block in through the front window: low first, then up and out to its side wall. Its back plate lies on the
    shell's back wall.
 4. Hold the torso on the carriage plate. From behind the plate, screw 2 x M5 x 16 (with washers) per block through the
-   plate holes at y +-50 mm, z +-30 mm (the outer column of holes, beside the wheels) into the inserts. Use an L hex key
+   plate holes at z +-30 mm in the outer column of holes, beside the wheels, into the inserts. Use an L hex key
    from the side: the C-Beam is only 1.6 mm behind the plate, so the middle holes can't take a bolt head.
+   **The hole spacing is forgiving (since 2026-12-18):** the inserts are 101.5 mm apart (the CAD plate says 100, the
+   printed mono holder showed the real holes are 1-2 mm wider). The shell's back-wall holes are slots (±2 mm) and
+   each block has 1.5 mm of room toward its side wall and more toward the middle, so the bolts pull each block to
+   wherever its plate holes really are (anything from about 96.5 to 104.5 mm apart fits). Start all 4 bolts loosely,
+   then tighten.
 5. Chain bracket: 2 x M3 x 10 from behind through the shell into the left block.
 6. Each Waveshare board on its SO-101 plate, then slide the plate down into the dovetail on the inside of the side wall.
    The DC and USB-C side faces the back. Plug in the 90 deg plugs and run the cables down through the floor slot.
-7. Pan servo into its holder under the top wall (servo kit screws).
+7. Pan servo into its holder under the top wall (servo kit screws), body to the back. Then the head: see
+   [`CAD/mini_head`](../mini_head/README.md).
 
 ## Checks done (2026-12-18)
 
 - Every part fits the A1. No trapped support (checked for all 6 ways to lay each part).
 - The M5 heads behind the plate are clear of the C-Beam, its wheels and the drag chain, and the hex key reaches each one.
-- Strength (`fea_shoulder_block.py`, block held only round its 2 bolts, PETG values like the arm's check, so PLA+ has more margin): crash (50 N on the stretched hand) SF 2.5 for
-  99 % of the part, 1.6 at the worst spot; normal moves SF 17 or more. The bolts pull up to 460 N per block in that crash.
-- The shell carries only the camera head; the arms load the shoulder blocks, which bolt straight to the carriage plate.
-  Shell with the head (`fea_shell.py`): braking SF 35 or more; 20 N bump on the camera SF 4.9 at the worst spot (21 for 99 %);
-  50 N pushed down on the camera SF 3.5 (14 for 99 %), the head mount then moves ~0.8 mm. The weakest spot is the back wall
-  next to the lower bolts.
+- Strength, all with **PLA+** values (E 3200 MPa; 38 MPa along the layers, 19 MPa across them; a constant load
+  should stay under 25 % of that or PLA slowly creeps). SF = how many times the load could grow before that spot yields.
+  - **Shoulder block** (`fea_shoulder_block.py`, held only round its 2 bolts): normal moves SF 13 or more at the worst
+    spot; crash (50 N down on the stretched hand) SF 2.1 at the worst spot, 5 for 99 % of the part; the bolts then pull
+    ~460 N per block. **Capacity:** the block could carry 2.6 kg in the hand for hours (creep limit) and ~3.9 kg while
+    braking at SF 2; it yields first at ~110 N on the hand (one spot; 99 % of it at ~470 N). The shoulder servo gives up
+    far earlier (0.5 kg at stall, ~0.2 kg at the 65 % torque limit): **the servo, not the print, limits the payload**, so no
+    extra supports are needed.
+  - **Shell + head** (`fea_shell.py`, head 252 g with its pan servo): braking SF 18 or more; the head's weight alone SF 29
+    (creep SF 7); 20 N bump on the camera SF 3.6 (front-back) / 4.0 (sideways), the camera mount then moves ~0.5 mm.
+    **Capacity at the camera's top edge:** ~68 N back, ~88 N sideways, ~54 N down before the worst spot yields. The worst
+    spot is a sharp inside corner where the pan-servo holder meets the new collar under the top wall (voxel FEA
+    overstates such corners); 99 % of the shell stays at SF 13 or more even at 50 N down. At about 50 N down the
+    neck's flange touches the torso top (0.8 mm gap), so harder pushes go straight into the top wall.
+  - **Head** (`fea_head.py`): camera fork SF 9.9, neck SF 4.9 at the worst spot under a 20 N bump; the camera moves
+    under 0.07 mm. See [`CAD/mini_head`](../mini_head/README.md).
+- Changes made after these checks (2026-12-18): a 6 mm collar under the top wall round the pan hole (spreads the head's
+  load); the block mounting accepts a plate hole spacing of ~96.5 to 104.5 mm (slots + 1.5 mm side room, see Build order);
+  the M5 heads and the L key stay clear of the C-Beam at every block position.
 - Arm clash check unchanged (0 / 120 shoulder poses, 12 / 400 extreme wrist folds). The drag chain is clear at every lift height.
