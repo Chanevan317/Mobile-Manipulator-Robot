@@ -1,0 +1,6 @@
+file,part,qty,size_mm,fits_A1,up,support_mm2,trapped_mm2,volume_cm3,grams,material,note
+01_torso_shell.stl,torso_shell,1,162 x 170 x 92,yes,+x,10447,0,214.8,213,PLA+,shell + window frame + pan-servo holder in one; on its back is the natural choice
+02_shoulder_block_left.stl,shoulder_block_left,1,132 x 87 x 60,yes,-y,6481,0,158.5,157,PLA+,"ON ITS SIDE (outer face on the bed): layers normal to y, the stronger way"
+03_shoulder_block_right.stl,shoulder_block_right,1,132 x 87 x 60,yes,+y,6440,0,158.3,157,PLA+,"mirror of the left one, on its side"
+04_chain_bracket.stl,chain_bracket,1,30 x 30 x 56,yes,-x,0,0,10.0,10,PLA+,"drag-chain moving end, 2 x M3 x 10 into the left shoulder block"
+05_waveshare_plate_SO101_x2.stl,waveshare_plate,2,51 x 42 x 8,yes,plate face down,0,0,,,PLA+,"the SO-101 Waveshare mounting plate (as on the follower), one per servo board"

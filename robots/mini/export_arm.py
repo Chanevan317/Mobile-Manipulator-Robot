@@ -22,6 +22,16 @@ ORDER = ['pinion_shoulder', 'shoulder_hub', 'gear40_shoulder', 'hub_ring_shoulde
          'roll_pin_b', 'upper_arm', 'pinion_elbow', 'forearm', 'forearm_cheek', 'gear40_elbow', 'wrist_block', 'wrist_fork', 'hand',
          'front_cover', 'crank_a', 'crank_b', 'rocker_a', 'rocker_b', 'finger_a', 'finger_b', 'finray_a', 'finray_b', 'camera_cradle',
          'elbow_washer', 'roll_sector', 'gear_washer_shoulder', 'gear_washer_elbow']
+# file names (user 2026-12-18): <NN>_<part>: one running number 01..30 in build order, from the shoulder out, so the parts
+# can be printed in that order while the arm is built (BUILD groups = the build guide's steps, only for the README)
+BUILD = [(1, ['pinion_shoulder', 'gear40_shoulder', 'gear_washer_shoulder', 'shoulder_hub', 'hub_ring_shoulder']),   # shoulder (in the torso block)
+         (2, ['shoulder_frame', 'pinion_roll']),                                                                       # roll frame
+         (3, ['pinion_elbow', 'roll_sector', 'upper_arm', 'roll_pin_a', 'roll_pin_b']),                                # upper arm
+         (4, ['gear40_elbow', 'gear_washer_elbow', 'forearm', 'elbow_washer', 'forearm_cheek']),                       # elbow + forearm
+         (5, ['wrist_block']),                                                                                         # wrist block
+         (6, ['wrist_fork']),                                                                                          # wrist fork
+         (7, ['hand', 'finger_a', 'finger_b', 'crank_b', 'crank_a', 'rocker_a', 'rocker_b', 'front_cover', 'finray_a', 'finray_b']),   # hand + gripper
+         (8, ['camera_cradle'])]                                                                                       # wrist camera
 CHAIN = {'torso': np.eye(4)}
 GEARS = {'pinion_shoulder', 'gear40_shoulder', 'pinion_roll', 'pinion_elbow', 'gear40_elbow', 'roll_sector', 'crank_a', 'crank_b',
          'gear_washer_shoulder', 'gear_washer_elbow'}           # PETG 100 %
@@ -30,6 +40,10 @@ CAMERA = {'camera_cradle'}
 
 def folder(nm):
     return 'gears' if nm in GEARS else 'camera' if nm in CAMERA else 'links'
+
+
+def code(nm):
+    return f'{[k for _, ps in BUILD for k in ps].index(nm) + 1:02d}'
 
 
 def chain():
@@ -58,19 +72,20 @@ def main():
     for d in ('print_ready_stl/links', 'print_ready_stl/gears', 'print_ready_stl/camera', 'assembly_stl', 'assembly'):
         os.makedirs(os.path.join(OUT, d), exist_ok=True)
     rows = []; asm = []
-    names = [k for k in ORDER if any(nm == k for (_, nm) in P)]
-    for i, nm in enumerate(names, 1):
+    names = [k for _, ps in BUILD for k in ps if any(nm == k for (_, nm) in P)]
+    assert sorted(names) == sorted(k for k in ORDER if any(nm == k for (_, nm) in P)), 'BUILD must list every printed part once'
+    for nm in names:
         (ln, _), d = next(((k, v) for k, v in P.items() if k[1] == nm))
         for side, Mx in (('left', np.eye(4)), ('right', MIR)):
             s = xf(d['solid'], Mx)
             up = np.asarray(A.UP.get(nm, (0, 0, 1)), float); up = Mx[:3, :3] @ up
             pb = on_bed(s, up)
             V, Fc = print_mesh(pb)
-            fn = f'{i:02d}_{nm}_{side}.stl'
+            fn = f'{code(nm)}_{nm}_{side}.stl'
             write_stl(os.path.join(OUT, 'print_ready_stl', folder(nm), fn), V, Fc)
         bb = pb.bounding_box()
         ax = A.LAYER.get(nm, '?'); axs = {'S1': 'gear axis', 'S2': 'gear axis', 'S3': 'gear axis'}.get(ax, f'layers normal to link {ax}')
-        rows.append(dict(file=f'{folder(nm)}/{i:02d}_{nm}_left.stl / _right.stl', part=nm, link=ln, qty_per_arm=1, qty_two_arms=2,
+        rows.append(dict(file=f'{folder(nm)}/{code(nm)}_{nm}_left.stl / _right.stl', part=nm, link=ln, qty_per_arm=1, qty_two_arms=2,
                          size_mm=f'{bb[3]-bb[0]:.0f} x {bb[4]-bb[1]:.0f} x {bb[5]-bb[2]:.0f}', volume_cm3=round(d['solid'].volume() / 1000, 1),
                          grams_petg_solid=round(d['solid'].volume() * A.DENS, 0), orientation=axs, note=d['note']))
     for (ln, nm), d in P.items():

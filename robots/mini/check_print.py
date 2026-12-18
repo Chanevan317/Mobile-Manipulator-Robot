@@ -71,22 +71,27 @@ def check(name, solid, up):
     return out
 
 
-P = A.build()
-names = [k for k in E.ORDER if any(nm == k for (_, nm) in P)]
-print(f'{"part":18s} {"support mm2":>11s} {"on bed":>7s} {"on part":>8s} {"TRAPPED":>8s}  (small / bridged, no support: mm2)')
-bad = 0
-for nm in names:
-    if ONLY and nm not in ONLY: continue
-    (ln, _), d = next(((k, v) for k, v in P.items() if k[1] == nm))
-    if d['kind'] != 'print': continue
-    up = np.asarray(A.UP.get(nm, (0, 0, 1)), float)
-    r = check(nm, d['solid'], up)
-    rf = check(nm, d['solid'], -up)                     # upside down: same layer direction (same strength), other face on the bed
-    flag = '   <-- trapped support' if r['trapped'] > 20 else ''
-    if rf['total'] < r['total'] - 100 and rf['trapped'] <= r['trapped']:
-        flag += f'   <-- upside down needs less: {rf["total"]:.0f} mm2'
-    bad += r['trapped'] > 20
-    print(f'{nm:18s} {r["total"]:11.0f} {r["bed"]:7.0f} {r["part"]:8.0f} {r["trapped"]:8.0f}  ({r["small"]:.0f}){flag}', flush=True)
-    for a, (lo, hi) in r['spots']:
-        print(f'    trapped {a} mm2, print coords x {lo[0]:.0f}..{hi[0]:.0f} y {lo[1]:.0f}..{hi[1]:.0f} z {lo[2]:.0f}..{hi[2]:.0f}')
-print(f'{bad} part(s) with trapped support; flips are checked in the same layer direction (strength unchanged)')
+def main():
+    P = A.build()
+    names = [k for k in E.ORDER if any(nm == k for (_, nm) in P)]
+    print(f'{"part":18s} {"support mm2":>11s} {"on bed":>7s} {"on part":>8s} {"TRAPPED":>8s}  (small / bridged, no support: mm2)')
+    bad = 0
+    for nm in names:
+        if ONLY and nm not in ONLY: continue
+        (ln, _), d = next(((k, v) for k, v in P.items() if k[1] == nm))
+        if d['kind'] != 'print': continue
+        up = np.asarray(A.UP.get(nm, (0, 0, 1)), float)
+        r = check(nm, d['solid'], up)
+        rf = check(nm, d['solid'], -up)                     # upside down: same layer direction (same strength), other face on the bed
+        flag = '   <-- trapped support' if r['trapped'] > 20 else ''
+        if rf['total'] < r['total'] - 100 and rf['trapped'] <= r['trapped']:
+            flag += f'   <-- upside down needs less: {rf["total"]:.0f} mm2'
+        bad += r['trapped'] > 20
+        print(f'{nm:18s} {r["total"]:11.0f} {r["bed"]:7.0f} {r["part"]:8.0f} {r["trapped"]:8.0f}  ({r["small"]:.0f}){flag}', flush=True)
+        for a, (lo, hi) in r['spots']:
+            print(f'    trapped {a} mm2, print coords x {lo[0]:.0f}..{hi[0]:.0f} y {lo[1]:.0f}..{hi[1]:.0f} z {lo[2]:.0f}..{hi[2]:.0f}')
+    print(f'{bad} part(s) with trapped support; flips are checked in the same layer direction (strength unchanged)')
+
+
+if __name__ == '__main__':
+    main()

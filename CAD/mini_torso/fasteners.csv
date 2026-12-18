@@ -1,0 +1,11 @@
+kind,size,length_mm,qty,where
+SHCS,M5,16,4,"shoulder blocks to the carriage plate, FROM BEHIND (plate holes y +-50, z +-30), through the shell back wall"
+washer,M5,,4,under those heads
+heat-set insert,"M5 (7 mm OD, ~8 long; hole 6.4 x 10.5)",,4,"shoulder blocks, 2 each (BUY: not in the M3 kit)"
+SHCS,M3,10,2,chain bracket through the shell into the left shoulder block
+heat-set insert,"M3 (your kit, 5.0 mm OD)",,2,left shoulder block back plate (chain bracket)
+heat-set insert,"M3 (your kit, 5.0 mm OD)",,8,"spare bosses on the torso floor (optional, only when used)"
+servo case screws,M2 (servo kit),,,pan servo in its holder; shoulder servos in the blocks
+cable,90 deg USB-C,,2,servo board -> USB hub (plug in the channel behind the board)
+adapter,"90 deg 5.5 x 2.1 mm DC, male -> female",,2,Mean Well GST60A07 plug -> servo board
+tape,double-sided foam,,,USB hub on the torso floor

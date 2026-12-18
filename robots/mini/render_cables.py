@@ -8,7 +8,7 @@ import arm_cad as A, check_arm as C, cables as CB
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, '..', '..', 'CAD', 'mini_arm', 'preview_cables.png')
-SKIP = ('T_shell', 'T_window_frame', 'T_dcdc', 'T_servo_board', 'T_usb_hub', 'T_pan_holder', 'T_pan_servo', 'T_chain_bracket', 'T_cable_in')
+SKIP = ('T_shell', 'T_window_frame', 'T_servo_board_left', 'T_servo_board_right', 'T_board_plate_left', 'T_board_plate_right', 'T_usb_hub', 'T_pan_holder', 'T_pan_servo', 'T_chain_bracket', 'T_cable_in')
 COLR = {'S1-S2': '#d62728', 'S2-S3': '#ff7f0e', 'S3-S4': '#2ca02c', 'S4-S5': '#1f77b4', 'S5-S6': '#9467bd', 'S6-S7': '#8c564b', 'camera': '#e377c2'}
 
 

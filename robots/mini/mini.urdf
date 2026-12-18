@@ -3295,34 +3295,10 @@
   </joint>
   <link name="torso">
     <inertial>
-      <origin xyz="0.03478 0.00048 0.06988" rpy="0 0 0" />
-      <mass value="0.9558" />
-      <inertia ixx="3.449e-03" iyy="3.123e-03" izz="2.436e-03" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.04118 0.00062 0.09542" rpy="0 0 0" />
+      <mass value="0.8366" />
+      <inertia ixx="2.307e-03" iyy="2.021e-03" izz="2.133e-03" ixy="0" ixz="0" iyz="0" />
     </inertial>
-    <visual name="shell">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/torso__shell.stl" />
-      </geometry>
-      <material name="torso_shell_m">
-        <color rgba="0.90 0.90 0.89 1" />
-      </material>
-    </visual>
-    <collision name="shell_c">
-      <origin xyz="0.04600 0.00000 0.07400" rpy="0 0 0" />
-      <geometry>
-        <box size="0.09200 0.17000 0.20800" />
-      </geometry>
-    </collision>
-    <visual name="window_frame">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/torso__window_frame.stl" />
-      </geometry>
-      <material name="torso_window_frame_m">
-        <color rgba="0.07 0.07 0.08 1" />
-      </material>
-    </visual>
     <visual name="cables_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -3341,39 +3317,21 @@
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="m5_0_30_0">
+    <visual name="m5_0_50_-30">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/torso__m5_0_30_0.stl" />
+        <mesh filename="meshes/torso__m5_0_50_-30.stl" />
       </geometry>
-      <material name="torso_m5_0_30_0_m">
+      <material name="torso_m5_0_50_-30_m">
         <color rgba="0.72 0.74 0.77 1" />
       </material>
     </visual>
-    <visual name="m5_0_30_30">
+    <visual name="m5_0_50_30">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/torso__m5_0_30_30.stl" />
+        <mesh filename="meshes/torso__m5_0_50_30.stl" />
       </geometry>
-      <material name="torso_m5_0_30_30_m">
-        <color rgba="0.72 0.74 0.77 1" />
-      </material>
-    </visual>
-    <visual name="m5_0_40_10">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/torso__m5_0_40_10.stl" />
-      </geometry>
-      <material name="torso_m5_0_40_10_m">
-        <color rgba="0.72 0.74 0.77 1" />
-      </material>
-    </visual>
-    <visual name="m5_0_40_-10">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/torso__m5_0_40_-10.stl" />
-      </geometry>
-      <material name="torso_m5_0_40_-10_m">
+      <material name="torso_m5_0_50_30_m">
         <color rgba="0.72 0.74 0.77 1" />
       </material>
     </visual>
@@ -3414,9 +3372,9 @@
       </material>
     </visual>
     <collision name="shoulder_block_0_c">
-      <origin xyz="0.04600 0.04880 0.07730" rpy="0 0 0" />
+      <origin xyz="0.04600 0.04880 0.10880" rpy="0 0 0" />
       <geometry>
-        <box size="0.08720 0.06040 0.19460" />
+        <box size="0.08720 0.06040 0.13160" />
       </geometry>
     </collision>
     <visual name="cables_1">
@@ -3437,39 +3395,21 @@
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="m5_1_30_0">
+    <visual name="m5_1_50_-30">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/torso__m5_1_30_0.stl" />
+        <mesh filename="meshes/torso__m5_1_50_-30.stl" />
       </geometry>
-      <material name="torso_m5_1_30_0_m">
+      <material name="torso_m5_1_50_-30_m">
         <color rgba="0.72 0.74 0.77 1" />
       </material>
     </visual>
-    <visual name="m5_1_30_30">
+    <visual name="m5_1_50_30">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/torso__m5_1_30_30.stl" />
+        <mesh filename="meshes/torso__m5_1_50_30.stl" />
       </geometry>
-      <material name="torso_m5_1_30_30_m">
-        <color rgba="0.72 0.74 0.77 1" />
-      </material>
-    </visual>
-    <visual name="m5_1_40_10">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/torso__m5_1_40_10.stl" />
-      </geometry>
-      <material name="torso_m5_1_40_10_m">
-        <color rgba="0.72 0.74 0.77 1" />
-      </material>
-    </visual>
-    <visual name="m5_1_40_-10">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/torso__m5_1_40_-10.stl" />
-      </geometry>
-      <material name="torso_m5_1_40_-10_m">
+      <material name="torso_m5_1_50_30_m">
         <color rgba="0.72 0.74 0.77 1" />
       </material>
     </visual>
@@ -3510,9 +3450,9 @@
       </material>
     </visual>
     <collision name="shoulder_block_1_c">
-      <origin xyz="0.04600 -0.04880 0.07730" rpy="0 0 0" />
+      <origin xyz="0.04600 -0.04880 0.10880" rpy="0 0 0" />
       <geometry>
-        <box size="0.08720 0.06040 0.19460" />
+        <box size="0.08720 0.06040 0.13160" />
       </geometry>
     </collision>
     <visual name="pan_servo">
@@ -3524,27 +3464,54 @@
         <color rgba="0.10 0.10 0.11 1" />
       </material>
     </visual>
-    <visual name="pan_holder">
+    <visual name="shell">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/torso__pan_holder.stl" />
+        <mesh filename="meshes/torso__shell.stl" />
       </geometry>
-      <material name="torso_pan_holder_m">
+      <material name="torso_shell_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <collision name="pan_holder_c">
-      <origin xyz="0.05250 0.00000 0.15635" rpy="0 0 0" />
+    <collision name="shell_c">
+      <origin xyz="0.04625 0.00000 0.09700" rpy="0 0 0" />
       <geometry>
-        <box size="0.05140 0.03080 0.03850" />
+        <box size="0.09250 0.17000 0.16200" />
       </geometry>
     </collision>
-    <visual name="servo_board">
+    <visual name="board_plate_left">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/torso__servo_board.stl" />
+        <mesh filename="meshes/torso__board_plate_left.stl" />
       </geometry>
-      <material name="torso_servo_board_m">
+      <material name="torso_board_plate_left_m">
+        <color rgba="0.20 0.20 0.22 1" />
+      </material>
+    </visual>
+    <visual name="servo_board_left">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/torso__servo_board_left.stl" />
+      </geometry>
+      <material name="torso_servo_board_left_m">
+        <color rgba="0.05 0.35 0.15 1" />
+      </material>
+    </visual>
+    <visual name="board_plate_right">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/torso__board_plate_right.stl" />
+      </geometry>
+      <material name="torso_board_plate_right_m">
+        <color rgba="0.20 0.20 0.22 1" />
+      </material>
+    </visual>
+    <visual name="servo_board_right">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/torso__servo_board_right.stl" />
+      </geometry>
+      <material name="torso_servo_board_right_m">
         <color rgba="0.05 0.35 0.15 1" />
       </material>
     </visual>
@@ -3557,15 +3524,6 @@
         <color rgba="0.12 0.12 0.13 1" />
       </material>
     </visual>
-    <visual name="dcdc">
-      <origin xyz="0 0 0" rpy="0 0 0" />
-      <geometry>
-        <mesh filename="meshes/torso__dcdc.stl" />
-      </geometry>
-      <material name="torso_dcdc_m">
-        <color rgba="0.55 0.55 0.58 1" />
-      </material>
-    </visual>
     <visual name="chain_bracket">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -3576,9 +3534,9 @@
       </material>
     </visual>
     <collision name="chain_bracket_c">
-      <origin xyz="-0.02755 0.06000 0.00000" rpy="0 0 0" />
+      <origin xyz="-0.02805 0.06000 0.08200" rpy="0 0 0" />
       <geometry>
-        <box size="0.05710 0.03000 0.01200" />
+        <box size="0.05610 0.03000 0.03000" />
       </geometry>
     </collision>
     <visual name="cable_in">
@@ -3594,13 +3552,13 @@
   <joint name="torso_fixed" type="fixed">
     <parent link="carriage" />
     <child link="torso" />
-    <origin xyz="-0.02760 0.00000 0.00000" rpy="0 0 3.141592653589793" />
+    <origin xyz="-0.02760 0.00000 -0.08200" rpy="0 0 3.141592653589793" />
   </joint>
   <link name="left_shoulder">
     <inertial>
-      <origin xyz="-0.00628 0.02739 -0.00671" rpy="0 0 0" />
+      <origin xyz="-0.00628 0.02738 -0.00672" rpy="0 0 0" />
       <mass value="0.2390" />
-      <inertia ixx="2.908e-04" iyy="2.434e-04" izz="2.262e-04" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="2.907e-04" iyy="2.433e-04" izz="2.262e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -3686,6 +3644,15 @@
         <color rgba="0.07 0.07 0.08 1" />
       </material>
     </visual>
+    <visual name="gear_washer_shoulder">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_shoulder__gear_washer_shoulder.stl" />
+      </geometry>
+      <material name="left_shoulder_gear_washer_shoulder_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
     <visual name="hub_ring_shoulder">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -3712,9 +3679,9 @@
   </joint>
   <link name="left_upper_arm">
     <inertial>
-      <origin xyz="-0.00937 0.00684 -0.04427" rpy="0 0 0" />
-      <mass value="0.2097" />
-      <inertia ixx="2.830e-04" iyy="2.977e-04" izz="1.314e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00936 0.00685 -0.04427" rpy="0 0 0" />
+      <mass value="0.2096" />
+      <inertia ixx="2.829e-04" iyy="2.976e-04" izz="1.314e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -3908,6 +3875,15 @@
         <color rgba="0.07 0.07 0.08 1" />
       </material>
     </visual>
+    <visual name="gear_washer_elbow">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/left_forearm__gear_washer_elbow.stl" />
+      </geometry>
+      <material name="left_forearm_gear_washer_elbow_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
   </link>
   <joint name="left_elbow_pitch" type="revolute">
     <parent link="left_upper_arm" />
@@ -3919,9 +3895,9 @@
   </joint>
   <link name="left_forearm_lower">
     <inertial>
-      <origin xyz="-0.00000 -0.00009 -0.02944" rpy="0 0 0" />
-      <mass value="0.0650" />
-      <inertia ixx="1.686e-05" iyy="1.299e-05" izz="9.338e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00000 -0.00009 -0.02948" rpy="0 0 0" />
+      <mass value="0.0648" />
+      <inertia ixx="1.683e-05" iyy="1.297e-05" izz="9.320e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4348,9 +4324,9 @@
   </joint>
   <link name="right_shoulder">
     <inertial>
-      <origin xyz="-0.00628 -0.02739 -0.00671" rpy="0 0 0" />
+      <origin xyz="-0.00628 -0.02738 -0.00672" rpy="0 0 0" />
       <mass value="0.2390" />
-      <inertia ixx="2.908e-04" iyy="2.434e-04" izz="2.262e-04" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="2.907e-04" iyy="2.433e-04" izz="2.262e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4436,6 +4412,15 @@
         <color rgba="0.07 0.07 0.08 1" />
       </material>
     </visual>
+    <visual name="gear_washer_shoulder">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_shoulder__gear_washer_shoulder.stl" />
+      </geometry>
+      <material name="right_shoulder_gear_washer_shoulder_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
     <visual name="hub_ring_shoulder">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
@@ -4462,9 +4447,9 @@
   </joint>
   <link name="right_upper_arm">
     <inertial>
-      <origin xyz="-0.00937 -0.00684 -0.04427" rpy="0 0 0" />
-      <mass value="0.2097" />
-      <inertia ixx="2.830e-04" iyy="2.977e-04" izz="1.314e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00936 -0.00685 -0.04427" rpy="0 0 0" />
+      <mass value="0.2096" />
+      <inertia ixx="2.829e-04" iyy="2.976e-04" izz="1.314e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4658,6 +4643,15 @@
         <color rgba="0.07 0.07 0.08 1" />
       </material>
     </visual>
+    <visual name="gear_washer_elbow">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/right_forearm__gear_washer_elbow.stl" />
+      </geometry>
+      <material name="right_forearm_gear_washer_elbow_m">
+        <color rgba="0.07 0.07 0.08 1" />
+      </material>
+    </visual>
   </link>
   <joint name="right_elbow_pitch" type="revolute">
     <parent link="right_upper_arm" />
@@ -4669,9 +4663,9 @@
   </joint>
   <link name="right_forearm_lower">
     <inertial>
-      <origin xyz="-0.00000 0.00009 -0.02944" rpy="0 0 0" />
-      <mass value="0.0650" />
-      <inertia ixx="1.686e-05" iyy="1.299e-05" izz="9.338e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00000 0.00009 -0.02948" rpy="0 0 0" />
+      <mass value="0.0648" />
+      <inertia ixx="1.683e-05" iyy="1.297e-05" izz="9.320e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />

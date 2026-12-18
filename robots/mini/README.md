@@ -6,9 +6,31 @@ It moved here from `~/Documents/experiments/mini_v0_2026-12-16`, where the older
 - **Base:** the bought EasyMech mecanum chassis. The electronics box on it holds the Jetson AGX Orin, the drivers and the
   battery.
 - **Lift:** our real C-Beam XLarge, on a 4040 post.
-- **Torso:** a printed shell on the carriage, open at the front. Inside: the 2 shoulder blocks, the Waveshare servo boards
-  (one per arm, each its own bus and 7.5 V 6 A supply; on the bench a Mean Well GST60A07-P1J each), a USB hub and a
-  24 V → 7.4 V DC-DC (needs ~6 A per arm). Power (24 V) and one USB come up the lift in a drag chain.
+- **Torso:** a printed shell on the carriage, open at the front. Since 2026-12-18 it sits 82 mm lower on the carriage
+  plate: the whole 125 x 125 plate is behind the torso, and each shoulder block is held by 2 x M5 x 16 put in FROM BEHIND
+  the carriage plate (plate holes y +-50 mm, z +-30 mm) into M5 heat-set inserts in the block. Only those outer holes work: behind
+  the plate the C-Beam is 1.6 mm away, so nuts or heads on the other holes would hit it. Use an L hex key from the side. Print files:
+  `CAD/mini_torso/`. The DC-DC is gone and the bottom is
+  46 mm higher. At a given lift everything is 82 mm lower than before (the handover demo's lift 0.72 -> 0.80); arms hanging
+  straight down touch the base top below lift ~0.23 (was ~0.15). Inside: the 2 shoulder
+  blocks, one Waveshare servo board per arm (each its own bus and 7.5 V 6 A supply, a Mean Well GST60A07-P1J each), a USB
+  hub lying flat on the floor at the back, and 8 spare M3-insert bosses on the floor (4 per side, 20 x 16 mm) for parts
+  added later. Each board stands on the inside of its side wall, beside the shoulder block and under the belt pinion, on
+  the SO-101 Waveshare mounting plate: the plate's peg slides from the front into a dovetail socket on the wall (the
+  follower's profile, closed at the back, held by the dovetail alone like on the follower). The torso's front corners
+  are open over the board height so the boards slide out forward; behind each board the side window stays open
+  (24 x 63 mm) for the power and data cables. Board = Waveshare Bus Servo Adapter (A), 42 x 33 x ~18.5 mm (its docs:
+  rated 9-12.6 V, "actually 5 ~ 8.4 V can also be input": 7.5 V is fine). Its long edges carry the plugs (one: DC jack +
+  USB-C, the other: the 2 servo headers). Fit it with the DC + USB-C edge to the BACK: 90° plugs pointing down sit in a
+  free 13 x 30 mm channel between the shoulder block's webs, and the cables drop through a slot in the floor and leave
+  under the torso's back (bench: to the Mean Well adapter and the PC; later, on batteries: into the drag chain). In a
+  random sample of 3000 arm poses the arm entered that zone once (an odd pose: swung back and twisted inward), against
+  6 for plugs out the front corner and 88 for cables out of the side window. The slot runs forward under the board into
+  the open front corner, so a board slides out with its cables still plugged in. Needs a 90° USB-C cable and a 90°
+  5.5 x 2.1 mm DC adapter (the GST60A07 has a straight plug). The servo headers face the front corner: the short cable
+  to the shoulder servo bends inward and stays inside the outline. The short edges have no plugs: the top one is 4 mm
+  under the belt pinion. The camera USB cable runs down the middle to the hub. One
+  USB (and the board power, if it comes from the base) come up the lift in a drag chain.
 - **Arms (2 x 6 joints + gripper, every joint an STS3215 C001, 7.4 V; up to 100 g in the hand):**
 
   | Joint | Drive |

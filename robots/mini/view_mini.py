@@ -8,6 +8,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 ap = argparse.ArgumentParser()
 ap.add_argument('--headless', action='store_true'); ap.add_argument('--duration', type=float, default=0.0)
 ap.add_argument('--zero', action='store_true')
+ap.add_argument('--no_arms', action='store_true', help='arms cut off after the shoulder-pitch link (torso inside visible)')
 ap.add_argument('--demo', action='store_true', help='both arms run through a loop of moves (gripper opens / closes)')
 args = ap.parse_args()
 import sim_app
@@ -39,7 +40,23 @@ cfg.merge_fixed_joints = False; cfg.fix_base = True; cfg.make_default_prim = Tru
 cfg.self_collision = False; cfg.import_inertia_tensor = True; cfg.convex_decomp = False; cfg.distance_scale = 1.0
 cfg.default_drive_type = _urdf.UrdfJointTargetType.JOINT_DRIVE_POSITION
 URDF = os.path.join(here, 'mini.urdf')
-usd = os.path.join(here, 'usd', 'mini.usd'); os.makedirs(os.path.dirname(usd), exist_ok=True)
+if args.no_arms:                                               # temp URDF without the upper arms and everything below
+    tr = ET.parse(URDF); rt = tr.getroot()
+    kids = {}
+    for j in rt.findall('joint'): kids.setdefault(j.find('parent').get('link'), []).append((j, j.find('child').get('link')))
+    drop = set(); stack = ['left_upper_arm', 'right_upper_arm']
+    while stack:
+        l = stack.pop(); drop.add(l); stack += [c for _, c in kids.get(l, [])]
+    for j in list(rt.findall('joint')):
+        if j.find('child').get('link') in drop: rt.remove(j)
+    for l in list(rt.findall('link')):
+        if l.get('name') in drop: rt.remove(l)
+    for me in rt.iter('mesh'):
+        me.set('filename', os.path.join(here, me.get('filename')))
+    os.makedirs(os.path.join(here, 'usd'), exist_ok=True)
+    URDF = os.path.join(here, 'usd', 'mini_no_arms.urdf'); tr.write(URDF)
+    POSE = {k: v for k, v in POSE.items() if k in ('lift', 'head_pan', 'head_tilt')}
+usd = os.path.join(here, 'usd', 'mini_no_arms.usd' if args.no_arms else 'mini.usd'); os.makedirs(os.path.dirname(usd), exist_ok=True)
 omni.kit.commands.execute('URDFParseAndImportFile', urdf_path=URDF, import_config=cfg, dest_path=usd)
 from isaacsim.core.utils.stage import add_reference_to_stage
 top = '/mini'
@@ -99,6 +116,11 @@ robot.set_joint_positions(q0)
 if not args.headless:
     from isaacsim.core.utils.viewports import set_camera_view
     set_camera_view(eye=[1.6, -1.2, 1.25], target=[0.05, 0.0, 0.75])
+    if args.no_arms:                                       # close look into the torso's open front
+        from pxr import UsdGeom
+        Mt = UsdGeom.Xformable(stage.GetPrimAtPath(top + '/torso')).ComputeLocalToWorldTransform(Usd.TimeCode.Default())
+        P_ = lambda v: list(Mt.Transform(Gf.Vec3d(*v)))
+        set_camera_view(eye=P_((0.42, -0.20, 0.16)), target=P_((0.040, 0.0, 0.035)))
 # demo loop: keyframes for the LEFT arm (deg; lift m; 'jaw' = gripper opening), the right arm mirrors them half a loop later
 GR = ('crank_a', 'crank_b', 'rocker_a', 'rocker_b', 'finger_a', 'finger_b')
 KEYS = [  # (seconds to get there, pose)

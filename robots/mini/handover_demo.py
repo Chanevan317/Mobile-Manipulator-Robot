@@ -16,7 +16,7 @@ in the sim loop it froze the window for up to ~20 s, in a thread it crawled (the
 lock). The next move is planned while the current one runs; answers are reused as seeds (the loop repeats). Runs until a cycle fails, --cycles N, or the window closes.
 
 Why this shape: each hand reaches hand-down only on its own side (inward shoulder roll stops at -5 deg); a level hand
-reaches only a thin band (z ~0.97-1.00 at lift 0.72: the lift drops the last ~2 cm and moves while backing off); hand-down
+reaches only a thin band (z ~0.97-1.00 at lift 0.80 (0.72 before the torso moved 82 mm down the carriage): the lift drops the last ~2 cm and moves while backing off); hand-down
 reach fades above z ~1.05. Handover / place / pick were searched offline with mini_ik.
 
 Sim notes: PhysX averaged the pads' friction (1.0) with the bar's: the grip held almost no twist and the bar swung about
@@ -63,7 +63,7 @@ import scene as S, assets as SA
 
 DEG = math.pi / 180
 PRODUCT = 'food_processed_chocolate_e01'
-LIFT = 0.72                                   # the lift stays here: pick, handover and place all reach from it (mini_ik search)
+LIFT = 0.802                                  # (0.72 + 82 mm: torso lower on the carriage, 2026-12-18) the lift stays here: pick, handover and place all reach from it (mini_ik search)
 HAND = (0.46, 0.00, 1.00, 50.0)               # handover (picker = left; mirrored in y for the right): the picker's TCP x, y, z and
                                               # its hand's tilt (deg from straight down, toward the receiver; the bar tilts with
                                               # it). The receiver lines its hand up with the bar (hand x along it), pointing at the

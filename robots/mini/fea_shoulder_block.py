@@ -1,10 +1,10 @@
 """Voxel FEA of the mini's shoulder block (the left one; the right is its mirror), with the repo's voxel_fea.py.
-Model (torso frame, mm): block = PETG (E 1800, nu 0.35) in h-mm voxels; the 2 x 6808 + hub = a stiff stand-in (x50) filling the
-bearing seats out to the shoulder flange; the shoulder servo = a stiff block in its sleeve. Fixed: the block's back face where the
-carriage plate is behind it (z <= 62.5; 4 x M5 preloaded, so it is clamped). Loads: the arm's wrench (URDF masses, payload at the
+Model (torso frame, mm): block = PLA+ printed, checked with PETG values (E 1800, nu 0.35; the safe side) in h-mm voxels; the 2 x 6808 + hub = a stiff stand-in (x50) filling the
+bearing seats out to the shoulder flange; the shoulder servo = a stiff block in its sleeve. Fixed: the block's back face within 10 mm of
+its 2 M5 (B.BOLTS; the rest of the face may lift off). Loads: the arm's wrench (URDF masses, payload at the
 TCP, dynamic factors as the mono holder study: 1.3 g + 3 m/s2 braking) on the hub at the flange; the pitch torque goes the real
 way: gear mesh -> pinion -> servo -> sleeve (20 deg pressure angle, 40T pitch r 30 mm). Strength: PETG 30 MPa in the layers,
-15 MPa across them; reported for two print orientations (on its side = layers normal to y, on its back = normal to x).
+15 MPa across them (PLA+ is stronger); reported for two print orientations (on its side = layers normal to y, on its back = normal to x).
     python fea_shoulder_block.py [h_mm]   (default 2.0) -> table + fea_shoulder_block.png"""
 import sys, os, io, math, time, contextlib, xml.etree.ElementTree as ET
 import numpy as np
@@ -13,6 +13,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import voxel_fea as VF
 with contextlib.redirect_stdout(io.StringIO()):
     import build_mini as B
+# the block is printed in PLA+ (user 2026-12-18: only gears are PETG); like fea_arm.py the limits stay the PETG ones
+# (30 / 15 MPa), so PLA+ has more margin than shown
 PETG, PETG_Z, STIFF, G, DYN_G, DYN_A, PAY = 30.0, 15.0, 50.0, 9.81, 1.3, 3.0, 0.3
 h = float(sys.argv[1]) if len(sys.argv) > 1 else 2.0
 t0 = time.time()
@@ -37,7 +39,9 @@ m = VF.Model(vox, h, o, scale=scale)
 X = m.xyz
 print(f'h {h} mm: block {nb} voxels ({nb * h**3 / 1000:.0f} cm3, CAD {blk.volume() / 1000:.0f}), hub {len(vh)}, servo {len(vs)}, {3 * len(X)} DOF', flush=True)
 bnodes = np.unique(m.conn[:nb])
-face = bnodes[(np.abs(X[bnodes, 0] - WTm) < 1e-6) & (X[bnodes, 2] <= 62.5)]
+# v21: clamped only round the 2 M5 (r 10 mm: head + washer behind the plate), not the whole face (a pulled face lifts off)
+bf = bnodes[np.abs(X[bnodes, 0] - WTm) < 1e-6]
+face = bf[np.min([np.hypot(X[bf, 1] - by * 1000, X[bf, 2] - (B.PZ + bz) * 1000) for by, bz in B.BOLTS], axis=0) <= 10.0]
 m.factor(face, method='direct')
 print(f'fixed {len(face)} back-face nodes; factored ({time.time() - t0:.0f} s)', flush=True)
 hn = np.unique(m.conn[nb:nb + len(vh)]); sn = np.unique(m.conn[nb + len(vh):])

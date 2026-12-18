@@ -1,0 +1,51 @@
+# Mini torso: print files
+
+Made by `robots/mini/export_torso.py` from `robots/mini/build_mini.py`. Do not edit the STL files by hand: change the
+code and run `python export_torso.py` again (from `robots/mini`).
+
+## What to print (Bambu A1, 256 x 256 x 256 mm: every part fits)
+
+| File | Qty | Size (mm) | Lay it on the bed | Support |
+|---|---|---|---|---|
+| `01_torso_shell.stl` | 1 | 162 x 170 x 92 | as in the file: **back face down** | yes, ~100 cm2: mostly the rounded edges at the bed and the side rims of the front window. None is trapped (you can reach it all through the front). |
+| `02_shoulder_block_left.stl` | 1 | 132 x 87 x 60 | as in the file: **on its side** (outer face down). Stronger this way. | yes, ~65 cm2 |
+| `03_shoulder_block_right.stl` | 1 | 132 x 87 x 60 | as in the file, on its side | yes, ~65 cm2 |
+| `04_chain_bracket.stl` | 1 | 30 x 30 x 56 | as in the file | no |
+| `05_waveshare_plate_SO101_x2.stl` | 2 | 51 x 42 x 8 | flat | no |
+
+Material **PLA+** (only gears are PETG), same profile as the arm (0.2 mm, 4 walls, 15 % infill). About 550 g for all of it.
+PLA+ shrinks less than PETG and warps less, which helps the big shell.
+The shell now includes the window frame and the pan-servo holder (one part). The two shoulder pinions (20 T, PETG like every gear) are in
+`CAD/mini_arm/print_ready_stl/gears/`.
+
+## What to buy (see `fasteners.csv`)
+
+- 4 x M5 x 16 socket head + 4 washers, and **4 x M5 heat-set inserts** (not in the M3 kit; hole 6.4 mm, 10 mm deep).
+- 2 x M3 x 10 + 2 M3 inserts (chain bracket).
+- 2 x 90 deg USB-C cable and 2 x 90 deg 5.5 x 2.1 mm DC adapter (male to female), one each per servo board.
+
+## Build order
+
+1. Melt in the inserts: 2 x M5 in each shoulder block's back plate, 2 x M3 in the left block (chain bracket).
+2. Put each shoulder servo, its bearings and gears into its block (arm build guide).
+3. Slide each block in through the front window: low first, then up and out to its side wall. Its back plate lies on the
+   shell's back wall.
+4. Hold the torso on the carriage plate. From behind the plate, screw 2 x M5 x 16 (with washers) per block through the
+   plate holes at y +-50 mm, z +-30 mm (the outer column of holes, beside the wheels) into the inserts. Use an L hex key
+   from the side: the C-Beam is only 1.6 mm behind the plate, so the middle holes can't take a bolt head.
+5. Chain bracket: 2 x M3 x 10 from behind through the shell into the left block.
+6. Each Waveshare board on its SO-101 plate, then slide the plate down into the dovetail on the inside of the side wall.
+   The DC and USB-C side faces the back. Plug in the 90 deg plugs and run the cables down through the floor slot.
+7. Pan servo into its holder under the top wall (servo kit screws).
+
+## Checks done (2026-12-18)
+
+- Every part fits the A1. No trapped support (checked for all 6 ways to lay each part).
+- The M5 heads behind the plate are clear of the C-Beam, its wheels and the drag chain, and the hex key reaches each one.
+- Strength (`fea_shoulder_block.py`, block held only round its 2 bolts, PETG values like the arm's check, so PLA+ has more margin): crash (50 N on the stretched hand) SF 2.5 for
+  99 % of the part, 1.6 at the worst spot; normal moves SF 17 or more. The bolts pull up to 460 N per block in that crash.
+- The shell carries only the camera head; the arms load the shoulder blocks, which bolt straight to the carriage plate.
+  Shell with the head (`fea_shell.py`): braking SF 35 or more; 20 N bump on the camera SF 4.9 at the worst spot (21 for 99 %);
+  50 N pushed down on the camera SF 3.5 (14 for 99 %), the head mount then moves ~0.8 mm. The weakest spot is the back wall
+  next to the lower bolts.
+- Arm clash check unchanged (0 / 120 shoulder poses, 12 / 400 extreme wrist folds). The drag chain is clear at every lift height.

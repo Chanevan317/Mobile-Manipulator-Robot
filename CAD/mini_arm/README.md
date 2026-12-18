@@ -18,6 +18,8 @@ GST60A07-P1J** (7.5 V, 6 A, 5.5 x 2.1 mm plug). 7.5 V is the C001's rated voltag
 numbers here assume. One arm needs up to ~6 A in its worst gravity pose (gripping, every joint at its worst; ~2-3 A
 typical), which is why the two arms don't share one 6 A adapter. Each arm is its own bus (its own USB port, IDs 1-7 on
 both). The board has 2 headers on the same bus: either works for the arm's chain.
+In the torso each board stands on the inside of its side wall, on the SO-101 mounting plate in a dovetail socket (see
+`robots/mini/README.md`).
 
 **Payload: up to 100 g in the hand** (for validating the next steps with real actuators).
 
@@ -174,7 +176,7 @@ Per arm (x 2 for the robot):
 
 **Material (2026-12-17): gears in PETG, everything else in PLA+, Fin Ray tips in TPU 95A.**
 
-- **PETG, 100 % infill:** every gear and pinion: 01, 03, 06, 10, 13, 18, 19, 28 (~78 cm3, **~100 g per arm**, ~200 g for
+- **PETG, 100 % infill:** every gear and pinion, all in `gears/` (~78 cm3, **~100 g per arm**, ~200 g for
   both). PETG teeth bend where PLA teeth snap (crash, stall), and it stays firm next to a warm servo (PLA softens from
   ~55 °C, PETG ~70 °C).
 - **PLA+, 4 walls, 15 % infill:** all other parts (~480 cm3 solid, **~500 g per arm** with supports). PLA+ is stronger and
@@ -184,66 +186,69 @@ Per arm (x 2 for the robot):
 
 The FEA used PETG values (30 MPa along the layers, 15 MPa across), so the PLA+ parts have more margin than it shows.
 
+Files are numbered 01..30 in build order, from the shoulder out (`<NN>_<part>_<left|right>.stl`): print them in that
+order and build the arm as the parts come off the printer. The numbers run across the folders (01-05 shoulder, 06-07 roll
+frame, 08-12 upper arm, 13-17 elbow + forearm, 18 wrist block, 19 wrist fork, 20-29 hand + gripper, 30 camera cradle).
 The files in `print_ready_stl/` are sorted by kind: `links/` (the arm's links, gripper parts, Fin Ray fingers in TPU), `gears/`
 (every PETG part: gears, pinions, roll sector, gripper cranks, gear washers; print them in one PETG batch) and `camera/`
 (the camera cradle). They are already turned for printing (the layer direction chosen for strength, the flattest
 face on the bed). `robots/mini/check_print.py` lists the support each part needs: the gears, pinions, cranks, cheek and
-small parts need none (the 40 T gears' collar on one side is a separate washer, 29 / 30, so the teeth lie on the bed);
+small parts need none (the 40 T gears' collar on one side is a separate washer, 03 and 14, so the teeth lie on the bed);
 the shoulder frame, upper arm and hand need the most, under the servo clamps and bearing seats. No support is trapped
 where pliers can't reach it. Every part fits the A1 (largest:
 the upper arm, 144 x 73 x 70 mm).
 
-| # | Part | Size (mm) | cm3 | Notes |
-|---|---|---|---|---|
-| 01 | pinion_shoulder | 33 x 33 x 14 | 6.8 | **PETG**, 20 T m1.5, 100 % infill |
-| 02 | shoulder_hub | 52 x 52 x 37 | 29.4 | pitch hub + flange (6 inserts) |
-| 03 | gear40_shoulder | 63 x 63 x 15 | 19.2 | **PETG**, 40 T m1.5, 100 % infill |
-| 04 | hub_ring_shoulder | 44 x 44 x 3 | 2.8 | |
-| 05 | shoulder_frame | 114 x 67 x 86 | 100.9 | roll bearings + roll servo clamp, cable hole + clip |
-| 06 | pinion_roll | 33 x 33 x 14 | 6.8 | **PETG**, 20 T m1.5, 100 % infill |
-| 07 | roll_pin_a | 44 x 44 x 10 | 6.9 | 100 % infill |
-| 08 | roll_pin_b | 44 x 44 x 10 | 6.9 | 100 % infill |
-| 09 | upper_arm | 144 x 73 x 70 | 92.1 | roll core + sector flange (3 sunk screw holes), elbow servo clamp, 2 elbow bearing plates |
-| 10 | pinion_elbow | 33 x 33 x 14 | 6.8 | **PETG**, 100 % infill |
-| 11 | forearm | 107 x 62 x 40 | 59.0 | hub + inner cheek + roll servo clamp |
-| 12 | forearm_cheek | 106 x 62 x 13 | 25.9 | outer cheek, outer face up (2 cable clips) |
-| 13 | gear40_elbow | 63 x 63 x 16 | 19.4 | **PETG**, 100 % infill |
-| 14 | wrist_block | 28 x 29 x 43 | 12.9 | on the roll horn, holds the wrist pitch servo, cable clip |
-| 15 | wrist_fork | 90 x 67 x 36 | 31.0 | holds the wrist pan servo, cable clip |
-| 16 | hand | 90 x 86 x 85 | 58.6 | fork on the wrist-pan servo + gripper servo clamp + palm with 5 inserts, cable clip |
-| 17 | front_cover | 49 x 70 x 53 | 18.0 | holds the 3 pivot pins at the front + the 2 cheeks of the camera tilt |
-| 18 | crank_a | 52 x 21 x 7 | 4.4 | **PETG**, gear sector + crank, 100 % infill |
-| 19 | crank_b | 52 x 25 x 16 | 6.4 | **PETG**, gear sector + crank on the servo horn, 100 % infill |
-| 20 | rocker_a | 48 x 12 x 6 | 3.2 | parallel link (same shape as rocker_b) |
-| 21 | rocker_b | 48 x 12 x 6 | 3.2 | parallel link |
-| 22 | finger_a | 28 x 30 x 24 | 10.8 | rigid finger: 2 pin inserts + tongue with 2 inserts |
-| 23 | finger_b | 28 x 30 x 24 | 10.8 | rigid finger |
-| 24 | finray_a | 52 x 18 x 22 | 7.0 | **TPU 95A**, bright colour, no supports (profile flat on the bed) |
-| 25 | finray_b | 52 x 18 x 22 | 7.0 | **TPU 95A** |
-| 26 | camera_cradle | 24 x 37 x 41 | 8.4 | holds the camera board; pivot tube with an insert in each end |
-| 27 | elbow_washer | 44 x 44 x 2 | 1.8 | 2 mm washer under the outer cheek |
-| 28 | roll_sector | 44 x 48 x 15 | 8.4 | **PETG**, 100 % infill: 40 T roll sector, 3 inserts; 3 x M3 x 6 from the upper arm's flange |
-| 29 | gear_washer_shoulder | 44 x 44 x 1 | ~1 | **PETG**, keyed 1 mm washer between the shoulder 40 T gear and the inner bearing |
-| 30 | gear_washer_elbow | 44 x 44 x 1 | ~1 | **PETG**, keyed 1 mm washer between the elbow 40 T gear and the inner bearing |
+| # | Folder | Part | Size (mm) | cm3 | Notes |
+|---|---|---|---|---|---|
+| 01 | gears | pinion_shoulder | 33 x 33 x 14 | 6.8 | shoulder: **PETG**, 20 T m1.5, 100 % infill |
+| 02 | gears | gear40_shoulder | 63 x 63 x 15 | 19.2 | shoulder: **PETG**, 40 T m1.5, 100 % infill |
+| 03 | gears | gear_washer_shoulder | 44 x 44 x 1 | ~1 | shoulder: **PETG**, keyed 1 mm washer between the shoulder 40 T gear and the inner bearing |
+| 04 | links | shoulder_hub | 52 x 52 x 37 | 29.4 | shoulder: pitch hub + flange (6 inserts) |
+| 05 | links | hub_ring_shoulder | 44 x 44 x 3 | 2.8 | shoulder:  |
+| 06 | links | shoulder_frame | 114 x 67 x 86 | 100.9 | roll frame: roll bearings + roll servo clamp, cable hole + clip |
+| 07 | gears | pinion_roll | 33 x 33 x 14 | 6.8 | roll frame: **PETG**, 20 T m1.5, 100 % infill |
+| 08 | gears | pinion_elbow | 33 x 33 x 14 | 6.8 | upper arm: **PETG**, 100 % infill |
+| 09 | gears | roll_sector | 44 x 48 x 15 | 8.4 | upper arm: **PETG**, 100 % infill: 40 T roll sector, 3 inserts; 3 x M3 x 6 from the upper arm's flange |
+| 10 | links | upper_arm | 144 x 73 x 70 | 92.1 | upper arm: roll core + sector flange (3 sunk screw holes), elbow servo clamp, 2 elbow bearing plates |
+| 11 | links | roll_pin_a | 44 x 44 x 10 | 6.9 | upper arm: 100 % infill |
+| 12 | links | roll_pin_b | 44 x 44 x 10 | 6.9 | upper arm: 100 % infill |
+| 13 | gears | gear40_elbow | 63 x 63 x 16 | 19.4 | elbow + forearm: **PETG**, 100 % infill |
+| 14 | gears | gear_washer_elbow | 44 x 44 x 1 | ~1 | elbow + forearm: **PETG**, keyed 1 mm washer between the elbow 40 T gear and the inner bearing |
+| 15 | links | forearm | 107 x 62 x 40 | 59.0 | elbow + forearm: hub + inner cheek + roll servo clamp |
+| 16 | links | elbow_washer | 44 x 44 x 2 | 1.8 | elbow + forearm: 2 mm washer under the outer cheek |
+| 17 | links | forearm_cheek | 106 x 62 x 13 | 25.9 | elbow + forearm: outer cheek, outer face up (2 cable clips) |
+| 18 | links | wrist_block | 28 x 29 x 43 | 12.9 | wrist block: on the roll horn, holds the wrist pitch servo, cable clip |
+| 19 | links | wrist_fork | 90 x 67 x 36 | 31.0 | wrist fork: holds the wrist pan servo, cable clip |
+| 20 | links | hand | 90 x 86 x 85 | 58.6 | hand + gripper: fork on the wrist-pan servo + gripper servo clamp + palm with 5 inserts, cable clip |
+| 21 | links | finger_a | 28 x 30 x 24 | 10.8 | hand + gripper: rigid finger: 2 pin inserts + tongue with 2 inserts |
+| 22 | links | finger_b | 28 x 30 x 24 | 10.8 | hand + gripper: rigid finger |
+| 23 | gears | crank_b | 52 x 25 x 16 | 6.4 | hand + gripper: **PETG**, gear sector + crank on the servo horn, 100 % infill |
+| 24 | gears | crank_a | 52 x 21 x 7 | 4.4 | hand + gripper: **PETG**, gear sector + crank, 100 % infill |
+| 25 | links | rocker_a | 48 x 12 x 6 | 3.2 | hand + gripper: parallel link (same shape as rocker_b) |
+| 26 | links | rocker_b | 48 x 12 x 6 | 3.2 | hand + gripper: parallel link |
+| 27 | links | front_cover | 49 x 70 x 53 | 18.0 | hand + gripper: holds the 3 pivot pins at the front + the 2 cheeks of the camera tilt |
+| 28 | links | finray_a | 52 x 18 x 22 | 7.0 | hand + gripper: **TPU 95A**, bright colour, no supports (profile flat on the bed) |
+| 29 | links | finray_b | 52 x 18 x 22 | 7.0 | hand + gripper: **TPU 95A** |
+| 30 | camera | camera_cradle | 24 x 37 x 41 | 8.4 | wrist camera: holds the camera board; pivot tube with an insert in each end |
 
 About 575 cm3 per arm (solid): ~100 g PETG + ~500 g PLA+ + ~14 g TPU at these settings, with supports. `print_list.csv` has the same list.
 
-**Before the real prints:** print the roll frame (05) as a fit test: servo clamp, 2 x 6808 seats, cable hole and clip (the clamp and seat fits are
+**Before the real prints:** print the roll frame (06) as a fit test: servo clamp, 2 x 6808 seats, cable hole and clip (the clamp and seat fits are
 the leader's and the follower's, but on a new printer profile they can still be tight).
 
 ## Assembly (each arm)
 
 Order matters: some screws can't be reached later.
 
-1. **Shoulder (in the torso block, before the block goes into the torso):**
+1. **Shoulder, parts 01-05 (in the torso block, before the block goes into the torso):**
    1. Press the two 6808 bearings into the block's ribs from the gap between them (each seat has its lip on the
       outside).
    2. Slide the shoulder-pitch servo into its sleeve from the inside (sockets toward the robot's middle), 2 x M2 x 6
       through the lip into the output face. Screw the 20 T pinion onto the output horn (4 x M3 x 6).
-   3. Drop the 40 T gear into the gap, keys lined up, with its 1 mm washer (29) on the inner-bearing side. Push the shoulder hub in from outside through the outer bearing,
+   3. Drop the 40 T gear into the gap, keys lined up, with its 1 mm washer (03) on the inner-bearing side. Push the shoulder hub in from outside through the outer bearing,
       the gear and the inner bearing. Mesh: the teeth line up when the arm hangs straight down.
    4. Screw the hub ring onto the hub end from inside (3 x M3 x 6 into the inserts).
-2. **Roll frame:**
+2. **Roll frame, parts 06-07:**
    1. Press the two roll 6808 bearings into the frame's side plates from the inside (lips outside).
    2. Run the pitch servo's cable out of the hub bore through the hole in the frame's back plate, then screw the frame
       onto the hub flange (6 x M3 x 6 from outside). Do this BEFORE the roll servo goes in: one of the 6 screws is
@@ -252,7 +257,7 @@ Order matters: some screws can't be reached later.
       clamp from below (rear end first, output toward the gear side), 4 x M2 x 6. Plug the pitch cable into it.
    4. Plug the roll → elbow cable into the roll servo and push its other end out through the 10 mm hole in the outer
       side strut (+x side).
-3. **Upper arm:**
+3. **Upper arm, parts 08-12:**
    1. Press the 2 elbow bearings into the plates from the gap (lips outside). Screw the 20 T pinion onto the elbow
       servo's output horn FIRST (4 x M3 x 6: in the clamp the upper arm covers those screws), then slide the servo into
       its clamp (rear end first), 4 x M2 x 6.
@@ -264,15 +269,15 @@ Order matters: some screws can't be reached later.
    4. Push the two roll pins in from outside through the bearings and screw them into the core (3 x M3 x 12 each).
    5. Cable: down the outer side plate into the clip on its tab, past the end of the +x roll pin (on the roll axis), down
       the outside of the upper arm and round to the elbow servo.
-4. **Elbow:** put the 40 T gear into the gap between the plates (keys lined up, forearm hanging straight), its 1 mm
-   washer (30) on the inner side. Push the
+4. **Elbow, parts 13-17:** put the 40 T gear into the gap between the plates (keys lined up, forearm hanging straight), its 1 mm
+   washer (14) on the inner side. Push the
    forearm's hub in from the inner side. Put the 2 mm washer and the outer cheek on (clips outside) and screw them to the
    hub end (3 x M3 x 6) and the cheek to the forearm (3 x M3 x 6).
-5. **Forearm roll:** forearm-roll servo into the forearm's clamp (output down), 4 x M2 x 6.
-6. **Wrist block:** screw it onto the forearm-roll output horn first (4 x M3 x 6, from inside the empty clamp), then
+5. **Forearm roll** (no printed parts): forearm-roll servo into the forearm's clamp (output down), 4 x M2 x 6.
+6. **Wrist block, part 18:** screw it onto the forearm-roll output horn first (4 x M3 x 6, from inside the empty clamp), then
    slide the wrist-pitch servo into its clamp from below.
-7. **Wrist fork:** wrist-pan servo into the fork's clamp, then hang the fork on the wrist-pitch servo's horns (8 x M3 x 6).
-8. **Hand + gripper** (jaws closed = servo at the gripper's zero position, see below):
+7. **Wrist fork, part 19:** wrist-pan servo into the fork's clamp, then hang the fork on the wrist-pitch servo's horns (8 x M3 x 6).
+8. **Hand + gripper, parts 20-29 (camera cradle: 30)** (jaws closed = servo at the gripper's zero position, see below):
    1. Melt the 5 inserts into the palm (3 pivots, 2 cover; from the front) and 2 into each finger (from inside the
       slots). Slide the gripper servo into its clamp (rear end first, along the palm), 4 x M2 x 6.
    2. crank_b through the palm's round hole onto the servo's output horn (4 x M3 x 6), pointing down and slightly in.
@@ -368,7 +373,7 @@ Run from `robots/mini` with the `env_isaaclab` conda env.
 | `check_arm.py` | every part against every other part at the zero pose; every joint over its whole range (gears turning with it, the gripper over its stroke with its gear sectors meshing); 96 shoulder / roll / elbow and 400 wrist joint combinations | no contacts at the zero pose or in any single-joint sweep; shoulder / roll / elbow combinations 0 / 120. Wrist combinations 12 / 400, all with the elbow fully bent (-110°) and the wrist pitched -100°: the hand curls back into the torso. The planner has to avoid that, it is not a design fault |
 | `fea_arm.py` | voxel FEA of the 6 load-carrying parts: 1.3 g + 3 m/s2 braking with 300 g in the hand, a 50 N crash on the stretched hand, the elbow stalling | lowest safety factor in the print orientation: normal loads 6.9 or more; 50 N crash: shoulder (hub + roll frame) 3.4, upper arm 3.4, forearm 2.6 (rechecked 2026-12-18: the 4.6 was from an older forearm), wrist block 5.4, wrist fork 3.2 (rechecked 2026-12-18), hand 2.6 (the twin-claw palm; long Fin Ray fingers = longer lever) |
 | `isaac_test_mini.py` (Isaac Sim, base fixed) | every joint swept alone to both limits and back; 4 poses held 30 s under gravity (arms hanging, stretched forward at the lift top, out to the side at roll 90°, folded) | 2026-12-17: sweep 17 / 17 OK (reached within 0.9° of every limit, tracking error up to 7°, back within 0.06°); hold 60 / 60 OK, worst error 1.2° (shoulder pitch, arm stretched forward), no drift. Without payload |
-| `fea_shoulder_block.py` | the torso's shoulder block (with the turned-over servo), loaded by the ~900 g geared arm | crash: SF 2.9 (99 % of the part, weakest layer direction) in the webs down to the bolts, single-voxel peaks 1.6; normal loads and the shoulder stall SF 19 or more |
+| `fea_shoulder_block.py` | the torso's shoulder block (with the turned-over servo), loaded by the ~900 g geared arm | crash: SF 2.5 (99 % of the part, weakest layer direction) in the webs, single-voxel peaks 1.6 (2026-12-18: torso 82 mm lower on the carriage, 2 x M5 per block from behind into inserts, held only round the bolts; was 2.9 / 1.6); normal loads and the shoulder stall SF 17 or more |
 | `torque_scan.py mini.urdf 0.1` | gravity torque of every joint over 20,000 random poses, 100 g in the hand | see the servo table |
 | `check_inserts.py` | every heat-set insert hole (37 per arm): plastic round it (1.2 mm wall) along its whole length, and no later union filling it | 2026-12-18: 0 problems (one roll-pin insert hole in the upper arm was partly filled by the spine: fixed); 5 walls between 0.8 and 1.2 mm, fine |
 | `check_print.py` | support each part needs in its print orientation (overhangs over 45°, small spots and short bridges left out), whether it stands on the bed or on the part, and whether pliers can reach it | 2026-12-18: no trapped support in any part. The 40 T gears printed with support under the whole toothed ring (their collar on both faces): one collar is now a separate washer (29 / 30), so they print with none |

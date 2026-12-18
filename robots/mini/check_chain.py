@@ -56,13 +56,12 @@ tn = [v.get('name') for v in B.LINKS['torso'].findall('visual')]
 for lift in (0.0, 0.35, 0.6, 0.871):
     ch, zl = B.drag_chain(lift)
     q0 = {'lift': lift}; Mt = fk('torso', q0)
-    car = B.box(CX - 0.0005, CX + 0.0276, -0.0625, 0.0625, -0.0625, 0.0625).translate((0, 0, B.ZT0 + lift))
-    tor_parts = {n: m.transform(Mt[:3, :]) for (m, k), n in zip(B.GEOM['torso'], tn) if n != 'chain_bracket'}
+    car = B.box(CX - 0.0005, CX + 0.0276, -0.0625, 0.0625, -0.0625, 0.0625).translate((0, 0, B.ZC0 + lift))
+    tor_parts = {n: m.transform(Mt[:3, :]) for (l, n), m in B.NAMED.items() if l == 'torso' and n not in ('chain_bracket', 'cable_in') and not n.startswith('cables_')}
     tor = R.batch_boolean(list(tor_parts.values()), m3.OpType.Add)
-    brk = [m for (m, k), n in zip(B.GEOM['torso'], tn) if n == 'chain_bracket'][0].transform(Mt[:3, :])
+    brk = B.NAMED[('torso', 'chain_bracket')].transform(Mt[:3, :])
     xm_t = B.XM - B.XT
-    cin = B.cable([(xm_t, 0.060, 0.0), (xm_t, 0.069, -0.010), (xm_t, 0.069, B.TZ0 - 0.007), (0.050, 0.069, B.TZ0 - 0.007), (0.050, 0.069, -0.015),
-                   (0.050, 0.035, -0.015), (0.044, 0.030, -0.015)]).transform(Mt[:3, :])
+    cin = B.cable(B.CABLE_IN).transform(Mt[:3, :])
     movers = {'chain': ch, 'cable_base': cab_base, 'fixed_bracket': fb, 'torso_bracket': brk, 'cable_in': cin}
     others = dict(fixed, carriage=car, torso=tor)
     hits = []

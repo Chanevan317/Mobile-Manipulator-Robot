@@ -1,7 +1,7 @@
 """Mini: the small robot to build now (2026-12-16). Writes mini.urdf + meshes/ (run: python build_mini.py, ~1 min).
 Base: the EasyMech chassis (base meshes from the repo's prototype_dual URDF) with the electronics box (Jetson, drivers,
 battery) on it; our real C-Beam XLarge lift on a 4040 post; a printed torso on the carriage (2 shoulder blocks, servo
-board, USB hub, 24 V -> 7.4 V DC-DC); 24 V + one USB up the lift in a drag chain.
+boards, USB hub; servo power from one 7.5 V adapter per arm, DC-DC removed 2026-12-18); one USB up the lift in a drag chain.
 Arms (2 x 6 DOF + gripper, all STS3215, 3D printed, few metal parts): shoulder pitch (2:1 printed gears, 6808 bearings, in
 the torso), shoulder roll, elbow pitch (2:1 printed gears, 6808 bearings), forearm roll (mid forearm), wrist pitch,
 wrist pan, parallel twin-claw gripper. Reach shoulder -> TCP 0.464 m. Head: Orbbec Gemini 2 on pan (torso top) + tilt.
@@ -209,25 +209,38 @@ def cheeks(axis, r, below, half, z_end):
 # board + USB hub. Sized to its contents (v3, user: "big enough, not too big"); the front is a framed opening (parts visible,
 # a cover can clip into the frame later).
 TW, SHX, SHZ, SHY = 0.085, 0.060, 0.140, 0.081        # half-width, shoulder-pitch axis x / z, shoulder flange |y| (v5: inside the wall, was 0.100)
-TD, TZ0, TZ1 = 0.092, -0.030, 0.178                   # v8: 25 mm shorter (Jetson / MCUs / power on the base)                   # depth (plate face -> front), bottom, top
+TD, TZ0, TZ1 = 0.092, 0.016, 0.178  # v17/18 (2026-12-18, DC-DC gone, user: "shorter from the bottom ... as light as possible"): bottom -30 -> +16 mm (boards on the side walls, hub flat on the floor);                   # v8: 25 mm shorter (Jetson / MCUs / power on the base)                   # depth (plate face -> front), bottom, top
 tor = link('torso', 1.0)
-joint('torso_fixed', 'fixed', 'carriage', 'torso', (-0.0276, 0, 0), rpy=f'0 0 {math.pi}')
+# v19 (2026-12-18, user: "adjust where the lift carriage holds the torso ... I doubt it is on an optimized location"): the
+# carriage plate (125 x 125) hung 78 mm below the raised torso and the shoulder blocks reached down to it. Now the torso sits
+# 82 mm LOWER on the plate (plate centre at torso z PZ): the plate is fully behind the torso (z 19.5..144.5), the blocks bolt
+# above AND below the shoulder servo (plate holes y 30 at z -30 / +30, y 40 at z -32.5 / +32.5 -> torso z 52 / 112, 49.5 /
+# 114.5: 60-65 mm apart, was 40) and lose their legs down to z -20. Every world height at a given lift drops 82 mm.
+PZ = 0.082
+joint('torso_fixed', 'fixed', 'carriage', 'torso', (-0.0276, 0, -PZ), rpy=f'0 0 {math.pi}')
 def rbox(x0, x1, y0, y1, z0, z1, r):                   # box rounded on every edge (hull of 8 spheres)
     return R.batch_hull([R.sphere(r, 24).translate((x, y, z)) for x in (x0 + r, x1 - r) for y in (y0 + r, y1 - r) for z in (z0 + r, z1 - r)])
 WT = 0.0024                                           # torso wall (6 perimeters); v7 lighter, was 3 mm
 # v10 (user: "if no battery ... we can remove that space"): the chest is full depth only above the shoulder servos; below it the
 # front slopes back to 62 mm deep at the bottom (the bottom stays: the shoulder blocks bolt to the carriage plate down there)
-TDB, ZSL = 0.062, 0.050                                # depth at the bottom, height where the full depth starts
+ZSL = 0.050                                            # height where the full depth starts
+TDB = 0.014 + 0.048 + (TZ0 + 0.014 + 0.016) / 0.066 * 0.030   # depth at the bottom: on the old front slope (62 at TZ0 -0.030)
 RT = 0.014
 def torso_solid(r):                                    # hull of spheres (radius r) on the profile's corners: r = RT outside, RT - WT inside
     pts = [(RT, TZ0 + RT), (TDB - RT, TZ0 + RT), (TD - RT, ZSL), (TD - RT, TZ1 - RT), (RT, TZ1 - RT)]
     return R.batch_hull([R.sphere(r, 24).translate((x, y, z)) for x, z in pts for y in (-TW + RT, TW - RT)])
 INNER = torso_solid(RT - WT)
+# servo boards on the side walls (v18, see the servo boards below): plate x / z, wall-side face |y|, peg centre
+BRD_X, BRD_Z = (0.0405, 0.0825), (0.0285, 0.0795)
+BRD_XC, BRD_ZC = sum(BRD_X) / 2, sum(BRD_Z) / 2
+BRD_YF = TW - WT - 0.004                               # plate face on the 4 mm socket strip
+def board_corner(sy):                                  # front corner opening: the board + plate slide out forward
+    return box(0.070, TD + 0.02, *sorted((sy * 0.0555, sy * (BRD_YF + 0.0002))), BRD_Z[0] - 0.0005, BRD_Z[1] + 0.0005)
 shell = torso_solid(RT) - INNER
 win = prism(rrect(ZSL + 0.006, TZ1 - 0.016, -TW + 0.014, TW - 0.014, 0.012), TD - 0.010, TD + 0.010).transform(np.array([[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]], float))
 shell = shell - win
 # v13 (user: "why did you cover the part below the servos, we need to handle the parts inside"): the sloped lower front is OPEN too,
-# one opening from a 12 mm lip over the floor up into the chest window -> servo board / USB hub / DC-DC reachable from the front
+# one opening from a 12 mm lip over the floor up into the chest window -> servo boards / USB hub reachable from the front
 LOW = prism(rrect(TZ0 + 0.012, ZSL + 0.020, -TW + 0.014, TW - 0.014, 0.010), 0.045, TD + 0.010).transform(np.array([[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]], float))
 shell = shell - LOW
 for sy in (1, -1):                                     # side-wall opening round the shoulder axis (the shoulder's web turns in it)
@@ -235,9 +248,14 @@ for sy in (1, -1):                                     # side-wall opening round
 shell = shell - prism(rrect(0.016, TDB - 0.016, TZ0 + 0.016, SHZ - 0.045, 0.010), -TW - 0.01, TW + 0.01).transform(np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0]], float))   # side windows (v7)
 shell = shell - cyl('z', (0.040, 0, 0), 0.0215, TZ1 - 0.01, TZ1 + 0.01)    # pan horn hole in the top
 shell = shell - cyl('z', (0.050, 0.069, 0), 0.007, TZ0 - 0.01, TZ0 + 0.01)   # cable hole in the floor (from the drag chain)
-printed(tor, 'shell', shell)
-printed(tor, 'window_frame', prism(rrect(ZSL + 0.003, TZ1 - 0.013, -TW + 0.011, TW - 0.011, 0.014), TD - 0.001, TD + 0.0005).transform(
-        np.array([[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]], float)) - win - box(TD - 0.01, TD + 0.01, -TW, TW, ZSL, ZSL + 0.016), MB, coll=False)   # U frame: no bottom bar
+# spare mounts (user 2026-12-18, DC-DC removed: "screw holders on each bottom side in case we add something later"): per
+# side 4 bosses (r 3.5, 5 mm over the floor) with M3 insert holes (blind, floor stays closed), pattern 20 x 16 mm at
+# x 44 / 64, |y| 4 / 20 (v18: in front of the USB hub, clear of the drag-chain cable)
+SPARE = [(x, sy * yy) for x in (0.044, 0.064) for yy in (0.004, 0.020) for sy in (1, -1)]
+shell = shell + R.batch_boolean([cyl('z', (x, y, 0), 0.0035, TZ0 + 0.001, TZ0 + WT + 0.005) for x, y in SPARE], m3.OpType.Add) ^ torso_solid(RT)
+shell = shell - R.batch_boolean([cyl('z', (x, y, 0), 0.00215, TZ0 + WT + 0.005 - 0.0057, TZ0 + WT + 0.006) for x, y in SPARE], m3.OpType.Add)
+FRAME = (prism(rrect(ZSL + 0.003, TZ1 - 0.013, -TW + 0.011, TW - 0.011, 0.014), TD - 0.001, TD + 0.0005).transform(
+        np.array([[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]], float)) - win - box(TD - 0.01, TD + 0.01, -TW, TW, ZSL, ZSL + 0.016) - board_corner(1) - board_corner(-1))   # U frame: no bottom bar; v21: printed WITH the shell
 # v5 (user: no belts to buy; shoulders close to / a little inside the torso): PRINTED spur gears 20T : 40T, module 1 (PETG),
 # centre 30 mm; output shaft (10 mm, steel or printed) on 2 bearings (6800 10 x 19 x 5, or printed bushes) in 2 printed ribs
 # v6 (user 2026-12-16: "how strong will printed gears be?"; has 16 x 6808 from the SCARA arm): module 1.5, 12 mm wide, centre
@@ -278,6 +296,10 @@ def ac_put(l, ln, sy):
             printed(l, nm, s, MB if gear_ else MW, coll=not gear_)
 SERVO_NAMES = {'S2': 'roll_servo', 'S3': 'elbow_servo', 'S4': 'forearm_roll_servo', 'S5': 'wrist_pitch_servo',
                'S6': 'wrist_pan_servo', 'S7': 'gripper_servo'}
+# v21 (2026-12-18, print CAD): behind the carriage plate the C-Beam is only 1.6 mm away, so a nut fits only beside the beam:
+# plate holes y +-50 at z +-30 (y 30 / 40: on the beam; y 10: inside its channel, no way to hold a nut). Each block: 2 x M5 x 16
+# FROM BEHIND (head behind the plate, L hex key from the side between the wheels) into M5 heat-set inserts in 13 mm bosses.
+BOLTS = ((0.050, -0.030), (0.050, 0.030))
 for k, sy in enumerate((1, -1)):
     # v16: the OUTPUT face (servo -Z) faces the gear (it was the socket / idler face): servo frame from arm_cad (mirrored for the right)
     Ms = place((0, sy, 0), (0, 0, -1), (SHX, sy * 0.0373, SHZ - GEAR_C))   # envelope only (symmetric along the shaft)
@@ -293,7 +315,8 @@ for k, sy in enumerate((1, -1)):
     # the 2.4 mm shell): the back plate (6 mm) now runs DOWN over the carriage plate, 4 x M5 through the plate's own 5.2 holes
     # (y +-30 at plate z 0 / +30, y +-40 at z +-10); the ribs are solid below the bearing (6 mm ring + web down to the servo sleeve)
     yb = (sy * 0.020, sy * max(abs(v) for v in ys))
-    blk = blk + box(WT, WT + 0.006, min(yb), max(yb), -0.020, TZ1 - WT - 0.001, 0.002)
+    ZB = PZ - 0.030 - 0.009                            # block bottom = 9 mm under the lowest bolt
+    blk = blk + box(WT, WT + 0.006, min(yb), max(yb), ZB, TZ1 - WT - 0.001, 0.002)
     # v14 (user: "lighten the shoulder blocks ... while maintaining rigidity, strength"; FEA v13: SF >= 9 normal / 2.8 crash, most
     # material barely loaded): the solid slab servo -> back plate becomes a FRAME = 4 mm top + bottom plates + a diagonal, open
     # through y (cables pass); the back plate stops at the inner rib above the slab; ribs / webs get windows (6 mm flanges kept)
@@ -301,33 +324,83 @@ for k, sy in enumerate((1, -1)):
     blk = blk - boxy(xw0, xw1, -1, 1, zw0, zw1, 0.003)
     blk = blk + R.batch_hull([box(xw0, xw0 + 0.005, bb[1], bb[4], zw0, zw0 + 0.001), box(xw1 - 0.005, xw1, bb[1], bb[4], zw1 - 0.001, zw1)])
     # (trimming the back plate above the slab doubled the side-reach sag 0.46 -> 1.0 mm: kept full)
-    for by, bz in ((0.030, 0.0), (0.030, 0.030), (0.040, 0.010), (0.040, -0.010)):   # plate holes: y 30 at z 0 / 30, y 40 at z +-10
-        if True:
-            blk = blk - cyl('x', (0, sy * by, bz), 0.0027, -0.01, 0.03)
-            part(tor, f'm5_{k}_{int(by*1000)}_{int(bz*1000)}', cyl('x', (0, sy * by, bz), 0.0045, WT + 0.006, WT + 0.010), 0.004)   # M5 head + washer (the nut is behind the carriage plate)
+    for by, bz in BOLTS:                               # plate frame (y, z) -> torso z + PZ
+        blk = blk + cyl('x', (0, sy * by, PZ + bz), 0.0065, WT, WT + 0.012)                   # boss round the insert
+        shell = shell - cyl('x', (0, sy * by, PZ + bz), 0.0028, -0.01, WT + 0.001)              # through the back wall
+        part(tor, f'm5_{k}_{int(by*1000)}_{int(round(bz*1000))}', cyl('x', (0, sy * by, PZ + bz), 0.00425, -0.006 - 0.005, -0.006)
+             + cyl('x', (0, sy * by, PZ + bz), 0.0025, -0.006, WT + 0.009), 0.005)              # M5 x 16 socket head behind the 6 mm plate
     gy = sorted((sy * GY[0], sy * GY[1]))
     printed(tor, f'gear20_{k}', ac_solid(AC_PARTS[('torso', 'pinion_shoulder')]['solid'], sy), MB, coll=False)
     for r0, r1 in RIBS:                                # the two bearing ribs (part of the block)
         y0, y1 = sorted((sy * r0, sy * r1))
         rib = box(WT, SHX + 0.029, y0, y1, SHZ - 0.030, TZ1 - WT - 0.001) + cyl('y', (SHX, 0, SHZ), 0.032, y0, y1)
-        web = box(WT, 0.040, y0, y1, -0.020, SHZ - 0.029)   # rib continues DOWN to the bolts as a web (beside the servo)
+        web = box(WT, 0.040, y0, y1, ZB, SHZ - 0.029)   # rib continues DOWN to the bolts as a web (beside the servo)
         # (a window below the slab too: hand sag 0.35 -> 1.07 mm, bolt pull x 2.4 in the FEA: the webs carry the arm's moment to the bolts)
         # (rib / outer-web windows tried: side-reach sag 0.46 -> 0.83 mm with the slab frame: kept solid)
         if r0 < RIBS[0][1] + 0.001:                      # inner web: gusset from its front edge to the sleeve (no notch under the slab)
-            web = web + R.batch_hull([box(0.034, 0.040, y0, y1, bb[2] - 0.025, bb[2] - 0.024), box(0.034, bb[0] + 0.001, y0, y1, bb[2], bb[2] + 0.003)])
+            web = web + R.batch_hull([box(0.034, 0.040, y0, y1, max(bb[2] - 0.025, ZB), max(bb[2] - 0.024, ZB + 0.001)), box(0.034, bb[0] + 0.001, y0, y1, bb[2], bb[2] + 0.003)])
         blk = blk + rib + web
         part(tor, f'bearing_6808_{k}_{int(r0*1000)}', cyl('y', (SHX, 0, SHZ), 0.026, y0, y1) - cyl('y', (SHX, 0, SHZ), 0.020, -1, 1), 0.030)
     blk = blk ^ INNER   # fits the shell's inner rounds
     # 6808 seats with a lip on each rib's OUTER side (bearings go in from the gear slot); servo sleeve open toward the centre
     seats = [cyl('y', (SHX, 0, SHZ), 0.026075, *sorted((sy * r0, sy * r1))) + cyl('y', (SHX, 0, SHZ), AC.LIP_R / 1000, *sorted((sy * (r0 - 0.003 if r0 < 0.06 else r1), sy * (r0 if r0 < 0.06 else r1 + 0.003))))
              for r0, r1 in RIBS]
+    # v18: 1 mm notch in the inner web's gusset corner for the wall-mounted servo board (+0.5 mm round the board)
+    blk = blk - box(BRD_XC - 0.017, BRD_XC + 0.017, *sorted((sy * (BRD_YF - 0.0265), sy * (BRD_YF - 0.004))), BRD_ZC - 0.0215, BRD_ZC + 0.0215)
+    cuts = [cyl('x', (0, sy * by, PZ + bz), 0.0032, WT - 0.001, WT + 0.0105) for by, bz in BOLTS]      # M5 insert holes (6.4 mm, 10 deep)
+    if sy > 0:                                         # chain bracket: 2 x M3 x 10 from behind into inserts in the back plate (+ bosses)
+        for zc in (PZ - 0.009, PZ + 0.009):
+            blk = blk + (cyl('x', (0, 0.0695, zc), 0.0040, WT, WT + 0.010) ^ INNER)
+            cuts.append(cyl('x', (0, 0.0695, zc), 0.00215, WT - 0.001, WT + 0.0062))
+    blk = blk - R.batch_boolean(cuts, m3.OpType.Add)
     printed(tor, f'shoulder_block_{k}', blk - seats[0] - seats[1] - ac_solid(AC.shoulder_seat_cut(), sy))
+def board_socket(sy):                                  # follower dovetail profile (depth d from the plate face into the strip, half-width w)
+    pts = [(-1.0, -8.15), (1.0, -8.15), (2.6, -9.25), (4.0, -9.25), (4.0, 9.25), (2.6, 9.25), (1.0, 8.15), (-1.0, 8.15)]
+    cs = m3.CrossSection([[(sy * (BRD_YF + d / 1000.0), BRD_ZC + w / 1000.0) for d, w in pts]])   # (y, z), extruded along x
+    cs = cs if sy > 0 else m3.CrossSection([list(reversed([(sy * (BRD_YF + d / 1000.0), BRD_ZC + w / 1000.0) for d, w in pts]))])
+    return R.extrude(cs, 0.1).transform(np.array([[0, 0, 1, BRD_XC - 0.00915], [1, 0, 0, 0], [0, 1, 0, 0]], float))   # closed at the back (peg stop)
+# v20 (user: "the arms might also touch the cables ... find the best way"; arm sample: 6 / 3000 poses in the front corner,
+# 88 / 3000 outside the side window, 1 / 3000 under the torso's back): the DC + USB-C edge faces the BACK (90 deg plugs
+# pointing down in the 13 mm channel between the shoulder block's webs), the cables drop through a floor SLOT under the
+# channel and leave under the torso's back (bench: to the adapter / PC; later: into the drag chain). The slot runs forward
+# under the board into the open front corner, so a board slides out with its cables still plugged in.
+def board_slot(sy):
+    return box(0.015, TD + 0.02, *sorted((sy * 0.058, sy * 0.071)), TZ0 - 0.001, BRD_Z[0])
+for sy in (1, -1):
+    shell = shell - board_slot(sy)
+for sy in (1, -1):
+    strip = box(BRD_XC - 0.00915 - 0.003, BRD_X[1], *sorted((sy * BRD_YF, sy * TW)), BRD_ZC - 0.0125, BRD_ZC + 0.0125) ^ torso_solid(RT)
+    shell = (shell + strip) - board_socket(sy) - board_corner(sy)
+shell = shell - R.batch_boolean([cyl('x', (0, 0.0695, zc), 0.0017, -0.01, WT + 0.001) for zc in (PZ - 0.009, PZ + 0.009)], m3.OpType.Add)
 Mp = place((0, 0, 1), (1, 0, 0), (0.040, 0, TZ1 - W - 0.0187 - 0.0005)); servo_in(tor, 'pan_servo', Mp)
 pb = env(Mp).bounding_box()                            # pan servo holder: sleeve + hangers to the top wall (case screws from below)
-printed(tor, 'pan_holder', ((env(Mp) + box(pb[3] - 0.014, pb[3], pb[1], pb[4], pb[2], TZ1 - WT + 0.001)) ^ INNER) - SERVO.transform(Mp))   # body forward (the back wall is 5 mm behind)
-part(tor, 'servo_board', box(WT + 0.012, WT + 0.028, -0.035, 0.035, -0.026, 0.016), 0.030, '0.05 0.35 0.15 1')   # bus servo board (ESTIMATE size)
-part(tor, 'usb_hub', box(WT + 0.012, WT + 0.024, -0.040, 0.040, 0.020, 0.045), 0.040, '0.12 0.12 0.13 1')         # USB 3 hub (ESTIMATE): Gemini 2 + servo board -> ONE USB up the lift
-part(tor, 'dcdc', box(0.033, 0.055, -0.030, 0.030, -0.024, 0.026), 0.060, '0.55 0.55 0.58 1')   # step-down 24 V (base battery) -> 7.4 V servos, ~15 A (ESTIMATE 60 x 50 x 22)
+# v21 (print CAD): the holder is part of the shell; a filler joins its back to the back wall, so with the shell printed on its
+# back the holder grows from the back wall (no overhang)
+ph = ((env(Mp) + box(pb[3] - 0.014, pb[3], pb[1], pb[4], pb[2], TZ1 - WT + 0.001) + box(WT - 0.0005, pb[0] + 0.001, pb[1], pb[4], pb[2], TZ1 - WT + 0.001)) ^ INNER) - SERVO.transform(Mp)
+# v21 (print CAD): the shell prints on its back, so the front rim round the window hangs over the inside: a 45 deg chamfer
+# under it (inside, between the shoulder blocks |y| < 47 mm) makes the top rim print without support
+_T = np.array([[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]], float)
+_d = 0.013
+taper = R.batch_hull([prism(rrect(ZSL + 0.006, TZ1 - 0.016, -TW + 0.014, TW - 0.014, 0.012), TD - WT - 0.0005, TD + 0.001).transform(_T),
+                      prism(rrect(ZSL + 0.006 - _d, TZ1 - 0.016 + _d, -TW + 0.014 - _d, TW - 0.014 + _d, 0.012 + _d), TD - WT - _d - 0.001, TD - WT - _d).transform(_T)])
+CHAMF = ((INNER ^ box(TD - WT - _d, TD, -0.047, 0.047, ZSL + 0.004, TZ1)) - taper - win - board_corner(1) - board_corner(-1))
+_sh = shell + FRAME + ph + CHAMF
+printed(tor, 'shell', max(_sh.decompose(), key=lambda x: x.volume()))   # drop a 0.1 mm3 sliver left by the pan servo cut
+# servo boards (user 2026-12-18: one Waveshare board + its own supply PER ARM). v18 (user: "what about having them on the
+# torso wall inside? ... opening at left and right back for data cable and power cable"): each board on its SO-101
+# Waveshare mounting plate (51 x 42 x 4, 18 mm square tapered peg) STANDS on the inside of its side wall (51 side up),
+# beside the shoulder block (x >= 40.5: its webs) and under the belt pinion (z <= 79). The peg slides from the front into
+# a dovetail socket (the follower's profile, arm.py) in a 4 mm strip on the wall, closed at the back; held by the dovetail
+# alone, like on the follower's pillar (no stop screw). The front corners are open over the board height (it slides out
+# forward); behind each board the side window stays open (24 x 63 mm): power (Mean Well jack) + data cables in.
+# Board = Waveshare Bus Servo Adapter (A): 42 x 33 mm, ~18.5 mm tall, holes 37 x 28 (= the plate's slots); its 42 side
+# runs up the plate's 51 side; port positions not modelled (every edge faces open space; plate + board turn 180 deg).
+for side, sy in (('left', 1), ('right', -1)):
+    yf = sy * BRD_YF
+    part(tor, f'board_plate_{side}', box(BRD_X[0], BRD_X[1], *sorted((yf, yf - sy * 0.004)), BRD_Z[0], BRD_Z[1]), 0.008, '0.20 0.20 0.22 1')
+    part(tor, f'servo_board_{side}', box(BRD_XC - 0.0165, BRD_XC + 0.0165, *sorted((yf - sy * 0.004, yf - sy * 0.0225)), BRD_ZC - 0.021, BRD_ZC + 0.021),
+         0.021, '0.05 0.35 0.15 1')
+part(tor, 'usb_hub', box(0.0135, 0.0385, -0.040, 0.040, TZ0 + WT + 0.0005, TZ0 + WT + 0.0125), 0.040, '0.12 0.12 0.13 1')   # USB 3 hub (ESTIMATE 80 x 25 x 12), flat on the floor at the back: Gemini 2 + 2 boards -> ONE USB up the lift
 
 # ------------------------------------------------------------------ arms (v3, user: forearm roll inside the forearm + a wrist pan,
 # like the final robot): shoulder pitch, shoulder roll, elbow, FOREARM ROLL (mid forearm), wrist pitch, wrist pan, gripper
@@ -443,11 +516,12 @@ joint('head_camera_fixed', 'fixed', 'head', 'head_camera', (CAMX + 0.0151, 0.011
 # A URDF is rigid: the loop is drawn for CHAIN_LIFT (= the viewer's lift); at other lifts the drawing doesn't follow.
 CH_FIX, CH_L, CH_R, CH_H, CH_Y = 0.700, 0.600, 0.018, 0.015, (0.045, 0.075)
 CHAIN_LIFT = float(os.environ.get('MINI_CHAIN_LIFT', '0.35'))
-ZT0 = Z0 + STOP + PH / 2                               # torso origin z at lift 0 (torso axes = base axes, x origin CX + 0.0276)
+ZC0 = Z0 + STOP + PH / 2                               # carriage plate centre z at lift 0
+ZT0 = ZC0 - PZ                                         # torso origin z at lift 0 (torso axes = base axes, x origin CX + 0.0276)
 XT = CX + 0.0276
 XF, XM = 0.103, 0.139                                  # fixed / moving run centre x (base)
 def drag_chain(lift):
-    zm = ZT0 + lift                                    # moving end = torso z 0
+    zm = ZC0 + lift                                    # moving end = carriage plate centre (torso z PZ)
     zl = (CH_FIX + zm - CH_L) / 2
     y0, y1 = CH_Y
     runs = box(XF - CH_H / 2, XF + CH_H / 2, y0, y1, zl, CH_FIX) + box(XM - CH_H / 2, XM + CH_H / 2, y0, y1, zl, zm)
@@ -472,9 +546,13 @@ vis(base, 'cable_to_base', cable([(XF, 0.060, CH_FIX), (XF, 0.060, CH_FIX + 0.01
                                    (0.090, 0.078, 0.195), (0.090, 0.078, EB[5] - 0.004)]), '0.05 0.05 0.05 1')   # clipped to the post's back; outside the foot plate (y 0.07)
 # torso side: bracket from the torso's back (beside the carriage plate, |y| > 0.0625) to the moving run; cable under the torso, in through its floor
 xm_t = XM - XT
-printed(tor, 'chain_bracket', box(xm_t - CH_H / 2, xm_t + CH_H / 2, CH_Y[0], CH_Y[1], -0.006, 0.0) + box(xm_t - CH_H / 2, 0.001, 0.064, 0.075, -0.006, 0.006, 0.002))
-vis(tor, 'cable_in', cable([(xm_t, 0.060, 0.0), (xm_t, 0.069, -0.010), (xm_t, 0.069, TZ0 - 0.007), (0.050, 0.069, TZ0 - 0.007), (0.050, 0.069, -0.015),
-                            (0.050, 0.035, -0.015), (0.044, 0.030, -0.015)]), '0.05 0.05 0.05 1')
+cb = box(xm_t - CH_H / 2, xm_t + CH_H / 2, CH_Y[0], CH_Y[1], PZ - 0.006, PZ) + box(xm_t - CH_H / 2, 0.0, 0.064, 0.075, PZ - 0.006, PZ + 0.006, 0.002) \
+    + box(-0.005, 0.0, 0.064, 0.075, PZ - 0.015, PZ + 0.015, 0.0015)                  # flange on the torso's back face: 2 x M3 x 10 into the left block
+printed(tor, 'chain_bracket', cb - R.batch_boolean([cyl('x', (0, 0.0695, zc), 0.0017, -0.01, 0.001) for zc in (PZ - 0.009, PZ + 0.009)], m3.OpType.Add))
+FL6 = TZ0 + WT + 0.006
+CABLE_IN = [(xm_t, 0.060, PZ), (xm_t, 0.069, PZ - 0.010), (xm_t, 0.069, TZ0 - 0.007), (0.050, 0.069, TZ0 - 0.007), (0.050, 0.069, FL6),
+            (0.050, 0.036, FL6), (0.0435, 0.031, FL6)]          # down the torso's back beside the plate, under the floor, up into it
+vis(tor, 'cable_in', cable(CABLE_IN), '0.05 0.05 0.05 1')   # to the USB hub's front
 
 # ------------------------------------------------------------------ masses from the geometry
 def mprops(man):

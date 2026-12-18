@@ -95,7 +95,7 @@ ROUTES = {
              + P('hand', (41, 99, -202.5), (35, 99, -206.5), (29, 99, -209.5), (17, 97, -216.5), (2, 95.8, -226), (2, 95.8, -234.2)) + END('S7', 0),
     # wrist camera USB cable (~3 mm): out of the cradle's free end, up over the pivot tube beside the hand's prong, under the
     # wrist-pan servo, then with the servo cables to the torso (through the socket gaps beside the plugs, the shoulder hub) and
-    # down inside the torso to the USB hub
+    # down inside the torso, between the 2 servo boards' back edges and the back wall, onto the USB hub's top (2026-12-18)
     'camera': P('hand', (112.5, 123, -224), (119.5, 123, -223), (121, 115, -212), (118, 107, -199), (96, 107, -199), (88, 109, -197))
               + P('wrist', (83, 113, -191), (83, 135, -187), (83, 145, -178), (83, 147, -162), (81, 159, -153), (76, 159.7, -150), (68, 159.7, -131))
               + CL('wrist_prong') + P('wrist', (52, 159.7, -129)) + P('forearm_lower', (61, 146.5, -92)) + CL('wrist_block')
@@ -103,7 +103,7 @@ ROUTES = {
               + P('upper_arm', (52, 167, 35), (45.8, 177, 54), (45.8, 177, 64), (73, 175, 63), (101, 154, 66), (101, 125, 98))
               + P('shoulder', (101, 125, 102)) + CL('roll_side') + P('shoulder', (99, 127, 144), (88, 127.5, 157), (80, 128, 159),
                   (80, 118, 162), (77, 106, 155), (66, 102, 150), (60, 96, 140), (60, 84, 139), (60, 50, 140))
-              + P('torso', (60, 50, 140), (60, 40, 140), (62, 12, 106), (60, 8, 70), (30, 0, 40), (26, 0, 32)),
+              + P('torso', (60, 50, 140), (60, 40, 140), (62, 12, 106), (17, 0, 47), (17, 0, 33)),
 }
 
 
