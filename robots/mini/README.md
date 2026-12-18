@@ -33,8 +33,9 @@ Masses are estimates: PLA at 0.781 g/cm3 effective, servos 55 g.
 |---|---|
 | `build_mini.py` | builds the robot: writes `mini.urdf` and `meshes/` (about 1 min) |
 | `view_mini.py [--demo]` | opens it in Isaac Sim (fixed base, a set pose; `--demo`: both arms move in a loop, gripper opening / closing) |
-| `handover_demo.py [--headless] [--cycles N]` | Isaac Sim loop: a chocolate bar (SimReady, 90 g) stands on the real table; one arm picks it, hands it to the other in the air, which stands it upright on its own side; next cycle the arms swap. Prints `RESULT cycle N ... OK` (~55 s per cycle) |
-| `mini_ik.py` | forward / inverse kinematics straight from `mini.urdf` (used by `handover_demo.py`) |
+| `handover_demo.py [--headless] [--cycles N]` | Isaac Sim loop: a chocolate bar (SimReady, 90 g) stands on the real table; one arm picks it, hands it to the other in the air, which stands it upright on its own side; next cycle the other way. Both arms move at the same time. Prints `RESULT cycle N ... OK` (~9.5 s per cycle, ~19 s for a full loop; `MINI_SPEED` = fraction of the servo speed limit, default 0.8; IK planning in worker processes, `mini_plan.py`) |
+| `mini_ik.py` | forward / inverse kinematics straight from `mini.urdf` (exact Jacobian; used by `handover_demo.py`) |
+| `mini_plan.py` | IK planning jobs for `handover_demo.py`, run in worker processes so the sim window never freezes |
 | `isaac_test_mini.py [--hold]` | Isaac Sim tests, base fixed: every joint swept to its limits (-> `isaac_sweep_report.csv`), or 4 poses held 30 s under gravity (-> `isaac_hold_report.csv`). Ask before running: a few minutes each |
 | `mini_drives.py` | drive gains for Isaac (THE place): C001 direct 20 N m/rad / 1.9 N m, the 2:1 geared joints x 4 / 3.8 N m |
 | `check_mini.py` | full check, slow (~17 min): masses, print sizes, torques, joint sweeps, cable runs |
