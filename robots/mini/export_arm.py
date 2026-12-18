@@ -1,5 +1,6 @@
 """Export the mini arm's print files (arm_cad.py) to CAD/mini_arm/:
-  print_ready_stl/<NN>_<part>_<left|right>.stl   one file per printed part and side, placed for printing (bed = z 0)
+  print_ready_stl/<links|gears|camera>/<NN>_<part>_<left|right>.stl   one file per printed part and side, placed for
+                                                  printing (bed = z 0); gears/ = every PETG part (one material per folder)
   assembly/mini_arm_left.3mf, assembly_stl/       the left arm assembled at its zero pose (torso frame), bought parts included
   print_list.csv, fasteners.csv                   what to print / buy, sizes, volumes, orientation
   preview_mini_arm.png                            picture of the left arm (from the CAD)
@@ -22,6 +23,13 @@ ORDER = ['pinion_shoulder', 'shoulder_hub', 'gear40_shoulder', 'hub_ring_shoulde
          'front_cover', 'crank_a', 'crank_b', 'rocker_a', 'rocker_b', 'finger_a', 'finger_b', 'finray_a', 'finray_b', 'camera_cradle',
          'elbow_washer', 'roll_sector', 'gear_washer_shoulder', 'gear_washer_elbow']
 CHAIN = {'torso': np.eye(4)}
+GEARS = {'pinion_shoulder', 'gear40_shoulder', 'pinion_roll', 'pinion_elbow', 'gear40_elbow', 'roll_sector', 'crank_a', 'crank_b',
+         'gear_washer_shoulder', 'gear_washer_elbow'}           # PETG 100 %
+CAMERA = {'camera_cradle'}
+
+
+def folder(nm):
+    return 'gears' if nm in GEARS else 'camera' if nm in CAMERA else 'links'
 
 
 def chain():
@@ -44,7 +52,10 @@ def on_bed(solid, up):
 
 def main():
     P = A.build(); F = A.frames(); W = chain()
-    for d in ('print_ready_stl', 'assembly_stl', 'assembly'):
+    import glob
+    for f in glob.glob(os.path.join(OUT, 'print_ready_stl', '**', '*.stl'), recursive=True):
+        os.remove(f)                                          # no stale files from renamed / moved parts
+    for d in ('print_ready_stl/links', 'print_ready_stl/gears', 'print_ready_stl/camera', 'assembly_stl', 'assembly'):
         os.makedirs(os.path.join(OUT, d), exist_ok=True)
     rows = []; asm = []
     names = [k for k in ORDER if any(nm == k for (_, nm) in P)]
@@ -56,10 +67,10 @@ def main():
             pb = on_bed(s, up)
             V, Fc = print_mesh(pb)
             fn = f'{i:02d}_{nm}_{side}.stl'
-            write_stl(os.path.join(OUT, 'print_ready_stl', fn), V, Fc)
+            write_stl(os.path.join(OUT, 'print_ready_stl', folder(nm), fn), V, Fc)
         bb = pb.bounding_box()
         ax = A.LAYER.get(nm, '?'); axs = {'S1': 'gear axis', 'S2': 'gear axis', 'S3': 'gear axis'}.get(ax, f'layers normal to link {ax}')
-        rows.append(dict(file=f'{i:02d}_{nm}_left.stl / _right.stl', part=nm, link=ln, qty_per_arm=1, qty_two_arms=2,
+        rows.append(dict(file=f'{folder(nm)}/{i:02d}_{nm}_left.stl / _right.stl', part=nm, link=ln, qty_per_arm=1, qty_two_arms=2,
                          size_mm=f'{bb[3]-bb[0]:.0f} x {bb[4]-bb[1]:.0f} x {bb[5]-bb[2]:.0f}', volume_cm3=round(d['solid'].volume() / 1000, 1),
                          grams_petg_solid=round(d['solid'].volume() * A.DENS, 0), orientation=axs, note=d['note']))
     for (ln, nm), d in P.items():

@@ -6,8 +6,9 @@ It moved here from `~/Documents/experiments/mini_v0_2026-12-16`, where the older
 - **Base:** the bought EasyMech mecanum chassis. The electronics box on it holds the Jetson AGX Orin, the drivers and the
   battery.
 - **Lift:** our real C-Beam XLarge, on a 4040 post.
-- **Torso:** a printed shell on the carriage, open at the front. Inside: the 2 shoulder blocks, the Waveshare servo board, a
-  USB hub and a 24 V → 7.4 V DC-DC. Power (24 V) and one USB come up the lift in a drag chain.
+- **Torso:** a printed shell on the carriage, open at the front. Inside: the 2 shoulder blocks, the Waveshare servo boards
+  (one per arm, each its own bus and 7.5 V 6 A supply; on the bench a Mean Well GST60A07-P1J each), a USB hub and a
+  24 V → 7.4 V DC-DC (needs ~6 A per arm). Power (24 V) and one USB come up the lift in a drag chain.
 - **Arms (2 x 6 joints + gripper, every joint an STS3215 C001, 7.4 V; up to 100 g in the hand):**
 
   | Joint | Drive |

@@ -11,7 +11,13 @@ same CAD, so the sim and the real arm match. Don't edit the STL files: change `a
 ## Which servo on each joint
 
 All 14 arm joints use the **STS3215 C001 (7.4 V, ~1.9 N m)**: 7 per arm, the 14 you have. The two head servos use the
-low-gear **C046 (pan) / C044 (tilt)**; the camera is light. All are 7.4 V, so they share one bus and one 7.4 V supply.
+low-gear **C046 (pan) / C044 (tilt)**; the camera is light. All are 7.4 V.
+
+**Power and bus (user, 2026-12-18):** one Waveshare bus servo board **per arm**, each with its own **Mean Well
+GST60A07-P1J** (7.5 V, 6 A, 5.5 x 2.1 mm plug). 7.5 V is the C001's rated voltage, so the servos give the full torque the
+numbers here assume. One arm needs up to ~6 A in its worst gravity pose (gripping, every joint at its worst; ~2-3 A
+typical), which is why the two arms don't share one 6 A adapter. Each arm is its own bus (its own USB port, IDs 1-7 on
+both). The board has 2 headers on the same bus: either works for the arm's chain.
 
 **Payload: up to 100 g in the hand** (for validating the next steps with real actuators).
 
@@ -178,7 +184,9 @@ Per arm (x 2 for the robot):
 
 The FEA used PETG values (30 MPa along the layers, 15 MPa across), so the PLA+ parts have more margin than it shows.
 
-The files in `print_ready_stl/` are already turned for printing (the layer direction chosen for strength, the flattest
+The files in `print_ready_stl/` are sorted by kind: `links/` (the arm's links, gripper parts, Fin Ray fingers in TPU), `gears/`
+(every PETG part: gears, pinions, roll sector, gripper cranks, gear washers; print them in one PETG batch) and `camera/`
+(the camera cradle). They are already turned for printing (the layer direction chosen for strength, the flattest
 face on the bed). `robots/mini/check_print.py` lists the support each part needs: the gears, pinions, cranks, cheek and
 small parts need none (the 40 T gears' collar on one side is a separate washer, 29 / 30, so the teeth lie on the bed);
 the shoulder frame, upper arm and hand need the most, under the servo clamps and bearing seats. No support is trapped
@@ -298,7 +306,7 @@ was for that).
 
 ## Cables
 
-All six servos are on one bus, chained with the **stock 20 cm cables** (one per hop, the user's own). The wrist camera's
+Each arm's servos are on that arm's own bus, chained with the **stock 20 cm cables** (one per hop, the user's own). The wrist camera's
 USB cable (~3 mm) runs beside them from the hand to the USB hub in the torso. The routes are in
 `robots/mini/cables.py`; it measures every cable over the full range of the joint it crosses.
 
