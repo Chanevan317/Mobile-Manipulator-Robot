@@ -189,7 +189,8 @@ The FEA used PETG values (30 MPa along the layers, 15 MPa across), so the PLA+ p
 Files are numbered 01..30 in build order, from the shoulder out (`<NN>_<part>_<left|right>.stl`): print them in that
 order and build the arm as the parts come off the printer. The numbers run across the folders (01-05 shoulder, 06-07 roll
 frame, 08-12 upper arm, 13-17 elbow + forearm, 18 wrist block, 19 wrist fork, 20-29 hand + gripper, 30 camera cradle).
-The files in `print_ready_stl/` are sorted by kind: `links/` (the arm's links, gripper parts, Fin Ray fingers in TPU), `gears/`
+`print_ready_stl/` has one folder per arm, `left_arm/` and `right_arm/` (the right arm's parts are mirrored, not copies).
+In each, the files are sorted by kind: `links/` (the arm's links, gripper parts, Fin Ray fingers in TPU), `gears/`
 (every PETG part: gears, pinions, roll sector, gripper cranks, gear washers; print them in one PETG batch) and `camera/`
 (the camera cradle). They are already turned for printing (the layer direction chosen for strength, the flattest
 face on the bed). `robots/mini/check_print.py` lists the support each part needs: the gears, pinions, cranks, cheek and

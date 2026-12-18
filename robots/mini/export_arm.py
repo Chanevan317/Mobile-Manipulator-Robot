@@ -1,5 +1,5 @@
 """Export the mini arm's print files (arm_cad.py) to CAD/mini_arm/:
-  print_ready_stl/<links|gears|camera>/<NN>_<part>_<left|right>.stl   one file per printed part and side, placed for
+  print_ready_stl/<left_arm|right_arm>/<links|gears|camera>/<NN>_<part>_<left|right>.stl   one file per printed part and side, placed for
                                                   printing (bed = z 0); gears/ = every PETG part (one material per folder)
   assembly/mini_arm_left.3mf, assembly_stl/       the left arm assembled at its zero pose (torso frame), bought parts included
   print_list.csv, fasteners.csv                   what to print / buy, sizes, volumes, orientation
@@ -69,7 +69,7 @@ def main():
     import glob
     for f in glob.glob(os.path.join(OUT, 'print_ready_stl', '**', '*.stl'), recursive=True):
         os.remove(f)                                          # no stale files from renamed / moved parts
-    for d in ('print_ready_stl/links', 'print_ready_stl/gears', 'print_ready_stl/camera', 'assembly_stl', 'assembly'):
+    for d in [f'print_ready_stl/{a}_arm/{k}' for a in ('left', 'right') for k in ('links', 'gears', 'camera')] + ['assembly_stl', 'assembly']:
         os.makedirs(os.path.join(OUT, d), exist_ok=True)
     rows = []; asm = []
     names = [k for _, ps in BUILD for k in ps if any(nm == k for (_, nm) in P)]
@@ -82,10 +82,10 @@ def main():
             pb = on_bed(s, up)
             V, Fc = print_mesh(pb)
             fn = f'{code(nm)}_{nm}_{side}.stl'
-            write_stl(os.path.join(OUT, 'print_ready_stl', folder(nm), fn), V, Fc)
+            write_stl(os.path.join(OUT, 'print_ready_stl', f'{side}_arm', folder(nm), fn), V, Fc)   # user 2026-12-18: one folder per arm
         bb = pb.bounding_box()
         ax = A.LAYER.get(nm, '?'); axs = {'S1': 'gear axis', 'S2': 'gear axis', 'S3': 'gear axis'}.get(ax, f'layers normal to link {ax}')
-        rows.append(dict(file=f'{folder(nm)}/{code(nm)}_{nm}_left.stl / _right.stl', part=nm, link=ln, qty_per_arm=1, qty_two_arms=2,
+        rows.append(dict(file=f'left_arm|right_arm/{folder(nm)}/{code(nm)}_{nm}_left.stl|_right.stl', part=nm, link=ln, qty_per_arm=1, qty_two_arms=2,
                          size_mm=f'{bb[3]-bb[0]:.0f} x {bb[4]-bb[1]:.0f} x {bb[5]-bb[2]:.0f}', volume_cm3=round(d['solid'].volume() / 1000, 1),
                          grams_petg_solid=round(d['solid'].volume() * A.DENS, 0), orientation=axs, note=d['note']))
     for (ln, nm), d in P.items():
