@@ -42,9 +42,10 @@ The shell now includes the window frame and the pan-servo holder (one part). The
 5. Chain bracket: 2 x M3 x 10 from behind through the shell into the left block.
 6. Each Waveshare board on its SO-101 plate, then slide the plate down into the dovetail on the inside of the side wall.
    The DC and USB-C side faces the back. Plug in the 90 deg plugs and run the cables down through the floor slot.
-7. Head servo board: on its SO-101 plate, slide the plate into the dovetail rail **under the torso floor** from the
-   front (plate face up, board hanging below). USB-C up through the floor slot on the right (-y) side to the hub; the
-   head servo cable comes down through the slot on the left (+y) side. Power: its own 5 V adapter.
+7. Head servo board: on its SO-101 plate, slide the plate (peg down, board on top) from the front onto the raised
+   dovetail rail **on the torso floor**, in front of the USB hub, under the shoulder servos. USB-C to the hub right
+   behind it; the 5 V DC cable down through the floor slot on its right (-y) side. Power: its own 5 V adapter. The head
+   servo cable comes straight down the middle of the torso later (step 8).
 8. Pan servo into its holder under the top wall (servo kit screws), body to the back. Then the head: see
    [`CAD/mini_head`](../mini_head/README.md).
 
@@ -72,5 +73,13 @@ The shell now includes the window frame and the pan-servo holder (one part). The
   load); the block mounting accepts a plate hole spacing of ~96.5 to 104.5 mm (slots + 1.5 mm side room, see Build order);
   the M5 heads and the L key stay clear of the C-Beam at every block position.
 - Arm clash check unchanged (0 / 120 shoulder poses, 12 / 400 extreme wrist folds). The drag chain is clear at every lift height.
-- Head servo board under the floor (2026-12-21): clear of the lift, the carriage and the base at the bottom of travel
-  (board bottom 0.27 m above the floor at lift 0, nothing of the base under it), and of both arms in 400 random poses.
+- Head servo board position (2026-12-21): checked the back wall, the floor and the top next to the head with slices of
+  the free space (shoulder gears / hubs and the head swept over their ranges) and 1500 random arm poses.
+  - Back wall: no. The 42 mm plate does not fit the ~37 mm gap between the shoulder blocks' back plates (the shoulder
+    cables run there); under the blocks only 23 mm of height.
+  - Top, next to the head: no. The turning head and the shoulders' sweep reach it; arm links hit it in 4-6 / 1500 poses;
+    its cables would run outside.
+  - Floor, inside: yes. In front of the USB hub nothing comes below 56.8 mm over the floor, so the plate sits on a 10 mm
+    rail with its bottom above the front lip and slides out to the front with the cables plugged in. Board top 5.8 mm
+    under the shoulder blocks; nothing touches it; 0 arm hits. 4 of the 8 spare bosses are now under the rail; the 4 at
+    |y| 20 stay (under the board). The shell still prints without trapped support.

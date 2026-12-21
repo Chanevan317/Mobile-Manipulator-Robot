@@ -85,8 +85,9 @@ anywhere from about 96.5 to 104.5 mm apart. Start all 4 bolts loosely, then tigh
 3. The USB hub lies flat on the floor at the back.
 ![](img/t9_head_board.png)
 
-4. Head servo board: on the third SO-101 plate, slid into the dovetail rail **under the torso floor** from the front
-   (plate face up, board hanging below it). Its USB-C goes up through the floor slot on the right side to the hub; the
-   head servo cable will come down through the slot on the left side ([page 4](04_head.md)). Power: its own 5 V adapter.
+4. Head servo board: on the third SO-101 plate, slid from the front onto the raised dovetail rail **on the torso
+   floor**, in front of the USB hub (peg down, board on top). Plug its USB-C into the hub right behind it, and run its
+   5 V DC cable down through the small floor slot on its right side. The head servo cable comes down the middle of the
+   torso later ([page 4](04_head.md)). Power: its own 5 V adapter.
 
 The pan servo for the head goes under the top wall later ([page 4](04_head.md)).

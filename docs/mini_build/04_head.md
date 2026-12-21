@@ -32,5 +32,5 @@ up through the top hole. Hold it in the middle: `servo_setup.py ... build head_p
    4 × M3 × 6 on each side.
 3. Plug the 90° USB-C into the camera's end (a straight plug hits the lift column when the head turns) and run the cable
    down beside the neck into the torso, to the USB hub. Leave slack for ±90° of pan.
-4. Chain the tilt servo to the pan servo, and the pan servo's cable down the middle of the torso and through the
-   floor slot on the left side to the head board under the floor.
+4. Chain the tilt servo to the pan servo, and run the pan servo's cable straight down the middle of the torso to the
+   head board on the floor.

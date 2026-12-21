@@ -1,5 +1,5 @@
 file,part,qty,size_mm,fits_A1,up,support_mm2,trapped_mm2,volume_cm3,grams,material,note
-01_torso_shell.stl,torso_shell,1,168 x 170 x 92,yes,+x,10703,0,209.6,208,PLA+,shell + window frame + pan-servo holder in one; on its back is the natural choice
+01_torso_shell.stl,torso_shell,1,162 x 170 x 92,yes,+x,10336,0,212.1,210,PLA+,shell + window frame + pan-servo holder in one; on its back is the natural choice
 02_shoulder_block_left.stl,shoulder_block_left,1,132 x 87 x 60,yes,-y,6977,0,156.9,156,PLA+,"ON ITS SIDE (outer face on the bed): layers normal to y, the stronger way"
 03_shoulder_block_right.stl,shoulder_block_right,1,132 x 87 x 60,yes,+y,6935,0,156.7,155,PLA+,"mirror of the left one, on its side"
 04_chain_bracket.stl,chain_bracket,1,30 x 30 x 56,yes,-x,0,0,10.0,10,PLA+,"drag-chain moving end, 2 x M3 x 10 into the left shoulder block"

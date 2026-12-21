@@ -252,7 +252,7 @@ shell = shell - cyl('z', (0.050, 0.069, 0), 0.007, TZ0 - 0.01, TZ0 + 0.01)   # c
 # spare mounts (user 2026-12-18, DC-DC removed: "screw holders on each bottom side in case we add something later"): per
 # side 4 bosses (r 3.5, 5 mm over the floor) with M3 insert holes (blind, floor stays closed), pattern 20 x 16 mm at
 # x 44 / 64, |y| 4 / 20 (v18: in front of the USB hub, clear of the drag-chain cable)
-SPARE = [(x, sy * yy) for x in (0.044, 0.064) for yy in (0.004, 0.020) for sy in (1, -1)]
+SPARE = [(x, sy * 0.020) for x in (0.044, 0.064) for sy in (1, -1)]   # v24: the 4 at |y| 4 went under the head board's rail
 shell = shell + R.batch_boolean([cyl('z', (x, y, 0), 0.0035, TZ0 + 0.001, TZ0 + WT + 0.005) for x, y in SPARE], m3.OpType.Add) ^ torso_solid(RT)
 shell = shell - R.batch_boolean([cyl('z', (x, y, 0), 0.00215, TZ0 + WT + 0.005 - 0.0057, TZ0 + WT + 0.006) for x, y in SPARE], m3.OpType.Add)
 FRAME = (prism(rrect(ZSL + 0.003, TZ1 - 0.013, -TW + 0.011, TW - 0.011, 0.014), TD - 0.001, TD + 0.0005).transform(
@@ -378,25 +378,31 @@ for sy in (1, -1):
     strip = box(BRD_XC - 0.00915 - 0.003, BRD_X[1], *sorted((sy * BRD_YF, sy * TW)), BRD_ZC - 0.0125, BRD_ZC + 0.0125) ^ torso_solid(RT)
     shell = (shell + strip) - board_socket(sy) - board_corner(sy)
 shell = shell - R.batch_boolean([cyl('x', (0, 0.0695, zc), 0.0017, -0.01, WT + 0.001) for zc in (PZ - 0.009, PZ + 0.009)], m3.OpType.Add)
-# v23 (2026-12-21, user: "the head servos also need a waveshare plate mount"; own board, own 5 V adapter): no room INSIDE
-# (under the shoulder blocks only 20 mm of height; the gap between them carries the shoulder cables and its screws would be
-# out of reach under the pan servo) -> a THIRD dovetail rail under the torso floor, printed with the shell (it grows from
-# the back wall when the shell prints on its back; 45 deg ramp at its back end). The SO-101 plate hangs under it, face up,
-# board below, and slides in from the front like the wall boards (socket closed at the back). Two slots in the floor
-# beside it: USB-C up to the hub (-y side), the head servo cable down from the pan servo (+y side).
-HB_X = (0.016, 0.067)                                  # plate along x (51), |y| <= 21 (42)
+# v24 (2026-12-21, user: head board "inside the torso at the back inner wall or the bottom wall, or even next to the head";
+# v23 hung it under the floor): checked every option (free-space slices with the shoulder gears / hubs and the head swept,
+# 1500 random arm poses): BACK WALL no (the 42 mm plate vs a ~37 mm gap between the shoulder blocks' back plates, the
+# shoulder cables run in it; under the blocks only 23 mm of height); TOP next to the head no (the head's turn and the
+# shoulders' sweep reach it, arms hit it in 4-6 / 1500 poses); FLOOR yes: in front of the USB hub nothing comes below
+# z 56.8 (the shoulder blocks), so the plate stands on a 10 mm rail over the floor, its bottom above the 12 mm front lip:
+# it slides out to the front with the cables plugged in, board top 5.8 mm under the blocks; 0 arm hits.
+# Rail: dovetail socket (the follower's profile) on top, closed at the back, 45 deg ramp at its back end (the shell
+# prints on its back). Plugs: free on every side (sides |y| 25.5..40, over the hub at the back, the front opening). The
+# head servo cable comes straight down the middle; USB-C to the hub right behind; the 5 V DC cable down through one floor
+# slot on the -y side. The 2 spare bosses at |y| 4 are inside the rail (4 spares left, at |y| 20, under the board).
+HB_X = (0.0405, 0.0825)                                # plate along x (42), |y| <= 25.5 (51)
 HB_XC = sum(HB_X) / 2
-HB_ZF = TZ0 - 0.006                                    # plate face (top) = the rail's bottom face; rail 6 mm under the floor
+HB_ZF = 0.0285                                         # plate face (bottom, peg side) = the rail's top
 def head_socket():
     pts = [(-1.0, -8.15), (1.0, -8.15), (2.6, -9.25), (4.0, -9.25), (4.0, 9.25), (2.6, 9.25), (1.0, 8.15), (-1.0, 8.15)]
-    poly = [(w / 1000.0, HB_ZF + d / 1000.0) for d, w in pts]
+    poly = [(w / 1000.0, HB_ZF - d / 1000.0) for d, w in pts]
     a2 = sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1] for i in range(len(poly)))
     cs = m3.CrossSection([poly if a2 > 0 else list(reversed(poly))])
     return R.extrude(cs, 0.1).transform(np.array([[0, 0, 1, HB_XC - 0.00915], [1, 0, 0, 0], [0, 1, 0, 0]], float))
 _rx0 = HB_XC - 0.00915 - 0.003
-hb_rail = R.batch_hull([box(_rx0, HB_X[1], -0.0125, 0.0125, HB_ZF, TZ0 + 0.001), box(_rx0 - 0.006, HB_X[1], -0.0125, 0.0125, TZ0 - 0.0001, TZ0 + 0.001)])
+_rh = HB_ZF - TZ0                                      # rail height from the floor's underside (fused with the floor)
+hb_rail = R.batch_hull([box(_rx0, HB_X[1], -0.0125, 0.0125, TZ0, HB_ZF), box(_rx0 - (HB_ZF - TZ0 - WT), HB_X[1], -0.0125, 0.0125, TZ0, TZ0 + WT)]) ^ torso_solid(RT)
 shell = (shell + hb_rail) - head_socket()
-HB_SLOTS = [box(0.042, 0.054, *sorted((sy * 0.026, sy * 0.034)), TZ0 - 0.01, TZ0 + 0.01) for sy in (1, -1)]
+HB_SLOTS = [box(0.042, 0.054, -0.034, -0.026, TZ0 - 0.01, TZ0 + 0.01)]
 shell = shell - R.batch_boolean(HB_SLOTS, m3.OpType.Add)
 Mp = place((0, 0, 1), (-1, 0, 0), (PANX, 0, TZ1 - W - 0.0187 - 0.0005)); servo_in(tor, 'pan_servo', Mp)   # v21: body to the back (head v5)
 pb = env(Mp).bounding_box()                            # pan servo holder: sleeve + hangers to the top wall (case screws from below)
@@ -430,8 +436,8 @@ for side, sy in (('left', 1), ('right', -1)):
     part(tor, f'board_plate_{side}', box(BRD_X[0], BRD_X[1], *sorted((yf, yf - sy * 0.004)), BRD_Z[0], BRD_Z[1]), 0.008, '0.20 0.20 0.22 1')
     part(tor, f'servo_board_{side}', box(BRD_XC - 0.0165, BRD_XC + 0.0165, *sorted((yf - sy * 0.004, yf - sy * 0.0225)), BRD_ZC - 0.021, BRD_ZC + 0.021),
          0.021, '0.05 0.35 0.15 1')
-part(tor, 'board_plate_head', box(HB_X[0], HB_X[1], -0.021, 0.021, HB_ZF - 0.004, HB_ZF), 0.008, '0.20 0.20 0.22 1')   # v23: head board under the floor
-part(tor, 'servo_board_head', box(HB_XC - 0.021, HB_XC + 0.021, -0.0165, 0.0165, HB_ZF - 0.004 - 0.0185, HB_ZF - 0.004), 0.021, '0.05 0.35 0.15 1')
+part(tor, 'board_plate_head', box(HB_X[0], HB_X[1], -0.0255, 0.0255, HB_ZF, HB_ZF + 0.004), 0.008, '0.20 0.20 0.22 1')   # v24: head board on the torso floor
+part(tor, 'servo_board_head', box(HB_XC - 0.0165, HB_XC + 0.0165, -0.021, 0.021, HB_ZF + 0.004, HB_ZF + 0.004 + 0.0185), 0.021, '0.05 0.35 0.15 1')
 part(tor, 'usb_hub', box(0.0135, 0.0385, -0.040, 0.040, TZ0 + WT + 0.0005, TZ0 + WT + 0.0125), 0.040, '0.12 0.12 0.13 1')   # USB 3 hub (ESTIMATE 80 x 25 x 12), flat on the floor at the back: Gemini 2 + 2 boards -> ONE USB up the lift
 
 # ------------------------------------------------------------------ arms (v3, user: forearm roll inside the forearm + a wrist pan,

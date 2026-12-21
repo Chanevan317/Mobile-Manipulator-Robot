@@ -40,7 +40,7 @@ STEPS = {   # name: (scene, done, new, view, fit, margin, ghost, q)
     't6_shell': ('mini', SH + SH_R, ['torso:shell'], (35, 22), 'all', 0.08, [], None),
     't7_carriage': ('mini', SHELL, ['torso:m5_*'], (-140, 20), 'all', 0.10, CAR, None),
     't8_boards': ('mini', SHELL + ['torso:m5_*'], ['torso:chain_bracket', 'torso:board_plate_left', 'torso:board_plate_right', 'torso:servo_board_left', 'torso:servo_board_right', 'torso:usb_hub'], (25, 35), 'all', 0.08, [], None),
-    't9_head_board': ('mini', SHELL + ['torso:m5_*', 'torso:usb_hub'], ['torso:board_plate_head', 'torso:servo_board_head'], (30, -35), 'all', 0.08, [], None),
+    't9_head_board': ('mini', SHELL + ['torso:m5_*', 'torso:usb_hub'], ['torso:board_plate_head', 'torso:servo_board_head'], (20, 12), 'all', 0.08, [], None),
     # arm
     'a1_roll_frame': ('mini', TORSO, ROLL, FRONT_L, 'new', 0.7, [], None),
     'a2_roll_servo': ('mini', TORSO + ROLL, ['left_shoulder:roll_servo', 'left_shoulder:pinion_roll'], FRONT_L, 'new', 1.2, [], None),
@@ -61,12 +61,14 @@ STEPS = {   # name: (scene, done, new, view, fit, margin, ghost, q)
     'h3_camera': ('mini', TORSO + ['torso:pan_servo', 'neck:*'], ['head:*'], (35, 20), 'new', 0.9, [], None),
     'robot_done': ('mini', TORSO + ARM + [s.replace('left_', 'right_') for s in ARM] + HEAD, [], (35, 18), 'all', 0.05, CAR, None),
     # leader
-    'l1_station': ('leader', [], ['leader_torso:foot*', 'leader_torso:post*', 'leader_torso:yoke*', 'leader_torso:ebox*'], (40, 15), 'new', 0.06, ['leader_torso:desk*'], None),
-    'l2_knuckles': ('leader', ['leader_torso:foot*', 'leader_torso:post*', 'leader_torso:yoke*', 'leader_torso:ebox*'],
+    'l1_station': ('leader', [], ['leader_torso:foot*', 'leader_torso:post*', 'leader_torso:yoke*'], (40, 15), 'new', 0.06, ['leader_torso:desk*'], None),
+    'l2_encoder': ('leader', ['leader_left_upper_arm:upper_arm*'], ['leader_left_upper_arm:enc_*', 'leader_left_upper_arm:cap_*'], (-50, 20), 'new', 2.0, [], None),
+    'l3_knuckles': ('leader', ['leader_torso:foot*', 'leader_torso:post*', 'leader_torso:yoke*', 'leader_torso:cap*'],
                     ['leader_left_shoulder:*', 'leader_left_upper_arm:*', 'leader_left_forearm:*', 'leader_left_forearm_lower:*', 'leader_left_wrist:*'], (40, 15), 'new', 0.15, [], None),
-    'l3_gripper': ('leader', ['leader_left_wrist:*'], ['leader_left_hand:*', 'leader_left_crank_*:*', 'leader_left_rocker_*:*'], (30, 15), 'new', 0.5, [], None),
-    'l4_handle': ('leader', ['leader_left_wrist:*', 'leader_left_hand:*', 'leader_left_crank_*:*', 'leader_left_rocker_*:*'], ['leader_left_finger_*:*'], (30, 15), 'new', 0.2, [], None),
-    'l5_done': ('leader', ['leader_torso:*', 'leader_left_*:*', 'leader_right_*:*'], [], (40, 15), 'all', 0.05, [], None),
+    'l4_gripper': ('leader', ['leader_left_wrist:*'], ['leader_left_hand:*', 'leader_left_crank_*:*', 'leader_left_rocker_*:*'], (30, 15), 'new', 0.5, [], None),
+    'l5_handle': ('leader', ['leader_left_wrist:*', 'leader_left_hand:*', 'leader_left_crank_*:*', 'leader_left_rocker_*:*'], ['leader_left_finger_*:*'], (30, -35), 'new', 0.2, [], None),
+    'l6_case': ('leader', ['leader_torso:yoke*', 'leader_torso:cap*'], ['leader_torso:pico*', 'leader_torso:tca*', 'leader_torso:ams*', 'leader_torso:power*', 'leader_torso:case_cables*', 'leader_torso:usb_plug*'], (20, 8), 'new', 0.25, [], None),
+    'l7_done': ('leader', ['leader_torso:*', 'leader_left_*:*', 'leader_right_*:*'], [], (40, 15), 'all', 0.05, [], None),
 }
 
 if __name__ == '__main__':

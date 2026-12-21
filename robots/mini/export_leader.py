@@ -15,21 +15,22 @@ OUT = os.path.join(HERE, '..', '..', 'CAD', 'mini_leader')
 MIR = np.diag([1.0, -1.0, 1.0, 1.0])
 ARM = ['shoulder', 'upper_arm', 'forearm', 'forearm_lower', 'wrist', 'hand', 'front_plate', 'crank_a', 'crank_b',
        'rocker_a', 'rocker_b', 'finger_a', 'finger_b']
-STATION = ['yoke', 'foot', 'ebox', 'ebox_lid']
+STATION = ['yoke', 'case_lid', 'foot', 'cap']        # 'cap': the encoder cap, same part everywhere: 7 per arm
 GEARS = {'crank_a', 'crank_b'}                       # 26 T sectors: PETG; everything else PLA+
 NOTE = {
-    'shoulder': 'shoulder-pitch spigot (magnet) + shoulder-roll cup (AS5600, 2 inserts)',
-    'upper_arm': 'roll spigot + elbow cup', 'forearm': 'elbow spigot + forearm-roll cup',
-    'forearm_lower': 'forearm-roll spigot + wrist-pitch cup', 'wrist': 'wrist-pitch spigot + wrist-pan cup',
+    'shoulder': 'shoulder-pitch spigot (magnet) + shoulder-roll cup (encoder pocket, 2 inserts) + cable channel (6 cables)',
+    'upper_arm': 'roll spigot + elbow cup + cable channel (5)', 'forearm': 'elbow spigot + forearm-roll cup + cable channel (4)',
+    'forearm_lower': 'forearm-roll spigot + wrist-pitch cup + cable channel (3)', 'wrist': 'wrist-pitch spigot + wrist-pan cup + cable channel (2)',
     'hand': 'wrist-pan spigot + rear gripper plate (5 inserts, crank_a rear bore) + 2 ears with the return-band posts',
-    'front_plate': 'front gripper plate: crank_a front bore + AS5600 pocket in its front face',
+    'front_plate': 'front gripper plate: crank_a front bore + encoder pocket in its front face + cable bridge to the wrist-pan knuckle',
     'crank_a': '26 T sector, printed stubs both sides, magnet in the front stub', 'crank_b': '26 T sector, turns on an M3 x 20 pin',
     'rocker_a': 'parallelogram rocker, M3 x 20 pin', 'rocker_b': 'parallelogram rocker, M3 x 20 pin',
-    'finger_a': 'fork (2 inserts) + squeeze bar (126 mm, on the front-plate side: the grip) + return-band post',
-    'finger_b': 'fork (2 inserts) + squeeze bar (126 mm, on the front-plate side: the grip) + return-band post',
-    'yoke': 'both shoulder-pitch cups + sleeve round the 2020 post, clamped at any height: 2 x M5 x 10 + drop-in T-nuts',
+    'finger_a': 'fork (2 inserts) + handle bar (finger_a: thumb ring; finger_b: 4-finger loop), front-plate side + return-band post',
+    'finger_b': 'fork (2 inserts) + handle bar (finger_a: thumb ring; finger_b: 4-finger loop), front-plate side + return-band post',
+    'yoke': 'both shoulder-pitch cups + sleeve round the 2020 post (2 x M5 x 10 + drop-in T-nuts) + the ELECTRONICS CASE in front (Pico standoffs, pads, 4 lid inserts); prints on its back',
+    'case_lid': 'case lid, 4 x M3 x 6',
     'foot': 'on the desk (overhangs its near edge 50 mm), 2 C-clamps; socket for the post (1 x M5 x 12 from below)',
-    'ebox': 'Pico + 2 x TCA9548A, low on the post front: 2 x M5 x 10 + drop-in T-nuts; 4 inserts', 'ebox_lid': '4 x M3 x 6'}
+    'cap': 'encoder cap (14: 7 per arm): presses the XJX-134 board into its pocket, 2 x M2 x 6; the cable leaves through a rim notch'}
 OVER = math.cos(math.radians(45.0))
 
 
@@ -55,7 +56,7 @@ def main():
     for f in glob.glob(os.path.join(OUT, 'print_ready_stl', '**', '*.stl'), recursive=True): os.remove(f)
     rows = []
     for nm in ARM + STATION:
-        ln, s = P[nm]
+        ln, s = P['cap_shoulder_roll'] if nm == 'cap' else P[nm]
         sides = (('left', np.eye(4)), ('right', MIR)) if nm in ARM else (('station', np.eye(4)),)
         for side, Mx in sides:
             o, pb = on_bed(xf(s, Mx))
@@ -68,28 +69,33 @@ def main():
             os.makedirs(os.path.dirname(path), exist_ok=True); write_stl(path, V, F)
         bb = pb.bounding_box(); size = [bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]]
         rows.append(dict(file=os.path.relpath(path, OUT).replace('_right.stl', '_<side>.stl').replace('right_arm', '<side>_arm'),
-                         part=nm, qty=2 if nm in ARM else 1, size_mm=' x '.join(f'{v:.0f}' for v in size),
+                         part=nm, qty=2 if nm in ARM else 14 if nm == 'cap' else 1, size_mm=' x '.join(f'{v:.0f}' for v in size),
                          fits_A1='yes' if max(size) <= 256 else 'NO', support_mm2=round(o), volume_cm3=round(s.volume() / 1000, 1),
                          material='PETG' if nm in GEARS else 'PLA+', watertight=pb.status().name == 'NoError', note=NOTE[nm]))
     with open(os.path.join(OUT, 'print_list.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     fast = [  # kind, size, length, per arm, station, where
-        ('heat-set insert', 'M3', 5.7, 12 + 3 + 2 + 4, 4, 'knuckle bosses (2 per joint x 6), gripper pins 3, plate posts 2, finger forks 4; ebox 4'),
+        ('heat-set insert', 'M3', 5.7, 12 + 3 + 2 + 4, 4, 'knuckle bosses (2 per joint x 6), gripper pins 3, plate posts 2, finger forks 4; case lid 4'),
         ('socket head', 'M3', 10, 12, 0, 'knuckle friction / retaining screws (tips ride in the spigot groove)'),
         ('socket head', 'M3', 20, 3, 0, 'gripper pins: crank_b, rocker_a, rocker_b (front plate -> rear plate inserts)'),
         ('socket head', 'M3', 8, 2, 0, 'front plate onto the 2 posts'),
-        ('rubber band / O-ring', '~ID 12-15', '-', 2, 0, 'return spring: finger post -> hand ear post, one per side; pick one that opens the jaws gently (~1 N)'),
         ('socket head', 'M3', 16, 4, 0, 'finger pins (crank / rocker tips), into the rear cheek inserts'),
-        ('socket head', 'M3', 6, 0, 4, 'ebox lid'),
+        ('socket head', 'M3', 6, 0, 4, 'case lid'),
+        ('self-tapping (SO-100 servo case screw)', 'M2', 6, 14, 4, 'encoder caps (2 each, 7 per arm); Pico onto its 4 standoffs'),
         ('socket head', 'M5', 12, 0, 1, 'foot onto the post bottom (tap the post end M5)'),
-        ('socket head + drop-in T-nut', 'M5', 10, 0, 4, 'yoke clamp (2, any height) + ebox (2) on the post'),
-        ('diametric magnet 6 x 2.5', '-', '-', 7, 0, 'one per knuckle spigot tip + crank_a front stub'),
-        ('AS5600 module (23 x 23 mm)', '-', '-', 7, 0, 'one per joint + the pinch; check its size before printing (AS_W)'),
-        ('TCA9548A I2C mux', '-', '-', 1, 0, 'one per arm (addresses 0x70 / 0x71), in the ebox'),
-        ('Raspberry Pi Pico', '-', '-', 0, 1, 'reads both muxes, USB to the PC, in the ebox'),
+        ('socket head + drop-in T-nut', 'M5', 10, 0, 2, 'yoke clamp on the post (any height)'),
+        ('rubber band / O-ring', '~ID 12-15', '-', 2, 0, 'return spring: finger post -> hand ear post, one per side; pick one that opens the jaws gently (~1 N)'),
+        ('XJX-134 MT6701 encoder board (Robu R254845)', '23 x 23 ASSUMED', '-', 7, 0, 'one per joint + the pinch; MEASURE one before printing (EB_W in leader_cad.py)'),
+        ('diametric magnet 6 x 2.5', '-', '-', 7, 0, 'spigot tips + crank_a stub (the XJX-134 listing says 6 x 2.5 AND 4 x 2: check)'),
+        ('TCA9548A I2C mux module', '32 x 21 ASSUMED', '-', 0, 2, 'one per arm (0x70 / 0x71), in the case, foam tape'),
+        ('Raspberry Pi Pico / Pico 2 (no Wi-Fi)', '51 x 21', '-', 0, 1, 'in the case, 4 x M2 x 6; micro-USB down through the floor'),
+        ('AMS1117-3.3 module', '25 x 11 ASSUMED', '-', 0, 1, '3.3 V for the 14 encoders + muxes, from the Pico VBUS (5 V); foam tape'),
+        ('perfboard strip', '2 x 15 holes (42 x 10)', '-', 0, 1, '3.3 V / GND bus for the 14 encoder cables'),
+        ('micro-USB cable', '-', '1.5 m', 0, 1, 'Pico to the PC, down the post'),
+        ('4-core cable, 26-28 AWG, outer dia <= 3.0 mm', '-', '~0.6 m avg', 7, 0, 'one per encoder, inside the link channels to the case (~4.5 m per arm)'),
+        ('double-sided foam tape', '-', '-', 0, 1, 'muxes, regulator, power strip'),
         ('2020 extrusion', '-', L.POST_L, 0, 1, 'the post'),
-        ('C-clamp', '-', '-', 0, 2, 'foot to the desk'),
-        ('4-core cable ~28 AWG', '-', '1 m', 7, 0, 'one per AS5600 to the ebox')]
+        ('C-clamp', '-', '-', 0, 2, 'foot to the desk')]
     with open(os.path.join(OUT, 'fasteners.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['item', 'size', 'length_mm', 'per_arm', 'station', 'total_two_arms', 'where'])
         for k, s_, l_, a, st, wh in fast: w.writerow([k, s_, l_, a, st, 2 * a + st, wh])

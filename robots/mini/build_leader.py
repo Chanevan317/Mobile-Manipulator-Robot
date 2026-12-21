@@ -12,10 +12,12 @@ from lib import xf, box, union
 HERE = os.path.dirname(os.path.abspath(__file__))
 MESH = os.path.join(HERE, 'meshes', 'leader'); os.makedirs(MESH, exist_ok=True)
 WHITE, DARK, ALU, WOOD, GREEN = '0.90 0.90 0.89 1', '0.20 0.21 0.23 1', '0.72 0.74 0.77 1', '0.55 0.42 0.30 1', '0.10 0.55 0.30 1'
+PCB_BLK, CHIP, MAGNET, CABLE, CAPC = '0.08 0.08 0.09 1', '0.02 0.02 0.02 1', '0.55 0.57 0.60 1', '0.05 0.05 0.06 1', '0.30 0.55 0.85 1'
+PICO_G, MUX_B, AMS_B, PERF, USBC = '0.10 0.45 0.20 1', '0.15 0.25 0.65 1', '0.10 0.35 0.75 1', '0.70 0.55 0.30 1', '0.75 0.75 0.78 1'
 RHO = 781.0                                # kg/m3 printed (effective, as the follower estimate)
 DEG = math.pi / 180
 DESK_H = 0.75                              # desk top above the floor; the torso frame is -L.TABLE_Z (mm) above the desk
-ENC_KG = 0.004                             # AS5600 board + magnet + 2 friction screws per knuckle
+ENC_KG = 0.006                             # XJX-134 board + magnet + cap screws + 2 friction screws + cable per knuckle
 GEARS = ('crank_a', 'crank_b')             # carry the 26 T sectors: PETG (gears are PETG, everything else PLA+)
 MIR = np.diag([1.0, -1.0, 1.0, 1.0])
 
@@ -32,15 +34,53 @@ def write_stl(man, path):
         rec['n'] = n; rec['v'] = Tr.reshape(-1, 9); f.write(rec.tobytes())
 
 
-def as5600_boards():
-    """board visuals (mm) per link: in every cup's pocket (chip side on the floor) + the pinch board in the front plate"""
-    B = {}
-    brd = box(-11.5, 11.5, -11.5, 11.5, -L.BORE_D - L.FLOOR - 2.5, -L.BORE_D - L.FLOOR - 0.9)
+def encoder_parts():
+    """{link: [(name, solid mm, rgba)]}: the XJX-134 boards (PCB + MT6701) under every cup / in the front plate, the
+    magnets in the spigot tips / crank_a stub, the cable bundles in the channels (left arm; torso = left side)"""
+    E = {}
+    pcb = box(-L.EB_W / 2, L.EB_W / 2, -L.EB_W / 2, L.EB_W / 2, L.Z_EB, L.Z_EB + L.EB_T)
+    chip = box(-2.5, 2.5, -3.1, 3.1, L.Z_EB + L.EB_T, L.Z_EB + L.EB_T + 1.5)
+    mag = L.cyl(3.0, -L.SPIG_L + 0.05, -L.SPIG_L + 2.55)
+    def add(ln, nm, sol, c): E.setdefault(ln, []).append((nm, sol, c))
     for j, par, ch, o, ax, lo, hi, s in L.CHAIN:
-        B.setdefault(par, []).append(xf(brd, L.axis_frame(ax, s, o)))
-    x0 = L.X_FP[0] + 3.1 + L.FLOOR + 0.9
-    B.setdefault('hand', []).append(box(x0, x0 + 1.6, L.GP - 11.5, L.GP + 11.5, L.ZP - 11.5, L.ZP + 11.5))
-    return {k: union(v) for k, v in B.items()}
+        F = L.axis_frame(ax, s, o)
+        add(par, f'enc_pcb_{j}', xf(pcb, F), PCB_BLK); add(par, f'enc_chip_{j}', xf(chip, F), CHIP)
+        add(ch, f'magnet_{j}', xf(mag, L.axis_frame(ax, s, (0, 0, 0))), MAGNET)
+    Fg = L.grip_enc_frame()
+    add('hand', 'enc_pcb_grip', xf(pcb, Fg), PCB_BLK); add('hand', 'enc_chip_grip', xf(chip, Fg), CHIP)
+    add('crank_a', 'magnet_grip', xf(L.cyl(3.0, -2.5, 0.0), L.basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (L.X_MID[1] + 3.3, L.GP, L.ZP))), MAGNET)
+    for ln, path in list(L.ARM_PATHS.items()) + [('hand', L.HAND_PATH)]:
+        n = L.NCAB[ln]
+        add(ln, 'cables', L.sweep(path, L.PACK[n - 1] * L.CBL_D / 2, 12), CABLE)
+    return E
+
+
+def case_parts():
+    """electronics in the yoke's case (torso frame, mm): Pico, 2 x TCA9548A, AMS1117-3.3, power strip, USB cable, the
+    cables from the entries to the muxes"""
+    xi = L.CASE_X[0] + L.CW; P = []
+    xp = xi + L.STANDOFF
+    P += [('pico_pcb', box(xp, xp + 1.0, *L.PICO['y'], *L.PICO['z']), PICO_G),
+          ('pico_rp2040', box(xp + 1.0, xp + 1.9, -3.5, 3.5, 138.0, 145.0), CHIP),
+          ('pico_usb', box(xp + 1.0, xp + 3.8, -4.0, 4.0, L.PICO['z'][0] - 1.3, L.PICO['z'][0] + 4.0), USBC)]
+    ux = xp + 1.0 + 1.5
+    P += [('usb_plug', box(ux - 4.0, ux + 4.0, -5.5, 5.5, L.CASE_Z[0] - 6.0, L.PICO['z'][0] - 1.3), CABLE),
+          ('usb_cable', L.sweep([(ux, 0, L.CASE_Z[0] - 6.0), (ux, 0, L.CASE_Z[0] - 40.0), (L.POST_X + 13.0, 0, L.CASE_Z[0] - 80.0),
+                                 (L.POST_X + 13.0, 0, L.TABLE_Z + 40.0)], 2.0, 12), CABLE)]
+    for k, d in enumerate(L.TCA):
+        P += [(f'tca9548a_{k}', box(xi + 2.0, xi + 3.6, *d['y'], *d['z']), MUX_B),
+              (f'tca_chip_{k}', box(xi + 3.6, xi + 4.6, sum(d['y']) / 2 - 3.8, sum(d['y']) / 2 + 3.8, sum(d['z']) / 2 - 3.0, sum(d['z']) / 2 + 3.0), CHIP),
+              (f'tca_pins_{k}', union([box(xi + 3.6, xi + 11.6, d['y'][0] + 1.0, d['y'][1] - 1.0, zz - 1.2, zz + 1.2) for zz in (d['z'][0] + 1.5, d['z'][1] - 1.5)]), CHIP)]
+    P += [('ams1117', box(xi + 2.0, xi + 3.6, *L.AMS['y'], *L.AMS['z']), AMS_B),
+          ('ams1117_reg', box(xi + 3.6, xi + 8.1, sum(L.AMS['y']) / 2 - 3.3, sum(L.AMS['y']) / 2 + 3.3, L.AMS['z'][0] + 1.0, L.AMS['z'][1] - 1.0), CHIP),
+          ('power_strip', box(xi + 2.0, xi + 3.6, *L.STRIP['y'], *L.STRIP['z']), PERF)]
+    cab = []
+    for sg in (1, -1):                       # bundle in through the side wall -> its mux; shoulder-pitch board cable -> mux
+        d = L.TCA[0 if sg > 0 else 1]; ty = abs(sum(d['y']) / 2)
+        cab.append(L.sweep([(86.0, sg * (L.CASE_Y + 1.0), 140.0), (90.0, sg * (L.CASE_Y - 12.0), 140.0), (95.0, sg * (ty + 8.0), 142.0), (95.0, sg * ty, d['z'][0] - 2.0)], 4.0, 12))
+        cab.append(L.sweep([(L.CASE_X[0] - 2.0, sg * 62.0, 140.0), (88.0, sg * 58.0, 140.0), (93.0, sg * (ty + 4.0), d['z'][0] - 2.0)], 1.5, 12))
+    P += [('case_cables', union(cab), CABLE)]
+    return P
 
 
 robot = ET.Element('robot', name='mini_leader')
@@ -82,12 +122,12 @@ def add_joint(name, typ, parent, child, xyz, rpy=(0, 0, 0), axis=None, lo=None, 
 if __name__ == '__main__':
     for f in os.listdir(MESH): os.remove(os.path.join(MESH, f))
     P, extra = L.build()
-    boards = as5600_boards()
     by_link = {}
     for pn, (ln, s) in P.items():
-        by_link.setdefault(ln, []).append((pn, s, DARK if pn in GEARS else WHITE, True))
-    for ln, s in boards.items():
-        by_link.setdefault(ln, []).append(('as5600', s, GREEN, False))
+        by_link.setdefault(ln, []).append((pn, s, DARK if pn in GEARS else CAPC if pn.startswith('cap_') else WHITE, True))
+    for ln, lst in encoder_parts().items():
+        for nm, sol, c in lst: by_link.setdefault(ln, []).append((nm, sol, c, False))
+    for nm, sol, c in case_parts(): by_link['torso'].append((nm, sol, c, False))
     # station: the yoke holds both shoulder cups (right = mirror of the left), 2020 post + desk (visual only)
     z0 = L.TABLE_Z + 8.0
     post = box(L.POST_X - 10, L.POST_X + 10, -10, 10, z0, z0 + L.POST_L)
@@ -98,7 +138,7 @@ if __name__ == '__main__':
                   for sx in (L.DESK_X + 40.0, L.DESK_X + 560.0) for sy in (-460.0, 460.0)])
     torso = []
     for pn, s, c, pr in by_link['torso']:
-        torso.append((pn, union([s, mir(s)]) if pn == 'as5600' else s, c, pr))
+        torso.append((pn, union([s, mir(s)]) if (pn.startswith(('enc_', 'cap_')) or pn == 'cables') else s, c, pr))
     torso += [('post_2020', post, ALU, False), ('desk', desk, WOOD, False)]
     ET.SubElement(robot, 'link', name='leader_floor')
     add_link('leader_torso', torso)

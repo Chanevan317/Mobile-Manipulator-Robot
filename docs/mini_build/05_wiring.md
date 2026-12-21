@@ -9,7 +9,7 @@ PC (or the Jetson later)
  ├── USB ── right Waveshare board ── servo bus: IDs 1..7 (right arm chain)
  │            └── DC ── Mean Well GST60A07-P1J (7.5 V, 6 A)
  └── USB ── USB hub (torso floor) ── left wrist camera, right wrist camera, Gemini 2 (head),
-                                    head Waveshare board (under the floor) ── IDs 8, 9 (pan, tilt)
+                                    head Waveshare board (on the torso floor) ── IDs 8, 9 (pan, tilt)
                                          └── DC ── 5 V adapter
 ```
 

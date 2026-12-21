@@ -16,57 +16,201 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="foot_1">
+    <visual name="case_lid_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__foot_1.stl" />
+        <mesh filename="meshes/leader/leader_torso__case_lid_1.stl" />
       </geometry>
-      <material name="leader_torso_foot_1_m">
+      <material name="leader_torso_case_lid_1_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="ebox_2">
+    <visual name="foot_2">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__ebox_2.stl" />
+        <mesh filename="meshes/leader/leader_torso__foot_2.stl" />
       </geometry>
-      <material name="leader_torso_ebox_2_m">
+      <material name="leader_torso_foot_2_m">
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="ebox_lid_3">
+    <visual name="cap_shoulder_pitch_3">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__ebox_lid_3.stl" />
+        <mesh filename="meshes/leader/leader_torso__cap_shoulder_pitch_3.stl" />
       </geometry>
-      <material name="leader_torso_ebox_lid_3_m">
-        <color rgba="0.90 0.90 0.89 1" />
+      <material name="leader_torso_cap_shoulder_pitch_3_m">
+        <color rgba="0.30 0.55 0.85 1" />
       </material>
     </visual>
-    <visual name="as5600_4">
+    <visual name="enc_pcb_shoulder_pitch_4">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__as5600_4.stl" />
+        <mesh filename="meshes/leader/leader_torso__enc_pcb_shoulder_pitch_4.stl" />
       </geometry>
-      <material name="leader_torso_as5600_4_m">
-        <color rgba="0.10 0.55 0.30 1" />
+      <material name="leader_torso_enc_pcb_shoulder_pitch_4_m">
+        <color rgba="0.08 0.08 0.09 1" />
       </material>
     </visual>
-    <visual name="post_2020_5">
+    <visual name="enc_chip_shoulder_pitch_5">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__post_2020_5.stl" />
+        <mesh filename="meshes/leader/leader_torso__enc_chip_shoulder_pitch_5.stl" />
       </geometry>
-      <material name="leader_torso_post_2020_5_m">
+      <material name="leader_torso_enc_chip_shoulder_pitch_5_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="pico_pcb_6">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__pico_pcb_6.stl" />
+      </geometry>
+      <material name="leader_torso_pico_pcb_6_m">
+        <color rgba="0.10 0.45 0.20 1" />
+      </material>
+    </visual>
+    <visual name="pico_rp2040_7">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__pico_rp2040_7.stl" />
+      </geometry>
+      <material name="leader_torso_pico_rp2040_7_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="pico_usb_8">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__pico_usb_8.stl" />
+      </geometry>
+      <material name="leader_torso_pico_usb_8_m">
+        <color rgba="0.75 0.75 0.78 1" />
+      </material>
+    </visual>
+    <visual name="usb_plug_9">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__usb_plug_9.stl" />
+      </geometry>
+      <material name="leader_torso_usb_plug_9_m">
+        <color rgba="0.05 0.05 0.06 1" />
+      </material>
+    </visual>
+    <visual name="usb_cable_10">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__usb_cable_10.stl" />
+      </geometry>
+      <material name="leader_torso_usb_cable_10_m">
+        <color rgba="0.05 0.05 0.06 1" />
+      </material>
+    </visual>
+    <visual name="tca9548a_0_11">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__tca9548a_0_11.stl" />
+      </geometry>
+      <material name="leader_torso_tca9548a_0_11_m">
+        <color rgba="0.15 0.25 0.65 1" />
+      </material>
+    </visual>
+    <visual name="tca_chip_0_12">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__tca_chip_0_12.stl" />
+      </geometry>
+      <material name="leader_torso_tca_chip_0_12_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="tca_pins_0_13">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__tca_pins_0_13.stl" />
+      </geometry>
+      <material name="leader_torso_tca_pins_0_13_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="tca9548a_1_14">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__tca9548a_1_14.stl" />
+      </geometry>
+      <material name="leader_torso_tca9548a_1_14_m">
+        <color rgba="0.15 0.25 0.65 1" />
+      </material>
+    </visual>
+    <visual name="tca_chip_1_15">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__tca_chip_1_15.stl" />
+      </geometry>
+      <material name="leader_torso_tca_chip_1_15_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="tca_pins_1_16">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__tca_pins_1_16.stl" />
+      </geometry>
+      <material name="leader_torso_tca_pins_1_16_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="ams1117_17">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__ams1117_17.stl" />
+      </geometry>
+      <material name="leader_torso_ams1117_17_m">
+        <color rgba="0.10 0.35 0.75 1" />
+      </material>
+    </visual>
+    <visual name="ams1117_reg_18">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__ams1117_reg_18.stl" />
+      </geometry>
+      <material name="leader_torso_ams1117_reg_18_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="power_strip_19">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__power_strip_19.stl" />
+      </geometry>
+      <material name="leader_torso_power_strip_19_m">
+        <color rgba="0.70 0.55 0.30 1" />
+      </material>
+    </visual>
+    <visual name="case_cables_20">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__case_cables_20.stl" />
+      </geometry>
+      <material name="leader_torso_case_cables_20_m">
+        <color rgba="0.05 0.05 0.06 1" />
+      </material>
+    </visual>
+    <visual name="post_2020_21">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__post_2020_21.stl" />
+      </geometry>
+      <material name="leader_torso_post_2020_21_m">
         <color rgba="0.72 0.74 0.77 1" />
       </material>
     </visual>
-    <visual name="desk_6">
+    <visual name="desk_22">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__desk_6.stl" />
+        <mesh filename="meshes/leader/leader_torso__desk_22.stl" />
       </geometry>
-      <material name="leader_torso_desk_6_m">
+      <material name="leader_torso_desk_22_m">
         <color rgba="0.55 0.42 0.30 1" />
       </material>
     </visual>
@@ -78,9 +222,9 @@
   </joint>
   <link name="leader_left_shoulder">
     <inertial>
-      <origin xyz="-0.00350 0.02025 -0.02200" rpy="0 0 0" />
-      <mass value="0.0245" />
-      <inertia ixx="2.100e-05" iyy="1.307e-05" izz="1.293e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00050 0.02150 -0.02125" rpy="0 0 0" />
+      <mass value="0.0253" />
+      <inertia ixx="2.200e-05" iyy="1.665e-05" izz="1.772e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="shoulder_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -91,13 +235,49 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="as5600_1">
+    <visual name="cap_shoulder_roll_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_left_shoulder__as5600_1.stl" />
+        <mesh filename="meshes/leader/leader_left_shoulder__cap_shoulder_roll_1.stl" />
       </geometry>
-      <material name="leader_left_shoulder_as5600_1_m">
-        <color rgba="0.10 0.55 0.30 1" />
+      <material name="leader_left_shoulder_cap_shoulder_roll_1_m">
+        <color rgba="0.30 0.55 0.85 1" />
+      </material>
+    </visual>
+    <visual name="magnet_shoulder_pitch_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_shoulder__magnet_shoulder_pitch_2.stl" />
+      </geometry>
+      <material name="leader_left_shoulder_magnet_shoulder_pitch_2_m">
+        <color rgba="0.55 0.57 0.60 1" />
+      </material>
+    </visual>
+    <visual name="enc_pcb_shoulder_roll_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_shoulder__enc_pcb_shoulder_roll_3.stl" />
+      </geometry>
+      <material name="leader_left_shoulder_enc_pcb_shoulder_roll_3_m">
+        <color rgba="0.08 0.08 0.09 1" />
+      </material>
+    </visual>
+    <visual name="enc_chip_shoulder_roll_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_shoulder__enc_chip_shoulder_roll_4.stl" />
+      </geometry>
+      <material name="leader_left_shoulder_enc_chip_shoulder_roll_4_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="cables_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_shoulder__cables_5.stl" />
+      </geometry>
+      <material name="leader_left_shoulder_cables_5_m">
+        <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
   </link>
@@ -111,9 +291,9 @@
   </joint>
   <link name="leader_left_upper_arm">
     <inertial>
-      <origin xyz="-0.00075 0.00350 -0.04450" rpy="0 0 0" />
-      <mass value="0.0225" />
-      <inertia ixx="2.790e-05" iyy="2.724e-05" izz="3.920e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00585 -0.00028 -0.04375" rpy="0 0 0" />
+      <mass value="0.0269" />
+      <inertia ixx="3.619e-05" iyy="3.482e-05" izz="1.116e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="upper_arm_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -124,13 +304,49 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="as5600_1">
+    <visual name="cap_elbow_pitch_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_left_upper_arm__as5600_1.stl" />
+        <mesh filename="meshes/leader/leader_left_upper_arm__cap_elbow_pitch_1.stl" />
       </geometry>
-      <material name="leader_left_upper_arm_as5600_1_m">
-        <color rgba="0.10 0.55 0.30 1" />
+      <material name="leader_left_upper_arm_cap_elbow_pitch_1_m">
+        <color rgba="0.30 0.55 0.85 1" />
+      </material>
+    </visual>
+    <visual name="magnet_shoulder_roll_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_upper_arm__magnet_shoulder_roll_2.stl" />
+      </geometry>
+      <material name="leader_left_upper_arm_magnet_shoulder_roll_2_m">
+        <color rgba="0.55 0.57 0.60 1" />
+      </material>
+    </visual>
+    <visual name="enc_pcb_elbow_pitch_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_upper_arm__enc_pcb_elbow_pitch_3.stl" />
+      </geometry>
+      <material name="leader_left_upper_arm_enc_pcb_elbow_pitch_3_m">
+        <color rgba="0.08 0.08 0.09 1" />
+      </material>
+    </visual>
+    <visual name="enc_chip_elbow_pitch_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_upper_arm__enc_chip_elbow_pitch_4.stl" />
+      </geometry>
+      <material name="leader_left_upper_arm_enc_chip_elbow_pitch_4_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="cables_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_upper_arm__cables_5.stl" />
+      </geometry>
+      <material name="leader_left_upper_arm_cables_5_m">
+        <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
   </link>
@@ -144,9 +360,9 @@
   </joint>
   <link name="leader_left_forearm">
     <inertial>
-      <origin xyz="0.00000 -0.00525 -0.03500" rpy="0 0 0" />
-      <mass value="0.0227" />
-      <inertia ixx="2.146e-05" iyy="2.065e-05" izz="5.718e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00467 -0.00592 -0.03500" rpy="0 0 0" />
+      <mass value="0.0261" />
+      <inertia ixx="2.526e-05" iyy="2.479e-05" izz="8.273e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="forearm_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -157,13 +373,49 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="as5600_1">
+    <visual name="cap_forearm_roll_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_left_forearm__as5600_1.stl" />
+        <mesh filename="meshes/leader/leader_left_forearm__cap_forearm_roll_1.stl" />
       </geometry>
-      <material name="leader_left_forearm_as5600_1_m">
-        <color rgba="0.10 0.55 0.30 1" />
+      <material name="leader_left_forearm_cap_forearm_roll_1_m">
+        <color rgba="0.30 0.55 0.85 1" />
+      </material>
+    </visual>
+    <visual name="magnet_elbow_pitch_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_forearm__magnet_elbow_pitch_2.stl" />
+      </geometry>
+      <material name="leader_left_forearm_magnet_elbow_pitch_2_m">
+        <color rgba="0.55 0.57 0.60 1" />
+      </material>
+    </visual>
+    <visual name="enc_pcb_forearm_roll_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_forearm__enc_pcb_forearm_roll_3.stl" />
+      </geometry>
+      <material name="leader_left_forearm_enc_pcb_forearm_roll_3_m">
+        <color rgba="0.08 0.08 0.09 1" />
+      </material>
+    </visual>
+    <visual name="enc_chip_forearm_roll_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_forearm__enc_chip_forearm_roll_4.stl" />
+      </geometry>
+      <material name="leader_left_forearm_enc_chip_forearm_roll_4_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="cables_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_forearm__cables_5.stl" />
+      </geometry>
+      <material name="leader_left_forearm_cables_5_m">
+        <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
   </link>
@@ -177,9 +429,9 @@
   </joint>
   <link name="leader_left_forearm_lower">
     <inertial>
-      <origin xyz="0.00000 0.00350 -0.02425" rpy="0 0 0" />
-      <mass value="0.0177" />
-      <inertia ixx="1.112e-05" iyy="1.047e-05" izz="2.961e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00557 0.00013 -0.02350" rpy="0 0 0" />
+      <mass value="0.0237" />
+      <inertia ixx="1.706e-05" iyy="1.586e-05" izz="8.890e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="forearm_lower_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -190,13 +442,49 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="as5600_1">
+    <visual name="cap_wrist_pitch_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_left_forearm_lower__as5600_1.stl" />
+        <mesh filename="meshes/leader/leader_left_forearm_lower__cap_wrist_pitch_1.stl" />
       </geometry>
-      <material name="leader_left_forearm_lower_as5600_1_m">
-        <color rgba="0.10 0.55 0.30 1" />
+      <material name="leader_left_forearm_lower_cap_wrist_pitch_1_m">
+        <color rgba="0.30 0.55 0.85 1" />
+      </material>
+    </visual>
+    <visual name="magnet_forearm_roll_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_forearm_lower__magnet_forearm_roll_2.stl" />
+      </geometry>
+      <material name="leader_left_forearm_lower_magnet_forearm_roll_2_m">
+        <color rgba="0.55 0.57 0.60 1" />
+      </material>
+    </visual>
+    <visual name="enc_pcb_wrist_pitch_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_forearm_lower__enc_pcb_wrist_pitch_3.stl" />
+      </geometry>
+      <material name="leader_left_forearm_lower_enc_pcb_wrist_pitch_3_m">
+        <color rgba="0.08 0.08 0.09 1" />
+      </material>
+    </visual>
+    <visual name="enc_chip_wrist_pitch_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_forearm_lower__enc_chip_wrist_pitch_4.stl" />
+      </geometry>
+      <material name="leader_left_forearm_lower_enc_chip_wrist_pitch_4_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="cables_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_forearm_lower__cables_5.stl" />
+      </geometry>
+      <material name="leader_left_forearm_lower_cables_5_m">
+        <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
   </link>
@@ -210,9 +498,9 @@
   </joint>
   <link name="leader_left_wrist">
     <inertial>
-      <origin xyz="-0.00350 0.00075 -0.03300" rpy="0 0 0" />
-      <mass value="0.0191" />
-      <inertia ixx="1.547e-05" iyy="1.603e-05" izz="3.339e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00570 -0.00545 -0.03225" rpy="0 0 0" />
+      <mass value="0.0250" />
+      <inertia ixx="2.181e-05" iyy="2.103e-05" izz="7.238e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="wrist_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -223,13 +511,49 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="as5600_1">
+    <visual name="cap_wrist_pan_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_left_wrist__as5600_1.stl" />
+        <mesh filename="meshes/leader/leader_left_wrist__cap_wrist_pan_1.stl" />
       </geometry>
-      <material name="leader_left_wrist_as5600_1_m">
-        <color rgba="0.10 0.55 0.30 1" />
+      <material name="leader_left_wrist_cap_wrist_pan_1_m">
+        <color rgba="0.30 0.55 0.85 1" />
+      </material>
+    </visual>
+    <visual name="magnet_wrist_pitch_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_wrist__magnet_wrist_pitch_2.stl" />
+      </geometry>
+      <material name="leader_left_wrist_magnet_wrist_pitch_2_m">
+        <color rgba="0.55 0.57 0.60 1" />
+      </material>
+    </visual>
+    <visual name="enc_pcb_wrist_pan_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_wrist__enc_pcb_wrist_pan_3.stl" />
+      </geometry>
+      <material name="leader_left_wrist_enc_pcb_wrist_pan_3_m">
+        <color rgba="0.08 0.08 0.09 1" />
+      </material>
+    </visual>
+    <visual name="enc_chip_wrist_pan_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_wrist__enc_chip_wrist_pan_4.stl" />
+      </geometry>
+      <material name="leader_left_wrist_enc_chip_wrist_pan_4_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="cables_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_wrist__cables_5.stl" />
+      </geometry>
+      <material name="leader_left_wrist_cables_5_m">
+        <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
   </link>
@@ -243,9 +567,9 @@
   </joint>
   <link name="leader_left_hand">
     <inertial>
-      <origin xyz="0.00170 0.00000 -0.03000" rpy="0 0 0" />
-      <mass value="0.0426" />
-      <inertia ixx="9.326e-05" iyy="3.173e-05" izz="6.994e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00550 0.00000 -0.03000" rpy="0 0 0" />
+      <mass value="0.0506" />
+      <inertia ixx="1.107e-04" iyy="4.012e-05" izz="8.549e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="hand_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -265,13 +589,49 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="as5600_2">
+    <visual name="cap_grip_2">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_left_hand__as5600_2.stl" />
+        <mesh filename="meshes/leader/leader_left_hand__cap_grip_2.stl" />
       </geometry>
-      <material name="leader_left_hand_as5600_2_m">
-        <color rgba="0.10 0.55 0.30 1" />
+      <material name="leader_left_hand_cap_grip_2_m">
+        <color rgba="0.30 0.55 0.85 1" />
+      </material>
+    </visual>
+    <visual name="magnet_wrist_pan_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_hand__magnet_wrist_pan_3.stl" />
+      </geometry>
+      <material name="leader_left_hand_magnet_wrist_pan_3_m">
+        <color rgba="0.55 0.57 0.60 1" />
+      </material>
+    </visual>
+    <visual name="enc_pcb_grip_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_hand__enc_pcb_grip_4.stl" />
+      </geometry>
+      <material name="leader_left_hand_enc_pcb_grip_4_m">
+        <color rgba="0.08 0.08 0.09 1" />
+      </material>
+    </visual>
+    <visual name="enc_chip_grip_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_hand__enc_chip_grip_5.stl" />
+      </geometry>
+      <material name="leader_left_hand_enc_chip_grip_5_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="cables_6">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_hand__cables_6.stl" />
+      </geometry>
+      <material name="leader_left_hand_cables_6_m">
+        <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
   </link>
@@ -285,9 +645,9 @@
   </joint>
   <link name="leader_left_crank_a">
     <inertial>
-      <origin xyz="0.00815 -0.00317 -0.01100" rpy="0 0 0" />
+      <origin xyz="0.00816 0.00108 -0.01425" rpy="0 0 0" />
       <mass value="0.0030" />
-      <inertia ixx="5.759e-07" iyy="5.035e-07" izz="1.553e-07" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="8.350e-07" iyy="6.539e-07" izz="2.642e-07" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="crank_a_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -296,6 +656,15 @@
       </geometry>
       <material name="leader_left_crank_a_crank_a_0_m">
         <color rgba="0.20 0.21 0.23 1" />
+      </material>
+    </visual>
+    <visual name="magnet_grip_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_crank_a__magnet_grip_1.stl" />
+      </geometry>
+      <material name="leader_left_crank_a_magnet_grip_1_m">
+        <color rgba="0.55 0.57 0.60 1" />
       </material>
     </visual>
   </link>
@@ -309,9 +678,9 @@
   </joint>
   <link name="leader_left_finger_a">
     <inertial>
-      <origin xyz="0.05550 0.00630 -0.02587" rpy="0 0 0" />
-      <mass value="0.0382" />
-      <inertia ixx="1.548e-05" iyy="6.553e-05" izz="5.594e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.05450 0.01789 -0.02587" rpy="0 0 0" />
+      <mass value="0.0401" />
+      <inertia ixx="2.276e-05" iyy="6.707e-05" izz="6.351e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="finger_a_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -381,9 +750,9 @@
   </joint>
   <link name="leader_left_finger_b">
     <inertial>
-      <origin xyz="0.05550 -0.00630 -0.02587" rpy="0 0 0" />
-      <mass value="0.0382" />
-      <inertia ixx="1.548e-05" iyy="6.553e-05" izz="5.594e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.05450 -0.01614 -0.02587" rpy="0 0 0" />
+      <mass value="0.0425" />
+      <inertia ixx="2.283e-05" iyy="7.105e-05" izz="6.600e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="finger_b_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -429,9 +798,9 @@
   </joint>
   <link name="leader_right_shoulder">
     <inertial>
-      <origin xyz="-0.00350 -0.02025 -0.02200" rpy="0 0 0" />
-      <mass value="0.0245" />
-      <inertia ixx="2.100e-05" iyy="1.307e-05" izz="1.293e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00050 -0.02150 -0.02125" rpy="0 0 0" />
+      <mass value="0.0253" />
+      <inertia ixx="2.200e-05" iyy="1.665e-05" izz="1.772e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="shoulder_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -442,13 +811,49 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="as5600_1">
+    <visual name="cap_shoulder_roll_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_right_shoulder__as5600_1.stl" />
+        <mesh filename="meshes/leader/leader_right_shoulder__cap_shoulder_roll_1.stl" />
       </geometry>
-      <material name="leader_right_shoulder_as5600_1_m">
-        <color rgba="0.10 0.55 0.30 1" />
+      <material name="leader_right_shoulder_cap_shoulder_roll_1_m">
+        <color rgba="0.30 0.55 0.85 1" />
+      </material>
+    </visual>
+    <visual name="magnet_shoulder_pitch_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_shoulder__magnet_shoulder_pitch_2.stl" />
+      </geometry>
+      <material name="leader_right_shoulder_magnet_shoulder_pitch_2_m">
+        <color rgba="0.55 0.57 0.60 1" />
+      </material>
+    </visual>
+    <visual name="enc_pcb_shoulder_roll_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_shoulder__enc_pcb_shoulder_roll_3.stl" />
+      </geometry>
+      <material name="leader_right_shoulder_enc_pcb_shoulder_roll_3_m">
+        <color rgba="0.08 0.08 0.09 1" />
+      </material>
+    </visual>
+    <visual name="enc_chip_shoulder_roll_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_shoulder__enc_chip_shoulder_roll_4.stl" />
+      </geometry>
+      <material name="leader_right_shoulder_enc_chip_shoulder_roll_4_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="cables_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_shoulder__cables_5.stl" />
+      </geometry>
+      <material name="leader_right_shoulder_cables_5_m">
+        <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
   </link>
@@ -462,9 +867,9 @@
   </joint>
   <link name="leader_right_upper_arm">
     <inertial>
-      <origin xyz="-0.00075 -0.00350 -0.04450" rpy="0 0 0" />
-      <mass value="0.0225" />
-      <inertia ixx="2.790e-05" iyy="2.724e-05" izz="3.920e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00585 0.00028 -0.04375" rpy="0 0 0" />
+      <mass value="0.0269" />
+      <inertia ixx="3.619e-05" iyy="3.482e-05" izz="1.116e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="upper_arm_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -475,13 +880,49 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="as5600_1">
+    <visual name="cap_elbow_pitch_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_right_upper_arm__as5600_1.stl" />
+        <mesh filename="meshes/leader/leader_right_upper_arm__cap_elbow_pitch_1.stl" />
       </geometry>
-      <material name="leader_right_upper_arm_as5600_1_m">
-        <color rgba="0.10 0.55 0.30 1" />
+      <material name="leader_right_upper_arm_cap_elbow_pitch_1_m">
+        <color rgba="0.30 0.55 0.85 1" />
+      </material>
+    </visual>
+    <visual name="magnet_shoulder_roll_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_upper_arm__magnet_shoulder_roll_2.stl" />
+      </geometry>
+      <material name="leader_right_upper_arm_magnet_shoulder_roll_2_m">
+        <color rgba="0.55 0.57 0.60 1" />
+      </material>
+    </visual>
+    <visual name="enc_pcb_elbow_pitch_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_upper_arm__enc_pcb_elbow_pitch_3.stl" />
+      </geometry>
+      <material name="leader_right_upper_arm_enc_pcb_elbow_pitch_3_m">
+        <color rgba="0.08 0.08 0.09 1" />
+      </material>
+    </visual>
+    <visual name="enc_chip_elbow_pitch_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_upper_arm__enc_chip_elbow_pitch_4.stl" />
+      </geometry>
+      <material name="leader_right_upper_arm_enc_chip_elbow_pitch_4_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="cables_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_upper_arm__cables_5.stl" />
+      </geometry>
+      <material name="leader_right_upper_arm_cables_5_m">
+        <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
   </link>
@@ -495,9 +936,9 @@
   </joint>
   <link name="leader_right_forearm">
     <inertial>
-      <origin xyz="0.00000 0.00525 -0.03500" rpy="0 0 0" />
-      <mass value="0.0227" />
-      <inertia ixx="2.146e-05" iyy="2.065e-05" izz="5.718e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00467 0.00592 -0.03500" rpy="0 0 0" />
+      <mass value="0.0261" />
+      <inertia ixx="2.526e-05" iyy="2.479e-05" izz="8.273e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="forearm_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -508,13 +949,49 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="as5600_1">
+    <visual name="cap_forearm_roll_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_right_forearm__as5600_1.stl" />
+        <mesh filename="meshes/leader/leader_right_forearm__cap_forearm_roll_1.stl" />
       </geometry>
-      <material name="leader_right_forearm_as5600_1_m">
-        <color rgba="0.10 0.55 0.30 1" />
+      <material name="leader_right_forearm_cap_forearm_roll_1_m">
+        <color rgba="0.30 0.55 0.85 1" />
+      </material>
+    </visual>
+    <visual name="magnet_elbow_pitch_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_forearm__magnet_elbow_pitch_2.stl" />
+      </geometry>
+      <material name="leader_right_forearm_magnet_elbow_pitch_2_m">
+        <color rgba="0.55 0.57 0.60 1" />
+      </material>
+    </visual>
+    <visual name="enc_pcb_forearm_roll_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_forearm__enc_pcb_forearm_roll_3.stl" />
+      </geometry>
+      <material name="leader_right_forearm_enc_pcb_forearm_roll_3_m">
+        <color rgba="0.08 0.08 0.09 1" />
+      </material>
+    </visual>
+    <visual name="enc_chip_forearm_roll_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_forearm__enc_chip_forearm_roll_4.stl" />
+      </geometry>
+      <material name="leader_right_forearm_enc_chip_forearm_roll_4_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="cables_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_forearm__cables_5.stl" />
+      </geometry>
+      <material name="leader_right_forearm_cables_5_m">
+        <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
   </link>
@@ -528,9 +1005,9 @@
   </joint>
   <link name="leader_right_forearm_lower">
     <inertial>
-      <origin xyz="0.00000 -0.00350 -0.02425" rpy="0 0 0" />
-      <mass value="0.0177" />
-      <inertia ixx="1.112e-05" iyy="1.047e-05" izz="2.961e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00557 -0.00013 -0.02350" rpy="0 0 0" />
+      <mass value="0.0237" />
+      <inertia ixx="1.706e-05" iyy="1.586e-05" izz="8.890e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="forearm_lower_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -541,13 +1018,49 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="as5600_1">
+    <visual name="cap_wrist_pitch_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_right_forearm_lower__as5600_1.stl" />
+        <mesh filename="meshes/leader/leader_right_forearm_lower__cap_wrist_pitch_1.stl" />
       </geometry>
-      <material name="leader_right_forearm_lower_as5600_1_m">
-        <color rgba="0.10 0.55 0.30 1" />
+      <material name="leader_right_forearm_lower_cap_wrist_pitch_1_m">
+        <color rgba="0.30 0.55 0.85 1" />
+      </material>
+    </visual>
+    <visual name="magnet_forearm_roll_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_forearm_lower__magnet_forearm_roll_2.stl" />
+      </geometry>
+      <material name="leader_right_forearm_lower_magnet_forearm_roll_2_m">
+        <color rgba="0.55 0.57 0.60 1" />
+      </material>
+    </visual>
+    <visual name="enc_pcb_wrist_pitch_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_forearm_lower__enc_pcb_wrist_pitch_3.stl" />
+      </geometry>
+      <material name="leader_right_forearm_lower_enc_pcb_wrist_pitch_3_m">
+        <color rgba="0.08 0.08 0.09 1" />
+      </material>
+    </visual>
+    <visual name="enc_chip_wrist_pitch_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_forearm_lower__enc_chip_wrist_pitch_4.stl" />
+      </geometry>
+      <material name="leader_right_forearm_lower_enc_chip_wrist_pitch_4_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="cables_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_forearm_lower__cables_5.stl" />
+      </geometry>
+      <material name="leader_right_forearm_lower_cables_5_m">
+        <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
   </link>
@@ -561,9 +1074,9 @@
   </joint>
   <link name="leader_right_wrist">
     <inertial>
-      <origin xyz="-0.00350 -0.00075 -0.03300" rpy="0 0 0" />
-      <mass value="0.0191" />
-      <inertia ixx="1.547e-05" iyy="1.603e-05" izz="3.339e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00570 0.00545 -0.03225" rpy="0 0 0" />
+      <mass value="0.0250" />
+      <inertia ixx="2.181e-05" iyy="2.103e-05" izz="7.238e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="wrist_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -574,13 +1087,49 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="as5600_1">
+    <visual name="cap_wrist_pan_1">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_right_wrist__as5600_1.stl" />
+        <mesh filename="meshes/leader/leader_right_wrist__cap_wrist_pan_1.stl" />
       </geometry>
-      <material name="leader_right_wrist_as5600_1_m">
-        <color rgba="0.10 0.55 0.30 1" />
+      <material name="leader_right_wrist_cap_wrist_pan_1_m">
+        <color rgba="0.30 0.55 0.85 1" />
+      </material>
+    </visual>
+    <visual name="magnet_wrist_pitch_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_wrist__magnet_wrist_pitch_2.stl" />
+      </geometry>
+      <material name="leader_right_wrist_magnet_wrist_pitch_2_m">
+        <color rgba="0.55 0.57 0.60 1" />
+      </material>
+    </visual>
+    <visual name="enc_pcb_wrist_pan_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_wrist__enc_pcb_wrist_pan_3.stl" />
+      </geometry>
+      <material name="leader_right_wrist_enc_pcb_wrist_pan_3_m">
+        <color rgba="0.08 0.08 0.09 1" />
+      </material>
+    </visual>
+    <visual name="enc_chip_wrist_pan_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_wrist__enc_chip_wrist_pan_4.stl" />
+      </geometry>
+      <material name="leader_right_wrist_enc_chip_wrist_pan_4_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="cables_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_wrist__cables_5.stl" />
+      </geometry>
+      <material name="leader_right_wrist_cables_5_m">
+        <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
   </link>
@@ -594,9 +1143,9 @@
   </joint>
   <link name="leader_right_hand">
     <inertial>
-      <origin xyz="0.00170 0.00000 -0.03000" rpy="0 0 0" />
-      <mass value="0.0426" />
-      <inertia ixx="9.326e-05" iyy="3.173e-05" izz="6.994e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00550 0.00000 -0.03000" rpy="0 0 0" />
+      <mass value="0.0506" />
+      <inertia ixx="1.107e-04" iyy="4.012e-05" izz="8.549e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="hand_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -616,13 +1165,49 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="as5600_2">
+    <visual name="cap_grip_2">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_right_hand__as5600_2.stl" />
+        <mesh filename="meshes/leader/leader_right_hand__cap_grip_2.stl" />
       </geometry>
-      <material name="leader_right_hand_as5600_2_m">
-        <color rgba="0.10 0.55 0.30 1" />
+      <material name="leader_right_hand_cap_grip_2_m">
+        <color rgba="0.30 0.55 0.85 1" />
+      </material>
+    </visual>
+    <visual name="magnet_wrist_pan_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_hand__magnet_wrist_pan_3.stl" />
+      </geometry>
+      <material name="leader_right_hand_magnet_wrist_pan_3_m">
+        <color rgba="0.55 0.57 0.60 1" />
+      </material>
+    </visual>
+    <visual name="enc_pcb_grip_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_hand__enc_pcb_grip_4.stl" />
+      </geometry>
+      <material name="leader_right_hand_enc_pcb_grip_4_m">
+        <color rgba="0.08 0.08 0.09 1" />
+      </material>
+    </visual>
+    <visual name="enc_chip_grip_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_hand__enc_chip_grip_5.stl" />
+      </geometry>
+      <material name="leader_right_hand_enc_chip_grip_5_m">
+        <color rgba="0.02 0.02 0.02 1" />
+      </material>
+    </visual>
+    <visual name="cables_6">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_hand__cables_6.stl" />
+      </geometry>
+      <material name="leader_right_hand_cables_6_m">
+        <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
   </link>
@@ -636,9 +1221,9 @@
   </joint>
   <link name="leader_right_crank_a">
     <inertial>
-      <origin xyz="0.00815 0.00317 -0.01100" rpy="0 0 0" />
+      <origin xyz="0.00816 -0.00108 -0.01425" rpy="0 0 0" />
       <mass value="0.0030" />
-      <inertia ixx="5.759e-07" iyy="5.035e-07" izz="1.553e-07" ixy="0" ixz="0" iyz="0" />
+      <inertia ixx="8.350e-07" iyy="6.539e-07" izz="2.642e-07" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="crank_a_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -647,6 +1232,15 @@
       </geometry>
       <material name="leader_right_crank_a_crank_a_0_m">
         <color rgba="0.20 0.21 0.23 1" />
+      </material>
+    </visual>
+    <visual name="magnet_grip_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_crank_a__magnet_grip_1.stl" />
+      </geometry>
+      <material name="leader_right_crank_a_magnet_grip_1_m">
+        <color rgba="0.55 0.57 0.60 1" />
       </material>
     </visual>
   </link>
@@ -660,9 +1254,9 @@
   </joint>
   <link name="leader_right_finger_a">
     <inertial>
-      <origin xyz="0.05550 -0.00630 -0.02587" rpy="0 0 0" />
-      <mass value="0.0382" />
-      <inertia ixx="1.548e-05" iyy="6.553e-05" izz="5.594e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.05450 -0.01789 -0.02587" rpy="0 0 0" />
+      <mass value="0.0401" />
+      <inertia ixx="2.276e-05" iyy="6.707e-05" izz="6.351e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="finger_a_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -732,9 +1326,9 @@
   </joint>
   <link name="leader_right_finger_b">
     <inertial>
-      <origin xyz="0.05550 0.00630 -0.02587" rpy="0 0 0" />
-      <mass value="0.0382" />
-      <inertia ixx="1.548e-05" iyy="6.553e-05" izz="5.594e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.05450 0.01614 -0.02587" rpy="0 0 0" />
+      <mass value="0.0425" />
+      <inertia ixx="2.283e-05" iyy="7.105e-05" izz="6.600e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="finger_b_0">
       <origin xyz="0 0 0" rpy="0 0 0" />

@@ -257,7 +257,7 @@ def report(out, label):
 
 
 # ------------------------------------------------------------------ squeeze-handle study (2026-12-21, user's idea)
-def handle_score(Ld, G, SH, off=(-0.055, 0.0, -0.09), tilt=30.0, wp=0.075, up_min=None):
+def handle_score(Ld, G, SH, off=(-0.055, 0.0, -0.09), tilt=30.0, wp=0.075, up_min=None, palm_bar=None):
     """two bars along the hand x on the two fingers, grip centre at 'off' (hand frame, m); 4 fingers round one bar,
     thumb + palm on the other (either way round); forearm along the leader's hand axis (wrist toward +z_h), the hand may
     tilt +-tilt deg about the squeeze line (diagonal grip). Returns per grasp the best arm, as grasp_score()."""
@@ -268,7 +268,7 @@ def handle_score(Ld, G, SH, off=(-0.055, 0.0, -0.09), tilt=30.0, wp=0.075, up_mi
             cl, W = Ld.cloud(q); H = W['hand'][:3, :3]; g = W['hand'][:3, :3] @ np.array(off) + W['hand'][:3, 3]
             if up_min is not None and math.copysign(1.0, off[0]) * H[2, 0] < up_min: continue   # grip end below the wrist
             a = H[:, 1]
-            for sgn in (1, -1):                                     # thumb on bar a or bar b
+            for sgn in ((1, -1) if palm_bar is None else (-1,) if palm_bar == 'a' else (1,)):   # palm on bar a: normal -y_h
                 # f = cos(ph) x_h + sin(ph) (a x x_h); -z_h (wrist toward +z_h) is ph = 90 deg for a = +y_h
                 e2 = np.cross(a, H[:, 0]); ph0 = math.atan2(-H[:, 2] @ e2, -H[:, 2] @ H[:, 0])
                 phis = [ph0 + math.radians(t) for t in np.arange(-tilt, tilt + 0.1, 10.0)]

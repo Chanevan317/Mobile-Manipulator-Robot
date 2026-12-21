@@ -54,8 +54,8 @@ It moved here from `~/Documents/experiments/mini_v0_2026-12-16`, where the older
 Masses are estimates: PLA at 0.781 g/cm3 effective, servos 55 g.
 
 **Head servo board (2026-12-21):** a third Waveshare board, for the head's two servos, on its own 5 V adapter. Its
-SO-101 plate slides into a dovetail rail under the torso floor (printed with the shell; no room inside), with two floor
-slots for its cables.
+SO-101 plate slides from the front onto a raised dovetail rail on the torso floor, in front of the USB hub, under the
+shoulder servos (printed with the shell); one floor slot for its DC cable. Placement study in CAD/mini_torso/README.md.
 
 **Build guides:** [`docs/mini_build/`](../../docs/mini_build/README.md) (servos, torso, arms, head, wiring, leader; step
 pictures from the CAD).

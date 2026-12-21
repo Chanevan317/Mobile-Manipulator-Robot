@@ -1,4 +1,11 @@
-"""Mini LEADER arm v1: printable parts (mm). Used by build_leader.py (URDF) and export_leader.py (print files).
+"""Mini LEADER arm v2: printable parts (mm).
+
+v2 (2026-12-21, user: XJX-134 MT6701 boards, "no more simple shape in isaacsim but real parts", case for the Pico and a
+regulator for all 14 encoders): encoder pocket + screw-on CAP per knuckle (board size EB_W ASSUMED 23 mm), links = beams
+swept along a CABLE CHANNEL (one 4-core cable per encoder, up to the yoke), friction-screw bosses moved to the free side
+(BOSS_ANG), cable bridge on the gripper's front plate, electronics CASE in the yoke (Pico, 2 x TCA9548A, AMS1117-3.3,
+power strip). Checks: 1500 random pose pairs, no clash (links, yoke / case / caps, left vs right). The rest of this
+docstring is v1 and still holds for the kinematics, gripper and station. Used by build_leader.py (URDF) and export_leader.py (print files).
 
 Reference designs (2026-12-21): OpenBot Giraffe servo-less leader (AS5600 + TCA9548A instead of servos), GELLO
 (1:1 kinematic copy, joint angles sent straight to the follower), ALOHA 2 (leader gripper = a pinch with Velcro finger
@@ -48,9 +55,25 @@ AXV = {'x': (1.0, 0, 0), 'y': (0, 1.0, 0), 'z': (0, 0, 1.0)}
 CUP_R, BORE_R, BORE_D, FLOOR = 14.0, 10.2, 16.0, 1.0
 SPIG_R, SPIG_L, FLANGE_T = 10.0, 15.5, 3.0
 GROOVE = (-9.5, -6.5, 8.0)            # z0, z1, inner radius
-AS_W, AS_D = 23.6, 4.0                # AS5600 board pocket (23 x 23 module + 0.3 / side; chip side against the floor)
-BASE = 28.0                           # square base round the board pocket
+# v2 (2026-12-21, user: XJX-134 MT6701 boards from Robu, "no more simple shape ... real parts"): ENCODER = XJX-134 board
+# (MT6701, I2C on JP1). SIZE ASSUMED 23 x 23 x 1.6 (the AS5600 module's layout) until a board is measured: EB_W.
+# The board lies chip side down in a pocket under the cup floor (its back flush with the base), a printed CAP (2 x M2 x 6)
+# presses its edges; the cap's hollow takes the JP1 solder joints, its rim notch lets the 4-core cable out.
+EB_W, EB_T = 23.0, 1.6                # board size (ASSUMED), PCB thickness
+EB_POCK = EB_W + 0.6                  # pocket
+EB_COMP = 1.8                         # recess under the board for the chip / parts (19 x 19)
+EB_REC = 19.0
+EB_D = EB_COMP + EB_T                 # pocket depth below the cup floor
+AS_W, AS_D = EB_POCK, EB_D            # (old names, still used by the gripper plate)
+BASE = 33.0                           # square base round the pocket (cap screws at its corners)
+CAP_PL, CAP_RIM = 1.6, 3.2            # cap: plate + rim (the rim presses 1.5 mm of the board's edge; hollow for wires)
+CAP_T = CAP_PL + CAP_RIM
+CAP_SCR = ((14.0, -14.0), (-14.0, 14.0))   # M2 x 6 (SO-100 case screw), 2 in the cap, 4 into the base
+CBL_D = 3.0                           # 4-core cable (VDD, GND, SCL, SDA), outer dia <= 3.0 mm
 BOSS_R, BOSS_OUT, SCREW_Z = 4.5, 18.0, -8.0
+BOSS_ANG = (225.0, 315.0)             # v2: friction-screw bosses on the free side (local x = toward the parent link,
+                                      # -x the child, +y the cable): v1's link bodies covered the screw at 0 deg
+EXIT_ANG = 90.0                       # cable side of every knuckle (local +y)
 MAG_R, MAG_D = 3.1, 2.6               # 6 x 2.5 mm magnet, press fit
 
 # gripper (hand frame: origin on the wrist-pan axis, x forward, z down the hand)
@@ -74,6 +97,34 @@ BAR_X = (-6.0, 120.0)                      # bar ends: ONE grip zone, in front o
 # behind the plates (x -9 .. -1.8); the band runs along y, so it pulls the finger open over the whole stroke
 EAR_Y, EAR_Z = 64.0, -70.0                 # ear post (|y|, z); the ear goes out at z -45 then down, round the finger's path
 POST_X0 = -9.0
+# HAND-SHAPED GRIP (2026-12-21, user: "it won't be easy to hold these plain handles, design it according to human hand and
+# fingers ... rest the lower part of the hand on something"). Squeeze grip like a hand gripper: the PALM presses one bar,
+# the 4 fingers wrap round the other, the hand's width along the bars, INDEX at the far end (it is the upper end in side
+# grasps), LITTLE FINGER at the claw end. Sized for an adult hand (breadth ~85 mm; finger widths at the middle phalanx
+# 17 / 19 / 20 / 20 little -> index).
+# BOTH bars get the same shape (palm swell + heel rest), so the hand can take either bar in the palm: leader_ergo.py with
+# the palm fixed on one bar: palm on a -> top grasps wrist 62 deg, palm on b -> side grasps upper arm 77 deg; free choice
+# per grasp keeps both comfortable. Finger grooves (FGROOVE) also fix the hand to one bar and fit one hand size only
+# (hand-tool guidelines advise against them): kept as an option, OFF.
+GROOVE_BAR = None                          # 'a' / 'b': that bar gets finger grooves instead of the palm swell
+GRIP_X0, GRIP_X1 = 24.0, 112.0             # grip zone: heel rest (claw end) .. far end
+FINGERS = [17.0, 19.0, 20.0, 20.0]         # little, ring, middle, index (mm along the bar from GRIP_X0)
+FGROOVE = 2.0                              # finger groove depth on the finger bar (outer face + 60 % on the bottom)
+# THUMB RING + FINGER LOOP (2026-12-21, user: "one end should have one thumb and another the 4 other fingers ... the
+# separation for each finger like a real handle"; replaced the strap slots): like scissors. THUMB_BAR gets a ring for the
+# thumb, the other bar a loop with 4 bays (one per finger, dividers between). Both stick out on the bar's OUTER side and
+# sit flush with its free end (z bottom): the hand comes from the bars' free end, palm under them, thumb and fingers
+# reaching toward the claw through the holes. Squeeze = close, spread = open (the hand drives both ways).
+THUMB_BAR = 'a'
+LOOP_H = 12.0                              # ring / loop height (z), from the bar's bottom face up
+LOOP_WALL = 3.5
+BAY_W, BAY_D, BAY_DIV = 22.0, 24.0, 3.0    # finger bay along the bar (x) x across (y); divider thickness
+BAY_X0 = 14.0                              # first bay's start (little finger, claw end); index bay at the far end
+THUMB_D = 25.0                             # thumb hole diameter
+THUMB_X = BAY_X0 + 3 * BAY_DIV + 2.5 * BAY_W   # opposite the middle / index divider
+CHAMF = 1.5                                # hole edges flared by this much at both faces
+SWELL = 6.0                                # palm swell: outer face out by this much at the palm's centre, top up by 12
+REST_X, REST_Y, REST_Z = (17.0, 24.0), 50.0, (-132.0, -86.0)   # heel / little-finger rest on the palm bar (|y| out to)
 
 
 def capsule(p0, p1, r):
@@ -93,19 +144,38 @@ def boss(a):
     return xf(cyl(BOSS_R, BORE_R - 0.5, BOSS_OUT), Rz(a) @ T(0, 0, SCREW_Z) @ Ry(90))
 
 
-def cup_local():
-    """cup with the screw bosses (built cleanly)"""
-    body = union([cyl(CUP_R, -BORE_D, 0.0), box(-BASE / 2, BASE / 2, -BASE / 2, BASE / 2, -BORE_D - FLOOR - AS_D, -BORE_D),
-                  boss(0.0), boss(180.0)])
+Z_EB = -BORE_D - FLOOR - EB_D          # base bottom = board back face (local)
+
+
+def cup_cuts():
     cut = [cyl(BORE_R, -BORE_D, 0.5, hole=True),
-           box(-AS_W / 2, AS_W / 2, -AS_W / 2, AS_W / 2, -BORE_D - FLOOR - AS_D - 0.5, -BORE_D - FLOOR),
-           box(-6.0, 6.0, AS_W / 2 - 0.5, BASE / 2 + 0.5, -BORE_D - FLOOR - AS_D - 0.5, -BORE_D - FLOOR - 1.0)]
-    for a in (0.0, 180.0):
+           box(-EB_POCK / 2, EB_POCK / 2, -EB_POCK / 2, EB_POCK / 2, Z_EB - 0.5, Z_EB + EB_T),
+           box(-EB_REC / 2, EB_REC / 2, -EB_REC / 2, EB_REC / 2, Z_EB + EB_T - 0.01, -BORE_D - FLOOR)]
+    cut += [cyl(0.8, Z_EB - 0.5, -BORE_D + 0.5, hole=True).translate((x, y, 0)) for x, y in CAP_SCR]   # M2 pilots
+    for a in BOSS_ANG:
         R_ = Rz(a)
         p = R_[:3, :3] @ np.array((BOSS_OUT, 0.0, SCREW_Z)); d = R_[:3, :3] @ np.array((-1.0, 0, 0))
         cut += [insert_cut(tuple(p), tuple(d), 'M3', length=5.7),
                 xf(cyl(1.7, BORE_R - 1.0, BOSS_OUT - 5.0, hole=True), R_ @ T(0, 0, SCREW_Z) @ Ry(90))]
-    return body - union(cut)
+    return union(cut)
+
+
+def cup_local():
+    """cup + base with the encoder pocket + 2 friction-screw bosses (v2)"""
+    body = union([cyl(CUP_R, -BORE_D, 0.0), box(-BASE / 2, BASE / 2, -BASE / 2, BASE / 2, Z_EB, -BORE_D)] + [boss(a) for a in BOSS_ANG])
+    return body - cup_cuts()
+
+
+def cap_local():
+    """encoder cap (cup-local frame, under the base): plate + rim, hollow 20 x 20, cable notches on +-y (fits either way)"""
+    z0 = Z_EB
+    cap = box(-BASE / 2, BASE / 2, -BASE / 2, BASE / 2, z0 - CAP_T, z0)
+    cut = [box(-(EB_W / 2 - 1.5), EB_W / 2 - 1.5, -(EB_W / 2 - 1.5), EB_W / 2 - 1.5, z0 - CAP_RIM, z0 + 0.5)]
+    cut += [box(-(CBL_D / 2 + 0.3), CBL_D / 2 + 0.3, *sorted((sg * 8.0, sg * (BASE / 2 + 1.0))), z0 - CAP_RIM, z0 + 0.5) for sg in (1, -1)]
+    for x, y in CAP_SCR:
+        cut += [cyl(1.15, z0 - CAP_T - 0.5, z0 + 0.5, hole=True).translate((x, y, 0)),
+                cyl(2.1, z0 - CAP_T - 0.5, z0 - 2.0, hole=True).translate((x, y, 0))]
+    return cap - union(cut)
 
 
 def spigot_local():
@@ -115,29 +185,154 @@ def spigot_local():
     return body - cut
 
 
-CUP, SPIGOT = None, None
+CUP, SPIGOT, CUP_BODY, CUP_VOID, CAP = None, None, None, None, None
 
 
 def knuckle(axis, o, s):
     """(cup in the parent frame, spigot in the child frame)"""
-    global CUP, SPIGOT
-    if CUP is None: CUP, SPIGOT = cup_local(), spigot_local()
+    global CUP, SPIGOT, CUP_BODY, CUP_VOID, CAP
+    if CUP is None:
+        CUP, SPIGOT, CAP = cup_local(), spigot_local(), cap_local()
+        CUP_BODY = CUP                                       # cup + base + bosses (voids already cut)
+        CUP_VOID = cup_cuts()
     return xf(CUP, axis_frame(axis, s, o)), xf(SPIGOT, axis_frame(axis, s, (0, 0, 0)))
 
 
-# ------------------------------------------------------------------ arm links (left arm, link frames, mm)
+# ------------------------------------------------------------------ arm links v2 (left arm, link frames, mm)
+# Every link = its knuckle parts + a BEAM swept along a cable path with the CABLE CHANNEL inside (one 4-core cable per
+# encoder, all running up to the yoke). Path per link: S (beside the upstream spigot's flange, on the knuckle's cable
+# side, channel open toward the parent) -> body waypoints -> E (beside the downstream cup's cap: the incoming bundle
+# drops in from above, the cup's own board cable comes in from the cap's notch). Between S and the parent's E the
+# bundle runs along the outside of the knuckle (a slack loop for the joint's turn; not in the model).
+NCAB = {'shoulder': 6, 'upper_arm': 5, 'forearm': 4, 'forearm_lower': 3, 'wrist': 2, 'hand': 1}
+PACK = [1.0, 2.0, 2.155, 2.414, 2.701, 3.0]   # bundle dia / cable dia for 1..6 cables
+WALL = 2.6                                    # beam wall round the channel
+
+
+def ch_r(n): return (PACK[n - 1] * CBL_D + 1.2) / 2
+def beam_r(n): return max(ch_r(n) + WALL, 6.5)
+
+
+BODY = {   # waypoints (link frame) from the upstream spigot to the downstream cup (v1's capsule axes, rerouted)
+    'shoulder': [(6.0, 9.0, -6.0), (0.0, 9.0, -26.0), (-11.0, 20.0, -38.0)],
+    'upper_arm': [(8.0, -8.0, -8.0), (6.0, 4.0, -40.0), (-6.0, 12.0, -72.0)],
+    'forearm': [(-8.0, -8.0, -8.0), (-6.0, -14.0, -40.0), (6.0, -12.0, -66.0)],
+    'forearm_lower': [(-8.0, -2.0, -10.0), (-6.0, 8.0, -24.0)],
+    'wrist': [(-8.0, -8.0, -8.0), (-10.0, -6.0, -40.0)],
+}
+
+
+def sweep(pts, r, n=24):
+    pts = [np.asarray(p, float) for p in pts]
+    if len(pts) == 1: return M.sphere(r, n).translate(tuple(pts[0]))
+    return union([M.batch_hull([M.sphere(r, n).translate(tuple(a)), M.sphere(r, n).translate(tuple(b))]) for a, b in zip(pts, pts[1:])])
+
+
+def _loc(F, p): return (np.linalg.inv(F) @ np.array([*p, 1.0]))[:3]
+def _glob(F, p): return (F @ np.array([*p, 1.0]))[:3]
+
+
+def joints_of(link):
+    up = [c for c in CHAIN if c[2] == link]; down = [c for c in CHAIN if c[1] == link]
+    return (up[0] if up else None), down
+
+
+def cable_path(link):
+    """[S_open, S, body..., E] (link frame) + the cup frames to keep the channel out of"""
+    up, down = joints_of(link); n = NCAB[link]; rc = ch_r(n)
+    pts = []
+    if up:
+        j, par, ch, o, ax, lo, hi, s = up
+        F0 = axis_frame(ax, s, (0, 0, 0)); rs = CUP_R + 0.8 + rc
+        pts += [_glob(F0, (0, rs, FLANGE_T - 2.0)), _glob(F0, (0, rs, FLANGE_T + beam_r(n)))]
+    pts += [np.array(p, float) for p in BODY.get(link, [])]
+    for j, par, ch, o, ax, lo, hi, s in down:
+        F = axis_frame(ax, s, o)
+        pts += [_glob(F, (0, BASE / 2 + rc + 0.8, Z_EB + 1.5))]
+    return pts
+
+
+def _push(pts, cups, rc, step=1.5):
+    """densify, then push every point out of each cup's keep-out (bore + wall, base / pocket, cap)"""
+    dense = []
+    for a, b in zip(pts, pts[1:]):
+        k = max(int(np.linalg.norm(b - a) / step), 1)
+        dense += [a + (b - a) * t for t in np.linspace(0, 1, k, endpoint=False)]
+    dense.append(pts[-1])
+    out = []
+    for p in dense:
+        for F in cups:
+            q = _loc(F, p); r = math.hypot(q[0], q[1])
+            if -BORE_D - 1.0 < q[2] < 1.0 and r < BORE_R + 1.5 + rc:
+                f = (BORE_R + 1.5 + rc) / max(r, 1e-6); q[0] *= f; q[1] *= f
+            elif Z_EB - CAP_T - 1.0 < q[2] <= -BORE_D - 1.0 and max(abs(q[0]), abs(q[1])) < BASE / 2 + rc + 0.6:
+                if abs(q[1]) >= abs(q[0]): q[1] = math.copysign(BASE / 2 + rc + 0.6, q[1] if q[1] else 1.0)
+                else: q[0] = math.copysign(BASE / 2 + rc + 0.6, q[0])
+            p = _glob(F, q)
+        out.append(p)
+    return out
+
+
+def keepouts(link):
+    """volumes the link must leave free: the child's swept side of each downstream joint, its cap (+ screwdriver),
+    the friction-screw access; the parent's side of the upstream joint (outside the flange)"""
+    up, down = joints_of(link); K = []
+    for j, par, ch, o, ax, lo, hi, s in down:
+        F = axis_frame(ax, s, o)
+        k = [cyl(36.0, -0.3, 45.0),                                                   # child side of the joint
+             box(-BASE / 2 - 0.6, BASE / 2 + 0.6, -BASE / 2 - 0.6, BASE / 2 + 0.6, Z_EB - CAP_T - 0.6, Z_EB + 0.01)]   # cap
+        k += [cyl(3.0, Z_EB - CAP_T - 30.0, Z_EB - CAP_T + 0.1).translate((x, y, 0)) for x, y in CAP_SCR]               # M2 driver
+        k += [xf(cyl(3.6, BOSS_OUT, BOSS_OUT + 30.0), Rz(a) @ T(0, 0, SCREW_Z) @ Ry(90)) for a in BOSS_ANG]          # M3 key
+        K.append(xf(union(k), F))
+    if up:
+        j, par, ch, o, ax, lo, hi, s = up
+        F0 = axis_frame(ax, s, (0, 0, 0))
+        K.append(xf(cyl(40.0, -45.0, FLANGE_T), F0))                                  # parent side (spigot added after)
+    return union(K) if K else None
+
+
+def link_solid(link, extra=()):
+    """the printed link: beam (+ extra solids) - keep-outs + knuckle parts - channel - knuckle voids"""
+    up, down = joints_of(link); n = NCAB[link]
+    cups = [axis_frame(ax, s, o) for j, par, ch, o, ax, lo, hi, s in down]
+    path = _push(cable_path(link), cups, ch_r(n))
+    beam = sweep(path[1:] if up else path, beam_r(n), 20)
+    body = union([beam] + list(extra))
+    ko = keepouts(link)
+    if ko is not None: body = body - ko
+    parts = [body]
+    if CUP is None: knuckle('x', (0, 0, 0), 1)
+    for F in cups: parts.append(xf(CUP_BODY, F))
+    if up:
+        j, par, ch, o, ax, lo, hi, s = up
+        parts.append(xf(SPIGOT, axis_frame(ax, s, (0, 0, 0))))
+    solid = union(parts)
+    chan = sweep(path, ch_r(n), 16)
+    for F in cups:                                     # E: open upward (the bundle drops in) + a branch to the cap notch
+        e = _loc(F, path[-1]) if len(cups) == 1 else None
+    for j, par, ch, o, ax, lo, hi, s in down:
+        F = axis_frame(ax, s, o); rc = ch_r(n)
+        e = (0, BASE / 2 + rc + 0.8, Z_EB + 1.5)
+        chan = union([chan, xf(sweep([e, (0, e[1], 8.0)], rc, 16), F),
+                      xf(sweep([e, (0, BASE / 2 - 1.0, Z_EB - CAP_RIM / 2)], ch_r(1), 16), F)])
+    solid = solid - chan
+    for F in cups: solid = solid - xf(CUP_VOID, F)
+    return solid, path
+
+
 def arm_links():
-    P = {k: [] for k in ('torso', 'shoulder', 'upper_arm', 'forearm', 'forearm_lower', 'wrist', 'hand')}
+    """v2 links (left arm): {link: solid}, the torso cups, the hand spigot; cable paths in ARM_PATHS"""
+    if CUP is None: knuckle('x', (0, 0, 0), 1)
+    P, torso, hand = {}, [], []
     for j, par, ch, o, ax, lo, hi, s in CHAIN:
-        cup, sp = knuckle(ax, o, s)
-        P[par].append(cup); P[ch].append(sp)
-    r = 6.5
-    P['shoulder'].append(M.batch_hull([capsule((0, 4.0, 2.0), (0, 4.0, -30.0), r), capsule((-11.0, 27.0, -40.0), (-11.0, 20.0, -40.0), r)]))
-    P['upper_arm'].append(capsule((7.0, 0.0, -6.0), (4.0, 10.0, -73.0), 7.0))
-    P['forearm'].append(capsule((0.0, -9.0, -6.0), (0.0, -19.0, -70.0), 7.0))
-    P['forearm_lower'].append(capsule((0.0, 4.0, -8.0), (0.0, 11.0, -34.0), 7.0))
-    P['wrist'].append(capsule((-4.0, -4.0, -10.0), (-11.0, 0.0, -50.0), 7.0))
-    return {k: union(v) for k, v in P.items() if k not in ('torso', 'hand')}, P['torso'], P['hand']
+        if par == 'torso': torso.append(xf(CUP, axis_frame(ax, s, o)))
+        if ch == 'hand': hand.append(xf(SPIGOT, axis_frame(ax, s, (0, 0, 0))))
+    for ln in ('shoulder', 'upper_arm', 'forearm', 'forearm_lower', 'wrist'):
+        P[ln], ARM_PATHS[ln] = link_solid(ln)
+    return P, torso, hand
+
+
+ARM_PATHS = {}
 
 
 # ------------------------------------------------------------------ gripper (hand frame at q = 0 = closed)
@@ -179,9 +374,100 @@ def plate_outline():
 POSTS = ((-30.0, -22.0), (30.0, -22.0))
 
 
+def _bump(x):                              # 0 at the grip ends, 1 at the palm's centre (smooth)
+    if x <= GRIP_X0 or x >= GRIP_X1: return 0.0
+    return math.sin(math.pi * (x - GRIP_X0) / (GRIP_X1 - GRIP_X0)) ** 1.5
+
+
+def _groove(x):                            # finger grooves: 0 at the ridges between fingers, FGROOVE at each finger's centre
+    x0 = GRIP_X0
+    for w in FINGERS:
+        if x0 <= x <= x0 + w: return FGROOVE * math.sin(math.pi * (x - x0) / w) ** 2
+        x0 += w
+    return 0.0
+
+
+def grip_bar(s, palm):
+    """one handle bar (closed position, hand frame), built from cross-sections every 2 mm along x hulled pairwise:
+    palm = swell on its outer face rising toward the heel + the heel rest; else 4 finger grooves (option)"""
+    yi, zb0, zt0, r = BAR_Y - BAR_W / 2, BAR_Z - BAR_H / 2, BAR_Z + BAR_H / 2, BAR_R
+    x0, x1 = BAR_X[0], GRIP_X1 + 6.0
+    def section(x):
+        f = 1.0
+        if x < x0 + 5.0: f = math.sqrt(max(1 - ((x0 + 5.0 - x) / 5.0) ** 2, 0.05))     # rounded ends
+        if x > x1 - 6.0: f = math.sqrt(max(1 - ((x - (x1 - 6.0)) / 6.0) ** 2, 0.05))
+        if palm:
+            bmp = _bump(x); yo = BAR_Y + BAR_W / 2 + SWELL * bmp; zt = zt0 + 12.0 * bmp; zb = zb0
+            pts = [(yi + r, zb + r), (yi + r, zt - r), (yo - r, zb + r), (yo - r, zt - r),
+                   (yo - r + 2.5 * bmp, (zb + zt) / 2)]
+        else:
+            g = _groove(x); yo = BAR_Y + BAR_W / 2 - g; zb = zb0 + 0.6 * g
+            pts = [(yi + r, zb + r), (yi + r, zt0 - r), (yo - r, zb + r), (yo - r, zt0 - r)]
+        cy, cz = BAR_Y, BAR_Z
+        return CS.batch_hull([circ(r * f, s * (cy + (py - cy) * f), cz + (pz - cz) * f) for py, pz in pts])
+    xs = list(np.arange(x0, x1, 2.0)) + [x1 - 0.2]
+    sl = [yz(section(x), x, x + 0.2) for x in xs]
+    bar = union([M.batch_hull([sl[i], sl[i + 1]]) for i in range(len(sl) - 1)])
+    if palm:                                # heel / little-finger rest: a rounded plate across the bar at the claw end
+        rest = yz(CS.batch_hull([circ(8.0, s * yy, zz) for yy in (BAR_Y - BAR_W / 2 + 8.0, REST_Y - 8.0)
+                                 for zz in (REST_Z[0] + 8.0, REST_Z[1] - 8.0)]), *REST_X)
+        bar = union([bar, rest])
+    return bar
+
+
+def _rr(x0, x1, y0, y1, r, z0, z1):           # rounded rectangle (x-y) extruded z0..z1
+    r = min(r, (x1 - x0) / 2 - 0.01, (y1 - y0) / 2 - 0.01)
+    return M.batch_hull([cyl(r, z0, z1).translate((x, y, 0)) for x in (x0 + r, x1 - r) for y in (y0 + r, y1 - r)])
+
+
+def _hole(x0, x1, y0, y1, r, z0, z1):         # through hole, edges flared by CHAMF at both faces
+    c = CHAMF
+    return M.batch_hull([_rr(x0, x1, y0, y1, r, z0 + c, z1 - c),
+                         _rr(x0 - c, x1 + c, y0 - c, y1 + c, r + c, z0 - 0.01, z0 + 0.01),
+                         _rr(x0 - c, x1 + c, y0 - c, y1 + c, r + c, z1 - 0.01, z1 + 0.01)])
+
+
+def handle_bar(s, thumb):
+    """plain bar + thumb ring (thumb=True) or 4-bay finger loop, on the bar's outer side (|y| out), flush with its
+    bottom face (closed position, hand frame)"""
+    bar = grip_bar(s, False) if FGROOVE == 0 else None
+    if bar is None:
+        g = globals(); old = g['FGROOVE']; g['FGROOVE'] = 0.0; bar = grip_bar(s, False); g['FGROOVE'] = old
+    yo = BAR_Y + BAR_W / 2                    # bar's outer face
+    z0 = BAR_Z - BAR_H / 2; z1 = z0 + LOOP_H; w = LOOP_WALL
+    if thumb:
+        rr = THUMB_D / 2; cy = yo - 1.0 + w + rr
+        body = cyl(rr + w, z0, z1).translate((THUMB_X, cy, 0))
+        body = M.batch_hull([body, box(THUMB_X - rr * 0.8, THUMB_X + rr * 0.8, yo - 2.0, yo, z0, z1)])
+        cut = _hole(THUMB_X - rr, THUMB_X + rr, cy - rr, cy + rr, rr, z0, z1)
+    else:
+        xa = BAY_X0; xb = BAY_X0 + 4 * BAY_W + 5 * BAY_DIV
+        body = _rr(xa, xb, yo - 2.0, yo + BAY_D + w, 6.0, z0, z1)
+        cut = union([_hole(xa + BAY_DIV + i * (BAY_W + BAY_DIV), xa + BAY_DIV + i * (BAY_W + BAY_DIV) + BAY_W,
+                           yo, yo + BAY_D, 7.0, z0, z1) for i in range(4)])
+    ring = body - cut
+    if s < 0: ring = ring.mirror((0, 1, 0))
+    return union([bar, ring])
+
+
+HAND_PATH = []
+
+
+def grip_enc_frame():
+    """cup-like frame of the gripper encoder (front plate): local z = -x (into the plate), board back at x = X_FP[1] + 0.5"""
+    return basis((0, 0, 1), (0, 1, 0), (-1, 0, 0), (X_FP[1] + 0.5 + Z_EB, GP, ZP))
+
+
+def eb_pocket_cuts():
+    return union([box(-EB_POCK / 2, EB_POCK / 2, -EB_POCK / 2, EB_POCK / 2, Z_EB - 0.5, Z_EB + EB_T),
+                  box(-EB_REC / 2, EB_REC / 2, -EB_REC / 2, EB_REC / 2, Z_EB + EB_T - 0.01, Z_EB + EB_D)]
+                 + [cyl(0.8, Z_EB - 0.5, Z_EB + 4.6, hole=True).translate((x, y, 0)) for x, y in CAP_SCR])
+
+
 def hand_parts(hand_spigot):
     """rear plate (= the hand link, with the wrist-pan spigot), front plate, cranks, rockers, fingers (hand frame, q = 0)"""
     out = {}
+    if CAP is None: knuckle('x', (0, 0, 0), 1)
     pins = [(-GP, ZP), (GP + GS, ZP), (-GP - GS, ZP)]                   # M3 x 20 pins: crank b, rockers a / b
     # rear plate: neck (z +14 .. -22) 4.7 thick on the flange, lower plate x -1.8 .. 4.7
     neck = yz(CS.batch_hull([circ(14.0, 0.0, 0.0), circ(10.0, 0.0, -20.0)]), 0.0, X_RP[1])
@@ -199,15 +485,29 @@ def hand_parts(hand_spigot):
     rc += [insert_cut((X_FP[0], y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in POSTS]     # posts: insert in their front end
     rc += [xf(cyl(4.2, 0.0, 3.6, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (X_RP[1] - 3.2 + 0.01, GP, ZP)))]   # crank_a rear stub bore
     out['hand'] = rear - union(rc)
-    # front plate: crank_a front stub bore + floor + AS5600 pocket on its front face; pins / post screws pass through
-    fp = yz(plate_outline(), *X_FP)
+    # front plate: crank_a front stub bore + floor + encoder pocket on its front face (v2: a 1.5 mm pad brings the face
+    # out to the board's back, the cap screws on like on the knuckles) + the CABLE BRIDGE: a beam from the cap's -y notch
+    # up to beside the wrist-pan knuckle (S, open toward the wrist: the cable then runs along the knuckle to the wrist's cup)
+    Fg = grip_enc_frame()
+    fp = union([yz(plate_outline(), *X_FP), xf(box(-BASE / 2, BASE / 2, -BASE / 2, BASE / 2, Z_EB, Z_EB + 1.6), Fg)])
+    rc, rb = ch_r(1), beam_r(1)
+    j_, par_, ch_, o_, ax_, lo_, hi_, s_ = [c for c in CHAIN if c[2] == 'hand'][0]
+    F0 = axis_frame(ax_, s_, (0, 0, 0)); rs = CUP_R + 0.8 + rc
+    e = _glob(Fg, (0, -(BASE / 2 + rc + 0.8), Z_EB - CAP_RIM / 2 + 1.0))
+    s_in = _glob(F0, (0, rs, X_RP[1] + 0.6 + rb))                  # clear of the rear plate's neck
+    s_open = _glob(F0, (0, rs, FLANGE_T - 2.0))
+    bpath = [s_open, s_in, np.array((X_FP[1] - 2.0, -rs, -12.0)), e]
+    bridge = sweep(bpath[1:], rb, 20) - box(-50, X_FP[0] - 0.3, -60, 60, -120, 40)    # stays in front of the middle layer
+    fp = union([fp, bridge])
+    HAND_PATH[:] = bpath
     fc = [screw_cut((X_FP[1], y, z), (-1, 0, 0), 'M3', 20.0) for y, z in pins]
     fc += [screw_cut((X_FP[1], y, z), (-1, 0, 0), 'M3', 8.0) for y, z in POSTS]
-    bore_end = X_FP[0] + 3.1
     fc += [xf(cyl(6.2, -0.5, 3.1, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (X_FP[0], GP, ZP))),
-           box(X_FP[0] + 3.1 + FLOOR, X_FP[1] + 0.5, GP - AS_W / 2, GP + AS_W / 2, ZP - AS_W / 2, ZP + AS_W / 2),
-           box(X_FP[0] + 3.1 + FLOOR + 1.0, X_FP[1] + 0.5, GP - 6.0, GP + 6.0, ZP + AS_W / 2 - 0.5, ZP + 20.0)]   # wire exit (up)
+           xf(eb_pocket_cuts(), Fg),
+           xf(box(-BASE / 2 - 0.6, BASE / 2 + 0.6, -BASE / 2 - 0.6, BASE / 2 + 0.6, Z_EB - CAP_T - 0.6, Z_EB + 0.01), Fg),
+           sweep(bpath, rc, 16), xf(sweep([(0, -(BASE / 2 + rc + 0.8), Z_EB - CAP_RIM / 2 + 1.0), (0, -(BASE / 2 - 1.0), Z_EB - CAP_RIM / 2)], rc, 16), Fg)]
     out['front_plate'] = fp - union(fc)
+    out['cap_grip'] = xf(CAP, Fg)
     # cranks (with gear sectors) and rockers, middle layer
     for s, k in ((1, 'a'), (-1, 'b')):
         t = tip(s)
@@ -232,11 +532,12 @@ def hand_parts(hand_spigot):
         xm = (X_CH[0][0] + X_CH[1][1]) / 2
         # hard stop: the bridges reach to 0.4 mm from the centre line, so the two forks touch at exactly q = 0
         fork = union([fork, box(X_CH[0][0], X_CH[1][1], *sorted((s * 0.4, y0 if s > 0 else y1)), zt - 12.0, zt - 6.0)])
+        # (fix 2026-12-21: the cheeks (zt +- 5.5) floated 0.5 mm over the bridge (top zt - 6): join each cheek down to the
+        # bridge within its own thickness; between the cheeks the bridge stays low for the crank / rocker tips)
+        fork = union([fork] + [box(c0, c1, y0 - 5.5, y1 + 5.5, zt - 12.0, zt) for c0, c1 in X_CH])
         bc = (s * BAR_Y, BAR_Z)                                                        # bar centre (y, z), closed
-        bar = xf(CS.batch_hull([circ(BAR_R, bc[0] + dy, bc[1] + dz) for dy in (-(BAR_W / 2 - BAR_R), BAR_W / 2 - BAR_R)
-                                for dz in (-(BAR_H / 2 - BAR_R), BAR_H / 2 - BAR_R)]).extrude(BAR_X[1] - BAR_X[0] - 2 * BAR_R),
-                 basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (BAR_X[0] + BAR_R, 0, 0)))
-        ends = [xf(M.sphere(BAR_W / 2, 32).scale((BAR_R / (BAR_W / 2), 1.0, BAR_H / BAR_W)), T(x_, bc[0], bc[1])) for x_ in (BAR_X[0] + BAR_R, BAR_X[1] - BAR_R)]
+        bar = handle_bar(s, k == THUMB_BAR)
+        ends = []
         web = box(xm - 8.0, xm + 8.0, bc[0] - 6.0, bc[0] + 6.0, bc[1], zt - 8.0)
         post = union([xf(cyl(2.5, POST_X0 + 1.5, X_CH[0][0] + 0.5), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (0, s * (abs(y1 if s > 0 else y0) + 2.0), zt - 9.0))),
                       xf(cyl(3.5, POST_X0, POST_X0 + 1.5), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (0, s * (abs(y1 if s > 0 else y0) + 2.0), zt - 9.0)))])
@@ -258,33 +559,61 @@ TABLE_Z = -370.0                                  # desk top in the torso frame 
 DESK_X = 90.0
 
 
+# electronics CASE in the yoke (v2, user 2026-12-21: case for the Pico + the regulator for all 14 encoders, "top, in the
+# yoke between the shoulders"): in front of the post, between the two shoulder cups, lid in front (4 x M3 x 6 into inserts).
+# Front view (y across, z up), everything on the back wall, parts facing the lid:
+#   Pico / Pico 2 vertical in the middle (4 x M2 x 6 into standoffs), its micro-USB DOWN through the floor (cable down
+#   the post to the PC); left / right TCA9548A (0x70 / 0x71) at the top of each side; AMS1117-3.3 (fed from the Pico's
+#   VBUS 5 V) lower left; a 3.3 V / GND power strip (perfboard, 2 x 15 holes) lower right for the 14 encoder cables.
+#   Module sizes ASSUMED (TCA9548A 32 x 21, AMS1117 module 25 x 11, Pico 51 x 21): the TCA / AMS / strip sit on raised
+#   pads with double-sided foam tape (their holes vary by seller).
+#   Cables: each shoulder-pitch board's cable comes straight in through the back wall (beside its cup's cap), each
+#   arm's bundle of 6 through the side wall, with 2 zip-tie bars per side as strain relief.
+CASE_X, CASE_Y, CASE_Z = (77.5, 106.0), 72.0, (112.0, 170.0)
+CW = 2.4
+LID_T = 2.5
+PICO = dict(y=(-10.5, 10.5), z=(116.5, 167.5))           # 21 x 51, USB at the bottom
+PICO_HOLES = [(y, z) for y in (-5.7, 5.7) for z in (118.5, 165.5)]
+STANDOFF = 4.0                                            # board 4 mm off the back wall
+TCA = [dict(y=(14.0, 46.0), z=(145.0, 166.0)), dict(y=(-46.0, -14.0), z=(145.0, 166.0))]
+AMS = dict(y=(14.0, 39.0), z=(127.0, 138.0))
+STRIP = dict(y=(-56.0, -14.0), z=(127.0, 137.0))
+CASE_POSTS = [(y, z) for y in (-CASE_Y + 5.0, CASE_Y - 5.0) for z in (CASE_Z[0] + 5.0, CASE_Z[1] - 5.0)]
+
+
 def station(torso_cups):
-    """yoke (both shoulder cups + bar + post socket), foot (on the desk, clamped), electronics box + lid"""
+    """yoke (both shoulder-pitch cups + bar + post sleeve + the electronics case), case lid, foot on the desk"""
     cups = union(torso_cups); cups = union([cups, xf(cups, np.diag([1.0, -1.0, 1.0, 1.0]))])   # left + right (mirror)
-    bar = box(45.0, 75.0, -78.0, 78.0, 154.0, 168.0)
+    bar = box(45.0, 78.0, -78.0, 78.0, 154.0, 168.0)
     sleeve = box(POST_X - 18.25, POST_X + 14.2, -14.2, 14.2, YOKE_Z0, 168.0)             # back wall 8 mm (clamp screws)
     caps = union([box(46.0, 74.0, *sorted((sg * 64.0, sg * 81.0)), 150.0, 168.0) for sg in (1, -1)])   # bar onto each cup
-    yoke = union([cups, bar, sleeve, caps])
+    x0, x1 = CASE_X; z0, z1 = CASE_Z; xi = x0 + CW
+    case = box(x0, x1, -CASE_Y, CASE_Y, z0, z1) - box(xi, x1 + 1.0, -CASE_Y + CW, CASE_Y - CW, z0 + CW, z1 - CW)
+    bridge = box(POST_X + 14.0, x0 + 0.5, -14.2, 14.2, YOKE_Z0, 168.0)                   # sleeve -> case back wall
+    inside = [box(xi - 0.5, xi + STANDOFF, y - 2.5, y + 2.5, z - 2.5, z + 2.5) for y, z in PICO_HOLES]   # Pico standoffs
+    inside += [box(xi - 0.5, xi + 2.0, *d['y'], *d['z']) for d in TCA + [AMS, STRIP]]     # tape pads
+    inside += [box(x1 - 8.0, x1, y - 4.5, y + 4.5, z - 4.5, z + 4.5) for y, z in CASE_POSTS]   # lid posts
+    for sg in (1, -1):                                                                     # zip-tie bars at the side entries
+        inside += [box(xi + 4.0, xi + 7.0, *sorted((sg * (CASE_Y - CW - 10.0), sg * (CASE_Y - CW - 7.0))), z0 + CW, z0 + CW + 6.0)]
+    yoke = union([cups, bar, sleeve, caps, case, bridge] + inside)
     post_hole = box(POST_X - 10.25, POST_X + 10.25, -10.25, 10.25, YOKE_Z0 - 1.0, 169.0)
     clamp = [screw_cut((POST_X - 18.25, 0.0, z), (1, 0, 0), 'M5', 8.0, cb=3.0) for z in (YOKE_Z0 + 10.0, YOKE_Z0 + 36.0)]
-    yoke = yoke - union([post_hole] + clamp)
+    cuts = [post_hole] + clamp
+    cuts += [xf(cyl(0.8, 0.0, STANDOFF + 1.0, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (xi - 0.5, y, z))) for y, z in PICO_HOLES]
+    cuts += [insert_cut((x1, y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in CASE_POSTS]
+    usb_x = xi + STANDOFF + 1.0 + 1.5
+    cuts += [box(usb_x - 5.5, usb_x + 5.5, -7.0, 7.0, z0 - 1.0, z0 + CW + 1.0)]          # micro-USB plug out of the floor
+    for sg in (1, -1):
+        cuts += [xf(cyl(4.0, -2.0, CW + 2.0, hole=True), basis((0, 0, 1), (1, 0, 0), (0, sg, 0), (86.0, sg * (CASE_Y - CW - 0.5), 140.0))),   # bundle in (side)
+                 xf(cyl(2.4, -1.0, CW + 2.0, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (x0 - 1.0, sg * 62.0, 140.0)))]   # pitch board cable (back)
+    yoke = yoke - union(cuts)
+    lid = box(x1, x1 + LID_T, -CASE_Y, CASE_Y, z0, z1) - union([screw_cut((x1 + LID_T, y, z), (-1, 0, 0), 'M3', 6.0) for y, z in CASE_POSTS])
     fz0 = TABLE_Z
     foot = union([box(POST_X - 20.0, POST_X + 140.0, -60.0, 60.0, fz0, fz0 + 8.0),   # overhangs the desk edge by 50 mm
                   box(POST_X - 13.2, POST_X + 13.2, -13.2, 13.2, fz0 + 8.0, fz0 + 30.0)])
     foot = foot - union([box(POST_X - 10.2, POST_X + 10.2, -10.2, 10.2, fz0 + 8.0, fz0 + 31.0),
                          screw_cut((POST_X, 0.0, fz0), (0, 0, 1), 'M5', 12.0, cb=4.0)])
-    # electronics box LOW on the post's FRONT face (away from the operator's chest): inner 76 x 52 x 22, lid in front,
-    # 2 x M5 x 10 + drop-in T-nuts into the post's front slot
-    bx0 = POST_X + 10.0; ez0, ez1 = fz0 + 31.0, fz0 + 121.0
-    ebox = box(bx0, bx0 + 28.0, -40.0, 40.0, ez0, ez1) - box(bx0 + 2.0, bx0 + 26.0, -38.0, 38.0, ez0 + 2.0, ez1 - 2.0)
-    ebox = ebox - union([screw_cut((bx0 + 2.0, 0.0, z), (-1, 0, 0), 'M5', 4.0) for z in (ez0 + 20.0, ez1 - 20.0)]
-                        + [box(bx0 + 8.0, bx0 + 26.0, -38.0, 38.0, ez1 - 3.0, ez1 + 1.0)])                   # cable entry (top)
-    posts_ = [(y, z) for y in (-34.0, 34.0) for z in (ez0 + 6.0, ez1 - 6.0)]
-    ebox = union([ebox] + [box(bx0 + 20.0, bx0 + 28.0, y - 4.0, y + 4.0, z - 4.0, z + 4.0) for y, z in posts_]) - \
-        union([insert_cut((bx0 + 28.0, y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in posts_])
-    lid = box(bx0 + 28.0, bx0 + 31.0, -40.0, 40.0, ez0, ez1) - union(
-        [screw_cut((bx0 + 31.0, y, z), (-1, 0, 0), 'M3', 6.0) for y, z in posts_])
-    return {'yoke': yoke, 'foot': foot, 'ebox': ebox, 'ebox_lid': lid}
+    return {'yoke': yoke, 'case_lid': lid, 'foot': foot}
 
 
 # ------------------------------------------------------------------ everything (left arm + station), each part in its LINK frame
@@ -319,6 +648,9 @@ def build():
         parts[k] = (ln, xf(v, np.linalg.inv(W[ln])))
     for k, v in station(torso_cups).items():
         parts[k] = ('torso', v)
+    for j, par, ch, o, ax, lo, hi, s_ in CHAIN:                     # encoder caps (the torso's = left; the right is its mirror)
+        parts['cap_' + j] = (par, xf(CAP, axis_frame(ax, s_, o)))
+    parts['cap_grip'] = ('hand', parts.pop('cap_grip')[1]) if 'cap_grip' in parts else parts.get('cap_grip')
     return parts, {k: v for k, v in H.items() if k.startswith('_')}
 
 

@@ -1,18 +1,18 @@
 file,part,qty,size_mm,fits_A1,support_mm2,volume_cm3,material,watertight,note
-print_ready_stl/<side>_arm/links/01_shoulder_<side>.stl,shoulder,2,35 x 72 x 72,yes,1160,26.2,PLA+,True,"shoulder-pitch spigot (magnet) + shoulder-roll cup (AS5600, 2 inserts)"
-print_ready_stl/<side>_arm/links/02_upper_arm_<side>.stl,upper_arm,2,30 x 35 x 117,yes,1048,23.6,PLA+,True,roll spigot + elbow cup
-print_ready_stl/<side>_arm/links/03_forearm_<side>.stl,forearm,2,36 x 42 x 98,yes,999,24.0,PLA+,True,elbow spigot + forearm-roll cup
-print_ready_stl/<side>_arm/links/04_forearm_lower_<side>.stl,forearm_lower,2,28 x 35 x 80,yes,1122,17.5,PLA+,True,forearm-roll spigot + wrist-pitch cup
-print_ready_stl/<side>_arm/links/05_wrist_<side>.stl,wrist,2,35 x 30 x 94,yes,1004,19.4,PLA+,True,wrist-pitch spigot + wrist-pan cup
+print_ready_stl/<side>_arm/links/01_shoulder_<side>.stl,shoulder,2,54 x 74 x 70,yes,1771,21.0,PLA+,True,"shoulder-pitch spigot (magnet) + shoulder-roll cup (encoder pocket, 2 inserts) + cable channel (6 cables)"
+print_ready_stl/<side>_arm/links/02_upper_arm_<side>.stl,upper_arm,2,47 x 53 x 116,yes,1443,23.1,PLA+,True,roll spigot + elbow cup + cable channel (5)
+print_ready_stl/<side>_arm/links/03_forearm_<side>.stl,forearm,2,42 x 45 x 98,yes,1632,22.0,PLA+,True,elbow spigot + forearm-roll cup + cable channel (4)
+print_ready_stl/<side>_arm/links/04_forearm_lower_<side>.stl,forearm_lower,2,44 x 51 x 78,yes,1531,19.0,PLA+,True,forearm-roll spigot + wrist-pitch cup + cable channel (3)
+print_ready_stl/<side>_arm/links/05_wrist_<side>.stl,wrist,2,39 x 44 x 92,yes,1282,20.6,PLA+,True,wrist-pitch spigot + wrist-pan cup + cable channel (2)
 print_ready_stl/<side>_arm/links/06_hand_<side>.stl,hand,2,27 x 88 x 136,yes,952,28.7,PLA+,True,"wrist-pan spigot + rear gripper plate (5 inserts, crank_a rear bore) + 2 ears with the return-band posts"
-print_ready_stl/<side>_arm/links/07_front_plate_<side>.stl,front_plate,2,34 x 72 x 7,yes,121,13.1,PLA+,True,front gripper plate: crank_a front bore + AS5600 pocket in its front face
+print_ready_stl/<side>_arm/links/07_front_plate_<side>.stl,front_plate,2,15 x 59 x 72,yes,643,17.1,PLA+,True,front gripper plate: crank_a front bore + encoder pocket in its front face + cable bridge to the wrist-pan knuckle
 print_ready_stl/<side>_arm/gears/08_crank_a_<side>.stl,crank_a,2,13 x 21 x 43,yes,204,3.2,PETG,True,"26 T sector, printed stubs both sides, magnet in the front stub"
 print_ready_stl/<side>_arm/gears/09_crank_b_<side>.stl,crank_b,2,43 x 20 x 6,yes,0,2.4,PETG,True,"26 T sector, turns on an M3 x 20 pin"
 print_ready_stl/<side>_arm/links/10_rocker_a_<side>.stl,rocker_a,2,37 x 9 x 6,yes,0,1.8,PLA+,True,"parallelogram rocker, M3 x 20 pin"
 print_ready_stl/<side>_arm/links/11_rocker_b_<side>.stl,rocker_b,2,37 x 9 x 6,yes,0,1.8,PLA+,True,"parallelogram rocker, M3 x 20 pin"
-print_ready_stl/<side>_arm/links/12_finger_a_<side>.stl,finger_a,2,63 x 30 x 129,yes,1193,45.1,PLA+,True,"fork (2 inserts) + squeeze bar (126 mm, on the front-plate side: the grip) + return-band post"
-print_ready_stl/<side>_arm/links/13_finger_b_<side>.stl,finger_b,2,63 x 30 x 129,yes,1193,45.1,PLA+,True,"fork (2 inserts) + squeeze bar (126 mm, on the front-plate side: the grip) + return-band post"
-print_ready_stl/station/01_yoke.stl,yoke,1,33 x 162 x 48,yes,778,94.6,PLA+,True,"both shoulder-pitch cups + sleeve round the 2020 post, clamped at any height: 2 x M5 x 10 + drop-in T-nuts"
-print_ready_stl/station/02_foot.stl,foot,1,160 x 120 x 30,yes,0,159.6,PLA+,True,"on the desk (overhangs its near edge 50 mm), 2 C-clamps; socket for the post (1 x M5 x 12 from below)"
-print_ready_stl/station/03_ebox.stl,ebox,1,28 x 80 x 90,yes,660,43.1,PLA+,True,"Pico + 2 x TCA9548A, low on the post front: 2 x M5 x 10 + drop-in T-nuts; 4 inserts"
-print_ready_stl/station/04_ebox_lid.stl,ebox_lid,1,90 x 80 x 3,yes,0,21.5,PLA+,True,4 x M3 x 6
+print_ready_stl/<side>_arm/links/12_finger_a_<side>.stl,finger_a,2,127 x 54 x 63,yes,981,47.5,PLA+,True,"fork (2 inserts) + handle bar (finger_a: thumb ring; finger_b: 4-finger loop), front-plate side + return-band post"
+print_ready_stl/<side>_arm/links/13_finger_b_<side>.stl,finger_b,2,127 x 50 x 63,yes,930,50.6,PLA+,True,"fork (2 inserts) + handle bar (finger_a: thumb ring; finger_b: 4-finger loop), front-plate side + return-band post"
+print_ready_stl/station/01_yoke.stl,yoke,1,64 x 58 x 162,yes,7528,155.7,PLA+,True,"both shoulder-pitch cups + sleeve round the 2020 post (2 x M5 x 10 + drop-in T-nuts) + the ELECTRONICS CASE in front (Pico standoffs, pads, 4 lid inserts); prints on its back"
+print_ready_stl/station/02_case_lid.stl,case_lid,1,58 x 144 x 3,yes,0,20.8,PLA+,True,"case lid, 4 x M3 x 6"
+print_ready_stl/station/03_foot.stl,foot,1,160 x 120 x 30,yes,0,159.6,PLA+,True,"on the desk (overhangs its near edge 50 mm), 2 C-clamps; socket for the post (1 x M5 x 12 from below)"
+print_ready_stl/station/04_cap.stl,cap,14,33 x 33 x 5,yes,20,3.7,PLA+,True,"encoder cap (14: 7 per arm): presses the XJX-134 board into its pocket, 2 x M2 x 6; the cable leaves through a rim notch"

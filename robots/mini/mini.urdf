@@ -3295,9 +3295,9 @@
   </joint>
   <link name="torso">
     <inertial>
-      <origin xyz="0.04025 0.00061 0.08907" rpy="0 0 0" />
-      <mass value="0.8591" />
-      <inertia ixx="2.800e-03" iyy="2.507e-03" izz="2.190e-03" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.04172 0.00061 0.09167" rpy="0 0 0" />
+      <mass value="0.8610" />
+      <inertia ixx="2.374e-03" iyy="2.080e-03" izz="2.195e-03" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -3474,9 +3474,9 @@
       </material>
     </visual>
     <collision name="shell_c">
-      <origin xyz="0.04625 0.00000 0.09400" rpy="0 0 0" />
+      <origin xyz="0.04625 0.00000 0.09700" rpy="0 0 0" />
       <geometry>
-        <box size="0.09250 0.17000 0.16800" />
+        <box size="0.09250 0.17000 0.16200" />
       </geometry>
     </collision>
     <visual name="board_plate_left">
