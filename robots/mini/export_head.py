@@ -49,7 +49,7 @@ def main(fixed=None):
                      ['SHCS', 'M3', 6, 8, 'camera fork onto both tilt-servo horns (4 + 4)'],
                      ['SHCS', 'M3', 6, 2, 'Gemini 2 onto the fork back plate (its 2 back threads, max 3 mm deep: heads sit 1 mm sunk)'],
                      ['servo case screws', 'M2 x 6 (servo kit)', '', 4, 'tilt servo in the neck clamp'],
-                     ['tripod screw (optional)', '1/4-20 UNC', '5/16" (8 mm)', 1, 'camera bottom through the seat plate (max 5 mm into the camera)'],
+                     ['tripod screw', '1/4-20 UNC', '5/16" (8 mm)', 1, 'camera bottom through the 4 mm seat plate: 4 mm into the camera (max 5), no longer'],
                      ['cable', '90 deg USB-C', '', 1, 'Gemini 2 (the plug points down at the camera end)']])
     for r in rows: print(f"  {r['file']:22s} {r['size_mm']:>12s} mm  up {r['up']}  support {r['support_mm2']} mm2  trapped {r['trapped_mm2']}  {r['grams']} g")
     render(P)

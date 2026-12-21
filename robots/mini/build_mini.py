@@ -495,7 +495,7 @@ GEM = _SC.gemini2_model().scale((0.001, 0.001, 0.001))      # camera frame: x fo
 PAN_LIM = (-90, 90)                                          # head pan range (deg), set by the column sweep
 # v5 (2026-12-18, head_cad.py): the v4 head (tilt servo beside the camera's end, 89 mm from the pan axis) hit the C-Beam from
 # pan +15 deg. Now the tilt servo sits UNDER the camera (shaft along y, body back, clamp on the neck) and the camera rides on a
-# fork hung on both tilt horns, with an L seat (2 x M3 on its back, optional 1/4-20 tripod screw)
+# fork hung on both tilt horns, with an L seat (2 x M3 on its back, 1/4-20 tripod screw from below)
 import head_cad as HC
 _HC = HC.build()
 TZ = HC.TZ / 1000.0
