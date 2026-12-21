@@ -5,7 +5,7 @@
 Every part must fit the Bambu A1 (256 x 256 x 256 mm). For each part the 6 flat orientations are scored with check_print's
 support check (support area, trapped support); the shoulder blocks are kept ON THEIR SIDE (layers normal to y: the FEA's
 stronger direction, fea_shoulder_block.py), the others take the orientation with the least support.
-The shoulder pinions (20 T) are printed with the arm (CAD/mini_arm, gears/01_pinion_shoulder); the two SO-101 Waveshare
+The shoulder pinions (20 T) are printed with the arm (CAD/mini_arm, gears/01_pinion_shoulder); the three SO-101 Waveshare
 plates are copied from CAD/SCARA_arm/SO100.
 Run: python export_torso.py"""
 import os, sys, io, csv, shutil, contextlib
@@ -58,10 +58,10 @@ def main():
                          up=k, support_mm2=round(r['total']), trapped_mm2=round(r['trapped']), volume_cm3=round(s.volume() / 1000, 1),
                          grams=round(s.volume() / 1000 * DENS), material='PLA+', note=note))
     n = len(PARTS) + 1
-    shutil.copy(PLATE, os.path.join(OUT, 'print_ready_stl', f'{n:02d}_waveshare_plate_SO101_x2.stl'))
-    rows.append(dict(file=f'{n:02d}_waveshare_plate_SO101_x2.stl', part='waveshare_plate', qty=2, size_mm='51 x 42 x 8', fits_A1='yes', up='plate face down',
+    shutil.copy(PLATE, os.path.join(OUT, 'print_ready_stl', f'{n:02d}_waveshare_plate_SO101_x3.stl'))
+    rows.append(dict(file=f'{n:02d}_waveshare_plate_SO101_x3.stl', part='waveshare_plate', qty=3, size_mm='51 x 42 x 8', fits_A1='yes', up='plate face down',
                      support_mm2=0, trapped_mm2=0, volume_cm3='', grams='', material='PLA+',
-                     note='the SO-101 Waveshare mounting plate (as on the follower), one per servo board'))
+                     note='the SO-101 Waveshare mounting plate (as on the follower), one per servo board: 2 arms + the head'))
     with open(os.path.join(OUT, 'print_list.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     with open(os.path.join(OUT, 'fasteners.csv'), 'w', newline='') as f:

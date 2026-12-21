@@ -53,11 +53,20 @@ It moved here from `~/Documents/experiments/mini_v0_2026-12-16`, where the older
 
 Masses are estimates: PLA at 0.781 g/cm3 effective, servos 55 g.
 
+**Head servo board (2026-12-21):** a third Waveshare board, for the head's two servos, on its own 5 V adapter. Its
+SO-101 plate slides into a dovetail rail under the torso floor (printed with the shell; no room inside), with two floor
+slots for its cables.
+
+**Build guides:** [`docs/mini_build/`](../../docs/mini_build/README.md) (servos, torso, arms, head, wiring, leader; step
+pictures from the CAD).
+
 ## Files
 
 | File | What it does |
 |---|---|
 | `build_mini.py` | builds the robot: writes `mini.urdf` and `meshes/` (about 1 min) |
+| `servo_setup.py` | bench tool for the build: servo IDs, build positions for meshing gears, live position check |
+| `guide_render.py`, `make_build_guides.py` | step pictures of the build guides (from `mini.urdf` / `leader.urdf`, about 15 s) |
 | `view_mini.py [--demo]` | opens it in Isaac Sim (fixed base, a set pose; `--demo`: both arms move in a loop, gripper opening / closing) |
 | `handover_demo.py [--headless] [--cycles N]` | Isaac Sim loop: a chocolate bar (SimReady, 90 g) stands on the real table; one arm picks it, hands it to the other in the air, which stands it upright on its own side; next cycle the other way. Both arms move at the same time. Prints `RESULT cycle N ... OK` (~9.5 s per cycle, ~19 s for a full loop; `MINI_SPEED` = fraction of the servo speed limit, default 0.8; IK planning in worker processes, `mini_plan.py`) |
 | `mini_ik.py` | forward / inverse kinematics straight from `mini.urdf` (exact Jacobian; used by `handover_demo.py`) |

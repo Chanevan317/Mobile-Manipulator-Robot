@@ -7,11 +7,11 @@ code and run `python export_torso.py` again (from `robots/mini`).
 
 | File | Qty | Size (mm) | Lay it on the bed | Support |
 |---|---|---|---|---|
-| `01_torso_shell.stl` | 1 | 162 x 170 x 92 | as in the file: **back face down** | yes, ~100 cm2: mostly the rounded edges at the bed and the side rims of the front window. None is trapped (you can reach it all through the front). |
+| `01_torso_shell.stl` | 1 | 168 x 170 x 92 | as in the file: **back face down** | yes, ~100 cm2: mostly the rounded edges at the bed and the side rims of the front window. None is trapped (you can reach it all through the front). |
 | `02_shoulder_block_left.stl` | 1 | 132 x 87 x 60 | as in the file: **on its side** (outer face down). Stronger this way. | yes, ~65 cm2 |
 | `03_shoulder_block_right.stl` | 1 | 132 x 87 x 60 | as in the file, on its side | yes, ~65 cm2 |
 | `04_chain_bracket.stl` | 1 | 30 x 30 x 56 | as in the file | no |
-| `05_waveshare_plate_SO101_x2.stl` | 2 | 51 x 42 x 8 | flat | no |
+| `05_waveshare_plate_SO101_x3.stl` | 3 | 51 x 42 x 8 | flat | no |
 
 Material **PLA+** (only gears are PETG), same profile as the arm (0.2 mm, 4 walls, 15 % infill). About 550 g for all of it.
 PLA+ shrinks less than PETG and warps less, which helps the big shell.
@@ -22,7 +22,8 @@ The shell now includes the window frame and the pan-servo holder (one part). The
 
 - 4 x M5 x 16 socket head + 4 washers, and **4 x M5 heat-set inserts** (not in the M3 kit; hole 6.4 mm, 10 mm deep).
 - 2 x M3 x 10 + 2 M3 inserts (chain bracket).
-- 2 x 90 deg USB-C cable and 2 x 90 deg 5.5 x 2.1 mm DC adapter (male to female), one each per servo board.
+- 2 x 90 deg USB-C cable and 2 x 90 deg 5.5 x 2.1 mm DC adapter (male to female), one each per ARM servo board.
+- Head servo board: a third Waveshare Bus Servo Adapter (A), a 5 V DC adapter (5.5 x 2.1 mm) and a short USB-C cable.
 
 ## Build order
 
@@ -41,7 +42,10 @@ The shell now includes the window frame and the pan-servo holder (one part). The
 5. Chain bracket: 2 x M3 x 10 from behind through the shell into the left block.
 6. Each Waveshare board on its SO-101 plate, then slide the plate down into the dovetail on the inside of the side wall.
    The DC and USB-C side faces the back. Plug in the 90 deg plugs and run the cables down through the floor slot.
-7. Pan servo into its holder under the top wall (servo kit screws), body to the back. Then the head: see
+7. Head servo board: on its SO-101 plate, slide the plate into the dovetail rail **under the torso floor** from the
+   front (plate face up, board hanging below). USB-C up through the floor slot on the right (-y) side to the hub; the
+   head servo cable comes down through the slot on the left (+y) side. Power: its own 5 V adapter.
+8. Pan servo into its holder under the top wall (servo kit screws), body to the back. Then the head: see
    [`CAD/mini_head`](../mini_head/README.md).
 
 ## Checks done (2026-12-18)
@@ -68,3 +72,5 @@ The shell now includes the window frame and the pan-servo holder (one part). The
   load); the block mounting accepts a plate hole spacing of ~96.5 to 104.5 mm (slots + 1.5 mm side room, see Build order);
   the M5 heads and the L key stay clear of the C-Beam at every block position.
 - Arm clash check unchanged (0 / 120 shoulder poses, 12 / 400 extreme wrist folds). The drag chain is clear at every lift height.
+- Head servo board under the floor (2026-12-21): clear of the lift, the carriage and the base at the bottom of travel
+  (board bottom 0.27 m above the floor at lift 0, nothing of the base under it), and of both arms in 400 random poses.
