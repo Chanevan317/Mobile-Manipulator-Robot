@@ -1,0 +1,17 @@
+item,size,length_mm,per_arm,station,total_two_arms,where
+heat-set insert,M3,5.7,21,4,46,"knuckle bosses (2 per joint x 6), gripper pins 3, plate posts 2, finger forks 4; ebox 4"
+socket head,M3,10,12,0,24,knuckle friction / retaining screws (tips ride in the spigot groove)
+socket head,M3,20,3,0,6,"gripper pins: crank_b, rocker_a, rocker_b (front plate -> rear plate inserts)"
+socket head,M3,8,2,0,4,front plate onto the 2 posts
+rubber band / O-ring,~ID 12-15,-,2,0,4,"return spring: finger post -> hand ear post, one per side; pick one that opens the jaws gently (~1 N)"
+socket head,M3,16,4,0,8,"finger pins (crank / rocker tips), into the rear cheek inserts"
+socket head,M3,6,0,4,4,ebox lid
+socket head,M5,12,0,1,1,foot onto the post bottom (tap the post end M5)
+socket head + drop-in T-nut,M5,10,0,4,4,"yoke clamp (2, any height) + ebox (2) on the post"
+diametric magnet 6 x 2.5,-,-,7,0,14,one per knuckle spigot tip + crank_a front stub
+AS5600 module (23 x 23 mm),-,-,7,0,14,one per joint + the pinch; check its size before printing (AS_W)
+TCA9548A I2C mux,-,-,1,0,2,"one per arm (addresses 0x70 / 0x71), in the ebox"
+Raspberry Pi Pico,-,-,0,1,1,"reads both muxes, USB to the PC, in the ebox"
+2020 extrusion,-,570.0,0,1,1,the post
+C-clamp,-,-,0,2,2,foot to the desk
+4-core cable ~28 AWG,-,1 m,7,0,14,one per AS5600 to the ebox

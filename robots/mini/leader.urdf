@@ -1,0 +1,781 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="mini_leader">
+  <link name="leader_floor" />
+  <link name="leader_torso">
+    <inertial>
+      <origin xyz="0.36500 0.00000 -0.45600" rpy="0 0 0" />
+      <mass value="5.0000" />
+      <inertia ixx="1.151e+00" iyy="9.109e-01" izz="5.927e-01" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="yoke_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__yoke_0.stl" />
+      </geometry>
+      <material name="leader_torso_yoke_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="foot_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__foot_1.stl" />
+      </geometry>
+      <material name="leader_torso_foot_1_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="ebox_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__ebox_2.stl" />
+      </geometry>
+      <material name="leader_torso_ebox_2_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="ebox_lid_3">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__ebox_lid_3.stl" />
+      </geometry>
+      <material name="leader_torso_ebox_lid_3_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="as5600_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__as5600_4.stl" />
+      </geometry>
+      <material name="leader_torso_as5600_4_m">
+        <color rgba="0.10 0.55 0.30 1" />
+      </material>
+    </visual>
+    <visual name="post_2020_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__post_2020_5.stl" />
+      </geometry>
+      <material name="leader_torso_post_2020_5_m">
+        <color rgba="0.72 0.74 0.77 1" />
+      </material>
+    </visual>
+    <visual name="desk_6">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__desk_6.stl" />
+      </geometry>
+      <material name="leader_torso_desk_6_m">
+        <color rgba="0.55 0.42 0.30 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="leader_desk" type="fixed">
+    <parent link="leader_floor" />
+    <child link="leader_torso" />
+    <origin xyz="0.00000 0.00000 1.12000" rpy="0.00000 0.00000 0.00000" />
+  </joint>
+  <link name="leader_left_shoulder">
+    <inertial>
+      <origin xyz="-0.00350 0.02025 -0.02200" rpy="0 0 0" />
+      <mass value="0.0245" />
+      <inertia ixx="2.100e-05" iyy="1.307e-05" izz="1.293e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="shoulder_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_shoulder__shoulder_0.stl" />
+      </geometry>
+      <material name="leader_left_shoulder_shoulder_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="as5600_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_shoulder__as5600_1.stl" />
+      </geometry>
+      <material name="leader_left_shoulder_as5600_1_m">
+        <color rgba="0.10 0.55 0.30 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_shoulder_pitch" type="revolute">
+    <parent link="leader_torso" />
+    <child link="leader_left_shoulder" />
+    <origin xyz="0.06000 0.08100 0.14000" rpy="0.00000 0.00000 0.00000" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.53073" upper="0.43633" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_left_upper_arm">
+    <inertial>
+      <origin xyz="-0.00075 0.00350 -0.04450" rpy="0 0 0" />
+      <mass value="0.0225" />
+      <inertia ixx="2.790e-05" iyy="2.724e-05" izz="3.920e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="upper_arm_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_upper_arm__upper_arm_0.stl" />
+      </geometry>
+      <material name="leader_left_upper_arm_upper_arm_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="as5600_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_upper_arm__as5600_1.stl" />
+      </geometry>
+      <material name="leader_left_upper_arm_as5600_1_m">
+        <color rgba="0.10 0.55 0.30 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_shoulder_roll" type="revolute">
+    <parent link="leader_left_shoulder" />
+    <child link="leader_left_upper_arm" />
+    <origin xyz="0.00000 0.04200 -0.04000" rpy="0.00000 0.00000 0.00000" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.08727" upper="1.74533" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_left_forearm">
+    <inertial>
+      <origin xyz="0.00000 -0.00525 -0.03500" rpy="0 0 0" />
+      <mass value="0.0227" />
+      <inertia ixx="2.146e-05" iyy="2.065e-05" izz="5.718e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="forearm_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_forearm__forearm_0.stl" />
+      </geometry>
+      <material name="leader_left_forearm_forearm_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="as5600_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_forearm__as5600_1.stl" />
+      </geometry>
+      <material name="leader_left_forearm_as5600_1_m">
+        <color rgba="0.10 0.55 0.30 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_elbow_pitch" type="revolute">
+    <parent link="leader_left_upper_arm" />
+    <child link="leader_left_forearm" />
+    <origin xyz="0.00000 0.00000 -0.08500" rpy="0.00000 0.00000 0.00000" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.91986" upper="0.00000" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_left_forearm_lower">
+    <inertial>
+      <origin xyz="0.00000 0.00350 -0.02425" rpy="0 0 0" />
+      <mass value="0.0177" />
+      <inertia ixx="1.112e-05" iyy="1.047e-05" izz="2.961e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="forearm_lower_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_forearm_lower__forearm_lower_0.stl" />
+      </geometry>
+      <material name="leader_left_forearm_lower_forearm_lower_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="as5600_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_forearm_lower__as5600_1.stl" />
+      </geometry>
+      <material name="leader_left_forearm_lower_as5600_1_m">
+        <color rgba="0.10 0.55 0.30 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_forearm_roll" type="revolute">
+    <parent link="leader_left_forearm" />
+    <child link="leader_left_forearm_lower" />
+    <origin xyz="0.00000 0.00000 -0.08400" rpy="0.00000 0.00000 0.00000" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.09440" upper="2.09440" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_left_wrist">
+    <inertial>
+      <origin xyz="-0.00350 0.00075 -0.03300" rpy="0 0 0" />
+      <mass value="0.0191" />
+      <inertia ixx="1.547e-05" iyy="1.603e-05" izz="3.339e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="wrist_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_wrist__wrist_0.stl" />
+      </geometry>
+      <material name="leader_left_wrist_wrist_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="as5600_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_wrist__as5600_1.stl" />
+      </geometry>
+      <material name="leader_left_wrist_as5600_1_m">
+        <color rgba="0.10 0.55 0.30 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_wrist_pitch" type="revolute">
+    <parent link="leader_left_forearm_lower" />
+    <child link="leader_left_wrist" />
+    <origin xyz="0.00000 0.00000 -0.04600" rpy="0.00000 0.00000 0.00000" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.74533" upper="1.74533" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_left_hand">
+    <inertial>
+      <origin xyz="0.00170 0.00000 -0.03000" rpy="0 0 0" />
+      <mass value="0.0426" />
+      <inertia ixx="9.326e-05" iyy="3.173e-05" izz="6.994e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="hand_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_hand__hand_0.stl" />
+      </geometry>
+      <material name="leader_left_hand_hand_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="front_plate_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_hand__front_plate_1.stl" />
+      </geometry>
+      <material name="leader_left_hand_front_plate_1_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="as5600_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_hand__as5600_2.stl" />
+      </geometry>
+      <material name="leader_left_hand_as5600_2_m">
+        <color rgba="0.10 0.55 0.30 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_wrist_pan" type="revolute">
+    <parent link="leader_left_wrist" />
+    <child link="leader_left_hand" />
+    <origin xyz="0.00000 0.00000 -0.06200" rpy="0.00000 0.00000 0.00000" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57080" upper="0.95993" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_left_crank_a">
+    <inertial>
+      <origin xyz="0.00815 -0.00317 -0.01100" rpy="0 0 0" />
+      <mass value="0.0030" />
+      <inertia ixx="5.759e-07" iyy="5.035e-07" izz="1.553e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="crank_a_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_crank_a__crank_a_0.stl" />
+      </geometry>
+      <material name="leader_left_crank_a_crank_a_0_m">
+        <color rgba="0.20 0.21 0.23 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_crank_a" type="revolute">
+    <parent link="leader_left_hand" />
+    <child link="leader_left_crank_a" />
+    <origin xyz="0.00000 0.01300 -0.03600" rpy="-0.13233 0.00000 0.00000" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_left_finger_a">
+    <inertial>
+      <origin xyz="0.05550 0.00630 -0.02587" rpy="0 0 0" />
+      <mass value="0.0382" />
+      <inertia ixx="1.548e-05" iyy="6.553e-05" izz="5.594e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="finger_a_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_finger_a__finger_a_0.stl" />
+      </geometry>
+      <material name="leader_left_finger_a_finger_a_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_finger_a" type="revolute">
+    <parent link="leader_left_crank_a" />
+    <child link="leader_left_finger_a" />
+    <origin xyz="0.00000 0.00000 -0.02800" rpy="0.13233 0.00000 0.00000" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_left_rocker_a">
+    <inertial>
+      <origin xyz="0.00830 0.00000 -0.01400" rpy="0 0 0" />
+      <mass value="0.0030" />
+      <inertia ixx="3.671e-07" iyy="3.671e-07" izz="5.000e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="rocker_a_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_rocker_a__rocker_a_0.stl" />
+      </geometry>
+      <material name="leader_left_rocker_a_rocker_a_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_rocker_a" type="revolute">
+    <parent link="leader_left_hand" />
+    <child link="leader_left_rocker_a" />
+    <origin xyz="0.00000 0.02900 -0.03600" rpy="-0.13233 0.00000 0.00000" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_left_crank_b">
+    <inertial>
+      <origin xyz="0.00830 0.00395 -0.01100" rpy="0 0 0" />
+      <mass value="0.0030" />
+      <inertia ixx="5.611e-07" iyy="4.871e-07" izz="1.240e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="crank_b_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_crank_b__crank_b_0.stl" />
+      </geometry>
+      <material name="leader_left_crank_b_crank_b_0_m">
+        <color rgba="0.20 0.21 0.23 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_crank_b" type="revolute">
+    <parent link="leader_left_hand" />
+    <child link="leader_left_crank_b" />
+    <origin xyz="0.00000 -0.01300 -0.03600" rpy="0.13233 0.00000 0.00000" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_left_finger_b">
+    <inertial>
+      <origin xyz="0.05550 -0.00630 -0.02587" rpy="0 0 0" />
+      <mass value="0.0382" />
+      <inertia ixx="1.548e-05" iyy="6.553e-05" izz="5.594e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="finger_b_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_finger_b__finger_b_0.stl" />
+      </geometry>
+      <material name="leader_left_finger_b_finger_b_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_finger_b" type="revolute">
+    <parent link="leader_left_crank_b" />
+    <child link="leader_left_finger_b" />
+    <origin xyz="0.00000 0.00000 -0.02800" rpy="-0.13233 0.00000 0.00000" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_left_rocker_b">
+    <inertial>
+      <origin xyz="0.00830 0.00000 -0.01400" rpy="0 0 0" />
+      <mass value="0.0030" />
+      <inertia ixx="3.671e-07" iyy="3.671e-07" izz="5.000e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="rocker_b_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_left_rocker_b__rocker_b_0.stl" />
+      </geometry>
+      <material name="leader_left_rocker_b_rocker_b_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="left_rocker_b" type="revolute">
+    <parent link="leader_left_hand" />
+    <child link="leader_left_rocker_b" />
+    <origin xyz="0.00000 -0.02900 -0.03600" rpy="0.13233 0.00000 0.00000" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_right_shoulder">
+    <inertial>
+      <origin xyz="-0.00350 -0.02025 -0.02200" rpy="0 0 0" />
+      <mass value="0.0245" />
+      <inertia ixx="2.100e-05" iyy="1.307e-05" izz="1.293e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="shoulder_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_shoulder__shoulder_0.stl" />
+      </geometry>
+      <material name="leader_right_shoulder_shoulder_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="as5600_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_shoulder__as5600_1.stl" />
+      </geometry>
+      <material name="leader_right_shoulder_as5600_1_m">
+        <color rgba="0.10 0.55 0.30 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_shoulder_pitch" type="revolute">
+    <parent link="leader_torso" />
+    <child link="leader_right_shoulder" />
+    <origin xyz="0.06000 -0.08100 0.14000" rpy="0.00000 0.00000 0.00000" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.53073" upper="0.43633" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_right_upper_arm">
+    <inertial>
+      <origin xyz="-0.00075 -0.00350 -0.04450" rpy="0 0 0" />
+      <mass value="0.0225" />
+      <inertia ixx="2.790e-05" iyy="2.724e-05" izz="3.920e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="upper_arm_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_upper_arm__upper_arm_0.stl" />
+      </geometry>
+      <material name="leader_right_upper_arm_upper_arm_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="as5600_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_upper_arm__as5600_1.stl" />
+      </geometry>
+      <material name="leader_right_upper_arm_as5600_1_m">
+        <color rgba="0.10 0.55 0.30 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_shoulder_roll" type="revolute">
+    <parent link="leader_right_shoulder" />
+    <child link="leader_right_upper_arm" />
+    <origin xyz="0.00000 -0.04200 -0.04000" rpy="0.00000 0.00000 0.00000" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.74533" upper="0.08727" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_right_forearm">
+    <inertial>
+      <origin xyz="0.00000 0.00525 -0.03500" rpy="0 0 0" />
+      <mass value="0.0227" />
+      <inertia ixx="2.146e-05" iyy="2.065e-05" izz="5.718e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="forearm_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_forearm__forearm_0.stl" />
+      </geometry>
+      <material name="leader_right_forearm_forearm_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="as5600_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_forearm__as5600_1.stl" />
+      </geometry>
+      <material name="leader_right_forearm_as5600_1_m">
+        <color rgba="0.10 0.55 0.30 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_elbow_pitch" type="revolute">
+    <parent link="leader_right_upper_arm" />
+    <child link="leader_right_forearm" />
+    <origin xyz="0.00000 -0.00000 -0.08500" rpy="0.00000 0.00000 0.00000" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.91986" upper="0.00000" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_right_forearm_lower">
+    <inertial>
+      <origin xyz="0.00000 -0.00350 -0.02425" rpy="0 0 0" />
+      <mass value="0.0177" />
+      <inertia ixx="1.112e-05" iyy="1.047e-05" izz="2.961e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="forearm_lower_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_forearm_lower__forearm_lower_0.stl" />
+      </geometry>
+      <material name="leader_right_forearm_lower_forearm_lower_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="as5600_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_forearm_lower__as5600_1.stl" />
+      </geometry>
+      <material name="leader_right_forearm_lower_as5600_1_m">
+        <color rgba="0.10 0.55 0.30 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_forearm_roll" type="revolute">
+    <parent link="leader_right_forearm" />
+    <child link="leader_right_forearm_lower" />
+    <origin xyz="0.00000 -0.00000 -0.08400" rpy="0.00000 0.00000 0.00000" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.09440" upper="2.09440" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_right_wrist">
+    <inertial>
+      <origin xyz="-0.00350 -0.00075 -0.03300" rpy="0 0 0" />
+      <mass value="0.0191" />
+      <inertia ixx="1.547e-05" iyy="1.603e-05" izz="3.339e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="wrist_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_wrist__wrist_0.stl" />
+      </geometry>
+      <material name="leader_right_wrist_wrist_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="as5600_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_wrist__as5600_1.stl" />
+      </geometry>
+      <material name="leader_right_wrist_as5600_1_m">
+        <color rgba="0.10 0.55 0.30 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_wrist_pitch" type="revolute">
+    <parent link="leader_right_forearm_lower" />
+    <child link="leader_right_wrist" />
+    <origin xyz="0.00000 -0.00000 -0.04600" rpy="0.00000 0.00000 0.00000" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.74533" upper="1.74533" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_right_hand">
+    <inertial>
+      <origin xyz="0.00170 0.00000 -0.03000" rpy="0 0 0" />
+      <mass value="0.0426" />
+      <inertia ixx="9.326e-05" iyy="3.173e-05" izz="6.994e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="hand_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_hand__hand_0.stl" />
+      </geometry>
+      <material name="leader_right_hand_hand_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="front_plate_1">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_hand__front_plate_1.stl" />
+      </geometry>
+      <material name="leader_right_hand_front_plate_1_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="as5600_2">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_hand__as5600_2.stl" />
+      </geometry>
+      <material name="leader_right_hand_as5600_2_m">
+        <color rgba="0.10 0.55 0.30 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_wrist_pan" type="revolute">
+    <parent link="leader_right_wrist" />
+    <child link="leader_right_hand" />
+    <origin xyz="0.00000 -0.00000 -0.06200" rpy="0.00000 0.00000 0.00000" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.95993" upper="1.57080" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_right_crank_a">
+    <inertial>
+      <origin xyz="0.00815 0.00317 -0.01100" rpy="0 0 0" />
+      <mass value="0.0030" />
+      <inertia ixx="5.759e-07" iyy="5.035e-07" izz="1.553e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="crank_a_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_crank_a__crank_a_0.stl" />
+      </geometry>
+      <material name="leader_right_crank_a_crank_a_0_m">
+        <color rgba="0.20 0.21 0.23 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_crank_a" type="revolute">
+    <parent link="leader_right_hand" />
+    <child link="leader_right_crank_a" />
+    <origin xyz="0.00000 -0.01300 -0.03600" rpy="0.13233 0.00000 0.00000" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_right_finger_a">
+    <inertial>
+      <origin xyz="0.05550 -0.00630 -0.02587" rpy="0 0 0" />
+      <mass value="0.0382" />
+      <inertia ixx="1.548e-05" iyy="6.553e-05" izz="5.594e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="finger_a_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_finger_a__finger_a_0.stl" />
+      </geometry>
+      <material name="leader_right_finger_a_finger_a_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_finger_a" type="revolute">
+    <parent link="leader_right_crank_a" />
+    <child link="leader_right_finger_a" />
+    <origin xyz="0.00000 -0.00000 -0.02800" rpy="-0.13233 0.00000 0.00000" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_right_rocker_a">
+    <inertial>
+      <origin xyz="0.00830 0.00000 -0.01400" rpy="0 0 0" />
+      <mass value="0.0030" />
+      <inertia ixx="3.671e-07" iyy="3.671e-07" izz="5.000e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="rocker_a_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_rocker_a__rocker_a_0.stl" />
+      </geometry>
+      <material name="leader_right_rocker_a_rocker_a_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_rocker_a" type="revolute">
+    <parent link="leader_right_hand" />
+    <child link="leader_right_rocker_a" />
+    <origin xyz="0.00000 -0.02900 -0.03600" rpy="0.13233 0.00000 0.00000" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_right_crank_b">
+    <inertial>
+      <origin xyz="0.00830 -0.00395 -0.01100" rpy="0 0 0" />
+      <mass value="0.0030" />
+      <inertia ixx="5.611e-07" iyy="4.871e-07" izz="1.240e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="crank_b_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_crank_b__crank_b_0.stl" />
+      </geometry>
+      <material name="leader_right_crank_b_crank_b_0_m">
+        <color rgba="0.20 0.21 0.23 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_crank_b" type="revolute">
+    <parent link="leader_right_hand" />
+    <child link="leader_right_crank_b" />
+    <origin xyz="0.00000 0.01300 -0.03600" rpy="-0.13233 0.00000 0.00000" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_right_finger_b">
+    <inertial>
+      <origin xyz="0.05550 0.00630 -0.02587" rpy="0 0 0" />
+      <mass value="0.0382" />
+      <inertia ixx="1.548e-05" iyy="6.553e-05" izz="5.594e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="finger_b_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_finger_b__finger_b_0.stl" />
+      </geometry>
+      <material name="leader_right_finger_b_finger_b_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_finger_b" type="revolute">
+    <parent link="leader_right_crank_b" />
+    <child link="leader_right_finger_b" />
+    <origin xyz="0.00000 -0.00000 -0.02800" rpy="0.13233 0.00000 0.00000" />
+    <axis xyz="-1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+  <link name="leader_right_rocker_b">
+    <inertial>
+      <origin xyz="0.00830 0.00000 -0.01400" rpy="0 0 0" />
+      <mass value="0.0030" />
+      <inertia ixx="3.671e-07" iyy="3.671e-07" izz="5.000e-08" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual name="rocker_b_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_right_rocker_b__rocker_b_0.stl" />
+      </geometry>
+      <material name="leader_right_rocker_b_rocker_b_0_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="right_rocker_b" type="revolute">
+    <parent link="leader_right_hand" />
+    <child link="leader_right_rocker_b" />
+    <origin xyz="0.00000 0.02900 -0.03600" rpy="-0.13233 0.00000 0.00000" />
+    <axis xyz="1 0 0" />
+    <limit lower="0.00000" upper="0.83444" effort="0.5" velocity="6.0" />
+    <dynamics damping="0.0" friction="0.0" />
+  </joint>
+</robot>
