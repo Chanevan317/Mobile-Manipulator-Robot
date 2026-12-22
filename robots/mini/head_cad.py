@@ -20,7 +20,7 @@ from lib import box
 from hw import screw_cut
 
 W_TOP = 3.0                  # build_mini W: pan holder grow under the top wall
-PAN_C = -(W_TOP + 18.7 + 0.5) - 0.8      # pan servo centre z in N (build_mini Mp, arm-frame convention: -0.8 along the shaft)
+PAN_C = -(W_TOP + 18.7 + 0.5) - 0.8      # pan servo centre z in N (output face 4.3 under the top: 1.9 under the top wall; build_mini v25 takes Sp from here)
 TZ = 27.0                    # tilt axis over the torso top
 FLANGE_R, FLANGE_GAP = 28.0, 0.8   # neck flange over the torso top: radius, gap (bump stop for the pan servo's shaft)
 CAM = dict(x=(-15.1, 15.1), y=(-44.75, 44.75), z=12.5)   # Gemini 2 body round its centre (x back..front glass, y ends, +-z)
@@ -44,6 +44,52 @@ def neck():
     body = union([disc, riser, cs])
     cut = union([cc, sv(St), sv(Sp), xf(LD.horn_cut(OUT_F, 40.0, LD.HORN_SCREW), Sp)])   # 4 x M3 x 6, screw channels open upward
     return body - cut
+
+
+HOLD_BOT = 4.0    # holder sleeve reaches this far past the socket-end rim (servo frame z RIM + HOLD_BOT)
+PAN_IN = 11.0     # v25c: the servo comes up this far in front of its seat, then slides back
+
+
+def pan_holder():
+    """v25 (2026-12-22, user: "how do I insert the head servo, there is no entry ... the shaft is not facing up, it is
+    completely closed"): the torso's old holder had the servo upside down (output down) in a closed box. Now (N frame, mm,
+    output UP, Sp as the neck uses): a sleeve under the top wall, OPEN AT THE BOTTOM: the servo goes in from below,
+    output first (sockets down, cables straight down), and its output end stops on a 2 mm lip (the top wall + collar).
+    2 x M2 x 6 from ABOVE through the top wall into the output face's case holes (before the neck goes on; the heads sit
+    in 2 holes just outside the neck flange). Front half OPEN (a U): the shell prints on its back, so every face of the
+    holder grows straight up (no bridge, no support).
+    Returns (solid, cut) in N; the caller intersects the solid with the shell's inside and joins it to the back wall."""
+    s = xf(bx(-35.2 - 3.0, 13.5, -12.4 - 3.0, 12.4 + 3.0, -21.0, AC.RIM + HOLD_BOT), Sp)
+    play = AC.LD.CLAMP_PLAY
+    front = xf(bx(0.0, 30.0, -12.4 - play, 12.4 + play, -18.6, AC.RIM + 40.0), Sp)   # up to the neck cut: no lip ring in front
+    # sleeve (arm_cad.sleeve_output_cut, but swept from just past the case's output end: its narrow top (y +-10, to z
+    # -18.4) must pass every layer below it on the way out; from the rim only, it caught on a 1.5 mm step; -18.8: the
+    # 0.1 mm layers then start on the rim plane z -15.9, no slivers)
+    # v25c (2026-12-22, user: "2 screws are not enough ... have the bottom of the servo also covered and screwed, make a small
+    # gap at the top for the servo to be inserted, a gap from the curving inward wall"): the sleeve is now CLOSED at the
+    # bottom under the servo's back half (a 4 mm floor, 2 x M2 x 6 from below into the socket face's case holes at
+    # x -32.8). Way in: the servo comes up from below PAN_IN mm in front of its seat (past the floor), then slides back
+    # onto it. The space for that L-shaped path is cut out of the holder, the top wall and the curved front wall (the
+    # small gap in front of the neck hole).
+    rot = [[0, 0, -1, 0], [0, 1, 0, 0], [1, 0, 0, 0]]          # servo x -> sweep z (exit +1 = toward the front)
+    unrot = [[0, 0, 1, 0], [0, 1, 0, 0], [-1, 0, 0, 0]]
+    slide = AC.sweep(AC.SERVO.transform(rot), +1, -36.0, 11.0 + PAN_IN, c=play, cz=play).transform(unrot)
+    drop = AC.sweep(AC.SERVO, +1, -26.0, AC.RIM + 60.0, c=play, cz=play).translate((PAN_IN, 0.0, 0.0))
+    c = [slide, drop, cyl(12.0, -40.0, -AC.RIM, hole=True)]
+    for (x, y) in [(-29.0, 10.25), (-29.0, -10.25)]:          # output-face case holes, screws from above (head on a 2 mm lip)
+        c.append(AC.case_screw((x, y, -AC.RIM - 0.1 - 2.0), (0, 0, 1), None, cb=30.0))
+    for (x, y) in [(-32.8, 10.25), (-32.8, -10.25)]:                       # socket-face case holes (-32.8, +-10.25), screws from below
+        c.append(AC.case_screw((x, y, AC.RIM + play + 2.0), (0, 0, -1), None, cb=30.0))
+    c.append(cyl(21.5, -30.0, -18.6, hole=True))             # neck disc (r 20) turns down to the horn face: as the top-wall hole
+    # v25b (2026-12-22, user: "I don't see any holes for the screws"): the sweep above cleared the plastic over the whole
+    # case outline, so the 2 mm lip under the screw heads was gone (the case top sits 2.9 mm below the roof there: the
+    # head hole ran straight into that gap). Put back a pad (r 2.8, nothing of the servo's top is within 3 mm of the holes)
+    # from the roof down to 0.1 mm over the case: the heads seat on it, and it stops the servo going up.
+    pads = []
+    for (x, y) in [(-29.0, 10.25), (-29.0, -10.25)]:
+        pad = cyl(2.8, -19.0, -AC.RIM - 0.1, x=x, y=y)
+        pads.append(pad - AC.case_screw((x, y, -AC.RIM - 0.1 - 2.0), (0, 0, 1), None, cb=30.0))
+    return s, union([xf(union(c) - union(pads), Sp), front])
 
 
 def fork():

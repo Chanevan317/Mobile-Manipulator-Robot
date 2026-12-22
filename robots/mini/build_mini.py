@@ -168,7 +168,7 @@ joint('lift', 'prismatic', 'column', 'carriage', (0, 0, STOP + PH / 2), axis='0 
 # Printed parts: PLA, mass = volume x RHO_PRINT (repo estimate, ~60 % effective fill; the real 4 walls / 15 % prints lighter).
 sys.path.insert(0, os.path.join(REPO, 'mobile_manipulator_description', 'generator'))
 import servo as _SV
-SERVO = _SV.servo_solid().scale((0.001, 0.001, 0.001))      # shaft = z, horn +z (19.4 mm), idler -z (20.2), body toward -x (35.2), +x 10.2, y +-12.4
+SERVO = _SV.servo_solid().scale((0.001, 0.001, 0.001))      # shaft = z, OUTPUT -z (joint.py; v25 fix: this said horn +z), sockets / idler +z, body toward -x (35.2), +x 10.2, y +-12.4
 S_M, RHO, W = 0.055, 781.0, 0.003                            # servo kg, printed kg/m3, wall
 CASE = 0.0187                                                # case face on each side of the shaft axis (horn / idler faces)
 CH0, CH1 = 0.0225, 0.0265                                    # clevis cheek planes (axial) over the horn / idler
@@ -228,8 +228,19 @@ ZSL = 0.050                                            # height where the full d
 TDB = 0.014 + 0.048 + (TZ0 + 0.014 + 0.016) / 0.066 * 0.030   # depth at the bottom: on the old front slope (62 at TZ0 -0.030)
 RT = 0.014
 def torso_solid(r):                                    # hull of spheres (radius r) on the profile's corners: r = RT outside, RT - WT inside
-    pts = [(RT, TZ0 + RT), (TDB - RT, TZ0 + RT), (TD - RT, ZSL), (TD - RT, TZ1 - RT), (RT, TZ1 - RT)]
-    return R.batch_hull([R.sphere(r, 24).translate((x, y, z)) for x, z in pts for y in (-TW + RT, TW - RT)])
+    # v25 (2026-12-22, user: "flat surface for the back wall ... print without supports"): the shell prints on its back, and
+    # the rounded back edges needed ~5400 mm2 of support. Now the back corners are discs on the back plane (x 0 outside,
+    # WT inside): a flat back with square back edges, rounded everywhere else as before.
+    x0 = RT - r                                        # 0 outside, WT inside
+    pts = [(TDB - RT, TZ0 + RT), (TD - RT, ZSL), (TD - RT, TZ1 - RT)]
+    # v25e (2026-12-22, user: "shall we have the rounded inward wall? they require support"): the front edges (front-top,
+    # front-sides, the lower slope) were rounds; inside, they curve toward flat just under the front wall, which is the
+    # print's roof. Now x-axis discs instead of spheres: square front edges (inside and out), the front-to-back rounds stay.
+    # The lower slope's bottom corner stays a sphere: squared, its inside overhung (~700 mm2); round, it is steep enough.
+    sph = [(R.sphere(r, 24).translate((x, y, z)) if k == 0 else cyl('x', (0, y, z), r, x - 0.001, x + r))
+           for k, (x, z) in enumerate(pts) for y in (-TW + RT, TW - RT)]
+    disc = [cyl('x', (0, y, z), r, x0, RT) for z in (TZ0 + RT, TZ1 - RT) for y in (-TW + RT, TW - RT)]
+    return R.batch_hull(sph + disc)
 INNER = torso_solid(RT - WT)
 # servo boards on the side walls (v18, see the servo boards below): plate x / z, wall-side face |y|, peg centre
 BRD_X, BRD_Z = (0.0405, 0.0825), (0.0285, 0.0795)
@@ -238,23 +249,44 @@ BRD_YF = TW - WT - 0.004                               # plate face on the 4 mm 
 def board_corner(sy):                                  # front corner opening: the board + plate slide out forward
     return box(0.070, TD + 0.02, *sorted((sy * 0.0555, sy * (BRD_YF + 0.0002))), BRD_Z[0] - 0.0005, BRD_Z[1] + 0.0005)
 shell = torso_solid(RT) - INNER
-win = prism(rrect(ZSL + 0.006, TZ1 - 0.016, -TW + 0.014, TW - 0.014, 0.012), TD - 0.010, TD + 0.010).transform(np.array([[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]], float))
+# v25 (print without support, on the back): the window reaches |y| 79.5 (was 71). The side rims hung 11.6 mm over the
+# inside (+ the inner round); out there the inner round itself is steeper than 45 deg, so what is left prints as is.
+# (A chamfer under them, like the top rim's, would hit the servo boards' slide-out and the shoulder gears.)
+WIN_Y = 0.0795
+WIN_R = 0.004                                          # corner radius (was 12: at the top corners the chamfer opened the wall's inner round)
+win = prism(rrect(ZSL + 0.006, TZ1 - 0.016, -WIN_Y, WIN_Y, WIN_R), TD - 0.010, TD + 0.010).transform(np.array([[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]], float))
 shell = shell - win
 # v13 (user: "why did you cover the part below the servos, we need to handle the parts inside"): the sloped lower front is OPEN too,
 # one opening from a 12 mm lip over the floor up into the chest window -> servo boards / USB hub reachable from the front
 LOW = prism(rrect(TZ0 + 0.012, ZSL + 0.020, -TW + 0.014, TW - 0.014, 0.010), 0.045, TD + 0.010).transform(np.array([[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]], float))
 shell = shell - LOW
+# the top rim's 45 deg-ish chamfer surface (CHAMF below; the shoulder blocks are cut to it too, v25)
+_T = np.array([[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]], float)
+_d = 0.013
+taper = R.batch_hull([prism(rrect(ZSL + 0.006, TZ1 - 0.016, -WIN_Y, WIN_Y, WIN_R), TD - WT - 0.0005, TD - WT + 0.0001).transform(_T),   # v25: front outline AT the wall's inner face (to TD + 1 the hull started 2.3 mm up: a flat strip)
+                      prism(rrect(ZSL + 0.006 - _d, TZ1 - 0.016 + _d, -WIN_Y - _d, WIN_Y + _d, WIN_R + _d), TD - WT - 1.25 * _d - 0.001, TD - WT - 1.25 * _d).transform(_T)])   # v25: 39 deg (45 was on the limit)
 for sy in (1, -1):                                     # side-wall opening round the shoulder axis (the shoulder's web turns in it)
     shell = shell - cyl('y', (SHX, 0, SHZ), 0.028, -TW - 0.01, TW + 0.01)
-shell = shell - prism(rrect(0.016, TDB - 0.016, TZ0 + 0.016, SHZ - 0.045, 0.010), -TW - 0.01, TW + 0.01).transform(np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0]], float))   # side windows (v7)
+# v25: the side holes' front edge hangs over the hole (print on the back): teardrop toward +x, cut off at x 88 (the circle's
+# own front; the flat left is a 23 mm bridge across the wall)
+shell = shell - (R.batch_hull([cyl('y', (SHX, 0, SHZ), 0.028, -TW - 0.01, TW + 0.01, 96),
+                               cyl('y', (SHX + 0.028 * math.sqrt(2), 0, SHZ), 0.0002, -TW - 0.01, TW + 0.01)]) ^ box(0, SHX + 0.028, -1, 1, 0, 1))
+# side windows (v7). v25: the front edge is a 45 deg point (was a rounded rectangle): the shell prints on its back, so the
+# window's front edge was a 63 mm bridge; now each side of the point grows at 45 deg (no support)
+_wz0, _wz1, _wx1 = TZ0 + 0.016, SHZ - 0.045, TDB - 0.016
+_wxa = _wx1 - 1.2 * (_wz1 - _wz0) / 2              # 40 deg off the print direction (45 is on the limit)
+_wcs = m3.CrossSection([[(0.016, _wz0), (_wxa, _wz0), (_wx1, (_wz0 + _wz1) / 2), (_wxa, _wz1), (0.016, _wz1)]])
+shell = shell - prism(_wcs, -TW - 0.01, TW + 0.01).transform(np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0]], float))
 shell = shell - cyl('z', (PANX, 0, 0), 0.0215, TZ1 - 0.01, TZ1 + 0.01)    # pan horn hole in the top
 shell = shell - cyl('z', (0.050, 0.069, 0), 0.007, TZ0 - 0.01, TZ0 + 0.01)   # cable hole in the floor (from the drag chain)
 # spare mounts (user 2026-12-18, DC-DC removed: "screw holders on each bottom side in case we add something later"): per
 # side 4 bosses (r 3.5, 5 mm over the floor) with M3 insert holes (blind, floor stays closed), pattern 20 x 16 mm at
 # x 44 / 64, |y| 4 / 20 (v18: in front of the USB hub, clear of the drag-chain cable)
 SPARE = [(x, sy * 0.020) for x in (0.044, 0.064) for sy in (1, -1)]   # v24: the 4 at |y| 4 went under the head board's rail
-shell = shell + R.batch_boolean([cyl('z', (x, y, 0), 0.0035, TZ0 + 0.001, TZ0 + WT + 0.005) for x, y in SPARE], m3.OpType.Add) ^ torso_solid(RT)
-shell = shell - R.batch_boolean([cyl('z', (x, y, 0), 0.00215, TZ0 + WT + 0.005 - 0.0057, TZ0 + WT + 0.006) for x, y in SPARE], m3.OpType.Add)
+def tear(x, y, r, h0, h1, sx):                         # v25: z cylinder with a 45 deg point toward sx * x (teardrop: the shell
+    return R.batch_hull([cyl('z', (x, y, 0), r, h0, h1), cyl('z', (x + sx * r * math.sqrt(2), y, 0), 0.0002, h0, h1)])   # prints on its back)
+shell = shell + R.batch_boolean([tear(x, y, 0.0035, TZ0 + 0.001, TZ0 + WT + 0.005, -1) for x, y in SPARE], m3.OpType.Add) ^ torso_solid(RT)
+shell = shell - R.batch_boolean([tear(x, y, 0.00215, TZ0 + WT + 0.005 - 0.0057, TZ0 + WT + 0.006, 1) for x, y in SPARE], m3.OpType.Add)
 FRAME = (prism(rrect(ZSL + 0.003, TZ1 - 0.013, -TW + 0.011, TW - 0.011, 0.014), TD - 0.001, TD + 0.0005).transform(
         np.array([[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]], float)) - win - box(TD - 0.01, TD + 0.01, -TW, TW, ZSL, ZSL + 0.016) - board_corner(1) - board_corner(-1))   # U frame: no bottom bar; v21: printed WITH the shell
 # v5 (user: no belts to buy; shoulders close to / a little inside the torso): PRINTED spur gears 20T : 40T, module 1 (PETG),
@@ -352,14 +384,32 @@ for k, sy in enumerate((1, -1)):
     seats = [cyl('y', (SHX, 0, SHZ), 0.026075, *sorted((sy * r0, sy * r1))) + cyl('y', (SHX, 0, SHZ), AC.LIP_R / 1000, *sorted((sy * (r0 - 0.003 if r0 < 0.06 else r1), sy * (r0 if r0 < 0.06 else r1 + 0.003))))
              for r0, r1 in RIBS]
     # v18: 1 mm notch in the inner web's gusset corner for the wall-mounted servo board (+0.5 mm round the board)
-    blk = blk - box(BRD_XC - 0.017, BRD_XC + 0.017, *sorted((sy * (BRD_YF - 0.0265), sy * (BRD_YF - 0.004))), BRD_ZC - 0.0215, BRD_ZC + 0.0215)
-    cuts = [cyl('x', (0, sy * by, PZ + bz), 0.0032, WT - 0.001, WT + 0.0105) for by, bz in BOLTS]      # M5 insert holes (6.4 mm, 10 deep)
+    # v25 (2026-12-22): the notch started 4 mm deeper than the board (|y| 52.1) and cut away the lower half of the servo
+    # sleeve's output lip, where the servo's 2 x M2 case screws go: now it starts at |y| 56.05, just past the inner part's
+    # joint face (the lip then lies flat on the print bed; the board stays 0.1 mm clear)
+    blk = blk - box(BRD_XC - 0.017, BRD_XC + 0.017, *sorted((sy * (BRD_YF - 0.02255), sy * (BRD_YF - 0.004))), BRD_ZC - 0.0215, BRD_ZC + 0.0215)
+    cuts = [R.batch_hull([cyl('x', (0, sy * by, PZ + bz), 0.0032, WT - 0.001, WT + 0.0105), cyl('x', (0, sy * by - sy * 0.0032 * math.sqrt(2), PZ + bz), 0.0002, WT - 0.001, WT + 0.0105)])
+            for by, bz in BOLTS]      # M5 insert holes (6.4 mm, 10 deep); v25 teardrop toward the print's up (-y on the left)
     if sy > 0:                                         # chain bracket: 2 x M3 x 10 from behind into inserts in the back plate (+ bosses)
         for zc in (PZ - 0.009, PZ + 0.009):
             blk = blk + (cyl('x', (0, 0.0695, zc), 0.0040, WT, WT + 0.010) ^ INNER ^ INNER.translate((0, -sy * BLK_PLAY, 0)))
             cuts.append(cyl('x', (0, 0.0695, zc), 0.00215, WT - 0.001, WT + 0.0062))
     blk = blk - R.batch_boolean(cuts, m3.OpType.Add)
-    printed(tor, f'shoulder_block_{k}', blk - seats[0] - seats[1] - ac_solid(AC.shoulder_seat_cut(), sy))
+    # v25: the shell's top-rim chamfer now runs over the blocks too (|y| <= 79.5, was 47): the block's top-front corner
+    # (filler above the 40 T gear) is cut to the same 39 deg surface, 0.4 mm below it
+    blk = blk - (box(TD - WT - 1.25 * _d - 0.001, TD, *sorted((sy * 0.001, sy * 0.0805)), ZSL + 0.004, TZ1) - taper.translate((0, 0, -0.0004)))
+    # v25: 0.8 mm 45 deg lead-in round the sleeve's mouth (the servo slides in from the torso's centre side, sockets first out)
+    _sec = AC.CS([q for q in AC.SERVO.slice(0.0).to_polygons() if __import__('joint')._sarea(q) > 0])
+    _lc, _ch = AC.LD.CLAMP_PLAY, AC.LD.CLAMP_LEAD
+    mouth = ac_solid(AC.xf((_sec.offset(_lc + _ch, circular_segments=16).extrude(1.0).translate((0, 0, 18.7))
+                            + _sec.offset(_lc, circular_segments=16).extrude(0.01).translate((0, 0, 18.7 - _ch - 0.005))).hull(), AC.F_S1()), sy)
+    full = blk - seats[0] - seats[1] - ac_solid(AC.shoulder_seat_cut(), sy) - mouth
+    # v25 (2026-12-22): tried splitting the block in two at the gear slot (support-free, joined by 3 x M3); user: "keep them
+    # together ... support is fine for this one" (the two bearing seats stay coaxial in one part). One piece, as before.
+    # the servo's output boss sticks out past the case's rounded front end (z 99.5..105.4, last 2.8 mm): the sleeve wrapped
+    # under it, so the servo caught 0.5-2 mm into its slide out: open that strip straight through to the sleeve's centre end
+    full = full - box(0.0498, 0.0702, *sorted((sy * 0.017, sy * 0.0535)), 0.0848, 0.1058)
+    printed(tor, f'shoulder_block_{k}', max(full.decompose(), key=lambda x: x.volume()))
 def board_socket(sy):                                  # follower dovetail profile (depth d from the plate face into the strip, half-width w)
     pts = [(-1.0, -8.15), (1.0, -8.15), (2.6, -9.25), (4.0, -9.25), (4.0, 9.25), (2.6, 9.25), (1.0, 8.15), (-1.0, 8.15)]
     cs = m3.CrossSection([[(sy * (BRD_YF + d / 1000.0), BRD_ZC + w / 1000.0) for d, w in pts]])   # (y, z), extruded along x
@@ -400,27 +450,50 @@ def head_socket():
     return R.extrude(cs, 0.1).transform(np.array([[0, 0, 1, HB_XC - 0.00915], [1, 0, 0, 0], [0, 1, 0, 0]], float))
 _rx0 = HB_XC - 0.00915 - 0.003
 _rh = HB_ZF - TZ0                                      # rail height from the floor's underside (fused with the floor)
-hb_rail = R.batch_hull([box(_rx0, HB_X[1], -0.0125, 0.0125, TZ0, HB_ZF), box(_rx0 - (HB_ZF - TZ0 - WT), HB_X[1], -0.0125, 0.0125, TZ0, TZ0 + WT)]) ^ torso_solid(RT)
+# v25: back ramp 42 deg off the print direction (45 was on the support limit; flatter hits the USB hub)
+hb_rail = R.batch_hull([box(_rx0, HB_X[1], -0.0125, 0.0125, TZ0, HB_ZF), box(_rx0 - 1.12 * (HB_ZF - TZ0 - WT), HB_X[1], -0.0125, 0.0125, TZ0, TZ0 + WT)]) ^ torso_solid(RT)
 shell = (shell + hb_rail) - head_socket()
 HB_SLOTS = [box(0.042, 0.054, -0.034, -0.026, TZ0 - 0.01, TZ0 + 0.01)]
 shell = shell - R.batch_boolean(HB_SLOTS, m3.OpType.Add)
-Mp = place((0, 0, 1), (-1, 0, 0), (PANX, 0, TZ1 - W - 0.0187 - 0.0005)); servo_in(tor, 'pan_servo', Mp)   # v21: body to the back (head v5)
-pb = env(Mp).bounding_box()                            # pan servo holder: sleeve + hangers to the top wall (case screws from below)
-# v21 (print CAD): the holder is part of the shell; a filler joins its back to the back wall, so with the shell printed on its
-# back the holder grows from the back wall (no overhang)
+# v25 (2026-12-22, user: "how do I insert the head servo, there is no entry ... the shaft is not facing up, it is completely
+# closed"): v21-v24 placed the pan servo with this file's SERVO "+z = horn" comment, which is wrong (the model's output is
+# -z, joint.py): the output pointed DOWN, inside a box closed on every side (no way in, horn buried). Now the servo and its
+# holder come from head_cad (the frame the neck uses: output up): a sleeve open at the bottom (servo in from below,
+# output first), front half open, 2 x M2 x 6 from above through the top wall (head_cad.pan_holder)
+import head_cad as HC
+_Sp = np.array(HC.Sp, float); Mp = np.hstack([_Sp[:3, :3], (_Sp[:3, 3] / 1000.0 + [PANX, 0, TZ1])[:, None]])
+servo_in(tor, 'pan_servo', Mp)
+_hs, _hc = [m_.scale((0.001,) * 3).translate((PANX, 0, TZ1)) for m_ in HC.pan_holder()]
+pb = _hs.bounding_box()
 # v22 (FEA, 50 N down on the camera: SF 1.3 where the holder's front hanger met the top wall at the pan hole's edge): a 6 mm
 # collar under the top wall round the hole (between the shoulder blocks, |y| <= 18.5) spreads the head's load and backs the
 # neck's bump-stop flange
 collar = (box(PANX - 0.034, PANX + 0.034, -0.0185, 0.0185, TZ1 - WT - 0.006, TZ1 - WT + 0.001) - cyl('z', (PANX, 0, 0), 0.0215, TZ1 - 0.05, TZ1 + 0.01))
-ph = ((env(Mp) + box(pb[3] - 0.014, pb[3], pb[1], pb[4], pb[2], TZ1 - WT + 0.001) + box(WT - 0.0005, pb[0] + 0.001, pb[1], pb[4], pb[2], TZ1 - WT + 0.001) + collar) ^ INNER) - SERVO.transform(Mp)
+# holder + filler to the back wall (the shell prints on its back: the holder grows from it) + collar
+ph = (_hs + box(WT - 0.0005, pb[0] + 0.001, pb[1], pb[4], pb[2], TZ1 - WT + 0.001) + collar) ^ INNER
 # v21 (print CAD): the shell prints on its back, so the front rim round the window hangs over the inside: a 45 deg chamfer
 # under it (inside, between the shoulder blocks |y| < 47 mm) makes the top rim print without support
-_T = np.array([[0, 0, 1, 0], [0, 1, 0, 0], [1, 0, 0, 0]], float)
-_d = 0.013
-taper = R.batch_hull([prism(rrect(ZSL + 0.006, TZ1 - 0.016, -TW + 0.014, TW - 0.014, 0.012), TD - WT - 0.0005, TD + 0.001).transform(_T),
-                      prism(rrect(ZSL + 0.006 - _d, TZ1 - 0.016 + _d, -TW + 0.014 - _d, TW - 0.014 + _d, 0.012 + _d), TD - WT - _d - 0.001, TD - WT - _d).transform(_T)])
-CHAMF = ((INNER ^ box(TD - WT - _d, TD, -0.047, 0.047, ZSL + 0.004, TZ1)) - taper - win - board_corner(1) - board_corner(-1))
-_sh = shell + FRAME + ph + CHAMF
+CHAMF_Y = 0.0795                                       # v25: was 0.047 (between the shoulder blocks)
+CHAMF = ((torso_solid(RT) ^ box(TD - WT - 1.25 * _d, TD, -CHAMF_Y, CHAMF_Y, ZSL + 0.004, TZ1)) - taper - win - LOW - board_corner(1) - board_corner(-1))   # v25: into the wall (^ INNER left a crack on the wall's face)
+# v25: lower front lip: its inner round hung over the floor (print on the back); a 50 deg ramp behind it, top at the lip's
+# top (z 28: the head board's plate, bottom 28.5, still slides out over it)
+_lz = TZ0 + 0.012
+LIPW = R.batch_hull([box(0.0795 - 1.2 * (_lz - TZ0 - WT), TDB, -WIN_Y, WIN_Y, TZ0, TZ0 + WT + 0.0002),
+                     box(0.0795, TDB, -WIN_Y, WIN_Y, TZ0, _lz)]) ^ torso_solid(RT)   # into the wall (^ INNER left a crack on its face); ramp starts at x 68: clear of the spare bosses' insert holes (x 64 + 2.2)
+# v25: the top hole for the neck (r 21.5) as a teardrop pointing forward, cut off at r 26 (under the neck's r 28 flange):
+# its front edge hung over the hole (print on the back)
+TEAR = R.batch_hull([cyl('z', (PANX, 0, 0), 0.0215, TZ1 - WT - 0.0065, TZ1 + 0.01, 96),
+                     cyl('z', (PANX + 0.0215 * math.sqrt(2), 0, 0), 0.0002, TZ1 - WT - 0.0065, TZ1 + 0.01)]) ^ box(0, PANX + 0.026, -0.03, 0.03, 0, 1)
+# v25d (2026-12-22, user: "the line at the shoulder opening on the torso is so thin, maybe not worth keeping"): tried
+# cutting the side wall away above each shoulder hole. That strip is the top wall's curved edge flange: without it a 20 N
+# front-back bump on the head went from SF 5.2 to 1.2-1.3 (capacity 98 -> 25 N, at the free edge x 40-44, |y| 79). Kept.
+# v25e: with square front edges, the front wall beside the window (|y| 79.5 .. 82.6) was a 3 mm flat ceiling in the print
+# (the front is the print's roof). A 50 deg chamfer in the inside front-side corner, ending at the window's edge.
+_ci = TD - WT
+SIDECH = R.batch_boolean([R.batch_hull([box(_ci - 0.0037, _ci + 0.0001, *sorted((sy * (TW - WT - 0.0001), sy * (TW - WT + 0.001))), ZSL, TZ1),
+                                        box(_ci - 0.0001, _ci + 0.0001, *sorted((sy * WIN_Y, sy * (TW - WT + 0.001))), ZSL, TZ1)])
+                          for sy in (1, -1)], m3.OpType.Add) ^ torso_solid(RT)
+_sh = (shell + FRAME + ph + CHAMF + LIPW + SIDECH) - _hc - TEAR                 # v25: the holder's cut also opens the case-screw holes in the top wall
 printed(tor, 'shell', max(_sh.decompose(), key=lambda x: x.volume()))   # drop a 0.1 mm3 sliver left by the pan servo cut
 # servo boards (user 2026-12-18: one Waveshare board + its own supply PER ARM). v18 (user: "what about having them on the
 # torso wall inside? ... opening at left and right back for data cable and power cable"): each board on its SO-101

@@ -41,7 +41,8 @@ See `print_list.csv` (sizes, orientation, support). Both parts print with the fa
 
 ## Build order
 
-1. Pan servo into its holder under the torso's top wall (servo case screws), output up through the top hole.
+1. Pan servo pushed up from below ~1 cm in front of its place (output up through the top hole, sockets down), then slid
+   back onto the holder's floor. 4 x M2 x 6: 2 from above (small holes behind the top hole), 2 from below through the floor.
 2. Neck on the pan horn: 4 x M3 x 6 down the 4 channels in the neck (long hex key). Do this **before** the tilt servo
    goes in: the servo covers the channels.
 3. Tilt servo into the neck's clamp, rear end first (4 x M2 x 6 case screws), cable sockets toward +y (the robot's left).

@@ -31,8 +31,10 @@ outside, so the bearing stops against it). Press on the outer ring only.
 ![](img/t3_servo.png)
 
 1. Slide the shoulder pitch servo (ID **1**) into its sleeve from the inside, cable sockets toward the robot's middle.
-   2 × M2 × 6 through the lip into the output face.
-2. Screw the 20-tooth pinion (`01`, PETG) onto the servo's output horn: 4 × M3 × 6.
+   It slides straight in, no force needed: the sleeve has a small chamfer at its mouth.
+2. Screw the servo in with 2 × M2 × 6 through the lip on the outer side, into the servo case. Do this now, while the block
+   is on the bench: the heads face the side wall and can't be reached once the block is in the torso.
+3. Screw the 20-tooth pinion (`01`, PETG) onto the servo's output horn: 4 × M3 × 6.
 
 ### Step 4: 40-tooth gear and hub
 

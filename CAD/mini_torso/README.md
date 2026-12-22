@@ -7,15 +7,33 @@ code and run `python export_torso.py` again (from `robots/mini`).
 
 | File | Qty | Size (mm) | Lay it on the bed | Support |
 |---|---|---|---|---|
-| `01_torso_shell.stl` | 1 | 168 x 170 x 92 | as in the file: **back face down** | yes, ~100 cm2: mostly the rounded edges at the bed and the side rims of the front window. None is trapped (you can reach it all through the front). |
-| `02_shoulder_block_left.stl` | 1 | 132 x 87 x 60 | as in the file: **on its side** (outer face down). Stronger this way. | yes, ~65 cm2 |
-| `03_shoulder_block_right.stl` | 1 | 132 x 87 x 60 | as in the file, on its side | yes, ~65 cm2 |
+| `01_torso_shell.stl` | 1 | 162 x 170 x 92 | as in the file: **flat back face down** | no (the slicer may want a few mm2 at two 4 mm screw holes) |
+| `02_shoulder_block_left.stl` | 1 | 132 x 87 x 60 | as in the file: **on its side** (outer face down). Stronger this way. | yes, inside the gear slot (support is OK here: one piece keeps the two bearing seats in line) |
+| `03_shoulder_block_right.stl` | 1 | 132 x 87 x 60 | as in the file, on its side | yes, as the left one |
 | `04_chain_bracket.stl` | 1 | 30 x 30 x 56 | as in the file | no |
 | `05_waveshare_plate_SO101_x3.stl` | 3 | 51 x 42 x 8 | flat | no |
 
 Material **PLA+** (only gears are PETG), same profile as the arm (0.2 mm, 4 walls, 15 % infill). About 550 g for all of it.
 PLA+ shrinks less than PETG and warps less, which helps the big shell.
-The shell now includes the window frame and the pan-servo holder (one part). The two shoulder pinions (20 T, PETG like every gear) are in
+The shell includes the window frame and the pan-servo holder (one part).
+
+**Changes 2026-12-22 (everything prints without support):**
+- Shell: flat back face; front window wider (to ±79.5 mm, 4 mm corners) and a 39° chamfer under the whole top rim;
+  a ramp behind the lower front lip; teardrop shapes for the shoulder holes, the neck hole and the spare bosses; side
+  windows with a pointed front edge.
+- Pan servo holder rebuilt: the old one held the servo upside down in a closed box (no way in). Now the servo goes in
+  from below ~1 cm in front of its place and slides back onto a floor under its back end (a small gap in the top wall
+  in front of the neck hole lets the horn pass); 4 x M2 x 6: 2 from above, 2 from below.
+- Front edges (front-top, front-sides) are now square, with a 50 deg chamfer inside the front-side corners: the inner
+  rounds there curved toward flat under the print's roof and needed support. The edges running front to back stay round.
+- The strip over each shoulder opening stays: it is the top wall's edge flange. Cut away, a 20 N front-back bump on the
+  head went from SF 3.6 to 1.2.
+- Shoulder block stays ONE piece (a 2-part version without support was tried; user: keep it together, support is fine:
+  one part keeps the two bearing seats coaxial). Its servo screw lip is back (a board notch had cut it away), and the
+  sleeve has a lead-in at its mouth.
+- Shell strength now (`fea_shell.py`): braking SF 16 or more, 20 N bumps on the camera SF 4.5 sideways / 3.6 front-back,
+  50 N leaning on it SF 1.0 (the neck flange touches the top at about that force); capacity 66 / 90 / 50 N back /
+  sideways / down (before today: 68 / 88 / 54). The two shoulder pinions (20 T, PETG like every gear) are in
 `CAD/mini_arm/print_ready_stl/gears/`.
 
 ## What to buy (see `fasteners.csv`)
@@ -28,7 +46,7 @@ The shell now includes the window frame and the pan-servo holder (one part). The
 ## Build order
 
 1. Melt in the inserts: 2 x M5 in each shoulder block's back plate, 2 x M3 in the left block (chain bracket).
-2. Put each shoulder servo, its bearings and gears into its block (arm build guide).
+2. Put each shoulder servo, its bearings and gears into its block (build guide page 2).
 3. Slide each block in through the front window: low first, then up and out to its side wall. Its back plate lies on the
    shell's back wall.
 4. Hold the torso on the carriage plate. From behind the plate, screw 2 x M5 x 16 (with washers) per block through the
@@ -46,7 +64,8 @@ The shell now includes the window frame and the pan-servo holder (one part). The
    dovetail rail **on the torso floor**, in front of the USB hub, under the shoulder servos. USB-C to the hub right
    behind it; the 5 V DC cable down through the floor slot on its right (-y) side. Power: its own 5 V adapter. The head
    servo cable comes straight down the middle of the torso later (step 8).
-8. Pan servo into its holder under the top wall (servo kit screws), body to the back. Then the head: see
+8. Pan servo pushed up from below ~1 cm in front of its place (output up, sockets down, body to the back), then slid
+   back onto the holder's floor; 4 x M2 x 6: 2 from above (small holes behind the top hole), 2 from below through the floor. Then the head: see
    [`CAD/mini_head`](../mini_head/README.md).
 
 ## Checks done (2026-12-18)

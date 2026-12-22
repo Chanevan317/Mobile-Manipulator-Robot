@@ -72,7 +72,7 @@ def main():
                      ['SHCS', 'M3', 10, 2, 'chain bracket through the shell into the left shoulder block'],
                      ['heat-set insert', 'M3 (your kit, 5.0 mm OD)', '', 2, 'left shoulder block back plate (chain bracket)'],
                      ['heat-set insert', 'M3 (your kit, 5.0 mm OD)', '', 8, 'spare bosses on the torso floor (optional, only when used)'],
-                     ['servo case screws', 'M2 (servo kit)', '', '', 'pan servo in its holder; shoulder servos in the blocks'],
+                     ['servo case screws', 'M2 (servo kit)', '', '', 'pan servo: 4 x M2 x 6 (2 from above through the top wall, 2 from below through the holder floor); shoulder servos in the blocks'],
                      ['cable', '90 deg USB-C', '', 2, 'servo board -> USB hub (plug in the channel behind the board)'],
                      ['adapter', '90 deg 5.5 x 2.1 mm DC, male -> female', '', 2, 'Mean Well GST60A07 plug -> servo board'],
                      ['tape', 'double-sided foam', '', '', 'USB hub on the torso floor']])

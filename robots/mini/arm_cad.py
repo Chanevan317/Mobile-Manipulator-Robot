@@ -154,14 +154,14 @@ def clamp_screws(cb=20.0):
     return union(cut)
 
 
-def sleeve_output_cut():
+def sleeve_output_cut(lip=2.0):
     """Full-length sleeve the servo slides into along +Z (socket end open), output end closed by a 2 mm lip with the
     disc hole and 2 x M2 case screws (output-face holes). Servo frame."""
     c = LD.CLAMP_PLAY
     sw = sweep(SERVO, +1, -RIM - 0.1, RIM + 30.0, c=c, cz=0.0)
     cut = [sw, cyl(12.0, -40.0, -RIM, hole=True), box(-35.0, -9.3, -7.4, 7.4, -17.4, -RIM)]   # + the raised pad on the output face (to z -17.0)
     for (x, y) in [(-29.0, 10.25), (-29.0, -10.25)]:
-        cut.append(case_screw((x, y, -RIM - 0.1 - 2.0), (0, 0, 1), None, cb=30.0))
+        cut.append(case_screw((x, y, -RIM - 0.1 - lip), (0, 0, 1), None, cb=30.0))
     return union(cut)
 
 
@@ -340,7 +340,10 @@ def torso_parts(F):
 
 def shoulder_seat_cut():
     """cut for the torso shoulder block (torso frame): sleeve open toward the torso centre, output lip with 2 x M2."""
-    return xf(sleeve_output_cut(), F_S1())
+    # v25 (2026-12-22): 1.2 mm lip under the 2 screw heads (was 2): the heads then end at the output face plane, clear
+    # of the servo board standing 0.1 mm behind it on the side wall. These are the case's own through-screw holes, so
+    # the M2 x 6 going 0.8 mm deeper is fine.
+    return xf(sleeve_output_cut(lip=1.2), F_S1())
 
 
 def F_S1():
