@@ -15,7 +15,7 @@ OUT = os.path.join(HERE, '..', '..', 'CAD', 'mini_leader')
 MIR = np.diag([1.0, -1.0, 1.0, 1.0])
 ARM = ['shoulder', 'upper_arm', 'forearm', 'forearm_lower', 'wrist', 'hand', 'front_plate', 'crank_a', 'crank_b',
        'rocker_a', 'rocker_b', 'finger_a', 'finger_b']
-STATION = ['yoke', 'case_lid', 'foot', 'cap']        # 'cap': the encoder cap, same part everywhere: 7 per arm
+STATION = ['yoke', 'case_lid', 'foot', 'cap', 'case_clip']   # 'case_clip': 8, holding the case modules        # 'cap': the encoder cap, same part everywhere: 7 per arm
 GEARS = {'crank_a', 'crank_b'}                       # 26 T sectors: PETG; everything else PLA+
 NOTE = {
     'shoulder': 'shoulder-pitch spigot (magnet) + shoulder-roll cup (encoder pocket, 2 inserts) + cable channel (6 cables)',
@@ -25,12 +25,13 @@ NOTE = {
     'front_plate': 'front gripper plate: crank_a front bore + encoder pocket in its front face + cable bridge to the wrist-pan knuckle',
     'crank_a': '26 T sector, printed stubs both sides, magnet in the front stub', 'crank_b': '26 T sector, turns on an M3 x 20 pin',
     'rocker_a': 'parallelogram rocker, M3 x 20 pin', 'rocker_b': 'parallelogram rocker, M3 x 20 pin',
-    'finger_a': 'fork (2 inserts) + handle bar (finger_a: thumb ring; finger_b: 4-finger loop), front-plate side + return-band post',
-    'finger_b': 'fork (2 inserts) + handle bar (finger_a: thumb ring; finger_b: 4-finger loop), front-plate side + return-band post',
+    'finger_a': 'fork (2 inserts) + handle bar (finger_b: thumb ring (inner bar); finger_a: 4-finger loop), front-plate side + return-band post',
+    'finger_b': 'fork (2 inserts) + handle bar (finger_b: thumb ring (inner bar); finger_a: 4-finger loop), front-plate side + return-band post',
     'yoke': 'both shoulder-pitch cups + sleeve round the 2020 post (2 x M5 x 10 + drop-in T-nuts) + the ELECTRONICS CASE in front (Pico standoffs, pads, 4 lid inserts); prints on its back',
     'case_lid': 'case lid, 4 x M3 x 6',
+    'case_clip': 'module clip (8): holds the TCA9548As (2 each), the AMS1117 (2) and the power strip (2) on their pads, 1 x M2 x 6 each',
     'foot': 'on the desk (overhangs its near edge 50 mm), 2 C-clamps; socket for the post (1 x M5 x 12 from below)',
-    'cap': 'encoder cap (14: 7 per arm): presses the XJX-134 board into its pocket, 2 x M2 x 6; the cable leaves through a rim notch'}
+    'cap': 'encoder cap (14: 7 per arm): presses the AS5600 board into its pocket, 2 x M2 x 6; the cable leaves through a rim notch'}
 OVER = math.cos(math.radians(45.0))
 
 
@@ -56,7 +57,7 @@ def main():
     for f in glob.glob(os.path.join(OUT, 'print_ready_stl', '**', '*.stl'), recursive=True): os.remove(f)
     rows = []
     for nm in ARM + STATION:
-        ln, s = P['cap_shoulder_roll'] if nm == 'cap' else P[nm]
+        ln, s = P['cap_shoulder_roll'] if nm == 'cap' else ('torso', L.case_clip()) if nm == 'case_clip' else P[nm]
         sides = (('left', np.eye(4)), ('right', MIR)) if nm in ARM else (('station', np.eye(4)),)
         for side, Mx in sides:
             o, pb = on_bed(xf(s, Mx))
@@ -69,7 +70,7 @@ def main():
             os.makedirs(os.path.dirname(path), exist_ok=True); write_stl(path, V, F)
         bb = pb.bounding_box(); size = [bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]]
         rows.append(dict(file=os.path.relpath(path, OUT).replace('_right.stl', '_<side>.stl').replace('right_arm', '<side>_arm'),
-                         part=nm, qty=2 if nm in ARM else 14 if nm == 'cap' else 1, size_mm=' x '.join(f'{v:.0f}' for v in size),
+                         part=nm, qty=2 if nm in ARM else 14 if nm == 'cap' else len(L.clip_spots()) if nm == 'case_clip' else 1, size_mm=' x '.join(f'{v:.0f}' for v in size),
                          fits_A1='yes' if max(size) <= 256 else 'NO', support_mm2=round(o), volume_cm3=round(s.volume() / 1000, 1),
                          material='PETG' if nm in GEARS else 'PLA+', watertight=pb.status().name == 'NoError', note=NOTE[nm]))
     with open(os.path.join(OUT, 'print_list.csv'), 'w', newline='') as f:
@@ -81,19 +82,18 @@ def main():
         ('socket head', 'M3', 8, 2, 0, 'front plate onto the 2 posts'),
         ('socket head', 'M3', 16, 4, 0, 'finger pins (crank / rocker tips), into the rear cheek inserts'),
         ('socket head', 'M3', 6, 0, 4, 'case lid'),
-        ('self-tapping (SO-100 servo case screw)', 'M2', 6, 14, 4, 'encoder caps (2 each, 7 per arm); Pico onto its 4 standoffs'),
+        ('self-tapping (SO-100 servo case screw)', 'M2', 6, 14, 4 + 8, 'encoder caps (2 each, 7 per arm); Pico onto its 4 standoffs; 8 module clips'),
         ('socket head', 'M5', 12, 0, 1, 'foot onto the post bottom (tap the post end M5)'),
         ('socket head + drop-in T-nut', 'M5', 10, 0, 2, 'yoke clamp on the post (any height)'),
         ('rubber band / O-ring', '~ID 12-15', '-', 2, 0, 'return spring: finger post -> hand ear post, one per side; pick one that opens the jaws gently (~1 N)'),
-        ('XJX-134 MT6701 encoder board (Robu R254845)', '23 x 23 ASSUMED', '-', 7, 0, 'one per joint + the pinch; MEASURE one before printing (EB_W in leader_cad.py)'),
-        ('diametric magnet 6 x 2.5', '-', '-', 7, 0, 'spigot tips + crank_a stub (the XJX-134 listing says 6 x 2.5 AND 4 x 2: check)'),
-        ('TCA9548A I2C mux module', '32 x 21 ASSUMED', '-', 0, 2, 'one per arm (0x70 / 0x71), in the case, foam tape'),
+        ('AS5600 encoder board (common 23 x 23 module)', '23 x 23 ESTIMATED', '-', 7, 0, 'one per joint + the pinch; DIR wired to GND; MEASURE one before printing (EB_W in leader_cad.py)'),
+        ('diametric magnet 6 x 2.5', '-', '-', 7, 0, 'spigot tips + crank_a stub (most AS5600 boards include one)'),
+        ('TCA9548A I2C mux module', '32 x 21 ASSUMED', '-', 0, 2, 'one per arm (0x70 / 0x71), in the case, 2 clips each'),
         ('Raspberry Pi Pico / Pico 2 (no Wi-Fi)', '51 x 21', '-', 0, 1, 'in the case, 4 x M2 x 6; micro-USB down through the floor'),
-        ('AMS1117-3.3 module', '25 x 11 ASSUMED', '-', 0, 1, '3.3 V for the 14 encoders + muxes, from the Pico VBUS (5 V); foam tape'),
-        ('perfboard strip', '2 x 15 holes (42 x 10)', '-', 0, 1, '3.3 V / GND bus for the 14 encoder cables'),
+        ('AMS1117-3.3 module', '25 x 11 ASSUMED', '-', 0, 1, '3.3 V for the 14 encoders + muxes, from the Pico VBUS (5 V); 2 clips'),
+        ('perfboard strip', '2 x 15 holes (42 x 10)', '-', 0, 1, '3.3 V / GND bus for the 14 encoder cables; 2 clips'),
         ('micro-USB cable', '-', '1.5 m', 0, 1, 'Pico to the PC, down the post'),
         ('4-core cable, 26-28 AWG, outer dia <= 3.0 mm', '-', '~0.6 m avg', 7, 0, 'one per encoder, inside the link channels to the case (~4.5 m per arm)'),
-        ('double-sided foam tape', '-', '-', 0, 1, 'muxes, regulator, power strip'),
         ('2020 extrusion', '-', L.POST_L, 0, 1, 'the post'),
         ('C-clamp', '-', '-', 0, 2, 'foot to the desk')]
     with open(os.path.join(OUT, 'fasteners.csv'), 'w', newline='') as f:

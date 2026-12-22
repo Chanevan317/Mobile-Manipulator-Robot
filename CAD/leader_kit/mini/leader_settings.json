@@ -1,0 +1,78 @@
+{
+ "left": [
+  {
+   "name": "left_shoulder_pitch",
+   "lower": -2.53073,
+   "upper": 0.43633,
+   "module_side": 1
+  },
+  {
+   "name": "left_shoulder_roll",
+   "lower": -0.08727,
+   "upper": 1.74533,
+   "module_side": 1
+  },
+  {
+   "name": "left_elbow_pitch",
+   "lower": -1.91986,
+   "upper": 0.0,
+   "module_side": 1
+  },
+  {
+   "name": "left_forearm_roll",
+   "lower": -2.0944,
+   "upper": 2.0944,
+   "module_side": -1
+  },
+  {
+   "name": "left_wrist_pitch",
+   "lower": -1.74533,
+   "upper": 1.74533,
+   "module_side": 1
+  },
+  {
+   "name": "left_wrist_pan",
+   "lower": -1.5708,
+   "upper": 0.95993,
+   "module_side": -1
+  }
+ ],
+ "right": [
+  {
+   "name": "right_shoulder_pitch",
+   "lower": -2.53073,
+   "upper": 0.43633,
+   "module_side": -1
+  },
+  {
+   "name": "right_shoulder_roll",
+   "lower": -1.74533,
+   "upper": 0.08727,
+   "module_side": 1
+  },
+  {
+   "name": "right_elbow_pitch",
+   "lower": -1.91986,
+   "upper": 0.0,
+   "module_side": 1
+  },
+  {
+   "name": "right_forearm_roll",
+   "lower": -2.0944,
+   "upper": 2.0944,
+   "module_side": -1
+  },
+  {
+   "name": "right_wrist_pitch",
+   "lower": -1.74533,
+   "upper": 1.74533,
+   "module_side": 1
+  },
+  {
+   "name": "right_wrist_pan",
+   "lower": -0.95993,
+   "upper": 1.5708,
+   "module_side": -1
+  }
+ ]
+}

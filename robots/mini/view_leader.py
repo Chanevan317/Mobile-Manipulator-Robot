@@ -3,7 +3,8 @@ The leader is moved through a demo loop (in real use: your hands); every frame t
 angles 1:1 (same joint names); the squeeze handle (2 bars on the leader's twin claw) drives the follower's gripper 1:1. The lift stays put (foot pedal in real use).
 Run (from robots/mini): OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python view_leader.py
 Options: --headless --duration S (check run), --still (no demo: leader hangs, follower copies it),
---closeup (camera on the left leader's pinch), --no_person (hide the see-through operator)."""
+--closeup (camera on the left leader's pinch), --no_person (hide the see-through operator),
+--leader_only (just the two leader arms on their station: no robot, desk or person)."""
 import argparse, os, sys, math
 import xml.etree.ElementTree as ET
 here = os.path.dirname(os.path.abspath(__file__))
@@ -15,8 +16,10 @@ ap.add_argument('--front', action='store_true', help='camera in front of the lea
 ap.add_argument('--sync', action='store_true', help='right arm mirrors the left at the same time (default: half a loop later)')
 ap.add_argument('--closeup', action='store_true', help='camera close on the left leader hand (the pinch)')
 ap.add_argument('--no_person', action='store_true', help='hide the see-through standing operator')
+ap.add_argument('--leader_only', action='store_true', help='only the leader arms + station (no robot, desk, person)')
 ap.add_argument('--shot', default='', help='save a viewport picture to this file after ~4 s (window mode)')
 args = ap.parse_args()
+if args.leader_only: args.no_person = True
 import sim_app
 app = sim_app.start(args.headless)
 import numpy as np, omni.kit.commands, omni.usd
@@ -58,9 +61,10 @@ def import_robot(urdf, top, usd_name, xy=(0.0, 0.0)):
     return path, roots[0]
 
 
-mini_top, mini_root = import_robot(os.path.join(here, 'mini.urdf'), '/mini', 'mini.usd')
+if not args.leader_only:
+    mini_top, mini_root = import_robot(os.path.join(here, 'mini.urdf'), '/mini', 'mini.usd')
 ldr_top, ldr_root = import_robot(os.path.join(here, 'leader.urdf'), '/leader', 'leader.usd', LEADER_AT)
-print('drives mini', mini_drives.apply(stage, mini_top, {'lift': LIFT}))
+if not args.leader_only: print('drives mini', mini_drives.apply(stage, mini_top, {'lift': LIFT}))
 nl = 0                                                       # leader: light position drives (in real use: your hands)
 for prim in stage.Traverse():
     if not str(prim.GetPath()).startswith(ldr_top + '/'): continue
@@ -79,7 +83,7 @@ def mat_for(rgb):
     sh.CreateInput('roughness', Sdf.ValueTypeNames.Float).Set(0.85); sh.CreateInput('metallic', Sdf.ValueTypeNames.Float).Set(0.0)
     m.CreateSurfaceOutput().ConnectToSource(sh.ConnectableAPI(), 'surface'); mats[rgb] = m; return m
 nb = 0
-for urdf, top in ((os.path.join(here, 'mini.urdf'), mini_top), (os.path.join(here, 'leader.urdf'), ldr_top)):
+for urdf, top in ([] if args.leader_only else [(os.path.join(here, 'mini.urdf'), mini_top)]) + [(os.path.join(here, 'leader.urdf'), ldr_top)]:
     for prim in list(stage.Traverse()):
         if str(prim.GetPath()).startswith(top + '/') and prim.IsInstance(): prim.SetInstanceable(False)
     for lk in ET.parse(urdf).getroot().findall('link'):
@@ -93,13 +97,20 @@ for urdf, top in ((os.path.join(here, 'mini.urdf'), mini_top), (os.path.join(her
                 if p.GetTypeName() == 'Mesh':
                     UsdShade.MaterialBindingAPI.Apply(p).Bind(mat_for(rgb), UsdShade.Tokens.strongerThanDescendants); nb += 1
 print('colours bound to', nb, 'meshes')
+if args.leader_only:                                         # hide the desk (a visual of the leader's torso link)
+    for prim in stage.Traverse():
+        if str(prim.GetPath()).startswith(ldr_top + '/') and '/visuals/desk' in str(prim.GetPath()):
+            UsdGeom.Imageable(prim).MakeInvisible()
 
 world.reset()
-mini = Articulation(prim_path=mini_root, name='mini'); mini.initialize()
+if not args.leader_only:
+    mini = Articulation(prim_path=mini_root, name='mini'); mini.initialize()
 ldr = Articulation(prim_path=ldr_root, name='leader'); ldr.initialize()
-mn, ln = mini.dof_names, ldr.dof_names
+ln = ldr.dof_names
+mn = mini.dof_names if not args.leader_only else []
 print('leader dofs', ln)
-q0 = np.zeros(len(mn)); q0[mn.index('lift')] = LIFT; mini.set_joint_positions(q0)
+q0 = np.zeros(len(mn))
+if not args.leader_only: q0[mn.index('lift')] = LIFT; mini.set_joint_positions(q0)
 GR = ('crank_a', 'crank_b', 'rocker_a', 'rocker_b', 'finger_a', 'finger_b')
 SENSE = 'crank_a'                                            # the leader gripper joint with the AS5600
 GRIP_X, GRIP_Z = 0.068, LC.BAR_Z / 1000                     # operator's hand on the bars, in front of the claw (hand frame)
@@ -110,6 +121,8 @@ if not args.headless:
         set_camera_view(eye=[LEADER_AT[0] + 0.75, LEADER_AT[1], 1.25], target=[LEADER_AT[0] + 0.10, LEADER_AT[1], 1.00])
     if args.closeup:
         set_camera_view(eye=[LEADER_AT[0] + 0.30, LEADER_AT[1] + 0.42, 1.05], target=[LEADER_AT[0] + 0.10, LEADER_AT[1] + 0.10, 0.90])
+    if args.leader_only:
+        set_camera_view(eye=[LEADER_AT[0] + 0.95, LEADER_AT[1] - 0.75, 1.30], target=[LEADER_AT[0] + 0.05, LEADER_AT[1], 0.95])
 
 # STANDING operator (average adult, visual only; leader_ergo.py): shoulders 0.16 m behind and 0.16 m above the leader's
 # shoulder joints (1.42 m above the floor at a 0.75 m desk), 0.36 m apart; upper arm 0.30 m, elbow -> pinch point 0.36 m.
@@ -227,7 +240,7 @@ while app.is_running() and (steps <= 0 or k < steps):
     ldr.apply_action(ArticulationAction(joint_positions=leader_targets(k / 60.0), joint_indices=np.arange(len(ln))))
     ql = ldr.get_joint_positions()                           # what the encoders would read
     qf = q0.copy()
-    for i, nm in enumerate(ln):
+    for i, nm in enumerate(ln if not args.leader_only else []):
         if nm.endswith('_' + SENSE):                             # the AS5600 on crank_a -> all 6 follower gripper joints
             side = nm.split('_')[0]
             for g in GR: qf[mn.index(f'{side}_{g}')] = ql[i]
@@ -235,7 +248,7 @@ while app.is_running() and (steps <= 0 or k < steps):
             continue
         elif nm in mn:
             qf[mn.index(nm)] = ql[i]
-    mini.apply_action(ArticulationAction(joint_positions=qf, joint_indices=np.arange(len(mn))))
+    if not args.leader_only: mini.apply_action(ArticulationAction(joint_positions=qf, joint_indices=np.arange(len(mn))))
     pose_person({nm: float(ql[i]) for i, nm in enumerate(ln)})
     if args.shot and k == 240:
         from omni.kit.viewport.utility import get_active_viewport, capture_viewport_to_file
@@ -244,12 +257,12 @@ while app.is_running() and (steps <= 0 or k < steps):
         for _ in range(4): world.step(render=False)
     else:
         world.step(render=True)
-    if k > 120:                                              # follower tracking error vs the leader (arm joints)
+    if k > 120 and not args.leader_only:                     # follower tracking error vs the leader (arm joints)
         qm = mini.get_joint_positions()
         for i, nm in enumerate(ln):
             if nm in mn: worst = max(worst, abs(qm[mn.index(nm)] - ql[i]))
     k += 1
-ql, qm = ldr.get_joint_positions(), mini.get_joint_positions()
+ql = ldr.get_joint_positions(); qm = mini.get_joint_positions() if not args.leader_only else ql
 for s_, (out, n_) in REACH.items():
     print(f'operator {s_} hand: handle out of reach in {out} of {n_} frames ({100.0 * out / max(n_, 1):.1f} %)')
 print('finite', bool(np.isfinite(ql).all() and np.isfinite(qm).all()), f'follower lag behind the leader, worst {worst / DEG:.1f} deg')

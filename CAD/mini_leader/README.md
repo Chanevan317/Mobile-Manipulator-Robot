@@ -12,21 +12,26 @@ parts, `view_leader.py` shows it in Isaac Sim next to the robot, and `leader_erg
 - **A 1:1 copy of the follower arm.** The joints sit in the same places, turn about the same axes and have the same limits
   and names. So each leader angle is sent to the follower as it is, with no conversion (like GELLO and the OpenBot leader).
 - **No servos.** Each joint is a printed *knuckle*: a peg (spigot) turns in a cup. A small magnet sits in the peg's tip,
-  and an **XJX-134 board (MT6701 chip, Robu R254845)** sits behind the cup's 1 mm floor, under the magnet. It reads the
-  angle over I2C (14 bit; the follower's servos use 12 bit, so 12 bit is what matters).
+  and an **AS5600 board** (the common 23 × 23 mm module, e.g. xcluma on Amazon) sits behind the cup's 1 mm floor, under
+  the magnet. It reads the angle over I2C, 12 bit: the same as the follower's servos. (v2 first used the MT6701 XJX-134
+  board from Robu; changed 2026-12-22, user. Same pocket.)
 - **v2: real parts** (2026-12-21). Each encoder board lies chip-down in a pocket and a printed **cap** (2 × M2 × 6)
   presses its edges; the cap's hollow takes the solder joints and its rim notch lets the cable out. Every link is a
   designed part with a **cable channel inside**: one 4-core cable per encoder runs from its cap, up through the links, to
   the electronics case in the yoke. Channels are sized for the cables they carry (6 in the shoulder down to 1 at the
   gripper). Between two links the bundle runs along the side of the knuckle with a slack loop (leave about 6 cm per
   knuckle). The friction-screw bosses moved to the free side of each knuckle (in v1 a link body covered one of them).
-  **The board size is assumed 23 × 23 mm** (the AS5600 module's layout, which the XJX-134 photos match): measure one
-  and change `EB_W` in `leader_cad.py` before printing if it differs.
+  **The board size is an estimate: 23 × 23 × 1.6 mm, holes on a 17 mm square, chip in the middle** (shop listings; no
+  drawing found): measure one and change `EB_W` in `leader_cad.py` before printing if it differs.
 - **Friction you can set.** Two M3 × 10 screws go through the cup wall. Their tips ride in a groove round the peg: they
   hold the peg in, and turning them in a little makes the joint stiffer. Set it so the arm stays where you let go.
 - **The gripper is a squeeze handle.** It is the follower's own twin claw: the same two parallelograms and the same
   pair of gear sectors, so the leader's gripper angle equals the follower's. Its encoder (in the front plate) reads crank_a; a cable bridge on the front plate carries its cable to the wrist knuckle. Each claw finger
   carries a **handle bar** running crosswise under the gripper: thumb in one, 4 fingers in the other (below).
+  The **thumb ring is on the inner bar** (finger_b, toward your body's middle) and the finger loop on the outer one, as
+  a palm-down hand holds it (fixed 2026-12-22: it was the other way round).
+  Sized for an adult hand: one bay per finger (20 / 22 / 23 / 23 mm, little finger at the claw end, index at the far
+  end), an oval thumb hole (25 x 28 mm), loops 14 mm tall, every edge your skin touches rounded (no sharp rims).
   - The bars stick out on **one side only**, the front-plate side. That is the end that points **up** when the jaws
     point forward, so you never hold the leader from below its wrist. For grasps from above the bars lie flat.
   - Closed, the bars are 46 mm across (outside); fully open, about 90 mm. The two finger parts touch at exactly
@@ -36,15 +41,18 @@ parts, `view_leader.py` shows it in Isaac Sim next to the robot, and `leader_erg
     bar); to hold an object, keep a light squeeze.
 - **Station:** a yoke holds both shoulders and clamps onto a 2020 post at any height. The post stands on a foot that you
   clamp to the desk's near edge (it overhangs the edge by 5 cm).
-- **Electronics case, in the yoke** in front of the post, between the shoulders (lid in front, 4 × M3 × 6):
+- **Electronics case, in the yoke** in front of the post, between the shoulders (lid in front, 4 × M3 × 6). Inside
+  139 × 53 mm and **40 mm deep** (back wall to lid), room to fold the wires in:
   - Raspberry Pi Pico / Pico 2 standing in the middle on 4 standoffs (M2 × 6); its micro-USB comes out of the case floor
     and the cable runs down the post to the PC.
   - 2 × TCA9548A I2C switches (left arm 0x70, right arm 0x71), at the top of each side.
   - **AMS1117-3.3 regulator** (lower left), fed from the Pico's USB 5 V (VBUS): it powers all 14 encoders and both
     switches (about 150–250 mA), so the Pico's own 3.3 V is not loaded.
   - A perfboard strip (lower right) as the 3.3 V / GND bus for the 14 encoder cables.
-  - The switches, the regulator and the strip sit on raised pads with double-sided foam tape (their sizes and holes vary
-    by seller: sizes assumed 32 × 21, 25 × 11, 42 × 10 mm). Each arm's bundle comes in through a side wall (zip-tie it to
+  - The switches, the regulator and the strip sit on raised pads, each **held by 2 printed clips** (1 × M2 × 6 each,
+    8 clips in all): a clip lies on the board's edge and is screwed into a post beside it. Clips work whatever holes
+    the board has, and their screw slot takes ±1.5 mm of size spread (sizes assumed 32 × 21, 25 × 11, 42 × 10 mm).
+    Undo one clip and a board lifts out on its wires, so you can solder it outside the case. Each arm's bundle comes in through a side wall (zip-tie it to
     the bar inside); each shoulder-pitch encoder's cable comes in through the back wall beside its cap.
 
 ## How to stand (checked with `leader_ergo.py`)
@@ -81,21 +89,21 @@ Material: **PLA+**, except the two cranks with the gear sectors: **PETG** (only 
 | `print_ready_stl/left_arm/links/` | 01 shoulder, 02 upper_arm, 03 forearm, 04 forearm_lower, 05 wrist, 06 hand, 07 front_plate, 10–11 rockers, 12 finger_a, 13 finger_b (each with its bar) | the right arm's files are its mirror image |
 | `print_ready_stl/left_arm/gears/` | 08 crank_a, 09 crank_b | PETG |
 | `print_ready_stl/right_arm/...` | the same, mirrored | |
-| `print_ready_stl/station/` | 01 yoke (with the case), 02 case_lid, 03 foot, 04 cap | once; **print the cap 14 times** |
+| `print_ready_stl/station/` | 01 yoke (with the case), 02 case_lid, 03 foot, 04 cap, 05 case_clip | once; **print the cap 14 times and the clip 8 times** |
 
 Sizes, support area and volume per part: `print_list.csv`. About 250 cm³ per arm and 320 cm³ for the station
 (roughly 0.7 kg of PLA+ in total).
 
 ## What to buy (`fasteners.csv` has the full list)
 
-- 14 × XJX-134 MT6701 board (Robu, ₹269; 16 with spares) + 14 × 6 × 2.5 mm diametric magnets. The listing says the
-  magnet is 6 × 2.5 in one place and 4 × 2 in another: the pegs take 6 × 2.5. **Measure a board before printing**: the
-  pocket is 23.6 mm square for a 23 mm board (`EB_W` in `leader_cad.py`).
+- 14 × AS5600 board, the common 23 × 23 mm module (16 with spares; e.g. xcluma on Amazon ₹293 with a magnet, or about
+  ₹140 at Quartz Components). Magnets: 6 × 2.5 mm **diametric** (the pegs take this size; most boards include one).
+  **Measure a board before printing**: the pocket is 23.6 mm square for a 23 mm board (`EB_W` in `leader_cad.py`).
 - 1 × Raspberry Pi Pico or Pico 2 (no Wi-Fi), 2 × TCA9548A module, 1 × AMS1117-3.3 module, a small perfboard,
-  double-sided foam tape, a 1.5 m micro-USB cable.
+  a 1.5 m micro-USB cable.
 - 4-core cable, 26–28 AWG, **outer diameter 3.0 mm or less** (the channels are sized for it), about 4.5 m per arm.
 - 46 × M3 heat-set inserts and M3 screws: 24 × M3 × 10, 6 × M3 × 20, 4 × M3 × 8, 8 × M3 × 16, 4 × M3 × 6.
-- 32 × M2 × 6 self-tapping screws (the SO-100 servo case screws): 28 for the caps, 4 for the Pico.
+- 40 × M2 × 6 self-tapping screws (the SO-100 servo case screws): 28 for the caps, 4 for the Pico, 8 for the module clips.
 - 4 rubber bands or O-rings (about 12–15 mm inside diameter; buy a mixed pack and try).
 - 1 × 2020 extrusion, 570 mm. 1 × M5 × 12 (tap the bottom end of the post M5), 2 × M5 × 10 + drop-in T-nuts.
 - 2 × C-clamps.
@@ -103,9 +111,9 @@ Sizes, support area and volume per part: `print_list.csv`. About 250 cm³ per ar
 ## Build order (one arm)
 
 1. Melt in the inserts: 2 in each cup's bosses, 5 in the hand's rear plate, 2 in each finger's rear cheek.
-2. Press a magnet into each peg tip (and the front stub of crank_a). Solder a 4-core cable to each board's JP1 (VDD,
-   GND, SCL, SDA; leave MODE as the board has it), lay the board chip-down in its pocket with JP1 toward the cable side,
-   and screw the cap on (2 × M2 × 6) with the cable in the cap's notch. Label each cable (L1 … L7, R1 … R7).
+2. Press a magnet into each peg tip (and the front stub of crank_a). Test one board alone first (I2C address 0x36,
+   smooth angle at 3.3 V). Solder a 4-core cable to each board's back (VCC, GND, SCL, SDA) and a short wire DIR -> GND,
+   lay the board chip-down in its pocket, and screw the cap on (2 × M2 × 6) with the cable in the cap's notch. Label each cable (L1 … L7, R1 … R7).
    Thread the cables up through the link channels as you go (tape the ends together and pull with a string).
 3. Join the links from the shoulder out: peg into cup, then the 2 M3 × 10 screws until they touch the groove; back them
    off a little until the joint turns with light friction.
@@ -116,7 +124,8 @@ Sizes, support area and volume per part: `print_list.csv`. About 250 cm³ per ar
    a few times: the gripper should open by itself, without snapping.
 6. Station: tap the bottom end of the 2020 post M5 and screw the foot on (M5 × 12). Slide the yoke over the top and clamp
    it with 2 × M5 × 10 into T-nuts in the post's back slot. Clamp the foot to the desk's near edge.
-7. Case: Pico on its standoffs (USB down), switches / regulator / strip on their pads with foam tape. Wiring:
+7. Case: Pico on its standoffs (USB down, 4 × M2 × 6), switches / regulator / strip on their pads, 2 clips each
+   (8 × M2 × 6). Solder the case's own wiring (Pico, regulator, strip, switches) on the bench first. Wiring:
    Pico VBUS → AMS1117 IN, GND common; AMS1117 3.3 V → strip → every encoder's VDD and both switches' VIN; Pico I2C0
    (GP4 SDA, GP5 SCL) → both switches; left switch A0-A2 low (0x70), right A0 high (0x71); encoders on channels 0–6 in
    order shoulder pitch → gripper. Bundles zip-tied to the bars inside the side walls. Lid on (4 × M3 × 6).
@@ -130,6 +139,11 @@ Sizes, support area and volume per part: `print_list.csv`. About 250 cm³ per ar
 - v2 parts: no clash in 1500 random pose pairs (both arms and both grippers at random within the joint limits): every
   link against every other link of its arm (adjacent ones too), against the yoke, the case and the caps, and the two
   arms against each other.
+- Case v3 (2026-12-22, 40 mm deep + clips): no clip touches another part; a screwdriver reaches every Pico screw
+  (3 mm shaft) and every clip screw (6 mm shaft) straight through the open front; nothing is in front of the lid with
+  the arms hanging or swung out. In 1,500 random poses the arms touch the case in 26 (11 with the old 26 mm case and
+  the new handles), all with the hand curled back to the chest; in 19 of them the follower would hit its own body
+  anyway, so the deeper case blocks only 7 (0.5 %).
 - Print: every part watertight; links need 1,300–1,900 mm² of support, of it only 50–150 mm² on the round channel
   roofs inside (6–10 mm wide, they print without support: block support there if the slicer puts some in).
 - Comfort, **v1 grip only** (the numbers below and the table above are for the old palm-on-a-bar grip; the thumb ring
@@ -142,6 +156,6 @@ Sizes, support area and volume per part: `print_list.csv`. About 250 cm³ per ar
 - Isaac Sim (`view_leader.py`): the follower follows the leader within 3.2°. A standing operator holding the bars reaches
   every frame of the demo.
 - Not checked yet: the real fit of the peg in the cup (0.2 mm play), the friction screws, the band force, how the grips
-  feel in the hand (print one finger pair first), the XJX-134 board's real size and the MT6701 readings, and
+  feel in the hand (print one finger pair first), the AS5600 board's real size and its readings at 3.3 V, and
   threading 6 cables through the shoulder's channel. Print one knuckle and the gripper of one arm first and try them before
   printing the rest.

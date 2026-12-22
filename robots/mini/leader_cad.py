@@ -55,10 +55,11 @@ AXV = {'x': (1.0, 0, 0), 'y': (0, 1.0, 0), 'z': (0, 0, 1.0)}
 CUP_R, BORE_R, BORE_D, FLOOR = 14.0, 10.2, 16.0, 1.0
 SPIG_R, SPIG_L, FLANGE_T = 10.0, 15.5, 3.0
 GROOVE = (-9.5, -6.5, 8.0)            # z0, z1, inner radius
-# v2 (2026-12-21, user: XJX-134 MT6701 boards from Robu, "no more simple shape ... real parts"): ENCODER = XJX-134 board
-# (MT6701, I2C on JP1). SIZE ASSUMED 23 x 23 x 1.6 (the AS5600 module's layout) until a board is measured: EB_W.
+# v2 (2026-12-21, user: "no more simple shape ... real parts"): ENCODER BOARD in a pocket. 2026-12-22 (user): the common
+# AS5600 module (23 x 23 x 1.6, holes on a 17 mm square (unused), chip in the middle, pin rows ~5 mm either side of
+# it; ESTIMATES from shop listings, no drawing found) instead of the XJX-134 MT6701: same pocket. Measure one: EB_W.
 # The board lies chip side down in a pocket under the cup floor (its back flush with the base), a printed CAP (2 x M2 x 6)
-# presses its edges; the cap's hollow takes the JP1 solder joints, its rim notch lets the 4-core cable out.
+# presses its edges; the cap's hollow takes the pin solder joints, its rim notch lets the 4-core cable out.
 EB_W, EB_T = 23.0, 1.6                # board size (ASSUMED), PCB thickness
 EB_POCK = EB_W + 0.6                  # pocket
 EB_COMP = 1.8                         # recess under the board for the chip / parts (19 x 19)
@@ -115,13 +116,20 @@ FGROOVE = 2.0                              # finger groove depth on the finger b
 # thumb, the other bar a loop with 4 bays (one per finger, dividers between). Both stick out on the bar's OUTER side and
 # sit flush with its free end (z bottom): the hand comes from the bars' free end, palm under them, thumb and fingers
 # reaching toward the claw through the holes. Squeeze = close, spread = open (the hand drives both ways).
-THUMB_BAR = 'a'
-LOOP_H = 12.0                              # ring / loop height (z), from the bar's bottom face up
-LOOP_WALL = 3.5
-BAY_W, BAY_D, BAY_DIV = 22.0, 24.0, 3.0    # finger bay along the bar (x) x across (y); divider thickness
+THUMB_BAR = 'b'   # 2026-12-22 (user: "the thumb should be inwards"): with 'a' the ring was on the OUTER bar in every
+                  # demo pose (both arms); 'b' is the inner one (toward the body's middle), as a palm-down hand holds it
+# v3b (2026-12-22, user: "refine the handles for a human hand"): bays sized per finger (adult finger breadth at the middle
+# joint ~17 / 19 / 20 / 20 mm little -> index, + room for large hands), stadium-shaped bays, an OVAL thumb hole (longer
+# toward the palm), every edge a finger touches rounded top and bottom (EDGE_R, round-topped dividers), loops 14 mm tall.
+LOOP_H = 14.0                              # ring / loop height (z), from the bar's bottom face up
+LOOP_WALL = 4.0
+EDGE_R = 1.8                               # rounded profile of every loop / ring edge (top and bottom)
+BAYS = [20.0, 22.0, 23.0, 23.0]            # bay length along the bar: little, ring, middle, index (claw end -> far end)
+BAY_W, BAY_D, BAY_DIV = 22.0, 24.0, 3.0    # (old: equal bays) bay depth across the bar (y); divider thickness
 BAY_X0 = 14.0                              # first bay's start (little finger, claw end); index bay at the far end
-THUMB_D = 25.0                             # thumb hole diameter
-THUMB_X = BAY_X0 + 3 * BAY_DIV + 2.5 * BAY_W   # opposite the middle / index divider
+THUMB_D = 25.0                             # thumb hole: 25 along the bar (x) ...
+THUMB_L = 28.0                             # ... x 28 across it (y, toward the palm)
+THUMB_X = BAY_X0 + 4 * BAY_DIV + sum(BAYS[:3])   # opposite the middle / index divider
 CHAMF = 1.5                                # hole edges flared by this much at both faces
 SWELL = 6.0                                # palm swell: outer face out by this much at the palm's centre, top up by 12
 REST_X, REST_Y, REST_Z = (17.0, 24.0), 50.0, (-132.0, -86.0)   # heel / little-finger rest on the palm bar (|y| out to)
@@ -427,25 +435,47 @@ def _hole(x0, x1, y0, y1, r, z0, z1):         # through hole, edges flared by CH
                          _rr(x0 - c, x1 + c, y0 - c, y1 + c, r + c, z1 - 0.01, z1 + 0.01)])
 
 
+def _rounded_slab(cs, z0, z1, r, dz=0.2):
+    """2-D outline (with holes) extruded z0..z1 with every edge rounded (radius r) at both faces: stacked layers, each
+    inset by r - sqrt(r^2 - d^2) (d = distance into the rounding); holes grow by the same amount"""
+    out, z = [], z0
+    while z < z1 - 1e-6:
+        zt = min(z + dz, z1); zm = (z + zt) / 2
+        d = max(0.0, r - (zm - z0), r - (z1 - zm))
+        ins = r - math.sqrt(max(r * r - d * d, 0.0))
+        c = cs.offset(-ins, circular_segments=32) if ins > 1e-3 else cs
+        if c.area() > 0.01: out.append(c.extrude(zt - z).translate((0, 0, z)))
+        z = zt
+    return M.batch_boolean(out, m3.OpType.Add)
+
+
+def _stadium(x0, x1, y0, y1):
+    """rounded-end slot (x-y): ends rounded with half the smaller side"""
+    r = min(x1 - x0, y1 - y0) / 2 - 0.01
+    return CS.batch_hull([circ(r, x, y) for x in (x0 + r, x1 - r) for y in (y0 + r, y1 - r)])
+
+
 def handle_bar(s, thumb):
     """plain bar + thumb ring (thumb=True) or 4-bay finger loop, on the bar's outer side (|y| out), flush with its
-    bottom face (closed position, hand frame)"""
+    bottom face (closed position, hand frame). v3b: per-finger bays, oval thumb hole, rounded edges (EDGE_R)."""
     bar = grip_bar(s, False) if FGROOVE == 0 else None
     if bar is None:
         g = globals(); old = g['FGROOVE']; g['FGROOVE'] = 0.0; bar = grip_bar(s, False); g['FGROOVE'] = old
     yo = BAR_Y + BAR_W / 2                    # bar's outer face
     z0 = BAR_Z - BAR_H / 2; z1 = z0 + LOOP_H; w = LOOP_WALL
     if thumb:
-        rr = THUMB_D / 2; cy = yo - 1.0 + w + rr
-        body = cyl(rr + w, z0, z1).translate((THUMB_X, cy, 0))
-        body = M.batch_hull([body, box(THUMB_X - rr * 0.8, THUMB_X + rr * 0.8, yo - 2.0, yo, z0, z1)])
-        cut = _hole(THUMB_X - rr, THUMB_X + rr, cy - rr, cy + rr, rr, z0, z1)
+        ra, rb = THUMB_D / 2, THUMB_L / 2; cy = yo - 1.0 + w + rb
+        hole = CS.circle(1.0, 64).scale((ra, rb)).translate((THUMB_X, cy))
+        outer = CS.circle(1.0, 64).scale((ra + w, rb + w)).translate((THUMB_X, cy))
+        outer = CS.batch_hull([outer, CS.square((1.6 * ra, 3.0)).translate((THUMB_X - 0.8 * ra, yo - 2.5))])
+        ring = _rounded_slab(outer - hole, z0, z1, EDGE_R)
     else:
-        xa = BAY_X0; xb = BAY_X0 + 4 * BAY_W + 5 * BAY_DIV
-        body = _rr(xa, xb, yo - 2.0, yo + BAY_D + w, 6.0, z0, z1)
-        cut = union([_hole(xa + BAY_DIV + i * (BAY_W + BAY_DIV), xa + BAY_DIV + i * (BAY_W + BAY_DIV) + BAY_W,
-                           yo, yo + BAY_D, 7.0, z0, z1) for i in range(4)])
-    ring = body - cut
+        xa = BAY_X0; xb = BAY_X0 + sum(BAYS) + 5 * BAY_DIV
+        body = _stadium(xa, xb, yo - 2.5, yo + BAY_D + w)
+        x = xa + BAY_DIV; holes = []
+        for bw in BAYS:
+            holes.append(_stadium(x, x + bw, yo, yo + BAY_D)); x += bw + BAY_DIV
+        ring = _rounded_slab(body - CS.batch_boolean(holes, m3.OpType.Add), z0, z1, EDGE_R)
     if s < 0: ring = ring.mirror((0, 1, 0))
     return union([bar, ring])
 
@@ -566,19 +596,59 @@ DESK_X = 90.0
 #   the post to the PC); left / right TCA9548A (0x70 / 0x71) at the top of each side; AMS1117-3.3 (fed from the Pico's
 #   VBUS 5 V) lower left; a 3.3 V / GND power strip (perfboard, 2 x 15 holes) lower right for the 14 encoder cables.
 #   Module sizes ASSUMED (TCA9548A 32 x 21, AMS1117 module 25 x 11, Pico 51 x 21): the TCA / AMS / strip sit on raised
-#   pads with double-sided foam tape (their holes vary by seller).
+#   pads (v3: held by printed clips, below; their holes vary by seller).
 #   Cables: each shoulder-pitch board's cable comes straight in through the back wall (beside its cup's cap), each
 #   arm's bundle of 6 through the side wall, with 2 zip-tie bars per side as strain relief.
-CASE_X, CASE_Y, CASE_Z = (77.5, 106.0), 72.0, (112.0, 170.0)
+# v3 (2026-12-22, user: "make it 40 mm deep and handle everything, even the screwing of the pico board and the ams"):
+#   40 mm deep inside (was 26: too shallow to wire), lid 14 mm further forward. The TCA9548As, the AMS1117 and the
+#   power strip are now SCREWED down, not taped: each sits on its pad and is held by 2 printed CLIPS (flat 8 x 7 x 2.5,
+#   1.5 mm over the board edge, one M2 x 6 each into a boss beside the board, slotted +-1.5 mm for board-size spread).
+#   TCA clips on its short (y) ends (its header rows are on the long edges), AMS / strip clips on their long (z) edges;
+#   the AMS clips at its inner end (pins assumed at the outer end, clear of the regulator in the middle). TCAs moved
+#   6 mm outward to make room for the inner clip beside the Pico.
+CASE_X, CASE_Y, CASE_Z = (77.5, 120.0), 72.0, (112.0, 170.0)
 CW = 2.4
 LID_T = 2.5
 PICO = dict(y=(-10.5, 10.5), z=(116.5, 167.5))           # 21 x 51, USB at the bottom
 PICO_HOLES = [(y, z) for y in (-5.7, 5.7) for z in (118.5, 165.5)]
 STANDOFF = 4.0                                            # board 4 mm off the back wall
-TCA = [dict(y=(14.0, 46.0), z=(145.0, 166.0)), dict(y=(-46.0, -14.0), z=(145.0, 166.0))]
+TCA = [dict(y=(20.0, 52.0), z=(145.0, 166.0)), dict(y=(-52.0, -20.0), z=(145.0, 166.0))]
 AMS = dict(y=(14.0, 39.0), z=(127.0, 138.0))
 STRIP = dict(y=(-56.0, -14.0), z=(127.0, 137.0))
 CASE_POSTS = [(y, z) for y in (-CASE_Y + 5.0, CASE_Y - 5.0) for z in (CASE_Z[0] + 5.0, CASE_Z[1] - 5.0)]
+PAD_H, PCB_T = 2.5, 1.6                   # module pad height off the back wall (from xi - 0.5), module board thickness
+CLIP_T, CLIP_OVER, CLIP_OUT, CLIP_W = 2.5, 1.5, 6.5, 7.0   # clip thickness, over the board, beyond its edge, width
+CLIP_SCR = 3.5                            # clip screw: this far outside the board edge
+CLIP_SLOT = 1.5                           # screw slot +- along the clip (board size spread)
+
+
+def clip_spots():
+    """[(screw y, z, unit vector (dy, dz) from the screw toward the board)] for every module clip (case frame)"""
+    out = []
+    for d in TCA:                                             # short (y) ends, mid height
+        zc = sum(d['z']) / 2
+        out += [(d['y'][0] - CLIP_SCR, zc, (1.0, 0.0)), (d['y'][1] + CLIP_SCR, zc, (-1.0, 0.0))]
+    ya = AMS['y'][0] + 4.5                                    # AMS: at the inner end (clear of the regulator)
+    out += [(ya, AMS['z'][0] - CLIP_SCR, (0.0, 1.0)), (ya, AMS['z'][1] + CLIP_SCR, (0.0, -1.0))]
+    ys = sum(STRIP['y']) / 2
+    out += [(ys, STRIP['z'][0] - CLIP_SCR, (0.0, 1.0)), (ys, STRIP['z'][1] + CLIP_SCR, (0.0, -1.0))]
+    return out
+
+
+def case_clip():
+    """one clip, flat on the bed (x-y, z up = toward the lid), screw slot at the origin, the board side toward +x"""
+    a, b = -(CLIP_OUT - CLIP_SCR), CLIP_SCR + CLIP_OVER
+    r = 1.5
+    body = M.batch_hull([cyl(r, 0.0, CLIP_T).translate((x, y, 0)) for x in (a + r, b - r) for y in (-CLIP_W / 2 + r, CLIP_W / 2 - r)])
+    slot = M.batch_hull([cyl(1.15, -0.1, CLIP_T + 0.1, hole=True).translate((x, 0, 0)) for x in (-CLIP_SLOT, CLIP_SLOT)])
+    return body - slot
+
+
+def clip_frame(y, z, u):
+    """clip frame -> case frame: clip x along u (toward the board), clip z = +x (toward the lid), on the module top"""
+    xt = CASE_X[0] + CW - 0.5 + PAD_H + PCB_T
+    ux = np.array([0.0, u[0], u[1]]); uz = np.array([1.0, 0.0, 0.0]); uy = np.cross(uz, ux)
+    return basis(tuple(ux), tuple(uy), tuple(uz), (xt, y, z))
 
 
 def station(torso_cups):
@@ -591,7 +661,9 @@ def station(torso_cups):
     case = box(x0, x1, -CASE_Y, CASE_Y, z0, z1) - box(xi, x1 + 1.0, -CASE_Y + CW, CASE_Y - CW, z0 + CW, z1 - CW)
     bridge = box(POST_X + 14.0, x0 + 0.5, -14.2, 14.2, YOKE_Z0, 168.0)                   # sleeve -> case back wall
     inside = [box(xi - 0.5, xi + STANDOFF, y - 2.5, y + 2.5, z - 2.5, z + 2.5) for y, z in PICO_HOLES]   # Pico standoffs
-    inside += [box(xi - 0.5, xi + 2.0, *d['y'], *d['z']) for d in TCA + [AMS, STRIP]]     # tape pads
+    inside += [box(xi - 0.5, xi - 0.5 + PAD_H, *d['y'], *d['z']) for d in TCA + [AMS, STRIP]]   # module pads
+    xt = xi - 0.5 + PAD_H + PCB_T                                                          # module top = clip boss top
+    inside += [box(xi - 0.5, xt, y - 3.0, y + 3.0, z - 3.0, z + 3.0) for y, z, u in clip_spots()]   # clip bosses
     inside += [box(x1 - 8.0, x1, y - 4.5, y + 4.5, z - 4.5, z + 4.5) for y, z in CASE_POSTS]   # lid posts
     for sg in (1, -1):                                                                     # zip-tie bars at the side entries
         inside += [box(xi + 4.0, xi + 7.0, *sorted((sg * (CASE_Y - CW - 10.0), sg * (CASE_Y - CW - 7.0))), z0 + CW, z0 + CW + 6.0)]
@@ -601,6 +673,7 @@ def station(torso_cups):
     cuts = [post_hole] + clamp
     cuts += [xf(cyl(0.8, 0.0, STANDOFF + 1.0, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (xi - 0.5, y, z))) for y, z in PICO_HOLES]
     cuts += [insert_cut((x1, y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in CASE_POSTS]
+    cuts += [xf(cyl(0.8, xt - 5.0, xt + 0.1, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (0, y, z))) for y, z, u in clip_spots()]
     usb_x = xi + STANDOFF + 1.0 + 1.5
     cuts += [box(usb_x - 5.5, usb_x + 5.5, -7.0, 7.0, z0 - 1.0, z0 + CW + 1.0)]          # micro-USB plug out of the floor
     for sg in (1, -1):
@@ -613,7 +686,10 @@ def station(torso_cups):
                   box(POST_X - 13.2, POST_X + 13.2, -13.2, 13.2, fz0 + 8.0, fz0 + 30.0)])
     foot = foot - union([box(POST_X - 10.2, POST_X + 10.2, -10.2, 10.2, fz0 + 8.0, fz0 + 31.0),
                          screw_cut((POST_X, 0.0, fz0), (0, 0, 1), 'M5', 12.0, cb=4.0)])
-    return {'yoke': yoke, 'case_lid': lid, 'foot': foot}
+    out = {'yoke': yoke, 'case_lid': lid, 'foot': foot}
+    for k, (y, z, u) in enumerate(clip_spots()):
+        out[f'case_clip_{k}'] = xf(case_clip(), clip_frame(y, z, u))
+    return out
 
 
 # ------------------------------------------------------------------ everything (left arm + station), each part in its LINK frame

@@ -1,0 +1,362 @@
+{
+ "kinematics_max_err": 2.5579538487363607e-13,
+ "clash_zero_pose": [
+  [
+   [
+    "left",
+    3
+   ],
+   [
+    "left",
+    5
+   ],
+   9
+  ]
+ ],
+ "clash_poses": [
+  91,
+  200
+ ],
+ "clash_pairs": [
+  [
+   "right4",
+   "right5",
+   7815
+  ],
+  [
+   "left5",
+   "right5",
+   6393
+  ],
+  [
+   "left5",
+   "station-1",
+   5322
+  ],
+  [
+   "left1",
+   "left4",
+   4955
+  ],
+  [
+   "left1",
+   "left5",
+   1158
+  ],
+  [
+   "right3",
+   "right5",
+   336
+  ],
+  [
+   "left4",
+   "left5",
+   72
+  ],
+  [
+   "left3",
+   "left5",
+   37
+  ]
+ ],
+ "clash_worst_pose_deg": {
+  "right4-right5": {
+   "right_arm_1": 185,
+   "right_arm_2": -93,
+   "right_arm_4": -88,
+   "right_arm_5": 8,
+   "right_arm_6": -10,
+   "right_arm_7": -71
+  },
+  "left5-right5": {
+   "left_arm_1": -27,
+   "left_arm_2": 185,
+   "left_arm_4": -7,
+   "left_arm_5": -75,
+   "left_arm_6": 11,
+   "left_arm_7": 25,
+   "right_arm_1": 73,
+   "right_arm_2": 1,
+   "right_arm_4": 0,
+   "right_arm_5": -78,
+   "right_arm_6": 13,
+   "right_arm_7": -78
+  },
+  "left5-station-1": {
+   "left_arm_1": 29,
+   "left_arm_2": 169,
+   "left_arm_4": -47,
+   "left_arm_5": -37,
+   "left_arm_6": -23,
+   "left_arm_7": 74
+  },
+  "left1-left4": {
+   "left_arm_1": -97,
+   "left_arm_2": 102,
+   "left_arm_4": -53,
+   "left_arm_5": -79,
+   "left_arm_6": 21,
+   "left_arm_7": 2
+  },
+  "left1-left5": {
+   "left_arm_1": -97,
+   "left_arm_2": 102,
+   "left_arm_4": -53,
+   "left_arm_5": -79,
+   "left_arm_6": 21,
+   "left_arm_7": 2
+  },
+  "right3-right5": {
+   "right_arm_1": -73,
+   "right_arm_2": -92,
+   "right_arm_4": 42,
+   "right_arm_5": 74,
+   "right_arm_6": -45,
+   "right_arm_7": -84
+  }
+ },
+ "clash_poses_follower_free": [
+  73,
+  200
+ ],
+ "clash_poses_follower_free_not_handles": [
+  73,
+  200
+ ],
+ "inside_follower_pct": {
+  "left0": 94,
+  "left1": 94,
+  "left2": 100,
+  "left3": 94,
+  "left4": 22,
+  "left5": 17,
+  "right0": 94,
+  "right1": 94,
+  "right2": 77,
+  "right3": 98,
+  "right4": 22,
+  "right5": 17,
+  "station-1": 99
+ },
+ "follower_hull_meshes": 6,
+ "arm_mass_g": {
+  "left": 447,
+  "right": 446
+ },
+ "section_modulus_mm3": {
+  "beam": 924,
+  "plug": 346
+ },
+ "break_force_N": {
+  "left0": 10.7,
+  "left1": 11.6,
+  "left2": 16.7,
+  "left3": 20.8,
+  "left4": 28.3,
+  "left5": 28.7,
+  "right0": 10.7,
+  "right1": 11.5,
+  "right2": 16.7,
+  "right3": 21.3,
+  "right4": 28.3,
+  "right5": 28.7
+ },
+ "hold_torque_Nm": {
+  "left0": 1.332,
+  "left1": 1.318,
+  "left2": 0.665,
+  "left3": 0.201,
+  "left4": 0.178,
+  "left5": 0.191,
+  "right0": 1.346,
+  "right1": 1.292,
+  "right2": 0.69,
+  "right3": 0.176,
+  "right4": 0.191,
+  "right5": 0.191
+ },
+ "print": [
+  [
+   "module/01_cup.stl",
+   627,
+   9.3,
+   true,
+   "16 x 35 x 43"
+  ],
+  [
+   "module/02_spigot.stl",
+   362,
+   9.4,
+   true,
+   "28 x 28 x 25"
+  ],
+  [
+   "module/03_cap.stl",
+   20,
+   2.1,
+   true,
+   "35 x 35 x 5"
+  ],
+  [
+   "links_left/00_station.stl",
+   889,
+   32.7,
+   true,
+   "47 x 75 x 85"
+  ],
+  [
+   "links_left/01_link.stl",
+   536,
+   9.8,
+   true,
+   "26 x 30 x 34"
+  ],
+  [
+   "links_left/02_link.stl",
+   696,
+   65.5,
+   true,
+   "90 x 38 x 190"
+  ],
+  [
+   "links_left/03_link.stl",
+   550,
+   39.4,
+   true,
+   "61 x 69 x 98"
+  ],
+  [
+   "links_left/04_link.stl",
+   741,
+   25.3,
+   true,
+   "32 x 27 x 79"
+  ],
+  [
+   "links_left/05_link.stl",
+   658,
+   38.5,
+   true,
+   "46 x 58 x 95"
+  ],
+  [
+   "links_left/06_link.stl",
+   414,
+   49.0,
+   true,
+   "46 x 81 x 107"
+  ],
+  [
+   "links_right/00_station.stl",
+   962,
+   31.4,
+   true,
+   "46 x 81 x 75"
+  ],
+  [
+   "links_right/01_link.stl",
+   544,
+   9.8,
+   true,
+   "26 x 30 x 35"
+  ],
+  [
+   "links_right/02_link.stl",
+   696,
+   65.5,
+   true,
+   "91 x 38 x 190"
+  ],
+  [
+   "links_right/03_link.stl",
+   418,
+   42.9,
+   true,
+   "58 x 73 x 103"
+  ],
+  [
+   "links_right/04_link.stl",
+   757,
+   22.6,
+   true,
+   "28 x 25 x 71"
+  ],
+  [
+   "links_right/05_link.stl",
+   674,
+   36.5,
+   true,
+   "18 x 47 x 96"
+  ],
+  [
+   "links_right/06_link.stl",
+   540,
+   49.0,
+   true,
+   "58 x 72 x 105"
+  ],
+  [
+   "gripper/hand.stl",
+   1266,
+   33.4,
+   true,
+   "28 x 88 x 136"
+  ],
+  [
+   "gripper/front_plate.stl",
+   545,
+   16.8,
+   true,
+   "15 x 72 x 56"
+  ],
+  [
+   "gripper/cap_grip.stl",
+   1,
+   1.9,
+   true,
+   "26 x 26 x 5"
+  ],
+  [
+   "gripper/crank_a.stl",
+   205,
+   3.2,
+   true,
+   "13 x 21 x 44"
+  ],
+  [
+   "gripper/rocker_a.stl",
+   0,
+   1.8,
+   true,
+   "37 x 13 x 6"
+  ],
+  [
+   "gripper/finger_a.stl",
+   1330,
+   59.3,
+   true,
+   "127 x 51 x 63"
+  ],
+  [
+   "gripper/crank_b.stl",
+   0,
+   2.4,
+   true,
+   "44 x 20 x 6"
+  ],
+  [
+   "gripper/rocker_b.stl",
+   0,
+   1.8,
+   true,
+   "37 x 13 x 6"
+  ],
+  [
+   "gripper/finger_b.stl",
+   1129,
+   50.5,
+   true,
+   "127 x 58 x 63"
+  ]
+ ]
+}

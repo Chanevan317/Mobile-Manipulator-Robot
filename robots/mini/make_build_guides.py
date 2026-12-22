@@ -67,7 +67,7 @@ STEPS = {   # name: (scene, done, new, view, fit, margin, ghost, q)
                     ['leader_left_shoulder:*', 'leader_left_upper_arm:*', 'leader_left_forearm:*', 'leader_left_forearm_lower:*', 'leader_left_wrist:*'], (40, 15), 'new', 0.15, [], None),
     'l4_gripper': ('leader', ['leader_left_wrist:*'], ['leader_left_hand:*', 'leader_left_crank_*:*', 'leader_left_rocker_*:*'], (30, 15), 'new', 0.5, [], None),
     'l5_handle': ('leader', ['leader_left_wrist:*', 'leader_left_hand:*', 'leader_left_crank_*:*', 'leader_left_rocker_*:*'], ['leader_left_finger_*:*'], (30, -35), 'new', 0.2, [], None),
-    'l6_case': ('leader', ['leader_torso:yoke*', 'leader_torso:cap*'], ['leader_torso:pico*', 'leader_torso:tca*', 'leader_torso:ams*', 'leader_torso:power*', 'leader_torso:case_cables*', 'leader_torso:usb_plug*'], (20, 8), 'new', 0.25, [], None),
+    'l6_case': ('leader', ['leader_torso:yoke*', 'leader_torso:cap*'], ['leader_torso:pico*', 'leader_torso:tca*', 'leader_torso:ams*', 'leader_torso:power*', 'leader_torso:case_cables*', 'leader_torso:usb_plug*', 'leader_torso:case_clip*'], (20, 8), 'new', 0.25, [], None),
     'l7_done': ('leader', ['leader_torso:*', 'leader_left_*:*', 'leader_right_*:*'], [], (40, 15), 'all', 0.05, [], None),
 }
 

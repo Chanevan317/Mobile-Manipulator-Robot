@@ -17,7 +17,7 @@ PICO_G, MUX_B, AMS_B, PERF, USBC = '0.10 0.45 0.20 1', '0.15 0.25 0.65 1', '0.10
 RHO = 781.0                                # kg/m3 printed (effective, as the follower estimate)
 DEG = math.pi / 180
 DESK_H = 0.75                              # desk top above the floor; the torso frame is -L.TABLE_Z (mm) above the desk
-ENC_KG = 0.006                             # XJX-134 board + magnet + cap screws + 2 friction screws + cable per knuckle
+ENC_KG = 0.006                             # AS5600 board + magnet + cap screws + 2 friction screws + cable per knuckle
 GEARS = ('crank_a', 'crank_b')             # carry the 26 T sectors: PETG (gears are PETG, everything else PLA+)
 MIR = np.diag([1.0, -1.0, 1.0, 1.0])
 
@@ -35,7 +35,7 @@ def write_stl(man, path):
 
 
 def encoder_parts():
-    """{link: [(name, solid mm, rgba)]}: the XJX-134 boards (PCB + MT6701) under every cup / in the front plate, the
+    """{link: [(name, solid mm, rgba)]}: the AS5600 boards (PCB + chip) under every cup / in the front plate, the
     magnets in the spigot tips / crank_a stub, the cable bundles in the channels (left arm; torso = left side)"""
     E = {}
     pcb = box(-L.EB_W / 2, L.EB_W / 2, -L.EB_W / 2, L.EB_W / 2, L.Z_EB, L.Z_EB + L.EB_T)

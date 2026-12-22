@@ -34,183 +34,255 @@
         <color rgba="0.90 0.90 0.89 1" />
       </material>
     </visual>
-    <visual name="cap_shoulder_pitch_3">
+    <visual name="case_clip_0_3">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__cap_shoulder_pitch_3.stl" />
+        <mesh filename="meshes/leader/leader_torso__case_clip_0_3.stl" />
       </geometry>
-      <material name="leader_torso_cap_shoulder_pitch_3_m">
+      <material name="leader_torso_case_clip_0_3_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="case_clip_1_4">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__case_clip_1_4.stl" />
+      </geometry>
+      <material name="leader_torso_case_clip_1_4_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="case_clip_2_5">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__case_clip_2_5.stl" />
+      </geometry>
+      <material name="leader_torso_case_clip_2_5_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="case_clip_3_6">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__case_clip_3_6.stl" />
+      </geometry>
+      <material name="leader_torso_case_clip_3_6_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="case_clip_4_7">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__case_clip_4_7.stl" />
+      </geometry>
+      <material name="leader_torso_case_clip_4_7_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="case_clip_5_8">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__case_clip_5_8.stl" />
+      </geometry>
+      <material name="leader_torso_case_clip_5_8_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="case_clip_6_9">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__case_clip_6_9.stl" />
+      </geometry>
+      <material name="leader_torso_case_clip_6_9_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="case_clip_7_10">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__case_clip_7_10.stl" />
+      </geometry>
+      <material name="leader_torso_case_clip_7_10_m">
+        <color rgba="0.90 0.90 0.89 1" />
+      </material>
+    </visual>
+    <visual name="cap_shoulder_pitch_11">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="meshes/leader/leader_torso__cap_shoulder_pitch_11.stl" />
+      </geometry>
+      <material name="leader_torso_cap_shoulder_pitch_11_m">
         <color rgba="0.30 0.55 0.85 1" />
       </material>
     </visual>
-    <visual name="enc_pcb_shoulder_pitch_4">
+    <visual name="enc_pcb_shoulder_pitch_12">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__enc_pcb_shoulder_pitch_4.stl" />
+        <mesh filename="meshes/leader/leader_torso__enc_pcb_shoulder_pitch_12.stl" />
       </geometry>
-      <material name="leader_torso_enc_pcb_shoulder_pitch_4_m">
+      <material name="leader_torso_enc_pcb_shoulder_pitch_12_m">
         <color rgba="0.08 0.08 0.09 1" />
       </material>
     </visual>
-    <visual name="enc_chip_shoulder_pitch_5">
+    <visual name="enc_chip_shoulder_pitch_13">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__enc_chip_shoulder_pitch_5.stl" />
+        <mesh filename="meshes/leader/leader_torso__enc_chip_shoulder_pitch_13.stl" />
       </geometry>
-      <material name="leader_torso_enc_chip_shoulder_pitch_5_m">
+      <material name="leader_torso_enc_chip_shoulder_pitch_13_m">
         <color rgba="0.02 0.02 0.02 1" />
       </material>
     </visual>
-    <visual name="pico_pcb_6">
+    <visual name="pico_pcb_14">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__pico_pcb_6.stl" />
+        <mesh filename="meshes/leader/leader_torso__pico_pcb_14.stl" />
       </geometry>
-      <material name="leader_torso_pico_pcb_6_m">
+      <material name="leader_torso_pico_pcb_14_m">
         <color rgba="0.10 0.45 0.20 1" />
       </material>
     </visual>
-    <visual name="pico_rp2040_7">
+    <visual name="pico_rp2040_15">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__pico_rp2040_7.stl" />
+        <mesh filename="meshes/leader/leader_torso__pico_rp2040_15.stl" />
       </geometry>
-      <material name="leader_torso_pico_rp2040_7_m">
+      <material name="leader_torso_pico_rp2040_15_m">
         <color rgba="0.02 0.02 0.02 1" />
       </material>
     </visual>
-    <visual name="pico_usb_8">
+    <visual name="pico_usb_16">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__pico_usb_8.stl" />
+        <mesh filename="meshes/leader/leader_torso__pico_usb_16.stl" />
       </geometry>
-      <material name="leader_torso_pico_usb_8_m">
+      <material name="leader_torso_pico_usb_16_m">
         <color rgba="0.75 0.75 0.78 1" />
       </material>
     </visual>
-    <visual name="usb_plug_9">
+    <visual name="usb_plug_17">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__usb_plug_9.stl" />
+        <mesh filename="meshes/leader/leader_torso__usb_plug_17.stl" />
       </geometry>
-      <material name="leader_torso_usb_plug_9_m">
+      <material name="leader_torso_usb_plug_17_m">
         <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
-    <visual name="usb_cable_10">
+    <visual name="usb_cable_18">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__usb_cable_10.stl" />
+        <mesh filename="meshes/leader/leader_torso__usb_cable_18.stl" />
       </geometry>
-      <material name="leader_torso_usb_cable_10_m">
+      <material name="leader_torso_usb_cable_18_m">
         <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
-    <visual name="tca9548a_0_11">
+    <visual name="tca9548a_0_19">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__tca9548a_0_11.stl" />
+        <mesh filename="meshes/leader/leader_torso__tca9548a_0_19.stl" />
       </geometry>
-      <material name="leader_torso_tca9548a_0_11_m">
+      <material name="leader_torso_tca9548a_0_19_m">
         <color rgba="0.15 0.25 0.65 1" />
       </material>
     </visual>
-    <visual name="tca_chip_0_12">
+    <visual name="tca_chip_0_20">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__tca_chip_0_12.stl" />
+        <mesh filename="meshes/leader/leader_torso__tca_chip_0_20.stl" />
       </geometry>
-      <material name="leader_torso_tca_chip_0_12_m">
+      <material name="leader_torso_tca_chip_0_20_m">
         <color rgba="0.02 0.02 0.02 1" />
       </material>
     </visual>
-    <visual name="tca_pins_0_13">
+    <visual name="tca_pins_0_21">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__tca_pins_0_13.stl" />
+        <mesh filename="meshes/leader/leader_torso__tca_pins_0_21.stl" />
       </geometry>
-      <material name="leader_torso_tca_pins_0_13_m">
+      <material name="leader_torso_tca_pins_0_21_m">
         <color rgba="0.02 0.02 0.02 1" />
       </material>
     </visual>
-    <visual name="tca9548a_1_14">
+    <visual name="tca9548a_1_22">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__tca9548a_1_14.stl" />
+        <mesh filename="meshes/leader/leader_torso__tca9548a_1_22.stl" />
       </geometry>
-      <material name="leader_torso_tca9548a_1_14_m">
+      <material name="leader_torso_tca9548a_1_22_m">
         <color rgba="0.15 0.25 0.65 1" />
       </material>
     </visual>
-    <visual name="tca_chip_1_15">
+    <visual name="tca_chip_1_23">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__tca_chip_1_15.stl" />
+        <mesh filename="meshes/leader/leader_torso__tca_chip_1_23.stl" />
       </geometry>
-      <material name="leader_torso_tca_chip_1_15_m">
+      <material name="leader_torso_tca_chip_1_23_m">
         <color rgba="0.02 0.02 0.02 1" />
       </material>
     </visual>
-    <visual name="tca_pins_1_16">
+    <visual name="tca_pins_1_24">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__tca_pins_1_16.stl" />
+        <mesh filename="meshes/leader/leader_torso__tca_pins_1_24.stl" />
       </geometry>
-      <material name="leader_torso_tca_pins_1_16_m">
+      <material name="leader_torso_tca_pins_1_24_m">
         <color rgba="0.02 0.02 0.02 1" />
       </material>
     </visual>
-    <visual name="ams1117_17">
+    <visual name="ams1117_25">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__ams1117_17.stl" />
+        <mesh filename="meshes/leader/leader_torso__ams1117_25.stl" />
       </geometry>
-      <material name="leader_torso_ams1117_17_m">
+      <material name="leader_torso_ams1117_25_m">
         <color rgba="0.10 0.35 0.75 1" />
       </material>
     </visual>
-    <visual name="ams1117_reg_18">
+    <visual name="ams1117_reg_26">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__ams1117_reg_18.stl" />
+        <mesh filename="meshes/leader/leader_torso__ams1117_reg_26.stl" />
       </geometry>
-      <material name="leader_torso_ams1117_reg_18_m">
+      <material name="leader_torso_ams1117_reg_26_m">
         <color rgba="0.02 0.02 0.02 1" />
       </material>
     </visual>
-    <visual name="power_strip_19">
+    <visual name="power_strip_27">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__power_strip_19.stl" />
+        <mesh filename="meshes/leader/leader_torso__power_strip_27.stl" />
       </geometry>
-      <material name="leader_torso_power_strip_19_m">
+      <material name="leader_torso_power_strip_27_m">
         <color rgba="0.70 0.55 0.30 1" />
       </material>
     </visual>
-    <visual name="case_cables_20">
+    <visual name="case_cables_28">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__case_cables_20.stl" />
+        <mesh filename="meshes/leader/leader_torso__case_cables_28.stl" />
       </geometry>
-      <material name="leader_torso_case_cables_20_m">
+      <material name="leader_torso_case_cables_28_m">
         <color rgba="0.05 0.05 0.06 1" />
       </material>
     </visual>
-    <visual name="post_2020_21">
+    <visual name="post_2020_29">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__post_2020_21.stl" />
+        <mesh filename="meshes/leader/leader_torso__post_2020_29.stl" />
       </geometry>
-      <material name="leader_torso_post_2020_21_m">
+      <material name="leader_torso_post_2020_29_m">
         <color rgba="0.72 0.74 0.77 1" />
       </material>
     </visual>
-    <visual name="desk_22">
+    <visual name="desk_30">
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="meshes/leader/leader_torso__desk_22.stl" />
+        <mesh filename="meshes/leader/leader_torso__desk_30.stl" />
       </geometry>
-      <material name="leader_torso_desk_22_m">
+      <material name="leader_torso_desk_30_m">
         <color rgba="0.55 0.42 0.30 1" />
       </material>
     </visual>
@@ -678,9 +750,9 @@
   </joint>
   <link name="leader_left_finger_a">
     <inertial>
-      <origin xyz="0.05450 0.01789 -0.02587" rpy="0 0 0" />
-      <mass value="0.0401" />
-      <inertia ixx="2.276e-05" iyy="6.707e-05" izz="6.351e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.05450 0.01639 -0.02587" rpy="0 0 0" />
+      <mass value="0.0493" />
+      <inertia ixx="2.668e-05" iyy="8.240e-05" izz="7.674e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="finger_a_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -750,9 +822,9 @@
   </joint>
   <link name="leader_left_finger_b">
     <inertial>
-      <origin xyz="0.05450 -0.01614 -0.02587" rpy="0 0 0" />
-      <mass value="0.0425" />
-      <inertia ixx="2.283e-05" iyy="7.105e-05" izz="6.600e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.05450 -0.01989 -0.02587" rpy="0 0 0" />
+      <mass value="0.0424" />
+      <inertia ixx="2.564e-05" iyy="7.093e-05" izz="6.874e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="finger_b_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1254,9 +1326,9 @@
   </joint>
   <link name="leader_right_finger_a">
     <inertial>
-      <origin xyz="0.05450 -0.01789 -0.02587" rpy="0 0 0" />
-      <mass value="0.0401" />
-      <inertia ixx="2.276e-05" iyy="6.707e-05" izz="6.351e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.05450 -0.01639 -0.02587" rpy="0 0 0" />
+      <mass value="0.0493" />
+      <inertia ixx="2.668e-05" iyy="8.240e-05" izz="7.674e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="finger_a_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1326,9 +1398,9 @@
   </joint>
   <link name="leader_right_finger_b">
     <inertial>
-      <origin xyz="0.05450 0.01614 -0.02587" rpy="0 0 0" />
-      <mass value="0.0425" />
-      <inertia ixx="2.283e-05" iyy="7.105e-05" izz="6.600e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.05450 0.01989 -0.02587" rpy="0 0 0" />
+      <mass value="0.0424" />
+      <inertia ixx="2.564e-05" iyy="7.093e-05" izz="6.874e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="finger_b_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
