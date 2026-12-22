@@ -9,7 +9,8 @@ comfort results and the print list: [`CAD/mini_leader`](../../CAD/mini_leader/RE
 **diametric** if the boards come without, 1 Raspberry Pi Pico / Pico 2, 2 × TCA9548A,
 1 × AMS1117-3.3 module, a small perfboard, a 1.5 m micro-USB cable, 4-core cable ≤ 3.0 mm thick (about 4.5 m
 per arm), 46 M3 inserts, M3 screws (24 × 10, 6 × 20, 4 × 8, 8 × 16, 4 × 6), 40 × M2 × 6 (SO-100 case screws), 4 rubber
-bands or O-rings (12–15 mm inside), a 570 mm 2020 extrusion, 1 × M5 × 12, 2 × M5 × 10 + drop-in T-nuts, 2 C-clamps.
+bands or O-rings (12–15 mm inside), a 570 mm 2020 extrusion, 1 × M5 × 12, 2 × M5 × 10 + drop-in T-nuts,
+2 C-clamps. Maybe 28 × 4.7 kΩ resistors (only if step 2's check says so).
 **Measure a board before printing**: the pockets are 23.6 mm square for a 23 mm board (sizes in the CAD are estimates).
 
 ## Step 1: station
@@ -27,14 +28,19 @@ bands or O-rings (12–15 mm inside), a 570 mm 2020 extrusion, 1 × M5 × 12, 2 
 
 ![](img/l2_encoder.png)
 
-1. **Test one board first**, alone on the Pico at 3.3 V (step 7's wiring, without the switches): an I2C scan must show
+1. **Test one board first**, alone on the Pico at 3.3 V (step 6's wiring, without the switches): an I2C scan must show
    address **0x36**, and the angle (registers 0x0C / 0x0D, 0 … 4095) must change smoothly as you turn the magnet over
    the chip. If it jumps or reads nothing, the board's 3.3 V pin and 5 V pin of the chip are not joined: ask before
    soldering anything.
 2. Solder a 4-core cable to each board on the side **without** the chip: VCC, GND, SCL, SDA. Also solder a short wire
    from **DIR to GND** on every board (left open, the reading can drift or turn the wrong way). Leave OUT and GPO free.
    Label both ends (L1 … L7 for the left arm from the shoulder pitch out, R1 … R7).
-3. Lay the board chip-down in the pocket under the cup and screw the cap on (2 × M2 × 6) with the cable in its notch.
+3. **Pull-up resistors (check once).** I2C needs a resistor from SDA to 3.3 V and from SCL to 3.3 V on every sensor
+   cable. With nothing connected, measure on one board with a multimeter: SDA to VCC, then SCL to VCC.
+   - About 2–10 kΩ: the board has them. Nothing to add.
+   - Open (no reading, or more than 50 kΩ): solder a **4.7 kΩ** resistor from SDA to VCC and one from SCL to VCC on
+     **every** board, on its pin pads, before the cable. Without them the long cables to the wrist fail.
+4. Lay the board chip-down in the pocket under the cup and screw the cap on (2 × M2 × 6) with the cable in its notch.
 
 ## Step 3: knuckles (shoulder to wrist)
 
@@ -45,8 +51,9 @@ bands or O-rings (12–15 mm inside), a 570 mm 2020 extrusion, 1 × M5 × 12, 2 
    ends together and pull them through with a string). Leave about 6 cm of slack along each knuckle: the bundle runs
    beside the knuckle from one link to the next.
 3. Join the links from the shoulder out: peg into cup, then the 2 M3 × 10 screws through the cup wall until their tips
-   touch the groove round the peg; back them off a little until the joint turns with light friction. Set it so the arm
-   stays where you let go.
+   touch the groove round the peg; back them off a little until the joint turns smoothly with light friction and no
+   wobble. Keep it light: the arm does not have to hold itself up. Its rest position is **hanging straight down**,
+   where gravity holds it.
 
 ## Step 4: gripper
 
@@ -93,12 +100,41 @@ The case is 40 mm deep inside. Do the wiring that stays inside the case on the t
 
 ![](img/l7_done.png)
 
-- First power-up: an I2C scan on each switch channel must show one AS5600 (address 0x36).
-  Turn each joint by hand and check the reading changes smoothly.
+**Cable rules** (I2C does not like long wires):
+- Run each sensor's 4-core cable in one piece from the board to the switch: no joins on the way.
+- Keep the bundle away from the USB cable and any power cables outside the leader.
+- Keep each channel's wires short inside the case (the 10 cm of slack is the most).
 
-The Pico program that reads the 14 sensors and sends the angles to the PC is **not written yet**.
+**Test the sensors before you close the case.** The program is `robots/mini/leader_pico/main.py`.
+
+1. Put MicroPython on the Pico (hold BOOTSEL, plug in the USB, copy the MicroPython `.uf2` file for Pico or Pico 2
+   onto the drive that appears).
+2. Copy the program as `main.py` onto the Pico: in Thonny (File → Save as → Raspberry Pi Pico), or from a terminal:
+   `mpremote cp robots/mini/leader_pico/main.py :main.py`. It starts on its own at every power-up.
+3. Open the Pico's terminal (Thonny's shell, or `mpremote`). Type **P** and Enter: every line (left 0–6, right 0–6)
+   must show `['0x36']`. A missing one = that sensor's cable, or the channel wire in the case.
+4. **One arm first:** connect only the left arm's 7 cables and type **T**. Keep the arm still. It reads 1000 frames
+   and prints one line per sensor:
+   - `failed` must be **0**.
+   - `noise` should be **below 3** counts (one count = 0.09°).
+   - `magnet` must say **ok**. "too WEAK" = the magnet is too far from the chip (peg not pushed fully in); "too
+     STRONG" = too close; "NONE" = no magnet.
+   - At the end: **PASS**. (The right arm's lines say NO ANSWER while it is not connected: ignore them.)
+5. If any sensor fails: type **F 50000** (slower I2C) and **T** again. If that passes, the cables are too slow for
+   100 kHz: add the 4.7 kΩ resistors of step 2 on the failing boards and try 100 kHz again (or just keep 50 kHz: it
+   still reads about 50 frames a second, enough for recording at 30).
+6. Then connect the right arm and run **T** with all 14.
+7. Turn each joint by hand while streaming (**S**, stop with **X**): its number must change smoothly, with no jumps.
+
+What the program does for reliability: the two switches share one bus and all 14 sensors have the same address, so
+it always turns the other arm's switch off before reading. Each failed read is tried again twice, and if the bus
+stays stuck it frees it (9 clock pulses). A sensor that still fails sends −1 for that frame instead of an old number,
+and the error count is in every line.
 
 ## How to use it
+
+**Rest:** when you stop, lower the arms until they hang straight down and let go. To let go in the middle of a task,
+press the pause key in the recording software first, so the follower stops copying while the arm sinks.
 
 Stand at the desk, close to the post. Hold each handle from the bars' free end, like scissors: thumb through the ring,
 4 fingers through the 4 bays of the loop (little finger nearest the claw). Squeeze to close the robot's gripper, spread

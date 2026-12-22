@@ -1,9 +1,9 @@
 file,part,qty,size_mm,fits_A1,support_mm2,volume_cm3,material,watertight,note
-print_ready_stl/<side>_arm/links/01_shoulder_<side>.stl,shoulder,2,54 x 74 x 70,yes,1771,21.0,PLA+,True,"shoulder-pitch spigot (magnet) + shoulder-roll cup (encoder pocket, 2 inserts) + cable channel (6 cables)"
-print_ready_stl/<side>_arm/links/02_upper_arm_<side>.stl,upper_arm,2,47 x 53 x 116,yes,1443,23.1,PLA+,True,roll spigot + elbow cup + cable channel (5)
-print_ready_stl/<side>_arm/links/03_forearm_<side>.stl,forearm,2,42 x 45 x 98,yes,1632,22.0,PLA+,True,elbow spigot + forearm-roll cup + cable channel (4)
-print_ready_stl/<side>_arm/links/04_forearm_lower_<side>.stl,forearm_lower,2,44 x 51 x 78,yes,1531,19.0,PLA+,True,forearm-roll spigot + wrist-pitch cup + cable channel (3)
-print_ready_stl/<side>_arm/links/05_wrist_<side>.stl,wrist,2,39 x 44 x 92,yes,1282,20.6,PLA+,True,wrist-pitch spigot + wrist-pan cup + cable channel (2)
+print_ready_stl/<side>_arm/links/01_shoulder_<side>.stl,shoulder,2,46 x 74 x 70,yes,1700,28.6,PLA+,True,"shoulder-pitch spigot (magnet) + shoulder-roll cup (encoder pocket, 2 inserts) + cable channel (6 cables)"
+print_ready_stl/<side>_arm/links/02_upper_arm_<side>.stl,upper_arm,2,50 x 55 x 116,yes,1381,35.3,PLA+,True,roll spigot + elbow cup + cable channel (5)
+print_ready_stl/<side>_arm/links/03_forearm_<side>.stl,forearm,2,42 x 44 x 98,yes,1728,32.3,PLA+,True,elbow spigot + forearm-roll cup + cable channel (4)
+print_ready_stl/<side>_arm/links/04_forearm_lower_<side>.stl,forearm_lower,2,46 x 51 x 78,yes,1286,24.9,PLA+,True,forearm-roll spigot + wrist-pitch cup + cable channel (3)
+print_ready_stl/<side>_arm/links/05_wrist_<side>.stl,wrist,2,42 x 45 x 92,yes,1251,27.3,PLA+,True,wrist-pitch spigot + wrist-pan cup + cable channel (2)
 print_ready_stl/<side>_arm/links/06_hand_<side>.stl,hand,2,27 x 88 x 136,yes,952,28.7,PLA+,True,"wrist-pan spigot + rear gripper plate (5 inserts, crank_a rear bore) + 2 ears with the return-band posts"
 print_ready_stl/<side>_arm/links/07_front_plate_<side>.stl,front_plate,2,15 x 59 x 72,yes,643,17.1,PLA+,True,front gripper plate: crank_a front bore + encoder pocket in its front face + cable bridge to the wrist-pan knuckle
 print_ready_stl/<side>_arm/gears/08_crank_a_<side>.stl,crank_a,2,13 x 21 x 43,yes,204,3.2,PETG,True,"26 T sector, printed stubs both sides, magnet in the front stub"

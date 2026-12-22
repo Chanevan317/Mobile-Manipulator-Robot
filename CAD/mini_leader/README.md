@@ -23,8 +23,17 @@ parts, `view_leader.py` shows it in Isaac Sim next to the robot, and `leader_erg
   knuckle). The friction-screw bosses moved to the free side of each knuckle (in v1 a link body covered one of them).
   **The board size is an estimate: 23 × 23 × 1.6 mm, holes on a 17 mm square, chip in the middle** (shop listings; no
   drawing found): measure one and change `EB_W` in `leader_cad.py` before printing if it differs.
+- **Box-beam links** (2026-12-22, user: the thin tubes looked weak). Each link is a rounded box beam (22 × 18 mm at
+  the shoulder down to 19 × 15 at the wrist, sized for its cables) along the same hand-routed path as the v2 tubes,
+  with the cable channel inside. 3.5–3.9 × the bending strength of the 13–15 mm tubes; each arm 39 g heavier
+  (281 → 320 g). No new clashes (same 10 of 400 random poses as the tubes, all handle-to-yoke with the hand curled back).
 - **Friction you can set.** Two M3 × 10 screws go through the cup wall. Their tips ride in a groove round the peg: they
-  hold the peg in, and turning them in a little makes the joint stiffer. Set it so the arm stays where you let go.
+  hold the peg in, and turning them in a little makes the joint stiffer. Keep it light (no wobble): the arm's rest
+  position is hanging straight down, so it does not need to hold itself up. (A shoulder balance band on a mast over
+  the yoke was designed on 2026-12-22 and dropped the same day: not worth the extra parts.)
+- **Pico program** `robots/mini/leader_pico/main.py` (MicroPython): reads the 14 sensors and streams them over USB; turns
+  the other arm's switch off before every read (all sensors share address 0x36), retries failed reads and frees a stuck
+  bus; `T` runs a bus test (errors, noise, magnet strength per sensor). See the build guide, step 6.
 - **The gripper is a squeeze handle.** It is the follower's own twin claw: the same two parallelograms and the same
   pair of gear sectors, so the leader's gripper angle equals the follower's. Its encoder (in the front plate) reads crank_a; a cable bridge on the front plate carries its cable to the wrist knuckle. Each claw finger
   carries a **handle bar** running crosswise under the gripper: thumb in one, 4 fingers in the other (below).
@@ -106,6 +115,7 @@ Sizes, support area and volume per part: `print_list.csv`. About 250 cm³ per ar
 - 40 × M2 × 6 self-tapping screws (the SO-100 servo case screws): 28 for the caps, 4 for the Pico, 8 for the module clips.
 - 4 rubber bands or O-rings (about 12–15 mm inside diameter; buy a mixed pack and try).
 - 1 × 2020 extrusion, 570 mm. 1 × M5 × 12 (tap the bottom end of the post M5), 2 × M5 × 10 + drop-in T-nuts.
+- Maybe 28 × 4.7 kΩ resistors: only if the AS5600 boards have no I2C pull-ups (build guide, step 2).
 - 2 × C-clamps.
 
 ## Build order (one arm)
@@ -130,8 +140,9 @@ Sizes, support area and volume per part: `print_list.csv`. About 250 cm³ per ar
    (GP4 SDA, GP5 SCL) → both switches; left switch A0-A2 low (0x70), right A0 high (0x71); encoders on channels 0–6 in
    order shoulder pitch → gripper. Bundles zip-tied to the bars inside the side walls. Lid on (4 × M3 × 6).
 
-## Checks done (2026-12-21)
+## Checks done (2026-12-21, box beams 2026-12-22)
 
+CHECKPLACEHOLDER
 - Kinematics: the leader's hand frame equals the follower's in 1,000 random poses; all 24 joints (arms + grippers) have
   the follower's axes, tilts and limits.
 - Gripper: no part touches another over the whole stroke (gear sectors, bars, ears and band posts). The band shortens

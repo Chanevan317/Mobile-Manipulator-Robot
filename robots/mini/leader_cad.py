@@ -221,6 +221,36 @@ def ch_r(n): return (PACK[n - 1] * CBL_D + 1.2) / 2
 def beam_r(n): return max(ch_r(n) + WALL, 6.5)
 
 
+# BOX BEAMS (2026-12-22, user: "the links appear quite weak" -> "switch the links to box beams"): the v2 tubes (13-15 mm,
+# 2.6 mm wall) are replaced by rounded box beams along the SAME hand-routed paths (the routing is what keeps the arm
+# clash-free). Size per cable count: (channel + 12) x (channel + 8), at least 18 x 14; the wide side along the link
+# frame's x (forward / back: the operator's push). About 3-4 x the tubes' bending strength in the weak direction.
+BOX_R = 3.0
+
+
+def box_wh(n): return max(2 * ch_r(n) + 12.0, 18.0), max(2 * ch_r(n) + 8.0, 14.0)
+
+
+def _slab(p, d, w, h):
+    d = d / np.linalg.norm(d)
+    x = np.array((1.0, 0, 0)) - d * d[0]
+    if np.linalg.norm(x) < 0.3: x = np.array((0, 1.0, 0)) - d * d[1]
+    x /= np.linalg.norm(x); y = np.cross(d, x)
+    r = BOX_R
+    return xf(M.batch_hull([cyl(r, -0.05, 0.05).translate((a, b, 0)) for a in (-w / 2 + r, w / 2 - r) for b in (-h / 2 + r, h / 2 - r)]),
+              basis(tuple(x), tuple(y), tuple(d), tuple(p)))
+
+
+def box_beam(pts, n):
+    """rounded box beam along the polyline pts (each segment a hull of two end sections; corners: hull of the two sections)"""
+    w, h = box_wh(n)
+    pts = [np.asarray(p, float) for p in pts]
+    segs = [(a, b, b - a) for a, b in zip(pts, pts[1:]) if np.linalg.norm(b - a) > 0.5]
+    out = [M.batch_hull([_slab(a, d, w, h), _slab(b, d, w, h)]) for a, b, d in segs]
+    out += [M.batch_hull([_slab(b0, d0, w, h), _slab(a1, d1, w, h)]) for (a0, b0, d0), (a1, b1, d1) in zip(segs, segs[1:])]
+    return union(out)
+
+
 BODY = {   # waypoints (link frame) from the upstream spigot to the downstream cup (v1's capsule axes, rerouted)
     'shoulder': [(6.0, 9.0, -6.0), (0.0, 9.0, -26.0), (-11.0, 20.0, -38.0)],
     'upper_arm': [(8.0, -8.0, -8.0), (6.0, 4.0, -40.0), (-6.0, 12.0, -72.0)],
@@ -299,16 +329,17 @@ def keepouts(link):
     return union(K) if K else None
 
 
-def link_solid(link, extra=()):
+def link_solid(link, extra=(), post=()):
     """the printed link: beam (+ extra solids) - keep-outs + knuckle parts - channel - knuckle voids"""
     up, down = joints_of(link); n = NCAB[link]
     cups = [axis_frame(ax, s, o) for j, par, ch, o, ax, lo, hi, s in down]
     path = _push(cable_path(link), cups, ch_r(n))
-    beam = sweep(path[1:] if up else path, beam_r(n), 20)
+    raw = cable_path(link)                              # the waypoints (the densified, pushed path is for the channel)
+    beam = box_beam(raw[1:] if up else raw, n)
     body = union([beam] + list(extra))
     ko = keepouts(link)
     if ko is not None: body = body - ko
-    parts = [body]
+    parts = [body] + list(post)                        # post: solids added after the keep-outs
     if CUP is None: knuckle('x', (0, 0, 0), 1)
     for F in cups: parts.append(xf(CUP_BODY, F))
     if up:

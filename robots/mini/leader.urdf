@@ -294,9 +294,9 @@
   </joint>
   <link name="leader_left_shoulder">
     <inertial>
-      <origin xyz="0.00050 0.02150 -0.02125" rpy="0 0 0" />
-      <mass value="0.0253" />
-      <inertia ixx="2.200e-05" iyy="1.665e-05" izz="1.772e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00036 0.02150 -0.02125" rpy="0 0 0" />
+      <mass value="0.0312" />
+      <inertia ixx="2.718e-05" iyy="1.936e-05" izz="2.067e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="shoulder_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -363,9 +363,9 @@
   </joint>
   <link name="leader_left_upper_arm">
     <inertial>
-      <origin xyz="-0.00585 -0.00028 -0.04375" rpy="0 0 0" />
-      <mass value="0.0269" />
-      <inertia ixx="3.619e-05" iyy="3.482e-05" izz="1.116e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00421 0.00199 -0.04375" rpy="0 0 0" />
+      <mass value="0.0365" />
+      <inertia ixx="4.969e-05" iyy="4.815e-05" izz="1.672e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="upper_arm_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -432,9 +432,9 @@
   </joint>
   <link name="leader_left_forearm">
     <inertial>
-      <origin xyz="-0.00467 -0.00592 -0.03500" rpy="0 0 0" />
-      <mass value="0.0261" />
-      <inertia ixx="2.526e-05" iyy="2.479e-05" izz="8.273e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00433 -0.00549 -0.03500" rpy="0 0 0" />
+      <mass value="0.0341" />
+      <inertia ixx="3.278e-05" iyy="3.221e-05" izz="1.042e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="forearm_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -501,9 +501,9 @@
   </joint>
   <link name="leader_left_forearm_lower">
     <inertial>
-      <origin xyz="-0.00557 0.00013 -0.02350" rpy="0 0 0" />
-      <mass value="0.0237" />
-      <inertia ixx="1.706e-05" iyy="1.586e-05" izz="8.890e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00651 0.00231 -0.02350" rpy="0 0 0" />
+      <mass value="0.0284" />
+      <inertia ixx="2.043e-05" iyy="1.939e-05" izz="1.106e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="forearm_lower_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -570,9 +570,9 @@
   </joint>
   <link name="leader_left_wrist">
     <inertial>
-      <origin xyz="-0.00570 -0.00545 -0.03225" rpy="0 0 0" />
-      <mass value="0.0250" />
-      <inertia ixx="2.181e-05" iyy="2.103e-05" izz="7.238e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00700 -0.00597 -0.03225" rpy="0 0 0" />
+      <mass value="0.0302" />
+      <inertia ixx="2.665e-05" iyy="2.600e-05" izz="9.535e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="wrist_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -870,9 +870,9 @@
   </joint>
   <link name="leader_right_shoulder">
     <inertial>
-      <origin xyz="0.00050 -0.02150 -0.02125" rpy="0 0 0" />
-      <mass value="0.0253" />
-      <inertia ixx="2.200e-05" iyy="1.665e-05" izz="1.772e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00036 -0.02150 -0.02125" rpy="0 0 0" />
+      <mass value="0.0312" />
+      <inertia ixx="2.718e-05" iyy="1.936e-05" izz="2.067e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="shoulder_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -939,9 +939,9 @@
   </joint>
   <link name="leader_right_upper_arm">
     <inertial>
-      <origin xyz="-0.00585 0.00028 -0.04375" rpy="0 0 0" />
-      <mass value="0.0269" />
-      <inertia ixx="3.619e-05" iyy="3.482e-05" izz="1.116e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00421 -0.00199 -0.04375" rpy="0 0 0" />
+      <mass value="0.0365" />
+      <inertia ixx="4.969e-05" iyy="4.815e-05" izz="1.672e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="upper_arm_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1008,9 +1008,9 @@
   </joint>
   <link name="leader_right_forearm">
     <inertial>
-      <origin xyz="-0.00467 0.00592 -0.03500" rpy="0 0 0" />
-      <mass value="0.0261" />
-      <inertia ixx="2.526e-05" iyy="2.479e-05" izz="8.273e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00433 0.00549 -0.03500" rpy="0 0 0" />
+      <mass value="0.0341" />
+      <inertia ixx="3.278e-05" iyy="3.221e-05" izz="1.042e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="forearm_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1077,9 +1077,9 @@
   </joint>
   <link name="leader_right_forearm_lower">
     <inertial>
-      <origin xyz="-0.00557 -0.00013 -0.02350" rpy="0 0 0" />
-      <mass value="0.0237" />
-      <inertia ixx="1.706e-05" iyy="1.586e-05" izz="8.890e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00651 -0.00231 -0.02350" rpy="0 0 0" />
+      <mass value="0.0284" />
+      <inertia ixx="2.043e-05" iyy="1.939e-05" izz="1.106e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="forearm_lower_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -1146,9 +1146,9 @@
   </joint>
   <link name="leader_right_wrist">
     <inertial>
-      <origin xyz="-0.00570 0.00545 -0.03225" rpy="0 0 0" />
-      <mass value="0.0250" />
-      <inertia ixx="2.181e-05" iyy="2.103e-05" izz="7.238e-06" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00700 0.00597 -0.03225" rpy="0 0 0" />
+      <mass value="0.0302" />
+      <inertia ixx="2.665e-05" iyy="2.600e-05" izz="9.535e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="wrist_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
