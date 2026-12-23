@@ -3574,9 +3574,9 @@
   </joint>
   <link name="left_shoulder">
     <inertial>
-      <origin xyz="-0.00628 0.02740 -0.00672" rpy="0 0 0" />
-      <mass value="0.2389" />
-      <inertia ixx="2.906e-04" iyy="2.432e-04" izz="2.261e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00628 0.02742 -0.00672" rpy="0 0 0" />
+      <mass value="0.2388" />
+      <inertia ixx="2.905e-04" iyy="2.431e-04" izz="2.260e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -3817,9 +3817,9 @@
   </joint>
   <link name="left_forearm">
     <inertial>
-      <origin xyz="0.00783 -0.00031 -0.04105" rpy="0 0 0" />
-      <mass value="0.1377" />
-      <inertia ixx="1.132e-04" iyy="1.268e-04" izz="5.180e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00783 -0.00032 -0.04108" rpy="0 0 0" />
+      <mass value="0.1376" />
+      <inertia ixx="1.131e-04" iyy="1.267e-04" izz="5.176e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4342,9 +4342,9 @@
   </joint>
   <link name="right_shoulder">
     <inertial>
-      <origin xyz="-0.00628 -0.02740 -0.00672" rpy="0 0 0" />
-      <mass value="0.2389" />
-      <inertia ixx="2.906e-04" iyy="2.432e-04" izz="2.261e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00628 -0.02742 -0.00672" rpy="0 0 0" />
+      <mass value="0.2388" />
+      <inertia ixx="2.905e-04" iyy="2.431e-04" izz="2.260e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4585,9 +4585,9 @@
   </joint>
   <link name="right_forearm">
     <inertial>
-      <origin xyz="0.00783 0.00031 -0.04105" rpy="0 0 0" />
-      <mass value="0.1377" />
-      <inertia ixx="1.132e-04" iyy="1.268e-04" izz="5.180e-05" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.00783 0.00032 -0.04108" rpy="0 0 0" />
+      <mass value="0.1376" />
+      <inertia ixx="1.131e-04" iyy="1.267e-04" izz="5.176e-05" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />

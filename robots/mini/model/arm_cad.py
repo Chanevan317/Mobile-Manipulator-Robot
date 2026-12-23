@@ -38,6 +38,7 @@ GM, GW = 1.5, 12.0                # gears: module, face width
 GEAR_C = GM * (20 + 40) / 2       # 45
 GEAR_PLAY = 0.20                  # flank thinning, total (follower pinion: zero backlash jammed once screwed tight)
 HUB_R, HUB_RI = 19.95, 13.5       # hub in the 6808 inner race (dia 39.9, as the SCARA joints), bore dia 27 (cables)
+STACK_PLAY = 0.5                  # room for the gear stack (washer + gear + collar) between its two bearings
 COLLAR_R = 22.0                   # collars touch only the 6808 inner race (its OD ~44.5; outer race ID ~47.5)
 KEY = dict(n=3, w=4.0, d=1.5, a0=60.0)   # hub key grooves under the 40 T gear (2026-12-23: 3 at 60 / 180 / 300, were 4 at 45 + 90 k:
                                   # the grooves now run out to the hub tip and must stay clear of the 3 end-face inserts)
@@ -202,7 +203,10 @@ def gear40(z0, z1, c0, c1, phase=4.5):
     c0..z0), so the gear prints teeth face down with no support (with both collars the toothed ring hung 1 mm over the
     bed: 1262 mm2 of support under the teeth; check_print.py, 2026-12-18)."""
     g = _offset(involute_gear(40, GM), -GEAR_PLAY / 4).rotate(phase)
-    s = union([g.extrude(z1 - z0).translate((0, 0, z0)), cyl(COLLAR_R, z1 - 0.01, c1)])
+    # 2026-12-23 (user: the gear would not drop into the slot): washer + teeth + collar filled the gap between the two
+    # bearing faces EXACTLY (15.0 in 15.0); the collar is now STACK_PLAY shorter, so the stack drops in with room
+    c1 = c1 - STACK_PLAY * (1 if c1 > z1 else -1)
+    s = union([g.extrude(z1 - z0).translate((0, 0, z0)), cyl(COLLAR_R, min(z1 - 0.01, c1), max(z1 - 0.01, c1))])
     return s - keyed_bore(HUB_R).extrude(400).translate((0, 0, -200))
 
 
