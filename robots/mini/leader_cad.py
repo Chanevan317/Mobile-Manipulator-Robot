@@ -34,9 +34,10 @@ import os, sys, math
 import numpy as np
 import manifold3d as m3
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 GEN = os.path.join(HERE, '..', '..', 'mobile_manipulator_description', 'generator')
 sys.path.insert(0, GEN)
-from lib import M, CS, box, cyl, union, xf, T, Rx, Ry, Rz, basis
+from lib import M, CS, box, cyl, cone, union, xf, T, Rx, Ry, Rz, basis
 from hw import screw_cut, insert_cut
 from arm import involute_gear
 
@@ -190,6 +191,9 @@ def spigot_local():
     body = union([cyl(CUP_R, 0.0, FLANGE_T), cyl(SPIG_R, -SPIG_L, 0.0)])
     cut = union([cyl(SPIG_R + 1.0, GROOVE[0], GROOVE[1]) - cyl(GROOVE[2], GROOVE[0] - 0.1, GROOVE[1] + 0.1),
                  cyl(MAG_R, -SPIG_L - 0.1, -SPIG_L + MAG_D, hole=True)])
+    if SUPPORT_FREE:   # the groove's tip-side wall at 45 deg (it faces down in print: the spigot prints tip up)
+        d = SPIG_R - GROOVE[2]
+        cut = cut + (cyl(SPIG_R + 1.0, GROOVE[0] - d, GROOVE[0] + 0.01) - cone(SPIG_R, GROOVE[2], GROOVE[0] - d, GROOVE[0] + 0.01))
     return body - cut
 
 
@@ -329,7 +333,7 @@ def keepouts(link):
     return union(K) if K else None
 
 
-def link_solid(link, extra=(), post=()):
+def link_solid(link, extra=(), post=(), up=True):
     """the printed link: beam (+ extra solids) - keep-outs + knuckle parts - channel - knuckle voids"""
     up, down = joints_of(link); n = NCAB[link]
     cups = [axis_frame(ax, s, o) for j, par, ch, o, ax, lo, hi, s in down]
@@ -356,7 +360,91 @@ def link_solid(link, extra=(), post=()):
                       xf(sweep([e, (0, BASE / 2 - 1.0, Z_EB - CAP_RIM / 2)], ch_r(1), 16), F)])
     solid = solid - chan
     for F in cups: solid = solid - xf(CUP_VOID, F)
+    if SUPPORT_FREE and up:
+        u = up_of(link)
+        voids = [tsweep(path, ch_r(n), u)]                      # the channel with 45 deg roofs
+        for j, par, ch, o, ax, lo, hi, s in down:
+            F = axis_frame(ax, s, o); rc = ch_r(n); e = (0, BASE / 2 + rc + 0.8, Z_EB + 1.5); uF = _rot_in(F, u)
+            voids += [xf(tsweep([e, (0, e[1], 8.0)], rc, uF), F),
+                      xf(tsweep([e, (0, BASE / 2 - 1.0, Z_EB - CAP_RIM / 2)], ch_r(1), uF), F),
+                      xf(CUP_VOID, F), xf(bore_tear(uF), F)]
+        voids = union(voids)
+        solid = solid - voids
+        solid = printable(solid, u, union([ko, voids]) if ko is not None else voids, voids)
     return solid, path
+
+
+# ------------------------------------------------------------------ support-free printing (2026-12-23, user)
+# Every link prints with its spigot standing UP (the round journal is then a vertical cylinder: no overhang, true
+# round). Under every overhang left (the downstream cup lying on its side, bosses, beam bends) a 45 deg keel is added
+# automatically (printable.fill45, layer by layer), except where things must stay free: the moving clearances
+# (keepouts), the cable channel, the bore, the board pocket, the cap and its screwdriver path. The channel and the
+# bore get 45 deg roofs (teardrops) instead, so their tops print too.
+SUPPORT_FREE = True
+
+
+def print_up(part, link):
+    """print 'up' (part's link frame) for the parts made support-free for one direction; None = free choice"""
+    if not SUPPORT_FREE: return None
+    if part == link and link in NCAB and link != 'hand': return up_of(link)
+    return {'hand': (-1.0, 0, 0), 'spacer': (1.0, 0, 0), 'finger_a': (0, 0, 1.0), 'finger_b': (0, 0, 1.0),
+            'yoke': (1.0, 0, 0), 'case': (1.0, 0, 0), 'foot': (0, 0, 1.0)}.get(part)
+
+
+def up_of(link):
+    """print 'up' in the link frame: the upstream spigot's tip (spigot built along local -z)"""
+    up, _ = joints_of(link)
+    j, par, ch, o, ax, lo, hi, s = up
+    return -s * np.array(AXV[ax])
+
+
+def _rot_in(F, v): return np.linalg.inv(F[:3, :3]) @ np.asarray(v, float)
+
+
+def print_rot(up):
+    """rotation (4x4) that turns `up` to +z (the same as export_arm.on_bed)"""
+    u = np.asarray(up, float) / np.linalg.norm(up); Zc = np.cross(u, [1, 0, 0] if abs(u[0]) < 0.9 else [0, 1, 0]); Zc /= np.linalg.norm(Zc)
+    R = np.eye(4); R[:3, :3] = np.stack([Zc, np.cross(u, Zc), u]); return R
+
+
+def _tear_pt(p, r, u, n):
+    """sphere r at p with a 45 deg cone on top (tip r * sqrt 2 along u)"""
+    return [M.sphere(r, n).translate(tuple(p)), M.sphere(0.05, 6).translate(tuple(np.asarray(p) + u * r * math.sqrt(2)))]
+
+
+def tsweep(pts, r, u, n=16):
+    """sweep() with a 45 deg roof everywhere (u = print up in the pts' frame)"""
+    u = np.asarray(u, float) / np.linalg.norm(u); pts = [np.asarray(p, float) for p in pts]
+    if len(pts) == 1: return M.batch_hull(_tear_pt(pts[0], r, u, n))
+    return union([M.batch_hull(_tear_pt(a, r, u, n) + _tear_pt(b, r, u, n)) for a, b in zip(pts, pts[1:])])
+
+
+def bore_tear(uL, r=BORE_R, z0=-BORE_D, z1=0.5):
+    """the cup bore (local z axis) with a 45 deg roof when it lies on its side (uL = print up, cup-local)"""
+    c = cyl(r, z0, z1, hole=True)
+    w = np.array([uL[0], uL[1], 0.0])
+    if np.linalg.norm(w) < 0.3: return c
+    w /= np.linalg.norm(w); t = w * r * math.sqrt(2)
+    return M.batch_hull([c, cyl(0.05, z0, z1, n=6).translate((t[0], t[1], 0))])
+
+
+def printable(solid, up, protect, voids, rounds=2):
+    """add 45 deg keels under the overhangs of `solid` (print up = `up`), keep `protect` free, cut `voids` again"""
+    import printable as PR
+    R = print_rot(up); Ri = np.linalg.inv(R)
+    for _ in range(rounds):
+        f = PR.fill45(xf(solid, R))
+        if f.is_empty() or f.volume() < 1.0: break
+        f = xf(f, Ri) - protect
+        if f.is_empty() or f.volume() < 1.0: break
+        solid = (solid + f) - voids
+    return biggest(solid)
+
+
+def biggest(s):
+    """drop loose crumbs (bits of fill cut off by the protected volumes)"""
+    parts = s.decompose()
+    return max(parts, key=lambda p: p.volume()) if len(parts) > 1 else s
 
 
 def arm_links():
@@ -525,6 +613,9 @@ def eb_pocket_cuts():
                  + [cyl(0.8, Z_EB - 0.5, Z_EB + 4.6, hole=True).translate((x, y, 0)) for x, y in CAP_SCR])
 
 
+FPINS = {}
+
+
 def hand_parts(hand_spigot):
     """rear plate (= the hand link, with the wrist-pan spigot), front plate, cranks, rockers, fingers (hand frame, q = 0)"""
     out = {}
@@ -534,7 +625,10 @@ def hand_parts(hand_spigot):
     neck = yz(CS.batch_hull([circ(14.0, 0.0, 0.0), circ(10.0, 0.0, -20.0)]), 0.0, X_RP[1])
     low = yz(plate_outline(), X_RP[0], X_RP[1]) ^ box(-5, 10, -60, 60, -80, -16.5)
     up = yz(plate_outline(), 0.0, X_RP[1])
-    posts = union([yz(circ(4.0, y, z), X_RP[1] - 0.01, X_FP[0] + 0.01) for y, z in POSTS])
+    # 2026-12-23 (support-free): the 2 posts between the plates are loose printed SPACERS now (part 'spacer'), on M3 x 20
+    # screws from the front plate into inserts in the rear plate (like the 3 pins): the rear plate then prints flat on
+    # its front face with the spigot standing up, no support.
+    posts = None if SUPPORT_FREE else union([yz(circ(4.0, y, z), X_RP[1] - 0.01, X_FP[0] + 0.01) for y, z in POSTS])
     ears = []
     for s_ in (1, -1):
         e = CS.batch_boolean([bar2((s_ * 20.0, -44.0), (s_ * EAR_Y, -44.0), 8.0), bar2((s_ * EAR_Y, -44.0), (s_ * EAR_Y, EAR_Z), 8.0)], m3.OpType.Add)
@@ -542,10 +636,11 @@ def hand_parts(hand_spigot):
                  xf(cyl(2.5, POST_X0 + 1.5, X_RP[0]), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (0, s_ * EAR_Y, EAR_Z))),
                  xf(cyl(3.5, POST_X0, POST_X0 + 1.5), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (0, s_ * EAR_Y, EAR_Z)))]
     rear = union([hand_spigot, neck, low, up, posts] + ears)
-    rc = [insert_cut((X_RP[1], y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in pins]
-    rc += [insert_cut((X_FP[0], y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in POSTS]     # posts: insert in their front end
-    rc += [xf(cyl(4.2, 0.0, 3.6, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (X_RP[1] - 3.2 + 0.01, GP, ZP)))]   # crank_a rear stub bore
-    out['hand'] = rear - union(rc)
+    rcut = [insert_cut((X_RP[1], y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in pins]
+    if SUPPORT_FREE: rcut += [insert_cut((X_RP[1], y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in POSTS]   # spacer screws
+    else: rcut += [insert_cut((X_FP[0], y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in POSTS]     # posts: insert in their front end
+    rcut += [xf(cyl(4.2, 0.0, 3.6, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (X_RP[1] - 3.2 + 0.01, GP, ZP)))]   # crank_a rear stub bore
+    out['hand'] = rear - union(rcut)
     # front plate: crank_a front stub bore + floor + encoder pocket on its front face (v2: a 1.5 mm pad brings the face
     # out to the board's back, the cap screws on like on the knuckles) + the CABLE BRIDGE: a beam from the cap's -y notch
     # up to beside the wrist-pan knuckle (S, open toward the wrist: the cable then runs along the knuckle to the wrist's cup)
@@ -562,7 +657,10 @@ def hand_parts(hand_spigot):
     fp = union([fp, bridge])
     HAND_PATH[:] = bpath
     fc = [screw_cut((X_FP[1], y, z), (-1, 0, 0), 'M3', 20.0) for y, z in pins]
-    fc += [screw_cut((X_FP[1], y, z), (-1, 0, 0), 'M3', 8.0) for y, z in POSTS]
+    fc += [screw_cut((X_FP[1], y, z), (-1, 0, 0), 'M3', 20.0 if SUPPORT_FREE else 8.0) for y, z in POSTS]
+    if SUPPORT_FREE:   # the loose spacer (one per post), standing on the bed
+        out['spacer'] = yz(circ(4.0, *POSTS[0]), X_RP[1], X_FP[0]) - yz(circ(1.7, *POSTS[0]), X_RP[1] - 1.0, X_FP[0] + 1.0)
+        out['spacer_2'] = yz(circ(4.0, *POSTS[1]), X_RP[1], X_FP[0]) - yz(circ(1.7, *POSTS[1]), X_RP[1] - 1.0, X_FP[0] + 1.0)
     fc += [xf(cyl(6.2, -0.5, 3.1, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (X_FP[0], GP, ZP))),
            xf(eb_pocket_cuts(), Fg),
            xf(box(-BASE / 2 - 0.6, BASE / 2 + 0.6, -BASE / 2 - 0.6, BASE / 2 + 0.6, Z_EB - CAP_T - 0.6, Z_EB + 0.01), Fg),
@@ -601,13 +699,42 @@ def hand_parts(hand_spigot):
         ends = []
         web = box(xm - 8.0, xm + 8.0, bc[0] - 6.0, bc[0] + 6.0, bc[1], zt - 8.0)
         post = union([xf(cyl(2.5, POST_X0 + 1.5, X_CH[0][0] + 0.5), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (0, s * (abs(y1 if s > 0 else y0) + 2.0), zt - 9.0))),
-                      xf(cyl(3.5, POST_X0, POST_X0 + 1.5), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (0, s * (abs(y1 if s > 0 else y0) + 2.0), zt - 9.0)))])
+                      xf(cyl(3.5, POST_X0, POST_X0 + 0.5) + cone(3.5, 2.5, POST_X0 + 0.5, POST_X0 + 1.5) if SUPPORT_FREE else cyl(3.5, POST_X0, POST_X0 + 1.5),
+                         basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (0, s * (abs(y1 if s > 0 else y0) + 2.0), zt - 9.0)))])   # cap: 45 deg cone (support-free)
         fork = union([fork, bar] + ends + [web, post])
         out['_bar_' + k] = bc
         fc_ = [screw_cut((X_CH[1][1], y, zt), (-1, 0, 0), 'M3', 16.0) for y in (y0, y1)]
         fc_ += [insert_cut((X_CH[0][1], y, zt), (-1, 0, 0), 'M3', length=5.7) for y in (y0, y1)]
         # the M3 x 16 enters the rear cheek's insert from its inner face: cut the insert from the inner face
         out['finger_' + k] = fork - union(fc_[:2]) - union(fc_[2:])
+        FPINS[k] = [(y, zt) for y in (y0, y1)]
+    if SUPPORT_FREE:   # rear plate: 45 deg keels under the band ears, clear of everything that moves (fingers / cranks /
+        # rockers over the whole stroke, 1 mm margin) and of the parent side of the wrist-pan knuckle
+        W0 = grip_frames(0.0); mv = []
+        for q in np.linspace(0.0, JAW_MAX, 17):
+            Wq = grip_frames(q)
+            mv += [xf(out[k], Wq[k] @ np.linalg.inv(W0[k])) for k in out if k[:6] in ('finger', 'crank_', 'rocker')]
+        mv = union(mv)
+        mv = union([mv] + [mv.translate(d) for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))])
+        F0 = axis_frame(ax_, s_, (0, 0, 0))
+        prot = union([mv, xf(cyl(40.0, -45.0, FLANGE_T), F0), box(X_RP[1], 60, -100, 100, -200, 100)])
+        out['hand'] = printable(out['hand'], np.array((-1.0, 0, 0)), prot, union(rcut))
+        # fingers (print standing on the bar, fork up): a 45 deg keel under the fork's bridge, clear of the other
+        # finger, the cranks / rockers and both plates over the whole stroke (relative motion, 1 mm margin)
+        for k in ('a', 'b'):
+            fk = 'finger_' + k; others = []
+            (ya, za), (yb, _) = FPINS[k]                     # only the space under the fork's bridge matters
+            zone = box(X_CH[0][0] - 2, X_CH[1][1] + 2, ya - 8.0, yb + 8.0, za - 34.0, za - 5.9)
+            for q in np.linspace(0.0, JAW_MAX, 13):
+                Wq = grip_frames(q); Rel = W0[fk] @ np.linalg.inv(Wq[fk])          # hand frame at q -> finger at q = 0
+                others += [xf(out[o], Rel @ Wq[o] @ np.linalg.inv(W0[o])) for o in out
+                           if o != fk and not o.startswith('_') and o[:6] in ('finger', 'crank_', 'rocker')]
+                others += [xf(out[o], Rel) for o in ('hand', 'front_plate')]
+            ot = union([o_ ^ zone for o_ in others])
+            ot = union([ot] + [ot.translate(d) for d in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))])
+            fcut = union([screw_cut((X_CH[1][1], y, zz), (-1, 0, 0), 'M3', 16.0) for y, zz in FPINS[k]] +
+                         [insert_cut((X_CH[0][1], y, zz), (-1, 0, 0), 'M3', length=5.7) for y, zz in FPINS[k]])
+            out[fk] = printable(out[fk], W0[fk][:3, 2], ot + (box(-500, 500, -500, 500, -500, 500) - zone), fcut)
     return out
 
 
@@ -615,9 +742,67 @@ def hand_parts(hand_spigot):
 # Operator STANDS at the desk (leader_ergo.py): shoulders 0.16 m behind and 0.16 m above the leader's shoulder joints
 # (seated at a 0.75 m desk the leader cannot be this low: its hands reach 0.34 m below the torso frame). The yoke
 # clamps anywhere on the post (2 x M5 + T-nuts): +-40 mm for the operator's height; cut the post for bigger changes.
-POST_X, YOKE_Z0, POST_L = 60.0, 120.0, 570.0     # post axis x; yoke sleeve bottom z; post length (top 40 mm over the yoke)
+POST_X, YOKE_Z0 = 60.0, 120.0                    # post axis x; yoke sleeve bottom z
 TABLE_Z = -370.0                                  # desk top in the torso frame (desk near edge at x DESK_X)
 DESK_X = 90.0
+
+# FOOT PLATE (2026-12-23, user: "printed plate and metal brackets, strong and sturdy"; no cutting / tapping tools).
+# The post is a STOCK 750 mm 2020 (Robu sells 500 / 750; 500 is too short: the yoke top needs >= 530 mm over the plate).
+# It stands in a 1.5 mm locating recess on a 14 mm PLA plate, held by 4 bought cast-aluminium 20-series L brackets
+# (one per post face): post side M5 x 10 into drop-in T-nuts, plate side M5 x 16 down into M5 nuts pressed into hex
+# channels in the plate's underside (open to the bed: no support; the channel lets the nut slide +-3.5 mm because
+# bracket hole positions vary by seller). The brackets carry the bending, not the printed plate's layers.
+# The post stands 30 mm behind the desk edge (operator ergonomics), so the plate's TONGUE under it overhangs the desk:
+# two 24 mm ribs along x (|y| 47..54, clear of the side brackets' L-key) stiffen the tongue where it leaves the desk.
+# The C-clamps go on two EARS that lie wholly on the desk (x >= DESK_X), right beside the desk edge, so their frames
+# pass the desk edge where nothing overhangs (2-3" C-clamps, throat >= 50 mm). Pad spots: 1 mm recesses.
+FOOT_T = 14.0                                     # plate thickness (M5 x 16 through a 3-5 mm bracket leg ends inside it)
+FOOT_X = (POST_X - 38.0, POST_X + 140.0)          # plate (tongue + desk part) x
+FOOT_Y = 60.0                                     # half width of the main plate
+EAR = (DESK_X, DESK_X + 80.0, 64.0, 106.0)        # clamp ears: x0, x1, |y| from, |y| to
+CLAMP_PAD = (DESK_X + 40.0, 85.0, 14.0)           # pad spot x, |y|, radius
+RIB = (47.0, 54.0, 24.0)                          # rib |y| from, to, height over the plate
+BRK_R = (18.5, 25.5)                              # bracket hole slot: distance from the post axis (hole ~22 on common brackets)
+POST_REC = 1.5                                    # locating recess depth
+POST_Z0 = TABLE_Z + FOOT_T - POST_REC             # post bottom
+POST_L = 750.0                                    # stock length; top 224 mm over the yoke: room to raise it for tall people
+BRK_DIRS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+
+
+def _rrect(x0, x1, y0, y1, z0, z1, r):
+    """box with rounded vertical edges"""
+    return M.batch_hull([cyl(r, z0, z1, x, y) for x in (x0 + r, x1 - r) for y in (y0 + r, y1 - r)])
+
+
+def foot_plate():
+    z0, z1 = TABLE_Z, TABLE_Z + FOOT_T
+    plate = _rrect(FOOT_X[0], FOOT_X[1], -FOOT_Y, FOOT_Y, z0, z1, 10.0)
+    for sg in (1, -1):
+        ys = sorted((sg * (EAR[2] - 12.0), sg * EAR[3]))
+        plate = plate + _rrect(EAR[0], EAR[1], ys[0], ys[1], z0, z1, 8.0)
+        yr = sorted((sg * RIB[0], sg * RIB[1]))
+        xa, xb = FOOT_X[0] + 8.0, FOOT_X[1] - 8.0
+        plate = plate + M.batch_hull([box(xa, xb, *yr, z1 - 0.01, z1 + 0.5),
+                                      box(xa + RIB[2], xb - RIB[2], *yr, z1 - 0.01, z1 + RIB[2])])   # 45 deg ends
+    cuts = [box(POST_X - 10.3, POST_X + 10.3, -10.3, 10.3, z1 - POST_REC, z1 + 1.0)]
+    for sg in (1, -1):
+        cuts.append(cyl(CLAMP_PAD[2], z1 - 1.0, z1 + 1.0, CLAMP_PAD[0], sg * CLAMP_PAD[1]))
+    hexr = 8.3 / 2 / math.cos(math.pi / 6)        # M5 nut 8.0 AF + 0.3 play
+    for dx, dy in BRK_DIRS:
+        R = Rz(0.0 if dx else 90.0)
+        p0, p1 = [(POST_X + dx * r, dy * r) for r in BRK_R]
+        slot = M.batch_hull([cyl(2.8, z0 + 4.5, z1 + 1.0, *p0, hole=True), cyl(2.8, z0 + 4.5, z1 + 1.0, *p1, hole=True)])
+        hexes = [xf(cyl(hexr, z0 - 1.0, z0 + 5.0, n=6), R).translate((x, y, 0)) for x, y in (p0, p1)]
+        cuts += [slot, M.batch_hull(hexes)]
+    return plate - union(cuts)
+
+
+def foot_brackets():
+    """the 4 bought L brackets (visual + clash), common 20 x 20 x 20 cast shape: 2 legs 4 mm + a gusset"""
+    z1 = TABLE_Z + FOOT_T
+    one = union([box(10.0, 30.0, -10.0, 10.0, z1, z1 + 4.0), box(10.0, 14.0, -10.0, 10.0, z1, z1 + 20.0),
+                 M.batch_hull([box(10.0, 30.0, -1.5, 1.5, z1, z1 + 4.0), box(10.0, 14.0, -1.5, 1.5, z1, z1 + 20.0)])])
+    return union([xf(one, T(POST_X, 0, 0) @ Rz(a)) for a in (0.0, 180.0, 90.0, -90.0)])
 
 
 # electronics CASE in the yoke (v2, user 2026-12-21: case for the Pico + the regulator for all 14 encoders, "top, in the
@@ -683,6 +868,92 @@ def clip_frame(y, z, u):
 
 
 def station(torso_cups):
+    return station_sf(torso_cups) if SUPPORT_FREE else station_v3(torso_cups)
+
+
+# SUPPORT-FREE station (2026-12-23, user: "make the links and yoke support-free"). The yoke is split in two prints:
+#  - 'yoke': the FRAME (both shoulder cups, bar, post sleeve, bridge), printed on its back (the sleeve's back face with
+#    the clamp-screw counterbores on the bed, +x up). The bar and the cup connectors reach down to the bed; 45 deg keels
+#    under the cups; the post hole gets a 45 deg roof (the clamp screws pull the post against its BACK face, so the
+#    front face carries nothing).
+#  - 'case': the electronics box alone, printed on its back wall (open side up): no support at all. It screws onto the
+#    frame's front face with 4 x M3 x 8 from inside into inserts (CASE_SCREWS: between the Pico and the TCA9548As, and
+#    under the AMS / strip clips). Bonus: the case can be wired on the bench, off the yoke.
+#    Zip-tie bars become bridges (a pillar at the free end), the side cable holes teardrops.
+CASE_SCREWS = [(15.0, 164.0), (-15.0, 164.0), (15.0, 117.3), (-15.0, 117.3)]
+
+
+def station_sf(torso_cups):
+    cups = union(torso_cups); cups = union([cups, xf(cups, np.diag([1.0, -1.0, 1.0, 1.0]))])
+    x0, x1 = CASE_X; z0, z1 = CASE_Z; xi = x0 + CW; xb = POST_X - 18.25          # xb: the frame's back (bed) face
+    bar = box(xb, x0, -78.0, 78.0, 154.0, 168.0)
+    sleeve = box(xb, POST_X + 14.2, -14.2, 14.2, YOKE_Z0, 168.0)
+    caps = union([box(xb, 74.0, *sorted((sg * 64.0, sg * 81.0)), 150.0, 168.0) for sg in (1, -1)])
+    bridge = box(POST_X + 14.0, x0, -14.2, 14.2, YOKE_Z0, 168.0)
+    blocks = [box(62.0, x0, *sorted((sg * 10.75, sg * 22.0)), z0, YOKE_Z0 + 2.0) for sg in (1, -1)]   # lower case screws
+    frame = union([cups, bar, sleeve, caps, bridge] + blocks)
+    ph = box(POST_X - 10.25, POST_X + 10.25, -10.25, 10.25, YOKE_Z0 - 1.0, 169.0)
+    roof = M.batch_hull([ph, box(POST_X + 10.25, POST_X + 15.25, -5.0, 5.0, YOKE_Z0 - 1.0, 169.0)])   # 45 deg roof
+    clamp = [screw_cut((xb, 0.0, z), (1, 0, 0), 'M5', 8.0, cb=3.0) for z in (YOKE_Z0 + 10.0, YOKE_Z0 + 36.0)]
+    fcut = union([roof] + clamp + [insert_cut((x0, y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in CASE_SCREWS])
+    frame = frame - fcut
+    # 45 deg keels (print up = +x): keep the shoulder links' space, the encoder caps + screwdriver paths, the friction
+    # screw keys, the post (also below the sleeve), the case's place
+    prot = [box(x0, 400, -400, 400, -400, 400), box(POST_X - 10.25, POST_X + 10.25, -10.25, 10.25, -400, 400)]
+    cv = []                                                   # the cups' own voids: bore (45 deg roof), pocket, holes
+    up = np.array((1.0, 0, 0))
+    for j, par, ch, o, ax, lo, hi, s_ in CHAIN:
+        if par != 'torso': continue
+        for Mx in (np.eye(4), np.diag([1.0, -1.0, 1.0, 1.0])):
+            F = Mx @ axis_frame(ax, s_, o)
+            prot.append(xf(cup_keepout(axis_frame(ax, s_, o)), Mx))
+            cv += [xf(CUP_VOID, F), xf(bore_tear(_rot_in(F, up)), F)]
+    fcut = union([fcut] + cv)
+    frame = frame - fcut
+    frame = printable(frame, up, union(prot + cv), fcut)
+    # the case
+    case = box(x0, x1, -CASE_Y, CASE_Y, z0, z1) - box(xi, x1 + 1.0, -CASE_Y + CW, CASE_Y - CW, z0 + CW, z1 - CW)
+    inside = [box(xi - 0.5, xi + STANDOFF, y - 2.5, y + 2.5, z - 2.5, z + 2.5) for y, z in PICO_HOLES]
+    inside += [box(xi - 0.5, xi - 0.5 + PAD_H, *d['y'], *d['z']) for d in TCA + [AMS, STRIP]]
+    xt = xi - 0.5 + PAD_H + PCB_T
+    inside += [box(xi - 0.5, xt, y - 3.0, y + 3.0, z - 3.0, z + 3.0) for y, z, u in clip_spots()]
+    inside += [box(x1 - 8.0, x1, y - 4.5, y + 4.5, z - 4.5, z + 4.5) for y, z in CASE_POSTS]
+    for sg in (1, -1):    # zip-tie bars: a bridge from the floor to a pillar (the tie goes through the 4 x 4 window)
+        yy = sorted((sg * (CASE_Y - CW - 10.0), sg * (CASE_Y - CW - 7.0)))
+        inside += [box(xi + 4.0, xi + 7.0, *yy, z0 + CW, z0 + CW + 7.0), box(xi - 0.5, xi + 7.0, *yy, z0 + CW + 5.0, z0 + CW + 7.0)]
+    case = union([case] + inside)
+    cuts = [xf(cyl(0.8, 0.0, STANDOFF + 1.0, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (xi - 0.5, y, z))) for y, z in PICO_HOLES]
+    cuts += [insert_cut((x1, y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in CASE_POSTS]
+    cuts += [xf(cyl(0.8, xt - 5.0, xt + 0.1, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (0, y, z))) for y, z, u in clip_spots()]
+    usb_x = xi + STANDOFF + 1.0 + 1.5
+    cuts += [box(usb_x - 5.5, usb_x + 5.5, -7.0, 7.0, z0 - 1.0, z0 + CW + 1.0)]
+    for sg in (1, -1):
+        # bundle hole in the side wall: teardrop, tip up (+x)
+        c = cyl(4.0, -2.0, CW + 2.0, hole=True)
+        c = M.batch_hull([c, cyl(0.05, -2.0, CW + 2.0, n=6).translate((4.0 * math.sqrt(2), 0, 0))])
+        cuts += [xf(c, basis((1, 0, 0), tuple(np.cross((0, sg, 0), (1, 0, 0))), (0, sg, 0), (86.0, sg * (CASE_Y - CW - 0.5), 140.0))),
+                 xf(cyl(2.4, -1.0, CW + 2.0, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (x0 - 1.0, sg * 62.0, 140.0)))]
+    cuts += [screw_cut((xi, y, z), (-1, 0, 0), 'M3', 8.0) for y, z in CASE_SCREWS]
+    case = case - union(cuts)
+    lid = box(x1, x1 + LID_T, -CASE_Y, CASE_Y, z0, z1) - union([screw_cut((x1 + LID_T, y, z), (-1, 0, 0), 'M3', 6.0) for y, z in CASE_POSTS])
+    foot = foot_plate()
+    out = {'yoke': frame, 'case': case, 'case_lid': lid, 'foot': foot}
+    for k, (y, z, u) in enumerate(clip_spots()):
+        out[f'case_clip_{k}'] = xf(case_clip(), clip_frame(y, z, u))
+    return out
+
+
+def cup_keepout(F):
+    """what a cup's parent must leave free (cup frame F): the child's side of the joint, the encoder cap + its
+    screwdriver, the friction-screw keys (as in keepouts())"""
+    k = [cyl(36.0, -0.3, 45.0),
+         box(-BASE / 2 - 0.6, BASE / 2 + 0.6, -BASE / 2 - 0.6, BASE / 2 + 0.6, Z_EB - CAP_T - 0.6, Z_EB + 0.01)]
+    k += [cyl(3.0, Z_EB - CAP_T - 30.0, Z_EB - CAP_T + 0.1).translate((x, y, 0)) for x, y in CAP_SCR]
+    k += [xf(cyl(3.6, BOSS_OUT, BOSS_OUT + 30.0), Rz(a) @ T(0, 0, SCREW_Z) @ Ry(90)) for a in BOSS_ANG]
+    return xf(union(k), F)
+
+
+def station_v3(torso_cups):
     """yoke (both shoulder-pitch cups + bar + post sleeve + the electronics case), case lid, foot on the desk"""
     cups = union(torso_cups); cups = union([cups, xf(cups, np.diag([1.0, -1.0, 1.0, 1.0]))])   # left + right (mirror)
     bar = box(45.0, 78.0, -78.0, 78.0, 154.0, 168.0)
@@ -712,11 +983,7 @@ def station(torso_cups):
                  xf(cyl(2.4, -1.0, CW + 2.0, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (x0 - 1.0, sg * 62.0, 140.0)))]   # pitch board cable (back)
     yoke = yoke - union(cuts)
     lid = box(x1, x1 + LID_T, -CASE_Y, CASE_Y, z0, z1) - union([screw_cut((x1 + LID_T, y, z), (-1, 0, 0), 'M3', 6.0) for y, z in CASE_POSTS])
-    fz0 = TABLE_Z
-    foot = union([box(POST_X - 20.0, POST_X + 140.0, -60.0, 60.0, fz0, fz0 + 8.0),   # overhangs the desk edge by 50 mm
-                  box(POST_X - 13.2, POST_X + 13.2, -13.2, 13.2, fz0 + 8.0, fz0 + 30.0)])
-    foot = foot - union([box(POST_X - 10.2, POST_X + 10.2, -10.2, 10.2, fz0 + 8.0, fz0 + 31.0),
-                         screw_cut((POST_X, 0.0, fz0), (0, 0, 1), 'M5', 12.0, cb=4.0)])
+    foot = foot_plate()
     out = {'yoke': yoke, 'case_lid': lid, 'foot': foot}
     for k, (y, z, u) in enumerate(clip_spots()):
         out[f'case_clip_{k}'] = xf(case_clip(), clip_frame(y, z, u))

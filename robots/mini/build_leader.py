@@ -129,7 +129,7 @@ if __name__ == '__main__':
         for nm, sol, c in lst: by_link.setdefault(ln, []).append((nm, sol, c, False))
     for nm, sol, c in case_parts(): by_link['torso'].append((nm, sol, c, False))
     # station: the yoke holds both shoulder cups (right = mirror of the left), 2020 post + desk (visual only)
-    z0 = L.TABLE_Z + 8.0
+    z0 = L.POST_Z0
     post = box(L.POST_X - 10, L.POST_X + 10, -10, 10, z0, z0 + L.POST_L)
     # desk: near edge 30 mm in front of the shoulder axes; the operator STANDS at it, shoulders 0.16 m behind and 0.16 m
     # above the leader's shoulder joints (leader_ergo.py)
@@ -139,7 +139,7 @@ if __name__ == '__main__':
     torso = []
     for pn, s, c, pr in by_link['torso']:
         torso.append((pn, union([s, mir(s)]) if (pn.startswith(('enc_', 'cap_')) or pn == 'cables') else s, c, pr))
-    torso += [('post_2020', post, ALU, False), ('desk', desk, WOOD, False)]
+    torso += [('post_2020', post, ALU, False), ('foot_brackets', L.foot_brackets(), ALU, False), ('desk', desk, WOOD, False)]
     ET.SubElement(robot, 'link', name='leader_floor')
     add_link('leader_torso', torso)
     add_joint('leader_desk', 'fixed', 'leader_floor', 'leader_torso', (0.0, 0.0, DESK_H - L.TABLE_Z / 1000))

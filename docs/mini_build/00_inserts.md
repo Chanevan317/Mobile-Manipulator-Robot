@@ -27,14 +27,14 @@ Learn it on the test block first (below). It takes 10 minutes and saves reprinti
 | Each arm (× 2) | 37 | | [3. Arm](03_arm.md) |
 | Torso | 2 (+ 8 optional spare bosses on the floor) | 4 | [2. Torso](02_torso.md) |
 | Leader: each arm (× 2) | 19 | | [6. Leader arms](06_leader.md) |
-| Leader: station (yoke) | 8 | | [6. Leader arms](06_leader.md) |
-| **Total** | **122** (+ 8) | **4** | |
+| Leader: station (yoke + case) | 12 | | [6. Leader arms](06_leader.md) |
+| **Total** | **126** (+ 8) | **4** | |
 
 **Use M3 × 6 wherever a screw carries load** (joints, pivots, the shoulder, the knuckles). **M3 × 4 is fine** in these
 24 light places: the camera cradle (2 per arm), the Fin Ray finger tongues (2 per finger, 4 per arm), the leader's
 case lid (4) and the leader's finger forks (2 per finger, 4 per leader arm). The tables below say which.
 
-So you need about **98 × M3 × 6 and 24 × M3 × 4**. Your kit has 30 × 6 and 40 × 4 (fewer if the follower SCARA arm
+So you need about **102 × M3 × 6 and 24 × M3 × 4**. Your kit has 30 × 6 and 40 × 4 (fewer if the follower SCARA arm
 used some): **buy about 80 M3 × 6 (5.0 mm outside)**, and the 4 M5. Count what you have first.
 
 ## Where they go
@@ -90,7 +90,7 @@ Every knuckle cup has 2 bosses, one insert each: the friction screws go in there
 | Part | Inserts | Length | Pictures |
 |---|---|---|---|
 | 01 shoulder, 02 upper_arm, 03 forearm, 04 forearm_lower, 05 wrist | 2 each, in the 2 bosses of the cup | × 6 | 1 each |
-| 06 hand | 5 in the rear plate (3 gripper pins, 2 front-plate posts) | × 6 | 1 |
+| 06 hand | 5 in the rear plate (3 gripper pins, 2 spacer screws), from its front face | × 6 | 1 |
 | 12 finger_a, 13 finger_b | 2 each, in the rear cheek (finger pins) | × 4 is fine | 1 each |
 
 ![](img/ins_leader_01_shoulder.png)
@@ -106,7 +106,8 @@ Every knuckle cup has 2 bosses, one insert each: the friction screws go in there
 
 | Part | Inserts | Length | Pictures |
 |---|---|---|---|
-| 01 yoke | 4 in the 2 shoulder cups' bosses (× 6) + 4 in the case's lid posts (× 4 is fine) | × 6 / × 4 | 2 |
+| 01 yoke | 4 in the 2 shoulder cups' bosses + 4 in its front face (they hold the case) | × 6 | 2 |
+| 02 case | 4 in the lid posts | × 4 is fine | 1 |
 
 ![](img/ins_leader_01_yoke_1.png)
 ![](img/ins_leader_01_yoke_2.png)

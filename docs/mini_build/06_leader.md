@@ -8,21 +8,29 @@ comfort results and the print list: [`CAD/mini_leader`](../../CAD/mini_leader/RE
 **Bought:** 14 × AS5600 boards (the common 23 × 23 mm module, magnet included; 16 with spares) + magnets 6 × 2.5 mm
 **diametric** if the boards come without, 1 Raspberry Pi Pico / Pico 2, 2 × TCA9548A,
 1 × AMS1117-3.3 module, a small perfboard, a 1.5 m micro-USB cable, 4-core cable ≤ 3.0 mm thick (about 4.5 m
-per arm), 46 M3 inserts, M3 screws (24 × 10, 6 × 20, 4 × 8, 8 × 16, 4 × 6), 40 × M2 × 6 (SO-100 case screws), 4 rubber
-bands or O-rings (12–15 mm inside), a 570 mm 2020 extrusion, 1 × M5 × 12, 2 × M5 × 10 + drop-in T-nuts,
-2 C-clamps. Maybe 28 × 4.7 kΩ resistors (only if step 2's check says so).
+per arm), 50 M3 inserts, M3 screws (24 × 10, 10 × 20, 4 × 8, 8 × 16, 4 × 6), 40 × M2 × 6 (SO-100 case screws), 4 rubber
+bands or O-rings (12–15 mm inside), a **750 mm 2020 extrusion** (stock length, no cutting), 4 cast-aluminium
+20-series L brackets (20 × 20 × 20), 6 × M5 × 10 + 6 drop-in T-nuts, 4 × M5 × 16 + 4 M5 nuts, 2 C-clamps (2–3 inch,
+opening deep enough for the desk + 14 mm, throat ≥ 50 mm). Maybe 28 × 4.7 kΩ resistors (only if step 2's check says so).
 **Measure a board before printing**: the pockets are 23.6 mm square for a 23 mm board (sizes in the CAD are estimates).
 
 ## Step 1: station
 
 ![](img/l1_station.png)
 
-1. Tap the bottom end of the 2020 post M5 and screw the foot on (M5 × 12).
+1. **Foot plate:** press an M5 nut into each of the 4 hex channels under the plate (flat side up; a light tap is fine).
+   Stand the post in the square recess on top. Put one L bracket against each face of the post, its lower leg on the
+   plate: M5 × 10 through the upright leg into a drop-in T-nut in the post's slot, M5 × 16 down through the lower leg
+   into the nut below. Slide each nut along its channel until the screw goes in straight. Tighten all 8 screws with
+   the post held upright. No tapping or drilling is needed.
 2. Slide the yoke over the top and clamp it with 2 × M5 × 10 into T-nuts in the post's back slot. Height: the leader's
-   shoulders about 16 cm below your own shoulders when you stand at the desk (±4 cm of adjustment; outside that, cut the
-   post to 570 mm + (your standing shoulder height in mm − 1420)).
-3. The electronics case is part of the yoke (in front of the post): melt 4 M3 inserts into its lid posts now.
-4. Clamp the foot to the desk's near edge (it hangs over the edge by 5 cm).
+   shoulders about 16 cm below your own shoulders when you stand at the desk. On a normal 75 cm desk that puts them
+   37 cm over the desk. If you are taller, slide the yoke up (the 750 mm post leaves about 20 cm). Don't go more than
+   3 cm lower: the hanging hands would touch the desk.
+3. Inserts: 4 in the yoke's two shoulder cups (2 bosses each), 4 in the yoke's front face (they hold the electronics
+   case) and 4 in the case's lid posts. The case is its own print: you wire it on the table and screw it on in step 6.
+4. Push the plate onto the desk until the two side ears lie fully on it (the tongue under the post then hangs about
+   7 cm over the near edge, toward you). One C-clamp on each ear, on the round pad marks, right next to the desk edge.
 
 ## Step 2: encoders
 
@@ -63,7 +71,8 @@ bands or O-rings (12–15 mm inside), a 570 mm 2020 extrusion, 1 × M5 × 12, 2 
    front plate's pocket with its cap, like the others; its cable runs through the bridge on the front plate.
 2. crank_a's back stub into the rear plate; crank_b and the two rockers on M3 × 20 pins. Mesh the gear teeth with the
    gripper closed (both cranks leaning slightly inward).
-3. Front plate on: 2 × M3 × 8 into the 2 posts.
+3. Front plate on: put the 2 printed spacers between the plates at the two outer holes, then 2 × M3 × 20 through the
+   front plate and the spacers into the rear plate.
 
 ## Step 5: handle fingers and return bands
 
@@ -80,7 +89,9 @@ bands or O-rings (12–15 mm inside), a 570 mm 2020 extrusion, 1 × M5 × 12, 2 
 
 ![](img/l6_case.png)
 
-The case is 40 mm deep inside. Do the wiring that stays inside the case on the table first, then screw the boards in.
+The case is 40 mm deep inside. Do the wiring that stays inside the case on the table, with the case off the yoke.
+Screw it onto the yoke's front face when you connect the arms: 4 × M3 × 8 from inside the case (2 at the top beside
+the Pico, 2 at the bottom beside its USB end). A screwdriver reaches all 4 with the boards in place.
 
 1. On the table: solder the Pico, the AMS1117, the strip and the two switches together (steps 4 and 5 below), with
    about 10 cm of wire between boards so you can fold it in.

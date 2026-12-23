@@ -8,14 +8,15 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import leader_cad as L
+import printable as PR
 from lib import xf, print_mesh, mesh_arrays, T, Rx, Ry, Rz
 from stlio import write_stl
 
 OUT = os.path.join(HERE, '..', '..', 'CAD', 'mini_leader')
 MIR = np.diag([1.0, -1.0, 1.0, 1.0])
 ARM = ['shoulder', 'upper_arm', 'forearm', 'forearm_lower', 'wrist', 'hand', 'front_plate', 'crank_a', 'crank_b',
-       'rocker_a', 'rocker_b', 'finger_a', 'finger_b']
-STATION = ['yoke', 'case_lid', 'foot', 'cap', 'case_clip']   # 'case_clip': 8, holding the case modules        # 'cap': the encoder cap, same part everywhere: 7 per arm
+       'rocker_a', 'rocker_b', 'finger_a', 'finger_b', 'spacer']
+STATION = ['yoke', 'case', 'case_lid', 'foot', 'cap', 'case_clip']   # 'case_clip': 8, holding the case modules        # 'cap': the encoder cap, same part everywhere: 7 per arm
 GEARS = {'crank_a', 'crank_b'}                       # 26 T sectors: PETG; everything else PLA+
 NOTE = {
     'shoulder': 'shoulder-pitch spigot (magnet) + shoulder-roll cup (encoder pocket, 2 inserts) + cable channel (6 cables)',
@@ -27,10 +28,12 @@ NOTE = {
     'rocker_a': 'parallelogram rocker, M3 x 20 pin', 'rocker_b': 'parallelogram rocker, M3 x 20 pin',
     'finger_a': 'fork (2 inserts) + handle bar (finger_b: thumb ring (inner bar); finger_a: 4-finger loop), front-plate side + return-band post',
     'finger_b': 'fork (2 inserts) + handle bar (finger_b: thumb ring (inner bar); finger_a: 4-finger loop), front-plate side + return-band post',
-    'yoke': 'both shoulder-pitch cups + sleeve round the 2020 post (2 x M5 x 10 + drop-in T-nuts) + the ELECTRONICS CASE in front (Pico standoffs, pads, 4 lid inserts); prints on its back',
+    'yoke': 'frame: both shoulder-pitch cups + bar + sleeve round the 2020 post (2 x M5 x 10 + drop-in T-nuts) + 4 inserts for the case; prints on its back',
+    'case': 'electronics case (Pico standoffs, module pads + clip bosses, 4 lid inserts, zip-tie bars), 4 x M3 x 8 into the yoke; prints on its back wall',
+    'spacer': 'spacer between the gripper plates (2 per arm), on an M3 x 20',
     'case_lid': 'case lid, 4 x M3 x 6',
     'case_clip': 'module clip (8): holds the TCA9548As (2 each), the AMS1117 (2) and the power strip (2) on their pads, 1 x M2 x 6 each',
-    'foot': 'on the desk (overhangs its near edge 50 mm), 2 C-clamps; socket for the post (1 x M5 x 12 from below)',
+    'foot': 'foot plate (14 mm): post in a recess, 4 metal L brackets onto M5 nuts pressed in from below; tongue over the desk edge with 2 ribs; 2 C-clamps on the ears',
     'cap': 'encoder cap (14: 7 per arm): presses the AS5600 board into its pocket, 2 x M2 x 6; the cable leaves through a rim notch'}
 OVER = math.cos(math.radians(45.0))
 
@@ -42,14 +45,17 @@ def overhang(s):
     return float(a[(nz < -OVER) & (cz > 0.3)].sum())
 
 
-def on_bed(s):
-    """best of the 6 axis-aligned orientations (least overhang area), centred, bottom on z 0"""
+def on_bed(s, up=None):
+    """the part's print direction (leader_cad.print_up: the support-free parts were shaped for it), else the best of
+    the 6 axis-aligned orientations; centred, bottom on z 0. Returns (support mm2 by the layer check, part)"""
     best = None
-    for R_ in (np.eye(4), Rx(180), Rx(90), Rx(-90), Ry(90), Ry(-90)):
+    rots = [L.print_rot(up)] if up is not None else [np.eye(4), Rx(180), Rx(90), Rx(-90), Ry(90), Ry(-90)]
+    for R_ in rots:
         r = xf(s, R_); bb = r.bounding_box(); r = r.translate((-(bb[0] + bb[3]) / 2, -(bb[1] + bb[4]) / 2, -bb[2]))
-        o = overhang(r)
-        if best is None or o < best[0] - 1.0: best = (o, r)
-    return best
+        o = PR.check(r)['support']
+        key = (round(o / 25.0), r.bounding_box()[5])           # least support (25 mm2 steps: slivers), then the lowest
+        if best is None or key < best[0]: best = (key, o, r)
+    return best[1:]
 
 
 def main():
@@ -59,8 +65,10 @@ def main():
     for nm in ARM + STATION:
         ln, s = P['cap_shoulder_roll'] if nm == 'cap' else ('torso', L.case_clip()) if nm == 'case_clip' else P[nm]
         sides = (('left', np.eye(4)), ('right', MIR)) if nm in ARM else (('station', np.eye(4)),)
+        up = L.print_up(nm, ln); sup = {}
         for side, Mx in sides:
-            o, pb = on_bed(xf(s, Mx))
+            o, pb = on_bed(xf(s, Mx), None if up is None else Mx[:3, :3] @ np.asarray(up, float))
+            sup[side] = o
             V, F = print_mesh(pb)
             if nm in ARM:
                 code = ARM.index(nm) + 1; sub = 'gears' if nm in GEARS else 'links'
@@ -70,21 +78,23 @@ def main():
             os.makedirs(os.path.dirname(path), exist_ok=True); write_stl(path, V, F)
         bb = pb.bounding_box(); size = [bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]]
         rows.append(dict(file=os.path.relpath(path, OUT).replace('_right.stl', '_<side>.stl').replace('right_arm', '<side>_arm'),
-                         part=nm, qty=2 if nm in ARM else 14 if nm == 'cap' else len(L.clip_spots()) if nm == 'case_clip' else 1, size_mm=' x '.join(f'{v:.0f}' for v in size),
-                         fits_A1='yes' if max(size) <= 256 else 'NO', support_mm2=round(o), volume_cm3=round(s.volume() / 1000, 1),
+                         part=nm, qty=4 if nm == 'spacer' else 2 if nm in ARM else 14 if nm == 'cap' else len(L.clip_spots()) if nm == 'case_clip' else 1, size_mm=' x '.join(f'{v:.0f}' for v in size),
+                         fits_A1='yes' if max(size) <= 256 else 'NO', support_mm2=round(max(sup.values())), volume_cm3=round(s.volume() / 1000, 1),
                          material='PETG' if nm in GEARS else 'PLA+', watertight=pb.status().name == 'NoError', note=NOTE[nm]))
     with open(os.path.join(OUT, 'print_list.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     fast = [  # kind, size, length, per arm, station, where
-        ('heat-set insert', 'M3', 5.7, 12 + 3 + 2 + 4, 4, 'knuckle bosses (2 per joint x 6), gripper pins 3, plate posts 2, finger forks 4; case lid 4'),
+        ('heat-set insert', 'M3', 5.7, 10 + 3 + 2 + 4, 4 + 4 + 4, 'per arm: knuckle bosses (2 per cup x 5 links), gripper pins 3 + spacer screws 2 (rear plate), finger forks 4; station: the 2 shoulder cups 4, yoke front (case) 4, case lid 4'),
         ('socket head', 'M3', 10, 12, 0, 'knuckle friction / retaining screws (tips ride in the spigot groove)'),
-        ('socket head', 'M3', 20, 3, 0, 'gripper pins: crank_b, rocker_a, rocker_b (front plate -> rear plate inserts)'),
-        ('socket head', 'M3', 8, 2, 0, 'front plate onto the 2 posts'),
+        ('socket head', 'M3', 20, 5, 0, 'gripper pins: crank_b, rocker_a, rocker_b + the 2 spacers (front plate -> rear plate inserts)'),
+        ('socket head', 'M3', 8, 0, 4, 'case onto the yoke (from inside the case)'),
         ('socket head', 'M3', 16, 4, 0, 'finger pins (crank / rocker tips), into the rear cheek inserts'),
         ('socket head', 'M3', 6, 0, 4, 'case lid'),
         ('self-tapping (SO-100 servo case screw)', 'M2', 6, 14, 4 + 8, 'encoder caps (2 each, 7 per arm); Pico onto its 4 standoffs; 8 module clips'),
-        ('socket head', 'M5', 12, 0, 1, 'foot onto the post bottom (tap the post end M5)'),
-        ('socket head + drop-in T-nut', 'M5', 10, 0, 2, 'yoke clamp on the post (any height)'),
+        ('socket head + drop-in T-nut', 'M5', 10, 0, 2 + 4, 'yoke clamp on the post (2, any height) + the 4 foot brackets onto the post (no tapping)'),
+        ('socket head', 'M5', 16, 0, 4, 'foot brackets down into the plate (nut below)'),
+        ('hex nut', 'M5', '-', 0, 4, 'pressed into the hex channels under the foot plate'),
+        ('L bracket, 20-series cast aluminium (20 x 20 x 20, one 5.5 mm hole per leg)', '-', '-', 0, 4, 'post onto the foot plate, one per post face'),
         ('rubber band / O-ring', '~ID 12-15', '-', 2, 0, 'return spring: finger post -> hand ear post, one per side; pick one that opens the jaws gently (~1 N)'),
         ('AS5600 encoder board (common 23 x 23 module)', '23 x 23 ESTIMATED', '-', 7, 0, 'one per joint + the pinch; DIR wired to GND; MEASURE one before printing (EB_W in leader_cad.py)'),
         ('diametric magnet 6 x 2.5', '-', '-', 7, 0, 'spigot tips + crank_a stub (most AS5600 boards include one)'),
@@ -94,8 +104,8 @@ def main():
         ('perfboard strip', '2 x 15 holes (42 x 10)', '-', 0, 1, '3.3 V / GND bus for the 14 encoder cables; 2 clips'),
         ('micro-USB cable', '-', '1.5 m', 0, 1, 'Pico to the PC, down the post'),
         ('4-core cable, 26-28 AWG, outer dia <= 3.0 mm', '-', '~0.6 m avg', 7, 0, 'one per encoder, inside the link channels to the case (~4.5 m per arm)'),
-        ('2020 extrusion', '-', L.POST_L, 0, 1, 'the post'),
-        ('C-clamp', '-', '-', 0, 2, 'foot to the desk')]
+        ('2020 extrusion, stock length (no cutting)', '-', L.POST_L, 0, 1, 'the post'),
+        ('C-clamp, 2-3 inch, throat >= 50 mm', '-', '-', 0, 2, 'foot ears to the desk')]
     with open(os.path.join(OUT, 'fasteners.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['item', 'size', 'length_mm', 'per_arm', 'station', 'total_two_arms', 'where'])
         for k, s_, l_, a, st, wh in fast: w.writerow([k, s_, l_, a, st, 2 * a + st, wh])

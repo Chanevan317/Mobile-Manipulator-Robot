@@ -61,13 +61,13 @@ STEPS = {   # name: (scene, done, new, view, fit, margin, ghost, q)
     'h3_camera': ('mini', TORSO + ['torso:pan_servo', 'neck:*'], ['head:*'], (35, 20), 'new', 0.9, [], None),
     'robot_done': ('mini', TORSO + ARM + [s.replace('left_', 'right_') for s in ARM] + HEAD, [], (35, 18), 'all', 0.05, CAR, None),
     # leader
-    'l1_station': ('leader', [], ['leader_torso:foot*', 'leader_torso:post*', 'leader_torso:yoke*'], (40, 15), 'new', 0.06, ['leader_torso:desk*'], None),
+    'l1_station': ('leader', [], ['leader_torso:foot*', 'leader_torso:post*', 'leader_torso:yoke*', 'leader_torso:case'], (40, 15), 'new', 0.06, ['leader_torso:desk*'], None),
     'l2_encoder': ('leader', ['leader_left_upper_arm:upper_arm*'], ['leader_left_upper_arm:enc_*', 'leader_left_upper_arm:cap_*'], (-50, 20), 'new', 2.0, [], None),
     'l3_knuckles': ('leader', ['leader_torso:foot*', 'leader_torso:post*', 'leader_torso:yoke*', 'leader_torso:cap*'],
                     ['leader_left_shoulder:*', 'leader_left_upper_arm:*', 'leader_left_forearm:*', 'leader_left_forearm_lower:*', 'leader_left_wrist:*'], (40, 15), 'new', 0.15, [], None),
     'l4_gripper': ('leader', ['leader_left_wrist:*'], ['leader_left_hand:*', 'leader_left_crank_*:*', 'leader_left_rocker_*:*'], (30, 15), 'new', 0.5, [], None),
     'l5_handle': ('leader', ['leader_left_wrist:*', 'leader_left_hand:*', 'leader_left_crank_*:*', 'leader_left_rocker_*:*'], ['leader_left_finger_*:*'], (30, -35), 'new', 0.2, [], None),
-    'l6_case': ('leader', ['leader_torso:yoke*', 'leader_torso:cap*'], ['leader_torso:pico*', 'leader_torso:tca*', 'leader_torso:ams*', 'leader_torso:power*', 'leader_torso:case_cables*', 'leader_torso:usb_plug*', 'leader_torso:case_clip*'], (20, 8), 'new', 0.25, [], None),
+    'l6_case': ('leader', ['leader_torso:yoke*', 'leader_torso:case', 'leader_torso:cap*'], ['leader_torso:pico*', 'leader_torso:tca*', 'leader_torso:ams*', 'leader_torso:power*', 'leader_torso:case_cables*', 'leader_torso:usb_plug*', 'leader_torso:case_clip*'], (20, 8), 'new', 0.25, [], None),
     'l7_done': ('leader', ['leader_torso:*', 'leader_left_*:*', 'leader_right_*:*'], [], (40, 15), 'all', 0.05, [], None),
 }
 

@@ -1,0 +1,57 @@
+section,item,qty,for,status,note
+bought,"Feetech STS3215 C001 servo (7.4 V, 1.9 N m)",14,robot arms (x 2),have,7 per arm (shoulder pitch in the torso block)
+bought,6808-2RS bearing 40 x 52 x 7,12,robot arms (x 2),have (16),"2 shoulder pitch, 2 shoulder roll, 2 elbow per arm; 4 spare"
+bought,"3-pin servo cable, 30 cm",4,robot arms (x 2),buy,the 2 hops through the hollow hubs per arm; every other hop = the stock 20 cm cable
+bought,"HD USB Camera, 32 x 32 mm board (~87 deg lens)",2,robot arms (x 2),check (need 2),wrist cameras; the calibrated one + one more of the same model
+bought,"USB cable for the wrist camera, >= 1 m, thin (~3 mm)",2,robot arms (x 2),check,runs with the servo cables to the torso hub
+bought,rubber pad 12 x 16 x 1.5 mm,4,robot arms (x 2),buy,finger pads (cut from a sheet)
+bought,Feetech STS3215 C046 (pan) + C044 (tilt),2,head,have,low-gear versions; IDs 8 / 9 on the head board
+bought,Orbbec Gemini 2 depth camera,1,head,have,
+bought,90 deg USB-C cable (plug pointing down at the camera),1,head,buy,a straight plug hits the column when the head turns
+bought,Waveshare Bus Servo Adapter (A),3,torso,check,one per arm + one for the head (separate buses)
+bought,"Mean Well GST60A07-P1J, 7.5 V 6 A, 5.5 x 2.1 mm plug",2,torso,buy,one per arm board (one arm can draw ~6 A)
+bought,"5 V DC adapter, >= 2 A, 5.5 x 2.1 mm plug",1,torso,buy,head servo board
+bought,90 deg USB-C cable (board end),2,torso,buy,arm servo boards (plug points down into the channel)
+bought,short USB-C cable (~30 cm),1,torso,buy,head servo board -> USB hub
+bought,"90 deg 5.5 x 2.1 mm DC adapter, male -> female",2,torso,buy,arm boards
+bought,"USB 3 hub, 4 ports, with its own power input, <= 80 x 25 x 12 mm",1,torso,buy,"2 wrist cameras + Gemini 2 + head board; powered, the Gemini 2 may drop out on a passive hub"
+bought,double-sided foam tape,1,torso,check,USB hub on the torso floor
+bought,C-Beam XLarge 1000 mm linear actuator (lift),1,torso,have,carriage plate holds the torso; measure its M5 hole spacing (see CAD/mini_torso)
+stand,"steel L bracket, heavy duty with gusset 100 x 100 x 30, 3 mm",4,stand,,"2 behind the pillar, 2 in front right of the cradle"
+stand,"plywood 18 mm, cut by the shop 600 x 700 + 147 x 260",1,stand,,the sheet + the pillar (ask the shop to drill the pillar's 4 holes)
+stand,rubber mat / anti-slip sheet ~600 x 700,1,stand,,under the sheet
+leader,"L bracket, 20-series cast aluminium (20 x 20 x 20, one 5.5 mm hole per leg) -",4,leader,,"post onto the foot plate, one per post face"
+leader,rubber band / O-ring ~ID 12-15,4,leader,,"return spring: finger post -> hand ear post, one per side; pick one that opens the jaws gently (~1 N)"
+leader,AS5600 encoder board (common 23 x 23 module) 23 x 23 ESTIMATED,14,leader,,one per joint + the pinch; DIR wired to GND; MEASURE one before printing (EB_W in leader_cad.py)
+leader,diametric magnet 6 x 2.5 -,14,leader,,spigot tips + crank_a stub (most AS5600 boards include one)
+leader,TCA9548A I2C mux module 32 x 21 ASSUMED,2,leader,,"one per arm (0x70 / 0x71), in the case, 2 clips each"
+leader,Raspberry Pi Pico / Pico 2 (no Wi-Fi) 51 x 21,1,leader,,"in the case, 4 x M2 x 6; micro-USB down through the floor"
+leader,AMS1117-3.3 module 25 x 11 ASSUMED,1,leader,,"3.3 V for the 14 encoders + muxes, from the Pico VBUS (5 V); 2 clips"
+leader,perfboard strip 2 x 15 holes (42 x 10),1,leader,,3.3 V / GND bus for the 14 encoder cables; 2 clips
+leader,micro-USB cable -,1,leader,,"Pico to the PC, down the post"
+leader,"4-core cable, 26-28 AWG, outer dia <= 3.0 mm -",14,leader,,"one per encoder, inside the link channels to the case (~4.5 m per arm)"
+leader,"2020 extrusion, stock length (no cutting) -",1,leader,,the post
+leader,"C-clamp, 2-3 inch, throat >= 50 mm -",2,leader,,foot ears to the desk
+fastener,"M3 heat-set insert (your kit, 5.0 mm OD, 5.7 mm long)",126,"robot arms (x 2) 74, torso 2, leader station 50","have (kit): count, buy a 100 pack if < 200",
+fastener,"M5 heat-set insert (7 mm OD, about 8 mm long)",4,torso 4,buy,
+fastener,M5 fender washer (20 mm outside),4,lift stand 4,buy,
+fastener,M5 hex nut,4,leader station 4,buy,
+fastener,M3 x 6 socket head (DIN 912),138,"robot arms (x 2) 120, head 14, leader station 4",have (servo boxes): count them,
+fastener,M3 x 8 socket head (DIN 912),4,leader station 4,buy,
+fastener,M3 x 10 socket head (DIN 912),26,"torso 2, leader station 24",buy,
+fastener,M3 x 12 socket head (DIN 912),12,robot arms (x 2) 12,buy,
+fastener,M3 x 16 socket head (DIN 912),8,leader station 8,buy,
+fastener,M3 x 20 socket head (DIN 912),10,leader station 10,buy,
+fastener,M3 x 25 socket head (DIN 912),18,robot arms (x 2) 18,buy,
+fastener,M5 x 16 socket head (DIN 912),8,"torso 4, leader station 4",buy,
+fastener,M5 x 25 socket head (DIN 912),4,lift stand 4,buy,
+fastener,"M2 x 6 self-tapping (Phillips, like the SO-100 servo case screws)",100,"robot arms (x 2) 52, torso 4, head 4, leader station 40","check (servo boxes have some), else buy",
+fastener,"M2 x 8 self-tapping (Phillips, like the SO-100 servo case screws)",8,robot arms (x 2) 8,buy,
+fastener,M5 drop-in T-nut (20-series slot),4,lift stand 4,buy,
+fastener,M5 x 10 socket head + M5 drop-in T-nut (20-series slot),6,leader station 6,buy,
+fastener,"1/4-20 UNC x 5/16"" (8 mm) camera screw",1,head 1,buy,
+fastener,M5 washer,4,torso 4,buy,
+fastener,"wood screw 4.5 x 16 mm, pan head",20,lift stand 20,buy,
+filament,PLA+,2322,all,,"grams, rough"
+filament,PETG,214,all,,"grams, rough"
+filament,TPU,33,all,,"grams, rough"

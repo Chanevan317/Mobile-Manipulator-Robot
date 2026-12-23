@@ -48,9 +48,14 @@ parts, `view_leader.py` shows it in Isaac Sim next to the robot, and `leader_erg
   - **Return spring:** one rubber band or small O-ring per side, from the post on the back of each finger to the post on
     the hand's ear above it. It opens the gripper when you relax. Pick a band that opens it gently (about 1 N at the
     bar); to hold an object, keep a light squeeze.
-- **Station:** a yoke holds both shoulders and clamps onto a 2020 post at any height. The post stands on a foot that you
-  clamp to the desk's near edge (it overhangs the edge by 5 cm).
-- **Electronics case, in the yoke** in front of the post, between the shoulders (lid in front, 4 × M3 × 6). Inside
+- **Station:** a yoke holds both shoulders and clamps onto a 2020 post at any height. The post (stock 750 mm, no
+  cutting) stands on a 14 mm printed foot plate, held by 4 bought metal L brackets (one per post face) that screw into
+  T-nuts in the post and into M5 nuts pressed into the plate from below: no tapping, and the metal takes the bending.
+  The plate's tongue under the post hangs about 7 cm over the desk's near edge and is stiffened by two ribs; the two
+  C-clamps go on side ears that lie fully on the desk.
+- **Electronics case** in front of the post, between the shoulders (lid in front, 4 × M3 × 6). Since 2026-12-23 it is
+  its own print, screwed onto the yoke's front face (4 × M3 × 8 from inside into inserts), so you can wire it on the
+  bench. Inside
   139 × 53 mm and **40 mm deep** (back wall to lid), room to fold the wires in:
   - Raspberry Pi Pico / Pico 2 standing in the middle on 4 standoffs (M2 × 6); its micro-USB comes out of the case floor
     and the cable runs down the post to the PC.
@@ -72,8 +77,8 @@ elbows low, and your wrists stay fairly straight.
 
 - Sitting at a normal 0.75 m desk does not work well. The leader then has to sit higher than your shoulders (its hands
   reach 34 cm below its shoulders, so it needs that much room above the desk), and your wrists bend 40–70°.
-- The yoke clamp gives ±4 cm of height. Beyond that, cut the post: length = 570 mm + (your standing shoulder height in mm −
-  1420).
+- The yoke slides up about 20 cm on the 750 mm post for taller people; it can go at most 3 cm lower (the hanging hands
+  would touch the desk).
 - Work in sessions of about 20 minutes with short breaks, as with any leader arm.
 
 What the check found for an average adult (wrist bend: below 15° good, above 45° tiring; upper arm raised: below 20°
@@ -91,17 +96,28 @@ Grasps from above lost a little: with the rings the wrist was at 24°, but the f
 ## What to print (Bambu A1: every part fits)
 
 Material: **PLA+**, except the two cranks with the gear sectors: **PETG** (only gears are PETG). Same profile as the arm
-(0.2 mm, 4 walls, 15 % infill). The files are already turned to the side with the least support; keep them as they are.
+(0.2 mm, 4 walls, 15 % infill). **Print with supports OFF**: every part was shaped to print without support in the
+position of its file (2026-12-23), so keep the files as they are (don't turn them in the slicer):
+- The links lie with their peg standing **up**, so the peg comes out truly round. Under the overhangs (the cup on its
+  side, the bosses, bends in the beam) a 45° wedge was added automatically; the bores and the cable channels have a
+  pointed (45°) roof.
+- The hand lies flat on its front face. Small wedges sit under the band ears.
+- The fingers stand on their bars, with a wedge under the fork.
+- The yoke lies on its back. The post hole has a pointed roof (the clamp screws pull the post against the back face, so
+  the front face carries nothing). The case lies on its back wall, open side up.
+
+If the slicer still shows a few spots, they are tiny (0–25 mm² per part: 0.5 mm wide strips, or short bridges). It may
+also show 1 to 3 dots (under 1.5 mm²) a few mm over the bed where a wedge ends: they print fine without support.
 
 | Folder | Parts | Notes |
 |---|---|---|
-| `print_ready_stl/left_arm/links/` | 01 shoulder, 02 upper_arm, 03 forearm, 04 forearm_lower, 05 wrist, 06 hand, 07 front_plate, 10–11 rockers, 12 finger_a, 13 finger_b (each with its bar) | the right arm's files are its mirror image |
+| `print_ready_stl/left_arm/links/` | 01 shoulder, 02 upper_arm, 03 forearm, 04 forearm_lower, 05 wrist, 06 hand, 07 front_plate, 10–11 rockers, 12 finger_a, 13 finger_b (each with its bar), 14 spacer | the right arm's files are its mirror image; **print the spacer twice per arm** |
 | `print_ready_stl/left_arm/gears/` | 08 crank_a, 09 crank_b | PETG |
 | `print_ready_stl/right_arm/...` | the same, mirrored | |
-| `print_ready_stl/station/` | 01 yoke (with the case), 02 case_lid, 03 foot, 04 cap, 05 case_clip | once; **print the cap 14 times and the clip 8 times** |
+| `print_ready_stl/station/` | 01 yoke, 02 case, 03 case_lid, 04 foot, 05 cap, 06 case_clip | once; **print the cap 14 times and the clip 8 times** |
 
-Sizes, support area and volume per part: `print_list.csv`. About 250 cm³ per arm and 320 cm³ for the station
-(roughly 0.7 kg of PLA+ in total).
+Sizes, support left (by the layer check below) and volume per part: `print_list.csv`. About 335 cm³ per arm and
+415 cm³ for the station (the wedges added about 25 cm³ per arm): roughly 0.8 kg of PLA+, one 1 kg spool.
 
 ## What to buy (`fasteners.csv` has the full list)
 
@@ -111,12 +127,13 @@ Sizes, support area and volume per part: `print_list.csv`. About 250 cm³ per ar
 - 1 × Raspberry Pi Pico or Pico 2 (no Wi-Fi), 2 × TCA9548A module, 1 × AMS1117-3.3 module, a small perfboard,
   a 1.5 m micro-USB cable.
 - 4-core cable, 26–28 AWG, **outer diameter 3.0 mm or less** (the channels are sized for it), about 4.5 m per arm.
-- 46 × M3 heat-set inserts and M3 screws: 24 × M3 × 10, 6 × M3 × 20, 4 × M3 × 8, 8 × M3 × 16, 4 × M3 × 6.
+- 50 × M3 heat-set inserts and M3 screws: 24 × M3 × 10, 10 × M3 × 20, 4 × M3 × 8, 8 × M3 × 16, 4 × M3 × 6.
 - 40 × M2 × 6 self-tapping screws (the SO-100 servo case screws): 28 for the caps, 4 for the Pico, 8 for the module clips.
 - 4 rubber bands or O-rings (about 12–15 mm inside diameter; buy a mixed pack and try).
-- 1 × 2020 extrusion, 570 mm. 1 × M5 × 12 (tap the bottom end of the post M5), 2 × M5 × 10 + drop-in T-nuts.
+- 1 × 2020 extrusion, 750 mm (stock length). 4 × cast-aluminium 20-series L brackets (20 × 20 × 20). 6 × M5 × 10 +
+  6 drop-in T-nuts (yoke 2, brackets 4), 4 × M5 × 16 + 4 M5 nuts (brackets into the plate).
 - Maybe 28 × 4.7 kΩ resistors: only if the AS5600 boards have no I2C pull-ups (build guide, step 2).
-- 2 × C-clamps.
+- 2 × C-clamps, 2–3 inch, throat ≥ 50 mm (they press the plate ears onto the desk next to its edge).
 
 ## Build order (one arm)
 
@@ -128,21 +145,33 @@ Sizes, support area and volume per part: `print_list.csv`. About 250 cm³ per ar
 3. Join the links from the shoulder out: peg into cup, then the 2 M3 × 10 screws until they touch the groove; back them
    off a little until the joint turns with light friction.
 4. Gripper: crank_a's back stub into the rear plate, crank_b and the rockers on M3 × 20 pins. Mesh the gear teeth in
-   the closed position (both cranks leaning slightly inward). Then the front plate (M3 × 8 into the 2 posts), then the
+   the closed position (both cranks leaning slightly inward). Then the front plate: the 2 printed spacers between the plates at the outer holes, 2 × M3 × 20 through them; then the
    fingers on M3 × 16 pins.
 5. Return bands: hook one band over each finger's back post and the post on the hand's ear above it. Squeeze and let go
    a few times: the gripper should open by itself, without snapping.
-6. Station: tap the bottom end of the 2020 post M5 and screw the foot on (M5 × 12). Slide the yoke over the top and clamp
-   it with 2 × M5 × 10 into T-nuts in the post's back slot. Clamp the foot to the desk's near edge.
-7. Case: Pico on its standoffs (USB down, 4 × M2 × 6), switches / regulator / strip on their pads, 2 clips each
+6. Station: nuts into the foot plate's 4 hex channels, post into its recess, one L bracket on each post face (M5 × 10
+   into T-nuts, M5 × 16 into the nuts). Slide the yoke over the top and clamp it with 2 × M5 × 10 into T-nuts in the
+   post's back slot. C-clamps on the plate's two ears, next to the desk edge.
+7. Case (on the bench, off the yoke): Pico on its standoffs (USB down, 4 × M2 × 6), switches / regulator / strip on their pads, 2 clips each
    (8 × M2 × 6). Solder the case's own wiring (Pico, regulator, strip, switches) on the bench first. Wiring:
    Pico VBUS → AMS1117 IN, GND common; AMS1117 3.3 V → strip → every encoder's VDD and both switches' VIN; Pico I2C0
    (GP4 SDA, GP5 SCL) → both switches; left switch A0-A2 low (0x70), right A0 high (0x71); encoders on channels 0–6 in
-   order shoulder pitch → gripper. Bundles zip-tied to the bars inside the side walls. Lid on (4 × M3 × 6).
+   order shoulder pitch → gripper. Case onto the yoke's front face: 4 × M3 × 8 from inside. Bundles zip-tied to the bars
+   inside the side walls. Lid on (4 × M3 × 6).
 
 ## Checks done (2026-12-21, box beams 2026-12-22)
 
-CHECKPLACEHOLDER
+- Support-free shapes (2026-12-23): the wedges added no contact (65 of 1,500 random poses touched something, the same
+  poses as before). All of those have the hand curled back (elbow beyond about -90°, wrist pitch beyond about -80°),
+  with a handle bar against the case, the post or the other hand. The zero pose is clear.
+- 750 mm post + foot plate (2026-12-23): the plate and its brackets touch nothing. The longer post sticks 22 cm above the
+  yoke, which adds 23 contacts (88 of 1,500): all with an arm raised overhead (shoulder pitch beyond about -110°) and the
+  hand folded back onto the post's top. Teleop rarely goes there.
+- Foot plate (2026-12-23, `robots/mini/fea_foot.py`, voxel FEA in PLA+): the metal brackets are left out (each bracket
+  only pulls on its nut and presses on the plate), and the plate is held only where the C-clamps press, so the real
+  plate is stronger. Leaning 20 N on the shoulders in any direction: safety factor 5.7 or more at the worst point, the
+  shoulders move 1.2–2.1 mm (plus 1.7 mm from the post bending). A hard 50 N shove: 2.3 at the worst point (the nut
+  channel's roof), 8 over 99 % of the plate. Its own weight: far below the creep limit (it won't sag over time).
 - Kinematics: the leader's hand frame equals the follower's in 1,000 random poses; all 24 joints (arms + grippers) have
   the follower's axes, tilts and limits.
 - Gripper: no part touches another over the whole stroke (gear sectors, bars, ears and band posts). The band shortens
@@ -155,8 +184,10 @@ CHECKPLACEHOLDER
   the arms hanging or swung out. In 1,500 random poses the arms touch the case in 26 (11 with the old 26 mm case and
   the new handles), all with the hand curled back to the chest; in 19 of them the follower would hit its own body
   anyway, so the deeper case blocks only 7 (0.5 %).
-- Print: every part watertight; links need 1,300–1,900 mm² of support, of it only 50–150 mm² on the round channel
-  roofs inside (6–10 mm wide, they print without support: block support there if the slicer puts some in).
+- Print (2026-12-23): every part watertight. Support checked layer by layer, like a slicer (`robots/mini/printable.py`):
+  each 0.2 mm layer must stand on the one below grown by 0.2 mm (45°); bridges up to 20 mm and ledges up to 1 mm count
+  as printable. Left over: 0–25 mm² per part (strips thinner than a nozzle line). Before: 100–1,000 mm² per link and
+  8,200 mm² on the yoke.
 - Comfort, **v1 grip only** (the numbers below and the table above are for the old palm-on-a-bar grip; the thumb ring
   + finger loop is not in the comfort model yet): a model of an adult arm and hand holds the bars (palm on one, 4 fingers
   round the other, the hand may sit up to 30° diagonal on them). For each test grasp it tries every way the leader

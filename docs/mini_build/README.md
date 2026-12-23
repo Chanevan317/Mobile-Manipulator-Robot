@@ -31,7 +31,8 @@ Do the pages in this order:
   [`CAD/mini_leader`](../../CAD/mini_leader/README.md). The arm files are numbered in build order (01–30).
 - **Print one fit test first:** the roll frame (arm part 06). Try a servo in its clamp and two 6808 bearings in their
   seats. If they are too tight, fix the printer settings before printing the rest.
-- **Buy list:** `fasteners.csv` in each `CAD/mini_*` folder (every screw and where it goes).
+- **Bench stand for the lift:** until the robot has its base, the C-Beam stands on a plywood sheet, bolted to a short plywood pillar, its motor in a printed cradle: [`CAD/mini_stand`](../../CAD/mini_stand/README.md) (build it before step 2).
+- **Buy list:** [`bom.md`](bom.md): everything to buy for the robot and the leader, with counts and what you already have (made by `robots/mini/make_bom.py`). Where each screw goes: `fasteners.csv` in each `CAD/mini_*` folder.
 
 ## Tools
 

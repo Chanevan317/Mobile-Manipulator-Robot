@@ -10,6 +10,8 @@ ap.add_argument('--headless', action='store_true'); ap.add_argument('--duration'
 ap.add_argument('--zero', action='store_true')
 ap.add_argument('--no_arms', action='store_true', help='arms cut off after the shoulder-pitch link (torso inside visible)')
 ap.add_argument('--demo', action='store_true', help='both arms run through a loop of moves (gripper opens / closes)')
+ap.add_argument('--stand', action='store_true', help='on the bench stand (lift_stand.py) instead of the EasyMech: 17 cm lower, lift +0.17 in the pose')
+ap.add_argument('--stand_base', action='store_true', help='the same stand (pillar, steel brackets, cradle) on a plywood deck ON the EasyMech, replacing the post')
 args = ap.parse_args()
 import sim_app
 app = sim_app.start(args.headless)
@@ -56,7 +58,44 @@ if args.no_arms:                                               # temp URDF witho
     os.makedirs(os.path.join(here, 'usd'), exist_ok=True)
     URDF = os.path.join(here, 'usd', 'mini_no_arms.urdf'); tr.write(URDF)
     POSE = {k: v for k, v in POSE.items() if k in ('lift', 'head_pan', 'head_tilt')}
-usd = os.path.join(here, 'usd', 'mini_no_arms.usd' if args.no_arms else 'mini.usd'); os.makedirs(os.path.dirname(usd), exist_ok=True)
+if args.stand or args.stand_base:                              # temp URDF: column on the stand (bench: EasyMech / tote / chain out)
+    sys.path.insert(0, here)
+    import lift_stand as LS
+    LS.configure(args.stand_base)
+    tr = ET.parse(URDF); rt = tr.getroot()
+    gone = lambda n: (not args.stand_base) and (n == 'base_body' or n.startswith(('wheel', 'roller', 'lidar')))
+    for j in list(rt.findall('joint')):
+        if gone(j.find('child').get('link')): rt.remove(j)
+    for l in list(rt.findall('link')):
+        if gone(l.get('name')): rt.remove(l)
+    for l in rt.findall('link'):
+        if l.get('name') in ('base_link', 'torso'):
+            for tag in ('visual', 'collision'):
+                for v in list(l.findall(tag)):
+                    nm = v.get('name') or ''
+                    if args.stand_base:
+                        if l.get('name') == 'base_link' and nm.startswith(('foot_plate', 'post_4040')): l.remove(v)
+                    elif l.get('name') == 'base_link' or nm.startswith(('chain_bracket', 'cable_in')): l.remove(v)
+    for j in rt.findall('joint'):
+        if j.get('name') == 'column_fixed':
+            o = j.find('origin'); xyz = o.get('xyz').split(); xyz[2] = f'{LS.ZB / 1000:.4f}'; o.set('xyz', ' '.join(xyz))
+    for me in rt.iter('mesh'):
+        if not os.path.isabs(me.get('filename')): me.set('filename', os.path.join(here, me.get('filename')))
+    base = next(l for l in rt.findall('link') if l.get('name') == 'base_link')
+    os.makedirs(os.path.join(here, 'usd'), exist_ok=True)
+    COL = {'desk_stand_ply': '0.80 0.68 0.50 1', 'desk_pillar': '0.72 0.58 0.40 1', 'stand_cradle': '0.92 0.92 0.90 1'}
+    for nm, m in LS.scene_parts():
+        fn = os.path.join(here, 'usd', f'stand_{nm}.stl'); LS.write_stl(fn, m, 1e-3)
+        rgba = COL.get(nm, '0.30 0.30 0.32 1')
+        for tag in ('visual', 'collision'):
+            v = ET.SubElement(base, tag, name=f'{nm}_{tag[0]}'); ET.SubElement(v, 'origin', xyz='0 0 0', rpy='0 0 0')
+            ET.SubElement(ET.SubElement(v, 'geometry'), 'mesh', filename=fn)
+            if tag == 'visual':
+                mt = ET.SubElement(v, 'material', name=f'stand_{nm}'); ET.SubElement(mt, 'color', rgba=rgba)
+    URDF = os.path.join(here, 'usd', 'mini_stand_base.urdf' if args.stand_base else 'mini_stand.urdf'); tr.write(URDF)
+    if 'lift' in POSE: POSE['lift'] = POSE['lift'] + (LS.SIM_ZB - LS.ZB) / 1000.0
+    print(f'STAND: beam bottom {LS.ZB:.0f} mm, lift in the pose {POSE.get("lift", 0):.2f} (= sim {POSE.get("lift", 0) - (LS.SIM_ZB - LS.ZB) / 1000:.2f})')
+usd = os.path.join(here, 'usd', ('mini_no_arms' if args.no_arms else 'mini') + ('_stand_base' if args.stand_base else '_stand' if args.stand else '') + '.usd'); os.makedirs(os.path.dirname(usd), exist_ok=True)
 omni.kit.commands.execute('URDFParseAndImportFile', urdf_path=URDF, import_config=cfg, dest_path=usd)
 from isaacsim.core.utils.stage import add_reference_to_stage
 top = '/mini'
