@@ -11,7 +11,7 @@ left_arm|right_arm/gears/09_roll_sector_left.stl|_right.stl,roll_sector,upper_ar
 left_arm|right_arm/links/10_upper_arm_left.stl|_right.stl,upper_arm,upper_arm,1,2,144 x 73 x 70,91.7,116.0,layers normal to link x,core on the 2 roll bearings + sector flange + elbow-servo clamp + 2 elbow bearing plates
 left_arm|right_arm/links/11_roll_pin_a_left.stl|_right.stl,roll_pin_a,upper_arm,1,2,44 x 44 x 10,6.9,9.0,layers normal to link x,"pin through a roll 6808, 3 x M3 x 12 into the core end"
 left_arm|right_arm/links/12_roll_pin_b_left.stl|_right.stl,roll_pin_b,upper_arm,1,2,44 x 44 x 10,6.9,9.0,layers normal to link x,"pin through a roll 6808, 3 x M3 x 12 into the core end"
-left_arm|right_arm/gears/13_gear40_elbow_left.stl|_right.stl,gear40_elbow,forearm,1,2,63 x 63 x 15,19.1,24.0,layers normal to link y,"40 T m1.5, keyed on the forearm hub"
+left_arm|right_arm/gears/13_gear40_elbow_left.stl|_right.stl,gear40_elbow,forearm,1,2,63 x 63 x 15,19.0,24.0,layers normal to link y,"40 T m1.5, keyed on the forearm hub"
 left_arm|right_arm/gears/14_gear_washer_elbow_left.stl|_right.stl,gear_washer_elbow,forearm,1,2,44 x 44 x 1,0.3,0.0,layers normal to link y,"1 mm keyed washer between the 40 T gear and the inner elbow bearing (the gear's collar, split off)"
 left_arm|right_arm/links/15_forearm_left.stl|_right.stl,forearm,forearm,1,2,107 x 62 x 40,58.9,75.0,layers normal to link y,hub (in the elbow bearings) + inner cheek + forearm-roll servo clamp (one print)
 left_arm|right_arm/links/16_elbow_washer_left.stl|_right.stl,elbow_washer,forearm,1,2,44 x 44 x 2,1.8,2.0,layers normal to link y,"2 mm washer on the outer bearing's inner race, under the outer cheek (the hub-end screws pass through)"

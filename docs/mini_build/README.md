@@ -8,7 +8,7 @@ Do the pages in this order:
 | [0. Heat-set inserts](00_inserts.md) | how to melt in the brass inserts, how many to buy, the test block | 30 min |
 | [1. Servos](01_servos.md) | give every servo its ID, check it, before anything is screwed on | 1 h |
 | [2. Torso](02_torso.md) | the two shoulder blocks (shoulder servo, gears, bearings), the torso shell, onto the lift | 2 h |
-| [3. Arm](03_arm.md) | one arm from the roll frame to the gripper and camera (do it twice) | 3 h per arm |
+| [3a. Left arm](03_arm_left.md) / [3b. Right arm](03_arm_right.md) | one arm from the roll frame to the gripper and camera: same steps, each page with its own side's pictures | 3 h per arm |
 | [4. Head](04_head.md) | pan servo, neck, tilt servo, Gemini 2 camera | 45 min |
 | [5. Wiring and first power-on](05_wiring.md) | cables, power supplies, USB, first move | 1 h |
 | [6. Leader arms](06_leader.md) | the two teleop arms and their station | 3 h |

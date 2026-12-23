@@ -1,5 +1,7 @@
 """Step pictures for the build guides in docs/mini_build/ (guide_render.py): python export/make_build_guides.py [name ...]
-Left arm shown; the right one is its mirror image. Orange = the parts of that step."""
+Orange = the parts of that step. Every arm step (a*) and shoulder-block step (t1..t5) is drawn twice: left, and the right
+side as <name>_right.png (2026-12-23, user: building the right arm from left-arm pictures was confusing). The page
+03_arm_right.md is WRITTEN from 03_arm_left.md (edit only the left page, then run this script, or `--pages` alone)."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); import mini_paths  # noqa: E401  (robots/mini on the path)
 import os, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE)
@@ -72,7 +74,41 @@ STEPS = {   # name: (scene, done, new, view, fit, margin, ghost, q)
     'l7_done': ('leader', ['leader_torso:*', 'leader_left_*:*', 'leader_right_*:*'], [], (40, 15), 'all', 0.05, [], None),
 }
 
+def _right(L):
+    """the same part list on the robot's right side (torso shoulder block parts _0 -> _1, arm links left_ -> right_)"""
+    out = []
+    for x in L:
+        lk, nm = x.split(':', 1)
+        if lk == 'torso' and nm.startswith(('shoulder_block_0', 'bearing_6808_0_', 'shoulder_servo_0', 'gear20_0')):
+            nm = nm.replace('_0', '_1', 1)
+        out.append(lk.replace('left_', 'right_', 1) + ':' + nm)
+    return out
+
+
+for _n in [n for n in STEPS if n.startswith('a') or n in ('t1_block', 't2_bearings', 't3_servo', 't4_hub', 't5_ring')]:
+    sc, done, new, view, fit, m, ghost, q = STEPS[_n]
+    STEPS[_n + '_right'] = (sc, _right(done), _right(new), (-view[0], view[1]), fit, m, ghost, q)
+
+DOCS = os.path.join(HERE, '..', '..', 'docs', 'mini_build')
+SIDE_L = 'This page is for the **left** arm (the robot\'s own left: stand behind the robot, facing where it faces). Use the parts\nin `CAD/mini/arm/print_ready_stl/left_arm/`. Building the right arm? Go to [3b. Right arm](03_arm_right.md).'
+SIDE_R = 'This page is for the **right** arm (the robot\'s own right: stand behind the robot, facing where it faces). Use the parts\nin `CAD/mini/arm/print_ready_stl/right_arm/`: they are mirror images of the left ones. Building the left arm? Go to\n[3a. Left arm](03_arm_left.md).'
+
+
+def write_right_page():
+    """03_arm_right.md from 03_arm_left.md: right-side pictures, title, side note"""
+    import re
+    s = open(os.path.join(DOCS, '03_arm_left.md')).read()
+    assert SIDE_L in s, 'side note missing in 03_arm_left.md'
+    s = s.replace('# 3a. Left arm', '# 3b. Right arm', 1).replace(SIDE_L, SIDE_R, 1)
+    s = re.sub(r'img/(a\d+_\w+?)\.png', r'img/\1_right.png', s)
+    s = '<!-- written by robots/mini/export/make_build_guides.py from 03_arm_left.md: edit that page, not this one -->\n' + s
+    open(os.path.join(DOCS, '03_arm_right.md'), 'w').write(s)
+    print(os.path.join(DOCS, '03_arm_right.md'))
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--pages']:
+        write_right_page(); sys.exit()
     scenes = {'mini': Scene('mini.urdf'), 'leader': Scene('leader.urdf')}
     want = sys.argv[1:] or list(STEPS)
     for n in want:
@@ -80,3 +116,5 @@ if __name__ == '__main__':
         p = scenes[sc].shot(os.path.join(OUT, n + '.png'), done=NOCAB(done) if n != 'a13_cables' else done, new=new,
                             view=view, fit=fit, margin=m, ghost=ghost, q=q, size=(1000, 750))
         print(p)
+    if not sys.argv[1:]:
+        write_right_page()

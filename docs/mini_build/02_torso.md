@@ -12,23 +12,32 @@ M3 × 6 and M2 × 6 screws, 2 × M3 × 10.
 
 ## Shoulder block (do the left one, then the right one the same way)
 
+Each step shows both blocks: left on the left, right on the right. "Left" is the robot's own left (stand behind the
+robot, facing where it faces). The right block takes the right arm's hub, gears and washer (`right_arm/` folder).
+
 ### Step 1: inserts
 
-![](img/t1_block.png)
+| Left block | Right block |
+|---|---|
+| ![](img/t1_block.png) | ![](img/t1_block_right.png) |
 
 Melt 2 × **M5** inserts into the block's back plate (hole 6.4 mm, 10 mm deep: they are what hold the block on the
 lift). On the **left** block only, also 2 × M3 inserts for the chain bracket.
 
 ### Step 2: bearings
 
-![](img/t2_bearings.png)
+| Left block | Right block |
+|---|---|
+| ![](img/t2_bearings.png) | ![](img/t2_bearings_right.png) |
 
 Press the two 6808 bearings into the block's two ribs, from the gap between the ribs (each seat has its lip on the
 outside, so the bearing stops against it). Press on the outer ring only.
 
 ### Step 3: shoulder servo and pinion
 
-![](img/t3_servo.png)
+| Left block | Right block |
+|---|---|
+| ![](img/t3_servo.png) | ![](img/t3_servo_right.png) |
 
 1. Slide the shoulder pitch servo (ID **1**) into its sleeve from the inside, cable sockets toward the robot's middle.
    It slides straight in, no force needed: the sleeve has a small chamfer at its mouth.
@@ -38,19 +47,24 @@ outside, so the bearing stops against it). Press on the outer ring only.
 
 ### Step 4: 40-tooth gear and hub
 
-![](img/t4_hub.png)
+| Left block | Right block |
+|---|---|
+| ![](img/t4_hub.png) | ![](img/t4_hub_right.png) |
 
 1. Power the servo and hold it at its build position (page 1):
    `python tools/servo_setup.py --port /dev/ttyACM0 build shoulder_pitch`.
 2. Drop the 40-tooth gear (`02`) into the gap between the ribs, keys lined up, with the 1 mm washer (`03`) on the
    inner-bearing side.
-3. Push the shoulder hub (`04`) in from outside, through the outer bearing, the gear and the inner bearing. Mesh the
-   teeth so that the hub's flange sits as it would with the **arm hanging straight down** (the hub's 6 flange holes
-   as in the picture).
+3. Push the shoulder hub (`04`) in from outside, tip first, through the outer bearing, the gear, the washer and the inner
+   bearing. The gear and the washer each have 3 small ribs inside their hole: turn them so the ribs line up with the
+   hub's 3 grooves, which run all the way to its tip. Mesh the teeth so that the hub's flange sits as it would with the
+   **arm hanging straight down** (the hub's 6 flange holes as in the picture).
 
 ### Step 5: hub ring
 
-![](img/t5_ring.png)
+| Left block | Right block |
+|---|---|
+| ![](img/t5_ring.png) | ![](img/t5_ring_right.png) |
 
 Screw the hub ring (`05`) onto the hub's end from inside: 3 × M3 × 6 into the inserts. Then check the direction with
 `servo_setup.py ... watch shoulder_pitch` (page 1): turning the hub the way the arm swings **back** must make the number

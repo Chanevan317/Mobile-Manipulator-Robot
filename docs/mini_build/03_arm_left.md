@@ -1,8 +1,10 @@
-# 3. One arm (do it twice)
+# 3a. Left arm
 
-From the shoulder hub (already in the torso, [page 2](02_torso.md)) out to the gripper. The pictures show the left arm;
-the right one is built the same way with its own (mirrored) parts. Part numbers are the file numbers in
-`CAD/mini/arm/print_ready_stl/<left|right>_arm/`.
+This page is for the **left** arm (the robot's own left: stand behind the robot, facing where it faces). Use the parts
+in `CAD/mini/arm/print_ready_stl/left_arm/`. Building the right arm? Go to [3b. Right arm](03_arm_right.md).
+
+From the shoulder hub (already in the torso, [page 2](02_torso.md)) out to the gripper. Part numbers are the file
+numbers in the arm's print folder.
 
 **Order matters:** some screws cannot be reached later. Follow the steps as written.
 
@@ -64,7 +66,8 @@ the outside of the upper arm and round to the elbow servo. Plug it in.
 1. Hold the elbow servo at its build position: `build elbow`.
 2. Put the 40-tooth elbow gear (`13`) into the gap between the plates, keys lined up, **forearm hanging straight**, its
    1 mm washer (`14`) on the inner side.
-3. Push the forearm's hub (`15`) in from the inner side.
+3. Push the forearm's hub (`15`) in from the inner side, tip first: the 3 ribs inside the gear and its washer slide
+   along the hub's 3 grooves (turn the gear until they line up).
 4. Put the 2 mm washer (`16`) and the outer cheek (`17`, clips outside) on: 3 × M3 × 6 into the hub's end and
    3 × M3 × 6 from the cheek into the forearm.
 5. Check with `watch elbow`: swinging the forearm **back** must make the number go down.

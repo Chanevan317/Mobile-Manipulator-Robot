@@ -24,7 +24,7 @@ Learn it on the test block first (below). It takes 10 minutes and saves reprinti
 
 | Build | M3 | M5 | Page |
 |---|---|---|---|
-| Each arm (× 2) | 37 | | [3. Arm](03_arm.md) |
+| Each arm (× 2) | 37 | | [3a](03_arm_left.md) / [3b](03_arm_right.md) |
 | Torso | 2 (+ 8 optional spare bosses on the floor) | 4 | [2. Torso](02_torso.md) |
 | Leader: each arm (× 2) | 19 | | [6. Leader arms](06_leader.md) |
 | Leader: station (yoke + case) | 12 | | [6. Leader arms](06_leader.md) |

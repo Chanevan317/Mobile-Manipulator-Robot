@@ -39,7 +39,8 @@ GEAR_C = GM * (20 + 40) / 2       # 45
 GEAR_PLAY = 0.20                  # flank thinning, total (follower pinion: zero backlash jammed once screwed tight)
 HUB_R, HUB_RI = 19.95, 13.5       # hub in the 6808 inner race (dia 39.9, as the SCARA joints), bore dia 27 (cables)
 COLLAR_R = 22.0                   # collars touch only the 6808 inner race (its OD ~44.5; outer race ID ~47.5)
-KEY = dict(n=4, w=4.0, d=1.5)     # hub key grooves under the 40 T gear
+KEY = dict(n=3, w=4.0, d=1.5, a0=60.0)   # hub key grooves under the 40 T gear (2026-12-23: 3 at 60 / 180 / 300, were 4 at 45 + 90 k:
+                                  # the grooves now run out to the hub tip and must stay clear of the 3 end-face inserts)
 SEAT_R, LIP_R, BRG_W = 26.075, 23.8, 7.0     # 6808 seat (dia 52.15, follower fit), lip (stops the OUTER race), width
 INS_R = 16.7                      # hub-end inserts (M3, hole dia 4.3): wall 13.5..19.95
 DENS = 1.27e-3                    # g/mm3 PETG (solid); printed mass ~0.75 x this (4 walls, 15 % infill on thick parts)
@@ -191,7 +192,7 @@ def keyed_bore(r, play=0.15):
     c = CS.circle(r + play, 120)
     for k in range(KEY['n']):
         rib = CS.square((KEY['d'] - 0.2, KEY['w'] - 0.3)).translate((r + play - (KEY['d'] - 0.2) + 0.01, -(KEY['w'] - 0.3) / 2))
-        c = c - rib.rotate(360.0 * k / KEY['n'] + 45.0)
+        c = c - rib.rotate(360.0 * k / KEY['n'] + KEY['a0'])
     return c
 
 
@@ -213,7 +214,7 @@ def gear_washer(c0, z0):
 def hub_grooves(k0, k1):
     g = []
     for k in range(KEY['n']):
-        g.append(xf(box(HUB_R - KEY['d'], HUB_R + 1, -KEY['w'] / 2, KEY['w'] / 2, k0, k1), Rz(360.0 * k / KEY['n'] + 45.0)))
+        g.append(xf(box(HUB_R - KEY['d'], HUB_R + 1, -KEY['w'] / 2, KEY['w'] / 2, k0, k1), Rz(360.0 * k / KEY['n'] + KEY['a0'])))
     return union(g)
 
 
@@ -406,7 +407,9 @@ def shoulder(F):
     Ay, Az = ROLL[1], ROLL[2]
     # (1) pitch hub: hub + collar + flange (r 26, y 0..6, inside the torso side hole r 28), printed with the hub axis vertical
     hubz = union([cyl(HUB_R, hub_end, r_out[1] + 0.01), cyl(COLLAR_R, r_out[1], 0.01), cyl(26.0, 0.0, 6.0)])
-    hubz = hubz - hub_grooves(r_in[1], r_out[0]) - hub_inserts(hub_end, +1, a0=0.0)
+    # grooves open at the hub's tip (2026-12-23, user: no way to assemble): the hub goes in from outside, tip first, through
+    # the 40 T gear's and the washer's key ribs; grooves that stopped at the washer left a 6.7 mm round tip the ribs can't pass
+    hubz = hubz - hub_grooves(hub_end - 1.0, r_out[0]) - hub_inserts(hub_end, +1, a0=0.0)
     hubz = hubz - union([insert_cut((22.0 * math.cos(math.radians(a)), 22.0 * math.sin(math.radians(a)), 6.0), (0, 0, -1), 'M3', length=5.5)
                          for a in (0, 60, 120, 180, 240, 300)])
     hub = xf(hubz, onY(0, 0)) - ycyl(HUB_RI, -40, 10.0)
@@ -516,7 +519,7 @@ def forearm(F):
     S4 = F['S4'][1]
     hub_end = EPL[1][0] + BRG_W - 0.3                     # 14.4: 0.3 short of the outer race face
     hubz = union([cyl(HUB_R, ECH[0][1] - 0.01, hub_end), cyl(COLLAR_R, ECH[0][1] - 0.01, EPL[0][1] - BRG_W)])
-    hubz = hubz - hub_grooves(EPL[0][1], EPL[1][0]) - hub_inserts(hub_end, -1, a0=90.0)
+    hubz = hubz - hub_grooves(EPL[0][1], hub_end + 1.0) - hub_inserts(hub_end, -1, a0=90.0)   # open at the tip (see the shoulder hub)
     hub = xf(hubz, onY(0, 0))
     cs, cc = clamp(S4, part='forearm')
     zc = (-FR + OUT_F - CL['z'], -FR + OUT_F + CL['z'])   # clamp z (-83.2, -47.4)
