@@ -43,8 +43,7 @@ def wman(ln, q):
 print('=== drag chain + cables vs robot, lifts 0 / 0.35 / 0.6 / 0.871')
 import manifold3d as m3
 CX, Z0 = B.CX, B.Z0
-fixed = {'post_4040': B.box(CX - 0.060, CX - 0.020, -0.020, 0.020, B.EM_TOP + 0.008, Z0 + 0.10),
-         'foot_plate': B.box(CX - 0.095, CX + 0.015, -0.070, 0.070, B.EM_TOP, B.EM_TOP + 0.008),
+fixed = {**{n: m.scale((0.001, 0.001, 0.001)) for n, m in B.LS.scene_parts()},      # the column's stand (lift_stand.py)
          'tote': B.box(*B.TOTE['x'], *B.TOTE['y'], B.TOTE['z0'], B.TOTE['z0'] + B.TOTE['depth']),
          'beam': B.box(CX - 0.020, CX + 0.020, -0.040, 0.040, Z0, Z0 + 1.0),
          'end_mounts': B.box(CX - 0.020, CX + 0.030, -0.040, 0.040, Z0 + 0.990, Z0 + 1.012) + B.box(CX - 0.020, CX + 0.030, -0.040, 0.040, Z0 - 0.058, Z0 + 0.010),

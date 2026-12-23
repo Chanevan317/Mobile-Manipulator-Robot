@@ -53,9 +53,9 @@ and change `MOTOR_DROP` in `lift_stand.py`, then run it again.
 ## Later: the same stand on the robot's base
 
 When the EasyMech base comes, the same pillar, brackets and cradle go on an **18 mm plywood deck, 255 × 260 mm**, bolted
-onto the EasyMech's top plate with M5 bolts into T-nuts in its frame rails. This replaces the 4040 post and aluminium
-foot plate in `mini.urdf`. With the deck, the beam's bottom sits at 298 mm, 2 mm from the sim's 300 mm, so the robot's
-heights match the sim. See it with `python sim/view_mini.py --stand_base`; test it with `python checks/check_stand.py --base`.
+onto the EasyMech's top plate with M5 bolts into T-nuts in its frame rails. It has a **30 mm hole** (hole saw) where the lift's
+drag-chain cable goes down to the electronics box; see `deck_drawing.png`. With the deck, the beam's bottom sits at
+298 mm over the floor. It is part of the robot model (`mini.urdf`, since 2026-12-23): see it with `python sim/view_mini.py`; test it with `python checks/check_stand.py --base`.
 
 ![from behind](preview_stand_back.png)
 

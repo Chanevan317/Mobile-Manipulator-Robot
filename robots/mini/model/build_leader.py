@@ -23,6 +23,20 @@ GEARS = ('crank_a', 'crank_b')             # carry the 26 T sectors: PETG (gears
 MIR = np.diag([1.0, -1.0, 1.0, 1.0])
 
 
+def profile_2020(length):
+    """standard 20 x 20 B-type (6 mm slot) aluminium profile along +z, centred on x = y = 0, mm: a T-slot in each face
+    (6.2 mm opening, 1.8 mm lips, 11 mm wide undercut, 6.1 mm deep), 4.2 mm centre bore, 0.5 mm corner rounds"""
+    import manifold3d as m3
+    CS = m3.CrossSection
+    sq = CS.square((20.0, 20.0), True)
+    slot = CS.square((6.2, 2.0), True).translate((0, 9.0)) + CS.hull(CS.square((11.0, 0.01), True).translate((0, 8.2)) +
+                                                                     CS.square((11.0, 0.01), True).translate((0, 6.2)) +
+                                                                     CS.square((5.6, 0.01), True).translate((0, 3.9)))
+    cut = CS.circle(2.1, 32)
+    for k in range(4): cut = cut + slot.rotate(90.0 * k)
+    return m3.Manifold.extrude(sq - cut, length)
+
+
 def mir(s): return xf(s, MIR)
 
 
@@ -131,7 +145,7 @@ if __name__ == '__main__':
     for nm, sol, c in case_parts(): by_link['torso'].append((nm, sol, c, False))
     # station: the yoke holds both shoulder cups (right = mirror of the left), 2020 post + desk (visual only)
     z0 = L.POST_Z0
-    post = box(L.POST_X - 10, L.POST_X + 10, -10, 10, z0, z0 + L.POST_L)
+    post = profile_2020(L.POST_L).translate((L.POST_X, 0, z0))
     # desk: near edge 30 mm in front of the shoulder axes; the operator STANDS at it, shoulders 0.16 m behind and 0.16 m
     # above the leader's shoulder joints (leader_ergo.py)
     desk = union([box(L.DESK_X, L.DESK_X + 600.0, -500.0, 500.0, L.TABLE_Z - 25.0, L.TABLE_Z)] +

@@ -42,7 +42,7 @@ MOTOR_DROP = 108.0                           # beam bottom -> motor's bottom end
 MOTOR = dict(x=(144.3, 200.7), y=28.2)       # motor body footprint in the base frame (C-Beam CAD, turned like mini.urdf)
 FLANGE_TOP = MOTOR_DROP - 31.4               # motor flange top, above the motor's bottom end
 ZB = TB + FLOOR + MOTOR_DROP                 # beam bottom (130)
-SIM_ZB = 300.0                               # beam bottom on the EasyMech (mini.urdf)
+SIM_ZB = 168.0 + 18.0 + FLOOR + MOTOR_DROP   # beam bottom on the EasyMech (mini.urdf: the stand on its deck, 298)
 CLOSED = CX - 20.0                           # beam's closed (back) face x
 # pillar OFF-CENTRE (2026-12-23): on the base the drag chain, its cable to the base and the torso's cable come down behind the
 # beam's LEFT half (y 26..83, x 85..147, the chain loop down to 2 cm over the deck at lift 0) -> the pillar stops at y +22.
@@ -104,9 +104,15 @@ def cradle():
     return c - union(cuts)
 
 
+DECK_HOLE = (90.0, 78.0, 15.0)               # on the base: hole (x, y, r) for the drag chain's cable down to the electronics box
+
+
 def sheet():
     x0, x1, y0, y1, t = SHEET
-    return box(x0, x1, y0, y1, TB - t, TB)
+    s = box(x0, x1, y0, y1, TB - t, TB)
+    if BASE:                                 # 2026-12-23 (check_chain): the chain cable goes down through the deck here
+        s = s - cyl(DECK_HOLE[2], TB - t - 1.0, TB + 1.0, DECK_HOLE[0], DECK_HOLE[1])
+    return s
 
 
 # ON THE EASYMECH BASE (2026-12-23, user: "try having it on the base"): the same pillar / brackets / cradle on an 18 mm
@@ -154,15 +160,19 @@ def drawings(sheet_pts, path_sheet, path_pillar):
     ax.add_patch(plt.Rectangle((c[1], c[0]), c[4] - c[1], c[3] - c[0], fc=(0.85, 0.85, 0.88), ec='k'))
     for hx, hy in sheet_pts: ax.plot(hy, hx, 'o', ms=6, mfc='w', mec='r', mew=2)
     for hx, hy in SCREWS_CRADLE: ax.plot(hy, hx, 's', ms=6, mfc='w', mec='b', mew=2)
+    if BASE:
+        ax.add_patch(plt.Circle((DECK_HOLE[1], DECK_HOLE[0]), DECK_HOLE[2], fc='w', ec='g', lw=2))
+        ax.text(DECK_HOLE[1] + 18, DECK_HOLE[0], f'cable hole {2 * DECK_HOLE[2]:.0f} mm\n(hole saw)', fontsize=8, color='g', va='center', ha='right')
     ax.annotate('', (y0, x0 - 25), (y1, x0 - 25), arrowprops=dict(arrowstyle='<->')); ax.text(0, x0 - 45, f'{y1 - y0:.0f} mm', ha='center')
     ax.annotate('', (y1 + 25, x0), (y1 + 25, x1), arrowprops=dict(arrowstyle='<->'))
     ax.text(y1 + 35, (x0 + x1) / 2, f'{x1 - x0:.0f} mm', rotation=90, va='center')
     ax.text(0, x1 - 30, 'FRONT (robot faces this way)', ha='center', fontsize=11)
-    ax.text(py1 + 8, px0 - 14, f'pillar: back face {px0 - x0:.0f} mm from the back edge, centred', fontsize=9)
-    ax.text(c[4] + 6, (c[0] + c[3]) / 2, 'printed motor cradle', fontsize=9)
-    ax.text(y0 + 10, x0 + 15, 'red: L-bracket wood screws (4.5 x 16); blue: cradle wood screws', fontsize=8, color='r')
-    ax.set_xlim(y0 - 60, y1 + 70); ax.set_ylim(x0 - 70, x1 + 20); ax.set_aspect('equal'); ax.axis('off')
-    ax.set_title('Stand sheet, 18 mm plywood, top view')
+    ax.text((py0 + py1) / 2, px0 - 16, f'pillar: back face {px0 - x0:.0f} mm from the back edge; {y1 - py1:.0f} mm from the LEFT edge, {py0 - y0:.0f} mm from the RIGHT edge', fontsize=8, ha='center', va='top')
+    ax.text(c[1] - 6, (c[0] + c[3]) / 2, 'printed motor cradle', fontsize=9)
+    ax.text((y0 + y1) / 2, x0 + 15, 'red: L-bracket wood screws (4.5 x 16); blue: cradle wood screws', fontsize=8, color='r', ha='center')
+    ax.set_xlim(y1 + 70, y0 - 60); ax.set_ylim(x0 - 70, x1 + 20); ax.set_aspect('equal'); ax.axis('off')   # +y (robot's left) on the LEFT
+    ax.text(y1 - 5, x0 + 40, "robot's LEFT", fontsize=9); ax.text(y0 + 5, x0 + 40, "robot's RIGHT", fontsize=9, ha='right')
+    ax.set_title('Deck on the EasyMech, 18 mm plywood, top view (4 M5 bolts to the base: drill to match its rails)' if BASE else 'Stand sheet, 18 mm plywood, top view')
     fig.savefig(path_sheet, dpi=110, bbox_inches='tight'); plt.close(fig)
     fig, ax = plt.subplots(figsize=(6, 7))
     x0, x1, y0, y1, z0, z1 = PILLAR
@@ -186,12 +196,13 @@ def scene():
     import tempfile
     from guide_render import Scene
     S = Scene('mini.urdf')
-    for k in [k for k in S.vis if k[0] == 'base_link' and k[1].startswith(('foot_plate', 'post_4040'))]: del S.vis[k]   # replaced by the stand
+    parts = scene_parts()
+    for k in [k for k in S.vis if k[0] == 'base_link' and k[1] in [n for n, _ in parts]]: del S.vis[k]   # mini.urdf's own copy
     if not BASE:
         for k in [k for k in S.vis if k[0] == 'base_link']: del S.vis[k]
     par, O, typ, ax, nm = S.joints['column']; O = O.copy(); O[2, 3] = ZB / 1000.0; S.joints['column'] = (par, O, typ, ax, nm)
     tmp = tempfile.mkdtemp(); names = []
-    for n, m in scene_parts():
+    for n, m in parts:
         fn = os.path.join(tmp, n + '.stl'); write_stl(fn, m, 1e-3)
         S.vis[('base_link', n)] = (np.eye(4), fn, np.ones(3)); names.append('base_link:' + n)
     return S, names
@@ -208,6 +219,12 @@ def main():
               os.path.join(OUT, 'preview_stand_foot.png')):                 # v1 outputs
         if os.path.exists(p): os.remove(p)
     drawings(sheet_pts, os.path.join(OUT, 'sheet_drawing.png'), os.path.join(OUT, 'pillar_drawing.png'))
+    # the deck for the EasyMech (same pillar / brackets / cradle + the chain-cable hole); its 4 M5 bolts into the base's
+    # rails are drilled to match the real rails when the base comes, so they are not drawn
+    import tempfile
+    configure(True); _, deck_pts, _ = brackets()
+    drawings(deck_pts, os.path.join(OUT, 'deck_drawing.png'), os.path.join(tempfile.mkdtemp(), 'pillar.png'))
+    configure(False)
     with open(os.path.join(OUT, 'fasteners.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['kind', 'size', 'length_mm', 'qty', 'where'])
         w.writerow(['wood screw (pan head)', '4.5', 16, len(sheet_pts) + len(pillar_pts) + len(SCREWS_CRADLE),

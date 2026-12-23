@@ -1,6 +1,6 @@
 """Mini: the small robot to build now (2026-12-16). Writes mini.urdf + meshes/ (run: python model/build_mini.py, ~1 min).
 Base: the EasyMech chassis (base meshes from the repo's prototype_dual URDF) with the electronics box (Jetson, drivers,
-battery) on it; our real C-Beam XLarge lift on a 4040 post; a printed torso on the carriage (2 shoulder blocks, servo
+battery) on it; our real C-Beam XLarge lift on the plywood stand (export/lift_stand.py); a printed torso on the carriage (2 shoulder blocks, servo
 boards, USB hub; servo power from one 7.5 V adapter per arm, DC-DC removed 2026-12-18); one USB up the lift in a drag chain.
 Arms (2 x 6 DOF + gripper, all STS3215, 3D printed, few metal parts): shoulder pitch (2:1 printed gears, 6808 bearings, in
 the torso), shoulder roll, elbow pitch (2:1 printed gears, 6808 bearings), forearm roll (mid forearm), wrist pitch,
@@ -89,13 +89,20 @@ def joint(name, kind, parent, child, xyz, rpy='0 0 0', axis=None, lo=None, hi=No
 D = math.radians
 
 # ------------------------------------------------------------------ fixed foot + C-Beam column
-CX, Z0 = 0.16, 0.30           # column axis x (user 2026-12-16: forward, so the arms reach shelves; was -0.06); beam bottom z (motor hangs to Z0 - 0.108)
+CX = 0.16           # column axis x (user 2026-12-16: forward, so the arms reach shelves; was -0.06); beam bottom z (motor hangs to Z0 - 0.108)
+# 2026-12-23 (user: "put it" = the new stand in the model): the column stands on the plywood stand (export/lift_stand.py:
+# deck on the EasyMech top plate, plywood pillar behind the beam, 4 steel L brackets, printed motor cradle), which replaces
+# the 4040 post + aluminium foot plate. Beam bottom = deck top + cradle floor + motor drop = 0.298 (was 0.300).
+import lift_stand as LS
+LS.configure(True)
+assert abs(LS.CX / 1000 - CX) < 1e-9
+Z0 = LS.ZB / 1000.0
 CBJ = json.load(open(os.path.join(CBD, 'cbeam.json')))
 PH = CBJ['_frame']['plate_h'] / 1000; STOP = 0.002
 TRAVEL = round(CBJ['_frame']['beam_len'] / 1000 - PH - 2 * STOP, 4)       # 0.871
 # base (2026-12-16, user: EasyMech chassis): the bare EasyMech from the repo's generated URDF (base_body = frame, plates,
 # electronics under the top plate, suspension / motors drawn; 4 mecanum wheels with 15 rollers each; 2 corner lidars),
-# copied in as is minus the main robot's column foot plate. Column on its own 8 mm foot plate on the top plates + 4040 post.
+# copied in as is minus the main robot's column foot plate. Column on the plywood stand (below).
 EM_URDF = os.path.join(REPO, 'mobile_manipulator_description', 'urdf', 'mobile_manipulator_prototype_dual.urdf')
 EM_TOP = 0.168                                                                  # EasyMech top-plate surface
 base = link('base_link', 0.001, size=(0.01, 0.01, 0.01))
@@ -124,8 +131,6 @@ def splice_easymech():
     for j in src.findall('joint'):
         if keep(j.find('child').get('link')): robot.append(j)
 splice_easymech()
-foot = box(CX - 0.095, CX + 0.015, -0.070, 0.070, EM_TOP, EM_TOP + 0.008)      # 8 mm aluminium foot plate for the column
-vis(base, 'foot_plate', foot, ALU, coll=True)
 # ELECTRONICS CONTAINER (user 2026-12-16: electronics on the base, "a container placeholder for the components"): a printed box
 # between the EasyMech's bottom plate (top z 0.041) and its top frame (rails from 0.145), in the front half under the top plate,
 # inside the lower frame's rails (x 0.165 / y +-0.110). Holds the repo dual's estimated parts (Jetson AGX Orin dev kit 110 x 110 x
@@ -140,8 +145,6 @@ for k in range(8):                                     # side vents
 ebox = ebox + box(x0 + tw, 0.118, -0.102, 0.014, 0.118, 0.121)          # MCU shelf over the Jetson (z 0.121, 22 mm under the frame)
 vis(base, 'electronics_box', ebox, '0.95 0.55 0.10 1')
 vis(base, 'mcu_boards', box(0.010, 0.060, -0.095, -0.025, 0.121, 0.135), '0.05 0.35 0.15 1')     # e.g. 2 MCU boards (ESTIMATE)
-post = box(CX - 0.060, CX - 0.020, -0.020, 0.020, EM_TOP + 0.008, Z0 + 0.10)   # 4040 post on the beam's closed (rear) face
-vis(base, 'post_4040', post, DARK, coll=True)
 # ONE RAISED REAR TOTE (user 2026-12-16, after the column moved forward): behind the column's foot plate, full width,
 # raised like the main robot's (bottom z 0.235 over the rear-right lidar's guard 0.227; the lidars' scan plane 0.206 stays
 # open), printed / ply, 5 mm walls, on 4 x 2020 posts from the top plate.
@@ -187,6 +190,17 @@ def printed(l, name, man, rgba=MW, coll=True):
 def part(l, name, man, kg, rgba=ALU):
     GEOM.setdefault(l.get('name'), []).append((man, 'part')); PARTS_KG[l.get('name')] = PARTS_KG.get(l.get('name'), 0) + kg
     vis(l, name, man, rgba)
+# the column's stand (lift_stand.py, mm -> m), on base_link: plywood (0.55 g/cm3) deck + pillar and steel L brackets as
+# bought parts, the motor cradle printed (PLA, like the arm parts). Deck + pillar collide (boxes), the rest is visual
+STAND_RGBA = {'desk_stand_ply': '0.80 0.68 0.50 1', 'desk_pillar': '0.72 0.58 0.40 1', 'stand_cradle': '0.92 0.92 0.90 1'}
+for _nm, _m in LS.scene_parts():
+    _m = _m.scale((0.001, 0.001, 0.001))
+    if _nm == 'stand_cradle':
+        printed(base, _nm, _m, STAND_RGBA[_nm])
+    else:
+        GEOM.setdefault('base_link', []).append((_m, 'part'))
+        PARTS_KG['base_link'] = PARTS_KG.get('base_link', 0) + _m.volume() * (550.0 if _nm.startswith('desk') else 7850.0)
+        vis(base, _nm, _m, STAND_RGBA.get(_nm, '0.30 0.30 0.32 1'), coll=_nm.startswith('desk'))
 def env(M, grow=W, axial=CASE, win=True):
     """housing round a placed servo case: the servo's bounding box grown by `grow`, axially only to the case faces.
     v7 (user: "lighter build"): a window through both broad faces, 5 mm frame left round it (case screws go in the frame)"""

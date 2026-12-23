@@ -5,7 +5,7 @@ It moved here from `~/Documents/experiments/mini_v0_2026-12-16`, where the older
 
 - **Base:** the bought EasyMech mecanum chassis. The electronics box on it holds the Jetson AGX Orin, the drivers and the
   battery.
-- **Lift:** our real C-Beam XLarge, on a 4040 post.
+- **Lift:** our real C-Beam XLarge, on the plywood stand (deck on the EasyMech, post behind the beam, steel L brackets, printed motor case; `CAD/mini/stand/`).
 - **Torso:** a printed shell on the carriage, open at the front. Since 2026-12-18 it sits 82 mm lower on the carriage
   plate: the whole 125 x 125 plate is behind the torso, and each shoulder block is held by 2 x M5 x 16 put in FROM BEHIND
   the carriage plate (plate holes y +-50 mm, z +-30 mm) into M5 heat-set inserts in the block. Only those outer holes work: behind
@@ -80,7 +80,7 @@ Run every script from this folder, with its folder in the path: `python checks/c
 | `model/build_mini.py` | builds the robot: writes `mini.urdf` and `meshes/` (about 1 min) |
 | `tools/servo_setup.py` | bench tool for the build: servo IDs, build positions for meshing gears, live position check |
 | `export/guide_render.py`, `export/make_build_guides.py` | step pictures of the build guides (from `mini.urdf` / `leader.urdf`, about 15 s) |
-| `sim/view_mini.py [--demo] [--stand / --stand_base]` | opens it in Isaac Sim (fixed base, a set pose; `--demo`: both arms move in a loop, gripper opening / closing; `--stand`: on the bench stand, `--stand_base`: the stand on the EasyMech) |
+| `sim/view_mini.py [--demo] [--stand]` | opens it in Isaac Sim (fixed base, a set pose; `--demo`: both arms move in a loop, gripper opening / closing; `--stand`: on the bench stand without the EasyMech) |
 | `sim/handover_demo.py [--headless] [--cycles N]` | Isaac Sim loop: a chocolate bar (SimReady, 90 g) stands on the real table; one arm picks it, hands it to the other in the air, which stands it upright on its own side; next cycle the other way. Both arms move at the same time. Prints `RESULT cycle N ... OK` (~9.5 s per cycle, ~19 s for a full loop; `MINI_SPEED` = fraction of the servo speed limit, default 0.8; IK planning in worker processes, `sim/mini_plan.py`) |
 | `sim/mini_ik.py` | forward / inverse kinematics straight from `mini.urdf` (exact Jacobian; used by `sim/handover_demo.py`) |
 | `sim/mini_plan.py` | IK planning jobs for `sim/handover_demo.py`, run in worker processes so the sim window never freezes |

@@ -12,8 +12,9 @@ ap.add_argument('--zero', action='store_true')
 ap.add_argument('--no_arms', action='store_true', help='arms cut off after the shoulder-pitch link (torso inside visible)')
 ap.add_argument('--demo', action='store_true', help='both arms run through a loop of moves (gripper opens / closes)')
 ap.add_argument('--stand', action='store_true', help='on the bench stand (lift_stand.py) instead of the EasyMech: 17 cm lower, lift +0.17 in the pose')
-ap.add_argument('--stand_base', action='store_true', help='the same stand (pillar, steel brackets, cradle) on a plywood deck ON the EasyMech, replacing the post')
+ap.add_argument('--stand_base', action='store_true', help='(old flag: the stand on the EasyMech is now in mini.urdf, so this is the default view)')
 args = ap.parse_args()
+args.stand_base = False                                        # 2026-12-23: the base stand is in mini.urdf itself
 import sim_app
 app = sim_app.start(args.headless)
 import numpy as np, omni.kit.commands, omni.usd
@@ -59,7 +60,7 @@ if args.no_arms:                                               # temp URDF witho
     os.makedirs(os.path.join(here, 'usd'), exist_ok=True)
     URDF = os.path.join(here, 'usd', 'mini_no_arms.urdf'); tr.write(URDF)
     POSE = {k: v for k, v in POSE.items() if k in ('lift', 'head_pan', 'head_tilt')}
-if args.stand or args.stand_base:                              # temp URDF: column on the stand (bench: EasyMech / tote / chain out)
+if args.stand:                              # temp URDF: column on the stand (bench: EasyMech / tote / chain out)
     sys.path.insert(0, here)
     import lift_stand as LS
     LS.configure(args.stand_base)
