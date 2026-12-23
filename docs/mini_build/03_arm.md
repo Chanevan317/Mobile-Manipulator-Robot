@@ -2,7 +2,7 @@
 
 From the shoulder hub (already in the torso, [page 2](02_torso.md)) out to the gripper. The pictures show the left arm;
 the right one is built the same way with its own (mirrored) parts. Part numbers are the file numbers in
-`CAD/mini_arm/print_ready_stl/<left|right>_arm/`.
+`CAD/mini/arm/print_ready_stl/<left|right>_arm/`.
 
 **Order matters:** some screws cannot be reached later. Follow the steps as written.
 
@@ -13,7 +13,7 @@ servo boxes), 9 × M3 × 25, 6 × M3 × 12, 26 × M2 × 6, 4 × M2 × 8, two 30 
 
 Before anything else, melt the M3 inserts into the parts that have them (37 per arm): shoulder hub flange (6), upper
 arm core (6), roll sector (3, its flat face without teeth), forearm, hand palm (5, from the front), each rigid finger
-(2 + 2), camera cradle tube ends (2). `CAD/mini_arm/fasteners.csv` lists them all.
+(2 + 2), camera cradle tube ends (2). `CAD/mini/arm/fasteners.csv` lists them all.
 
 ## Step 2: roll frame (06)
 
@@ -133,7 +133,7 @@ on the wrist yet: the gripper is easier to build on the bench.
 
 Each servo is chained to the next with a 20 cm cable, and the camera's USB
 cable (at least 1 m) runs beside them to the hub in the torso. The routes, hop by hop, are in
-[`CAD/mini_arm/README.md`, Cables](../../CAD/mini_arm/README.md#cables). In short:
+[`CAD/mini/arm/README.md`, Cables](../../CAD/mini/arm/README.md#cables). In short:
 
 - Press each cable into its clip (servo cable flat on the bottom, camera cable on top) and put a strip of tape over the clip.
 - At every joint leave a loose loop (about 1.5 × the straight span, joint at mid-range).

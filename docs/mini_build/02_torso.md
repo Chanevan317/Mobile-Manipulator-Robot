@@ -41,7 +41,7 @@ outside, so the bearing stops against it). Press on the outer ring only.
 ![](img/t4_hub.png)
 
 1. Power the servo and hold it at its build position (page 1):
-   `python servo_setup.py --port /dev/ttyACM0 build shoulder_pitch`.
+   `python tools/servo_setup.py --port /dev/ttyACM0 build shoulder_pitch`.
 2. Drop the 40-tooth gear (`02`) into the gap between the ribs, keys lined up, with the 1 mm washer (`03`) on the
    inner-bearing side.
 3. Push the shoulder hub (`04`) in from outside, through the outer bearing, the gear and the inner bearing. Mesh the

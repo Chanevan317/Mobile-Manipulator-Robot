@@ -16,7 +16,7 @@ bought,short USB-C cable (~30 cm),1,torso,buy,head servo board -> USB hub
 bought,"90 deg 5.5 x 2.1 mm DC adapter, male -> female",2,torso,buy,arm boards
 bought,"USB 3 hub, 4 ports, with its own power input, <= 80 x 25 x 12 mm",1,torso,buy,"2 wrist cameras + Gemini 2 + head board; powered, the Gemini 2 may drop out on a passive hub"
 bought,double-sided foam tape,1,torso,check,USB hub on the torso floor
-bought,C-Beam XLarge 1000 mm linear actuator (lift),1,torso,have,carriage plate holds the torso; measure its M5 hole spacing (see CAD/mini_torso)
+bought,C-Beam XLarge 1000 mm linear actuator (lift),1,torso,have,carriage plate holds the torso; measure its M5 hole spacing (see CAD/mini/torso)
 stand,"steel L bracket, heavy duty with gusset 100 x 100 x 30, 3 mm",4,stand,,"2 behind the pillar, 2 in front right of the cradle"
 stand,"plywood 18 mm, cut by the shop 600 x 700 + 147 x 260",1,stand,,the sheet + the pillar (ask the shop to drill the pillar's 4 holes)
 stand,rubber mat / anti-slip sheet ~600 x 700,1,stand,,under the sheet

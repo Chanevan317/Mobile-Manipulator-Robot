@@ -81,9 +81,7 @@ for key, sols in sorted(groups.items()):
     fast_items.append(dict(name='fasteners_' + key, V=V, F=Fc, color=col, metal=0.6))
 
 ALL = asm_items + pur_items + fast_items
-write_glb(os.path.join(OUT, 'SCARA_arm_assembly.glb'), ALL)
-write_3mf(os.path.join(OUT, 'SCARA_arm_assembly.3mf'), ALL)
-write_obj(os.path.join(OUT, 'SCARA_arm_assembly.obj'), ALL)
+# whole-assembly GLB / 3MF / OBJ no longer written (2026-12-23 tidy-up: STEP + assembly_stl cover it)
 write_step(os.path.join(OUT, 'step', 'SCARA_arm_printed_parts_assembly.step'), asm_items)
 write_step(os.path.join(OUT, 'step', 'SCARA_arm_purchased_parts.step'), pur_items)
 

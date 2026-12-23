@@ -30,7 +30,7 @@ PC (or the Jetson later)
 
 1. **By hand first:** move every joint through its whole range with the power off. No cable may get tight or caught,
    no gear may skip.
-2. Plug in the board's USB, then its supply. Run `python servo_setup.py --port /dev/ttyACM0 scan`: IDs 1–7 on an arm
+2. Plug in the board's USB, then its supply. Run `python tools/servo_setup.py --port /dev/ttyACM0 scan`: IDs 1–7 on an arm
    board, 8 and 9 on the head board.
 3. For each joint, run `watch <joint>` and move it by hand end to end: the numbers must change smoothly and never jump
    between ~0 and ~4095. The geared joints (shoulder pitch, shoulder roll, elbow, gripper) must go down in the

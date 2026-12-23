@@ -9,7 +9,7 @@ while it is alone on the bus.
 - One Waveshare Bus Servo Adapter (A) + its Mean Well GST60A07-P1J supply (7.5 V) + a USB-C cable to the PC (any of
   the three boards works for setting IDs).
 - A short servo cable (the 20 cm ones from the servo boxes).
-- `robots/mini/servo_setup.py` (run from `robots/mini`, in `env_isaaclab` or `lerobot_env`).
+- `robots/mini/tools/servo_setup.py` (run from `robots/mini`, in `env_isaaclab` or `lerobot_env`).
 
 ## IDs
 
@@ -37,33 +37,33 @@ Each arm has its own board, so both arms use IDs 1–7. The head's two servos ha
 2. Plug in **one** servo. Give it its ID, for example the left elbow:
 
    ```bash
-   python servo_setup.py --port /dev/ttyACM0 setid 3
+   python tools/servo_setup.py --port /dev/ttyACM0 setid 3
    ```
 
    It refuses if more than one servo answers. Unplug that servo, label it, and do the next one.
 3. Check all 7 (or 9) of one arm together: chain them with the short cables and run
 
    ```bash
-   python servo_setup.py --port /dev/ttyACM0 scan
+   python tools/servo_setup.py --port /dev/ttyACM0 scan
    ```
 
    Every ID must answer once. If one is missing: check its cable; if two share an ID, only one of them answers (redo
    step 2 for it).
-4. Turn everything off: `python servo_setup.py --port /dev/ttyACM0 off`.
+4. Turn everything off: `python tools/servo_setup.py --port /dev/ttyACM0 off`.
 
 ## Build positions (used later)
 
 Some steps say "hold the servo at its build position". That means:
 
 ```bash
-python servo_setup.py --port /dev/ttyACM0 build elbow
+python tools/servo_setup.py --port /dev/ttyACM0 build elbow
 ```
 
 The servo turns slowly to its build position and holds it while you fit the gear or horn, with the joint at its
 **zero pose**: arm hanging straight down, forearm straight, jaws closed. Afterwards, check it:
 
 ```bash
-python servo_setup.py --port /dev/ttyACM0 watch elbow
+python tools/servo_setup.py --port /dev/ttyACM0 watch elbow
 ```
 
 Torque goes off. Move the joint by hand over its whole range and read the screen:

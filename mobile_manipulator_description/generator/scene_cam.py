@@ -457,7 +457,7 @@ def export(out):
         if nm == 'mono':
             nm = f"mast_{int(MOUNT['prototype_mono_arm']['L'])}_mono"; p = mono_mast
         elif nm == 'ring':
-            nm = f"mast_{int(MOUNT['prototype_mono_ring']['L'])}_mono_ring_parked"; p = ring_mast
+            continue                                     # C03 = the parked ring robot's mast: no longer exported (2026-12-23)
         else:
             p = PARTS[nm]
         num = f'C{i:02d}_{nm}'

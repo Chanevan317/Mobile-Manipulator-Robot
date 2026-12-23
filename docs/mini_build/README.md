@@ -21,18 +21,18 @@ Do the pages in this order:
 - Dark blue-grey = printed PETG gears, black = servos, light grey = bearings, blue = TPU fingertips, green = boards.
 - The pictures show the **left arm** (the robot's left). The right arm is its mirror image: same steps, mirrored parts
   (`print_ready_stl/right_arm/`).
-- The pictures are made from the CAD by `robots/mini/make_build_guides.py`. After a CAD change, run it again (from
+- The pictures are made from the CAD by `robots/mini/export/make_build_guides.py`. After a CAD change, run it again (from
   `robots/mini`, about 15 s).
 
 ## Before you start
 
-- **Print everything first.** What to print and how: [`CAD/mini_arm`](../../CAD/mini_arm/README.md#print),
-  [`CAD/mini_torso`](../../CAD/mini_torso/README.md), [`CAD/mini_head`](../../CAD/mini_head/README.md),
-  [`CAD/mini_leader`](../../CAD/mini_leader/README.md). The arm files are numbered in build order (01–30).
+- **Print everything first.** What to print and how: [`CAD/mini/arm`](../../CAD/mini/arm/README.md#print),
+  [`CAD/mini/torso`](../../CAD/mini/torso/README.md), [`CAD/mini/head`](../../CAD/mini/head/README.md),
+  [`CAD/mini/leader`](../../CAD/mini/leader/README.md). The arm files are numbered in build order (01–30).
 - **Print one fit test first:** the roll frame (arm part 06). Try a servo in its clamp and two 6808 bearings in their
   seats. If they are too tight, fix the printer settings before printing the rest.
-- **Bench stand for the lift:** until the robot has its base, the C-Beam stands on a plywood sheet, bolted to a short plywood pillar, its motor in a printed cradle: [`CAD/mini_stand`](../../CAD/mini_stand/README.md) (build it before step 2).
-- **Buy list:** [`bom.md`](bom.md): everything to buy for the robot and the leader, with counts and what you already have (made by `robots/mini/make_bom.py`). Where each screw goes: `fasteners.csv` in each `CAD/mini_*` folder.
+- **Bench stand for the lift:** until the robot has its base, the C-Beam stands on a plywood sheet, bolted to a short plywood pillar, its motor in a printed cradle: [`CAD/mini/stand`](../../CAD/mini/stand/README.md) (build it before step 2).
+- **Buy list:** [`bom.md`](bom.md): everything to buy for the robot and the leader, with counts and what you already have (made by `robots/mini/export/make_bom.py`). Where each screw goes: `fasteners.csv` in each `CAD/mini_*` folder.
 
 ## Tools
 
@@ -41,7 +41,7 @@ Do the pages in this order:
 - Small Phillips screwdriver (M2 servo case screws).
 - Flush cutters and pliers (support removal), a deburring knife.
 - Tape (cable clips), a few zip ties.
-- A PC with Python and the `env_isaaclab` or `lerobot_env` conda environment (for `robots/mini/servo_setup.py`).
+- A PC with Python and the `env_isaaclab` or `lerobot_env` conda environment (for `robots/mini/tools/servo_setup.py`).
 
 ## Rules that save parts
 

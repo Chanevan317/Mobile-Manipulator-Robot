@@ -1,41 +1,45 @@
 # Mobile-Manipulator-Robot
 
-A wheeled mobile manipulator for restocking retail shelves: a mecanum base, a C-Beam lift and 3D-printed SCARA
-arms (STS3215 servos), with a small leader arm for teleoperation. Work in progress: the arms are being printed, and
-the robot is tested in simulation (Isaac Sim, ROS 2).
+A wheeled mobile manipulator for restocking retail shelves. Everything stands on the same bought EasyMech mecanum
+chassis with an OpenBuilds C-Beam lift, and every joint uses Feetech STS3215 servos.
 
-**One-arm robot** (`prototype_mono`, the default: the mono holder robot on the bought EasyMech chassis, lift column
-shifted to the right, the carriage facing the centre with one arm on it, the tote on the base behind the arm, two corner lidars):
+There are three robots in this repo:
 
-![one-arm robot](mobile_manipulator_description/preview_prototype_mono.png)
+| Robot | Status | Where |
+|---|---|---|
+| **Mini** | **being built now**: two 7-joint printed arms on a printed torso, an Orbbec Gemini 2 head on pan + tilt, a hand-held leader for teleoperation | `robots/mini/` (code), `CAD/mini/` (print files), `docs/mini_build/` (build guides, buy list) |
+| **v1 SCARA prototype** | finished design, frozen: one or two SCARA arms on the lift. Its follower arm and leader arm were printed | `mobile_manipulator_description/`, `scripts/`, `scenes/`, `train_pipeline/`, the other `CAD/` folders |
+| **Final** | a look only: the commercial design v1 (product shell, MABEL / OpenArm placeholders) | `robots/final/` |
 
-**Two-arm robot** (`prototype_dual`: both arms beside the column, same chassis):
-
-![two-arm robot](mobile_manipulator_description/preview_prototype_dual.png)
-
-**Mini** (`robots/mini/`: the small robot to build now: the C-Beam lift on the EasyMech chassis, a printed torso, two
-6-DOF arms of STS3215 servos with printed 2:1 gears at the shoulder and elbow, an Orbbec Gemini 2 head on pan + tilt).
-
-**Final** (`robots/final/`: the commercial design v1, a look only: product shell on the EasyMech chassis, MABEL / OpenArm
-torso and arms as placeholders).
-
-All four stand on the same bought EasyMech mecanum chassis.
-
-## Folders
+## The mini (start here)
 
 | Folder | What |
 |---|---|
+| `robots/mini/` | the code: builds the robot model (`mini.urdf`), the print CAD, checks and FEA, the Isaac Sim viewer and demos. Every script is listed in its [README](robots/mini/README.md) |
+| `CAD/mini/arm/` | arm print files, assembly, which servo on each joint |
+| `CAD/mini/torso/` | torso print files |
+| `CAD/mini/head/` | head print files (neck, camera fork) |
+| `CAD/mini/leader/` | leader arms and station print files |
+| `CAD/mini/stand/` | bench stand for the C-Beam lift (plywood, steel brackets, printed motor cradle) |
+| `docs/mini_build/` | step-by-step build guides with pictures, and the whole buy list (`bom.md`) |
+
+## The v1 SCARA prototype (frozen)
+
+The mini still uses parts of it: the CAD helper code in `mobile_manipulator_description/generator/`, the EasyMech
+chassis model, and the scene assets.
+
+| Folder | What |
+|---|---|
+| `mobile_manipulator_description/` | ROS 2 package: the one-arm (`prototype_mono`) and two-arm (`prototype_dual`) URDFs, meshes, and the CAD generator (`generator/`, shared with the mini) |
 | `CAD/SCARA_arm/` | the follower arm: print files, STEP, assembly, fastener lists |
-| `CAD/mono_holder/` | one-arm robot: printed holder for the arm base and the scene camera mast on the C-Beam carriage |
-| `CAD/dual_holder/` | two-arm robot: printed holder for both arm bases on the C-Beam carriage (and the scene camera mast) |
-| `CAD/scene_cam/` | scene camera: Orbbec Gemini 2 on a pitch servo, on a swappable printed mast on the carriage |
-| `CAD/leader_arm/` | the leader arm for teleoperation |
-| `CAD/mini_arm/` | the mini robot's arms: print files, build guide, which servo on each joint |
+| `CAD/leader_arm/` | its leader arm |
+| `CAD/mono_holder/`, `CAD/dual_holder/` | printed holders for one or two arm bases on the C-Beam carriage |
+| `CAD/scene_cam/` | scene camera mast on the carriage |
 | `CAD/easymech_build/` | parts to fit the lift, lidars and electronics onto the EasyMech chassis |
-| `mobile_manipulator_description/` | the one-arm and two-arm robot models (URDF, meshes) and the CAD generator |
-| `robots/mini/`, `robots/final/` | the mini robot (builder, checks, viewer) and the final product design (URDF, meshes, viewer) |
-| `scenes/` | simulation scenes: `scene_v0/` one shelf with the robot standing still (arm test bench), `scene_v1/` store scene for the one-arm prototype (saved USD, robot stations), downloaded assets in `assets/` (not in git) |
-| `scripts/` | every simulation script, by topic: robot tests, viewers, tasks, planning, ROS, scenes (`scripts/README.md`) |
-| `train_pipeline/` | learning from demonstrations with LeRobot: record episodes in the store scene, check, convert to a LeRobotDataset, train ACT (`train_pipeline/README.md`) |
+| `scripts/` | Isaac Sim scripts by topic: robot tests, viewers, tasks, planning, ROS, scenes ([README](scripts/README.md)) |
+| `scenes/` | `scene_v0/` one shelf (arm test bench), `scene_v1/` store scene; downloaded assets in `assets/` (not in git) |
+| `train_pipeline/` | learning from demonstrations with LeRobot: record, convert, train ACT, evaluate ([README](train_pipeline/README.md)) |
+
+![one-arm v1 robot](mobile_manipulator_description/preview_prototype_mono.png)
 
 Large files (STL, STEP, PNG, ...) are stored with Git LFS: run `git lfs install` before cloning.

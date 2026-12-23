@@ -1,7 +1,7 @@
 # 4. Head
 
 An Orbbec Gemini 2 on a pan (on the torso's top) and tilt joint. Details and strength checks:
-[`CAD/mini_head`](../../CAD/mini_head/README.md).
+[`CAD/mini/head`](../../CAD/mini/head/README.md).
 
 **Parts:** head `01_neck`, `02_camera_fork`. **Bought:** the C046 (pan, ID 8) and C044 (tilt, ID 9) servos from page 1,
 14 × M3 × 6, 4 + 4 × M2 × 6 (servo case screws: 4 for the pan servo, 4 for the tilt servo), 1 × 1/4-20 UNC × 5/16" (8 mm) camera screw (**not longer**: it may go

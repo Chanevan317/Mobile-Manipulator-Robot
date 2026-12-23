@@ -1,6 +1,6 @@
 # Mini robot: bill of materials
 
-Everything to build the mini robot (two arms, torso, head) and its leader station. Made by `robots/mini/make_bom.py`
+Everything to build the mini robot (two arms, torso, head) and its leader station. Made by `robots/mini/export/make_bom.py`
 from the `fasteners.csv` / `print_list.csv` files in `CAD/mini_*`: run it again after a CAD change.
 Status: **have** = you said you have it, **buy** = order it, **check** = not confirmed, count what you have.
 A spreadsheet version is in `bom.csv`.
@@ -26,7 +26,7 @@ A spreadsheet version is in `bom.csv`.
 | 90 deg 5.5 x 2.1 mm DC adapter, male -> female | 2 | torso | buy | arm boards |
 | USB 3 hub, 4 ports, with its own power input, <= 80 x 25 x 12 mm | 1 | torso | buy | 2 wrist cameras + Gemini 2 + head board; powered, the Gemini 2 may drop out on a passive hub |
 | double-sided foam tape | 1 | torso | check | USB hub on the torso floor |
-| C-Beam XLarge 1000 mm linear actuator (lift) | 1 | torso | have | carriage plate holds the torso; measure its M5 hole spacing (see CAD/mini_torso) |
+| C-Beam XLarge 1000 mm linear actuator (lift) | 1 | torso | have | carriage plate holds the torso; measure its M5 hole spacing (see CAD/mini/torso) |
 
 ## 2. Leader station electronics and parts
 
@@ -45,7 +45,7 @@ A spreadsheet version is in `bom.csv`.
 | 2020 extrusion, stock length (no cutting) | 1 | buy | the post |
 | C-clamp, 2-3 inch, throat >= 50 mm | 2 | buy | foot ears to the desk |
 
-## 2b. Lift bench stand (`CAD/mini_stand`)
+## 2b. Lift bench stand (`CAD/mini/stand`)
 
 | Item | Qty | Status | Where |
 |---|---|---|---|
@@ -93,7 +93,7 @@ PLA+ at 4 walls / 15 % cubic, so the real weight can be off by ±30 %: weigh one
 
 ## 5. Not decided yet
 
-- **Leader pedals / buttons / e-stop** (`CAD/mini_leader/controls_proposal.md`, 6 questions). The choice adds parts
+- **Leader pedals / buttons / e-stop** (`CAD/mini/leader/controls_proposal.md`, 6 questions). The choice adds parts
   here and holes in the leader case, so decide before printing the case.
 
 ## 6. Later (robot on its lift / base, not needed on the bench)

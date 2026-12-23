@@ -3,7 +3,7 @@
 The two teleop arms: 1 : 1 copies of the follower arms with no servos. Each joint is a printed knuckle (a peg turning in
 a cup) read by an AS5600 magnetic sensor board. One cable per sensor runs inside the links to the
 electronics case in the yoke. You stand at the desk and squeeze the handle under each gripper. Design notes,
-comfort results and the print list: [`CAD/mini_leader`](../../CAD/mini_leader/README.md).
+comfort results and the print list: [`CAD/mini/leader`](../../CAD/mini/leader/README.md).
 
 **Bought:** 14 × AS5600 boards (the common 23 × 23 mm module, magnet included; 16 with spares) + magnets 6 × 2.5 mm
 **diametric** if the boards come without, 1 Raspberry Pi Pico / Pico 2, 2 × TCA9548A,
@@ -116,12 +116,12 @@ the Pico, 2 at the bottom beside its USB end). A screwdriver reaches all 4 with 
 - Keep the bundle away from the USB cable and any power cables outside the leader.
 - Keep each channel's wires short inside the case (the 10 cm of slack is the most).
 
-**Test the sensors before you close the case.** The program is `robots/mini/leader_pico/main.py`.
+**Test the sensors before you close the case.** The program is `robots/mini/tools/leader_pico/main.py`.
 
 1. Put MicroPython on the Pico (hold BOOTSEL, plug in the USB, copy the MicroPython `.uf2` file for Pico or Pico 2
    onto the drive that appears).
 2. Copy the program as `main.py` onto the Pico: in Thonny (File → Save as → Raspberry Pi Pico), or from a terminal:
-   `mpremote cp robots/mini/leader_pico/main.py :main.py`. It starts on its own at every power-up.
+   `mpremote cp robots/mini/tools/leader_pico/main.py :main.py`. It starts on its own at every power-up.
 3. Open the Pico's terminal (Thonny's shell, or `mpremote`). Type **P** and Enter: every line (left 0–6, right 0–6)
    must show `['0x36']`. A missing one = that sensor's cable, or the channel wire in the case.
 4. **One arm first:** connect only the left arm's 7 cables and type **T**. Keep the arm still. It reads 1000 frames

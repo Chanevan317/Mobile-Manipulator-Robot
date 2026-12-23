@@ -15,8 +15,6 @@ One arm. For the two-arm robot, print and buy everything twice. Both arms use th
 | `assembly_stl/` | The same parts in their assembled positions (they line up when you import them all) | Any CAD program or viewer |
 | `assembly_stl/purchased/` | Servos, 6808 bearings, MGN9 rail and blocks, camera envelope, and every screw, insert and nut, grouped by size | Any CAD program or viewer |
 | `step/` | Printed and purchased parts as STEP solid bodies (faceted) | Fusion 360, SolidWorks, Onshape, FreeCAD, Inventor |
-| `SCARA_arm_assembly.glb` | The whole arm with colours, including every fastener | Windows 3D Viewer, Blender, online glTF viewers |
-| `SCARA_arm_assembly.3mf` / `.obj` | The same assembly | PrusaSlicer, Bambu Studio, Fusion, Blender |
 | `fastener_BOM.csv` | How many of each screw, insert and nut, and what each is for | Excel, Sheets |
 | `fasteners_by_location.csv` | Every fastener: which part it goes in, its exact position and direction (part frame and arm frame, in mm) | Excel, Sheets |
 | `printed_parts.csv` | Printed parts with their print size and volume | Excel, Sheets |

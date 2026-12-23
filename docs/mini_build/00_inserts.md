@@ -111,8 +111,9 @@ Every knuckle cup has 2 bosses, one insert each: the friction screws go in there
 
 ![](img/ins_leader_01_yoke_1.png)
 ![](img/ins_leader_01_yoke_2.png)
+![](img/ins_leader_02_case.png)
 
-The pictures come from the CAD (`robots/mini/insert_guide.py`, about 3 min): run it again after any CAD change.
+The pictures come from the CAD (`robots/mini/export/insert_guide.py`, about 3 min): run it again after any CAD change.
 
 ## Iron temperature
 

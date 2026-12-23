@@ -1,7 +1,0 @@
-{"urdf": "/home/evan/Documents/experiments/commercial_robot_design_v1_2026-12-16/mabel_on_easymech.urdf", "root": "torso_frame", "scale": 0.85,
- "anchor": [-40.0, 0.0, 150.0],
- "arms": {
-  "left": {"joints": ["left_arm_1", "left_arm_2", "left_arm_4", "left_arm_5", "left_arm_6", "left_arm_7"],
-           "hand": {"link": "left_gripper_base", "rpy": [180, 0, 0], "xyz": [0, 0, 0]}, "mirror": false},
-  "right": {"joints": ["right_arm_1", "right_arm_2", "right_arm_4", "right_arm_5", "right_arm_6", "right_arm_7"],
-           "hand": {"link": "right_gripper_base", "rpy": [180, 0, 0], "xyz": [0, 0, 0]}, "mirror": true}}}

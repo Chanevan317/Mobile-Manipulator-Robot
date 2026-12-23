@@ -1,0 +1,82 @@
+"""Step pictures for the build guides in docs/mini_build/ (guide_render.py): python export/make_build_guides.py [name ...]
+Left arm shown; the right one is its mirror image. Orange = the parts of that step."""
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); import mini_paths  # noqa: E401  (robots/mini on the path)
+import os, sys
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE)
+from guide_render import Scene
+
+OUT = os.path.join(HERE, '..', '..', 'docs', 'mini_build', 'img')
+BLOCK = ['torso:shoulder_block_0']
+SH = BLOCK + ['torso:bearing_6808_0_*', 'torso:shoulder_servo_0', 'torso:gear20_0',
+              'left_shoulder:gear40_shoulder', 'left_shoulder:gear_washer_shoulder', 'left_shoulder:shoulder_hub',
+              'left_shoulder:hub_ring_shoulder']
+SH_R = [s.replace('_0', '_1') for s in SH[:4]] + [s.replace('left_', 'right_') for s in SH[4:]]
+SHELL = ['torso:shell'] + SH + SH_R
+CAR = ['column:*', 'carriage:*']
+TORSO = SHELL + ['torso:m5_*', 'torso:chain_bracket', 'torso:board_plate_*', 'torso:servo_board_*', 'torso:usb_hub']
+ROLL = ['left_shoulder:shoulder_frame', 'left_shoulder:bearing_6808_roll*']
+ROLL2 = ROLL + ['left_shoulder:roll_servo', 'left_shoulder:pinion_roll']
+UA = ['left_upper_arm:upper_arm', 'left_upper_arm:roll_sector', 'left_upper_arm:elbow_servo', 'left_upper_arm:pinion_elbow',
+      'left_upper_arm:bearing_6808_*']
+UA2 = UA + ['left_upper_arm:roll_pin_*']
+FA = ['left_forearm:gear40_elbow', 'left_forearm:gear_washer_elbow', 'left_forearm:forearm', 'left_forearm:elbow_washer',
+      'left_forearm:forearm_cheek']
+WB = ['left_forearm_lower:*']
+WF = ['left_wrist:wrist_fork', 'left_wrist:wrist_pan_servo']
+HAND = ['left_hand:hand', 'left_hand:gripper_servo']
+LINKAGE = ['left_crank_*:*', 'left_rocker_*:*', 'left_finger_a:finger_a', 'left_finger_b:finger_b']
+COVER = ['left_hand:front_cover', 'left_finger_*:finray_*']
+CAM = ['left_hand:camera_cradle', 'left_hand:camera_board']
+ARM = ROLL2 + UA2 + FA + ['left_forearm:forearm_roll_servo'] + WB + WF + HAND + LINKAGE + COVER + CAM
+HEAD = ['torso:pan_servo', 'neck:*', 'head:*']
+NOCAB = lambda L: [s for s in L if 'cables' not in s]
+FRONT_L = (40, 18)            # from the front-left
+STEPS = {   # name: (scene, done, new, view, fit, margin, ghost, q)
+    # torso + shoulder blocks
+    't1_block': ('mini', [], BLOCK, (40, 20), 'new', 0.15, [], None),
+    't2_bearings': ('mini', BLOCK, ['torso:bearing_6808_0_*'], (60, 15), 'new', 0.6, [], None),
+    't3_servo': ('mini', BLOCK + ['torso:bearing_6808_0_*'], ['torso:shoulder_servo_0', 'torso:gear20_0'], (40, 20), 'new', 0.8, [], None),
+    't4_hub': ('mini', SH[:4], ['left_shoulder:gear40_shoulder', 'left_shoulder:gear_washer_shoulder', 'left_shoulder:shoulder_hub'], (60, 15), 'new', 0.5, [], None),
+    't5_ring': ('mini', SH[:-1], ['left_shoulder:hub_ring_shoulder'], (-50, 15), 'new', 0.9, [], None),
+    't6_shell': ('mini', SH + SH_R, ['torso:shell'], (35, 22), 'all', 0.08, [], None),
+    't7_carriage': ('mini', SHELL, ['torso:m5_*'], (-140, 20), 'all', 0.10, CAR, None),
+    't8_boards': ('mini', SHELL + ['torso:m5_*'], ['torso:chain_bracket', 'torso:board_plate_left', 'torso:board_plate_right', 'torso:servo_board_left', 'torso:servo_board_right', 'torso:usb_hub'], (25, 35), 'all', 0.08, [], None),
+    't9_head_board': ('mini', SHELL + ['torso:m5_*', 'torso:usb_hub'], ['torso:board_plate_head', 'torso:servo_board_head'], (20, 12), 'all', 0.08, [], None),
+    # arm
+    'a1_roll_frame': ('mini', TORSO, ROLL, FRONT_L, 'new', 0.7, [], None),
+    'a2_roll_servo': ('mini', TORSO + ROLL, ['left_shoulder:roll_servo', 'left_shoulder:pinion_roll'], FRONT_L, 'new', 1.2, [], None),
+    'a3_upper_arm': ('mini', TORSO + ROLL2, UA, FRONT_L, 'new', 0.35, [], None),
+    'a4_roll_pins': ('mini', TORSO + ROLL2 + UA, ['left_upper_arm:roll_pin_*'], (80, 10), 'new', 2.0, [], None),
+    'a5_elbow': ('mini', TORSO + ROLL2 + UA2, FA, (70, 10), 'new', 0.35, [], None),
+    'a6_forearm_roll': ('mini', ROLL2 + UA2 + FA, ['left_forearm:forearm_roll_servo'], FRONT_L, 'new', 1.5, [], None),
+    'a7_wrist_block': ('mini', ROLL2 + UA2 + FA + ['left_forearm:forearm_roll_servo'], WB, FRONT_L, 'new', 1.2, [], None),
+    'a8_wrist_fork': ('mini', UA2 + FA + ['left_forearm:forearm_roll_servo'] + WB, WF, FRONT_L, 'new', 0.6, [], None),
+    'a9_hand': ('mini', FA + ['left_forearm:forearm_roll_servo'] + WB + WF, HAND, FRONT_L, 'new', 0.5, [], None),
+    'a10_linkage': ('mini', WB + WF + HAND, LINKAGE, (15, 10), 'new', 0.5, [], None),
+    'a11_cover': ('mini', WB + WF + HAND + LINKAGE, COVER, FRONT_L, 'new', 0.4, [], None),
+    'a12_camera': ('mini', WF + HAND + LINKAGE + COVER, CAM, (-30, 25), 'new', 1.2, [], None),
+    'a13_cables': ('mini', TORSO + ARM, ['*:cables*'], (55, 12), 'all', 0.06, [], None),
+    # head
+    'h1_pan': ('mini', TORSO, ['torso:pan_servo'], (15, -20), 'all', 0.08, [], None),
+    'h2_neck': ('mini', TORSO + ['torso:pan_servo'], ['neck:*'], (35, 20), 'new', 1.2, [], None),
+    'h3_camera': ('mini', TORSO + ['torso:pan_servo', 'neck:*'], ['head:*'], (35, 20), 'new', 0.9, [], None),
+    'robot_done': ('mini', TORSO + ARM + [s.replace('left_', 'right_') for s in ARM] + HEAD, [], (35, 18), 'all', 0.05, CAR, None),
+    # leader
+    'l1_station': ('leader', [], ['leader_torso:foot*', 'leader_torso:post*', 'leader_torso:yoke*', 'leader_torso:case'], (40, 15), 'new', 0.06, ['leader_torso:desk*'], None),
+    'l2_encoder': ('leader', ['leader_left_upper_arm:upper_arm*'], ['leader_left_upper_arm:enc_*', 'leader_left_upper_arm:cap_*'], (-50, 20), 'new', 2.0, [], None),
+    'l3_knuckles': ('leader', ['leader_torso:foot*', 'leader_torso:post*', 'leader_torso:yoke*', 'leader_torso:cap*'],
+                    ['leader_left_shoulder:*', 'leader_left_upper_arm:*', 'leader_left_forearm:*', 'leader_left_forearm_lower:*', 'leader_left_wrist:*'], (40, 15), 'new', 0.15, [], None),
+    'l4_gripper': ('leader', ['leader_left_wrist:*'], ['leader_left_hand:*', 'leader_left_crank_*:*', 'leader_left_rocker_*:*'], (30, 15), 'new', 0.5, [], None),
+    'l5_handle': ('leader', ['leader_left_wrist:*', 'leader_left_hand:*', 'leader_left_crank_*:*', 'leader_left_rocker_*:*'], ['leader_left_finger_*:*'], (30, -35), 'new', 0.2, [], None),
+    'l6_case': ('leader', ['leader_torso:yoke*', 'leader_torso:case', 'leader_torso:cap*'], ['leader_torso:pico*', 'leader_torso:tca*', 'leader_torso:ams*', 'leader_torso:power*', 'leader_torso:case_cables*', 'leader_torso:usb_plug*', 'leader_torso:case_clip*'], (20, 8), 'new', 0.25, [], None),
+    'l7_done': ('leader', ['leader_torso:*', 'leader_left_*:*', 'leader_right_*:*'], [], (40, 15), 'all', 0.05, [], None),
+}
+
+if __name__ == '__main__':
+    scenes = {'mini': Scene('mini.urdf'), 'leader': Scene('leader.urdf')}
+    want = sys.argv[1:] or list(STEPS)
+    for n in want:
+        sc, done, new, view, fit, m, ghost, q = STEPS[n]
+        p = scenes[sc].shot(os.path.join(OUT, n + '.png'), done=NOCAB(done) if n != 'a13_cables' else done, new=new,
+                            view=view, fit=fit, margin=m, ghost=ghost, q=q, size=(1000, 750))
+        print(p)
