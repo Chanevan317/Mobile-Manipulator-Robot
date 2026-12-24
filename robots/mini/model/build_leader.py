@@ -143,6 +143,9 @@ if __name__ == '__main__':
     for ln, lst in encoder_parts().items():
         for nm, sol, c in lst: by_link.setdefault(ln, []).append((nm, sol, c, False))
     for nm, sol, c in case_parts(): by_link['torso'].append((nm, sol, c, False))
+    import leader_controls as LC                                        # controls: case buttons / LED / buzzer / GX12 / input board,
+    for nm, sol, c in LC.case_parts(): by_link['torso'].append((nm, sol, c, False))   # pedal tray on the floor, e-stop on the desk
+    for nm, sol, c in LC.scene_parts(L.TABLE_Z - DESK_H * 1000): by_link['torso'].append((nm, sol, c, False))
     # station: the yoke holds both shoulder cups (right = mirror of the left), 2020 post + desk (visual only)
     z0 = L.POST_Z0
     post = profile_2020(L.POST_L).translate((L.POST_X, 0, z0))

@@ -28,7 +28,8 @@ Learn it on the test block first (below). It takes 10 minutes and saves reprinti
 | Torso | 2 (+ 8 optional spare bosses on the floor) | 4 | [2. Torso](02_torso.md) |
 | Leader: each arm (× 2) | 19 | | [6. Leader arms](06_leader.md) |
 | Leader: station (yoke + case) | 12 | | [6. Leader arms](06_leader.md) |
-| **Total** | **126** (+ 8) | **4** | |
+| Leader: pedal tray + e-stop box | 12 | | [6. Leader arms](06_leader.md), step 7 |
+| **Total** | **138** (+ 8) | **4** | |
 
 **Use M3 × 6 wherever a screw carries load** (joints, pivots, the shoulder, the knuckles). **M3 × 4 is fine** in these
 24 light places: the camera cradle (2 per arm), the Fin Ray finger tongues (2 per finger, 4 per arm), the leader's

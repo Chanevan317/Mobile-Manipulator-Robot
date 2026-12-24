@@ -207,12 +207,7 @@ def main():
     W('')
     W('PLA+ at 4 walls / 15 % cubic, so the real weight can be off by ±30 %: weigh one printed part to correct.')
     W('')
-    W('## 5. Not decided yet')
-    W('')
-    W('- **Leader pedals / buttons / e-stop** (`CAD/mini/leader/controls_proposal.md`, 6 questions). The choice adds parts')
-    W('  here and holes in the leader case, so decide before printing the case.')
-    W('')
-    W('## 6. Later (robot on its lift / base, not needed on the bench)')
+    W('## 5. Later (robot on its lift / base, not needed on the bench)')
     W('')
     for item, note in LATER:
         W(f'- {item}: {note}.')

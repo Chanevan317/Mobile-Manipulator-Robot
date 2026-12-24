@@ -123,7 +123,7 @@ if not args.headless:
     if args.closeup:
         set_camera_view(eye=[LEADER_AT[0] + 0.30, LEADER_AT[1] + 0.42, 1.05], target=[LEADER_AT[0] + 0.10, LEADER_AT[1] + 0.10, 0.90])
     if args.leader_only:
-        set_camera_view(eye=[LEADER_AT[0] + 0.95, LEADER_AT[1] - 0.75, 1.30], target=[LEADER_AT[0] + 0.05, LEADER_AT[1], 0.95])
+        set_camera_view(eye=[LEADER_AT[0] + 1.55, LEADER_AT[1] - 1.30, 1.45], target=[LEADER_AT[0] - 0.02, LEADER_AT[1], 0.62])   # whole station: leader + pedal tray on the floor
 
 # STANDING operator (average adult, visual only; leader_ergo.py): shoulders 0.16 m behind and 0.16 m above the leader's
 # shoulder joints (1.42 m above the floor at a 0.75 m desk), 0.36 m apart; upper arm 0.30 m, elbow -> pinch point 0.36 m.

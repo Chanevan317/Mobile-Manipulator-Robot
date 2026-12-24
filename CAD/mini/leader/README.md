@@ -114,7 +114,8 @@ also show 1 to 3 dots (under 1.5 mm²) a few mm over the bed where a wedge ends:
 | `print_ready_stl/left_arm/links/` | 01 shoulder, 02 upper_arm, 03 forearm, 04 forearm_lower, 05 wrist, 06 hand, 07 front_plate, 10–11 rockers, 12 finger_a, 13 finger_b (each with its bar), 14 spacer | the right arm's files are its mirror image; **print the spacer twice per arm** |
 | `print_ready_stl/left_arm/gears/` | 08 crank_a, 09 crank_b | PETG |
 | `print_ready_stl/right_arm/...` | the same, mirrored | |
-| `print_ready_stl/station/` | 01 yoke, 02 case, 03 case_lid, 04 foot, 05 cap, 06 case_clip | once; **print the cap 14 times and the clip 8 times** |
+| `print_ready_stl/station/` | 01 yoke, 02 case, 03 case_lid, 04 foot, 05 cap, 06 case_clip | once; **print the cap 14 times and the clip 10 times** |
+| `print_ready_stl/controls/` | 01–02 pedal tray modules, 03 pedal bridge (wiring box), 04 its lid, 05 e-stop box, 06 its bottom | once each; pedals / buttons / e-stop: [`controls_proposal.md`](controls_proposal.md), build in `docs/mini_build/06_leader.md` step 7. **Measure the bought parts first** (sizes at the top of `leader_controls.py`) |
 
 Sizes, support left (by the layer check below) and volume per part: `print_list.csv`. About 335 cm³ per arm and
 415 cm³ for the station (the wedges added about 25 cm³ per arm): roughly 0.8 kg of PLA+, one 1 kg spool.

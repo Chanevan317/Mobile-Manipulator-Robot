@@ -112,6 +112,8 @@ Run every script from this folder, with its folder in the path: `python checks/c
 | `checks/printable.py` | slicer-like layer check used by `checks/check_print.py` and the leader export: support area, islands (layers starting on air), 45 deg keels |
 | **Leader** | |
 | `model/leader_cad.py` | the leader arms' printable parts (v2: AS5600 knuckles, box-beam links, support-free), the station (2020 post, printed foot plate, yoke, case) |
+| `model/leader_controls.py` | leader controls: pedal tray (4 FS-1), e-stop box, the case's buttons / light / buzzer / GX12 socket / input board (bought-part sizes at the top) |
+| `checks/check_leader_controls.py` | controls: support-free prints, the case parts vs the case modules, pedals in their pockets, e-stop fits |
 | `model/build_leader.py` | writes `leader.urdf` + `meshes/leader/` from `model/leader_cad.py` |
 | `export/export_leader.py` | leader print files, lists, picture -> `CAD/mini/leader/` |
 | `sim/view_leader.py` | opens the leader in Isaac Sim |

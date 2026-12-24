@@ -32,26 +32,42 @@ leader,micro-USB cable -,1,leader,,"Pico to the PC, down the post"
 leader,"4-core cable, 26-28 AWG, outer dia <= 3.0 mm -",14,leader,,"one per encoder, inside the link channels to the case (~4.5 m per arm)"
 leader,"2020 extrusion, stock length (no cutting) -",1,leader,,the post
 leader,"C-clamp, 2-3 inch, throat >= 50 mm -",2,leader,,foot ears to the desk
-fastener,"M3 heat-set insert (your kit, 5.0 mm OD, 5.7 mm long)",126,"robot arms (x 2) 74, torso 2, leader station 50","have (kit): count, buy a 100 pack if < 200",
+leader,FS-1 momentary foot switch (normally open) 100 x 66 x 33 ASSUMED,4,leader,,"HOLD, EPISODE, LIFT DOWN, LIFT UP; in the pedal tray (FS1 in leader_controls.py)"
+leader,"GX12 aviation connector, 5-pin, socket + plug pair M12 x 1",1,leader,,"socket in the case floor, plug on the pedal cable"
+leader,"6-core cable, 24-26 AWG, dia <= 6 mm (or a cut Ethernet cable) -",1,leader,,pedal wiring box -> GX12 plug at the case
+leader,16 mm metal momentary push button (normally open) 16 mm hole,2,leader,,"REST + HEAD, case top"
+leader,WS2812B LED on a round ~10 mm PCB -,1,leader,,"status light, glued behind the window in the case top"
+leader,passive piezo buzzer 12 mm (not the active kind) 12 x 9.5,1,leader,,glued under the buzzer holes in the case top
+leader,perfboard (input board) 22 x 30 (8 x 11 holes),1,leader,,"case floor, 2 clips: 6 x (4.7 k pull-up, 1 k series, 100 nF), + 330 R for the LED data"
+leader,"resistor 4.7 k, 1/4 W -",6,leader,,input board: pull-ups
+leader,"resistor 1 k, 1/4 W -",6,leader,,input board: in series with each input
+leader,"resistor 330 R, 1/4 W -",1,leader,,input board: in the LED data line
+leader,ceramic capacitor 100 nF -,6,leader,,input board
+leader,"22 mm latching mushroom e-stop (red, twist to release) 40 mm head",1,leader,,e-stop box on the desk
+leader,NC contact block for the e-stop (rated >= 10 A) -,2,leader,,one per follower supply: cuts its 7.5 V line
+leader,"2-core cable, 1.0 mm2 (18 AWG) -",2,leader,,the 2 supplies 7.5 V + lines through the e-stop and back
+leader,WAGO 221-415 lever connector 5-way,1,leader,,common GND of the 4 pedals in the wiring box
+leader,stick-on rubber foot 10 mm -,12,leader,,under the pedal tray (4 recesses per part)
+fastener,"M3 heat-set insert (your kit, 5.0 mm OD, 5.7 mm long)",138,"robot arms (x 2) 74, torso 2, leader station 62","have (kit): count, buy a 100 pack if < 200",
 fastener,"M5 heat-set insert (7 mm OD, about 8 mm long)",4,torso 4,buy,
 fastener,M5 fender washer (20 mm outside),4,lift stand 4,buy,
 fastener,M5 hex nut,4,leader station 4,buy,
-fastener,M3 x 6 socket head (DIN 912),138,"robot arms (x 2) 120, head 14, leader station 4",have (servo boxes): count them,
+fastener,M3 x 6 socket head (DIN 912),146,"robot arms (x 2) 120, head 14, leader station 12",have (servo boxes): count them,
 fastener,M3 x 8 socket head (DIN 912),4,leader station 4,buy,
 fastener,M3 x 10 socket head (DIN 912),26,"torso 2, leader station 24",buy,
 fastener,M3 x 12 socket head (DIN 912),12,robot arms (x 2) 12,buy,
-fastener,M3 x 16 socket head (DIN 912),8,leader station 8,buy,
+fastener,M3 x 16 socket head (DIN 912),12,leader station 12,buy,
 fastener,M3 x 20 socket head (DIN 912),10,leader station 10,buy,
 fastener,M3 x 25 socket head (DIN 912),18,robot arms (x 2) 18,buy,
 fastener,M5 x 16 socket head (DIN 912),8,"torso 4, leader station 4",buy,
 fastener,M5 x 25 socket head (DIN 912),4,lift stand 4,buy,
-fastener,"M2 x 6 self-tapping (Phillips, like the SO-100 servo case screws)",100,"robot arms (x 2) 52, torso 4, head 4, leader station 40","check (servo boxes have some), else buy",
+fastener,"M2 x 6 self-tapping (Phillips, like the SO-100 servo case screws)",102,"robot arms (x 2) 52, torso 4, head 4, leader station 42","check (servo boxes have some), else buy",
 fastener,"M2 x 8 self-tapping (Phillips, like the SO-100 servo case screws)",8,robot arms (x 2) 8,buy,
 fastener,M5 drop-in T-nut (20-series slot),4,lift stand 4,buy,
 fastener,M5 x 10 socket head + M5 drop-in T-nut (20-series slot),6,leader station 6,buy,
 fastener,"1/4-20 UNC x 5/16"" (8 mm) camera screw",1,head 1,buy,
 fastener,M5 washer,4,torso 4,buy,
 fastener,"wood screw 4.5 x 16 mm, pan head",20,lift stand 20,buy,
-filament,PLA+,2322,all,,"grams, rough"
-filament,PETG,214,all,,"grams, rough"
+filament,PLA+,2672,all,,"grams, rough"
+filament,PETG,213,all,,"grams, rough"
 filament,TPU,33,all,,"grams, rough"

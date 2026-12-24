@@ -1,7 +1,10 @@
 # Pedals and buttons for the mini leader: proposal (2026-12-22)
 
-Status: **proposal, nothing bought or designed yet.** Choose the parts first, then the CAD (pedal tray, connector holes
-in the case, button pod) and the Pico / PC software follow.
+Status: **decided and designed (2026-12-23).** The user chose every recommendation below: 4 FS-1 pedals on a printed
+tray, the mushroom e-stop box, REST + HEAD buttons, the status light and the buzzer, head presets. Design:
+`robots/mini/model/leader_controls.py`; build + wiring: `docs/mini_build/06_leader.md` step 7; Pico program updated.
+Not written yet: the PC side (teleop program: taps / long presses, light colours, safe resume). The bought-part sizes are
+guesses: measure each part when it arrives.
 
 ## 1. What the operator must do while teleoperating
 

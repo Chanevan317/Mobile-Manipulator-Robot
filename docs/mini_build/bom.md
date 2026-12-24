@@ -44,6 +44,22 @@ A spreadsheet version is in `bom.csv`.
 | 4-core cable, 26-28 AWG, outer dia <= 3.0 mm | 14 | buy | one per encoder, inside the link channels to the case (~4.5 m per arm) |
 | 2020 extrusion, stock length (no cutting) | 1 | buy | the post |
 | C-clamp, 2-3 inch, throat >= 50 mm | 2 | buy | foot ears to the desk |
+| FS-1 momentary foot switch (normally open) (100 x 66 x 33 ASSUMED) | 4 | buy | HOLD, EPISODE, LIFT DOWN, LIFT UP; in the pedal tray (FS1 in leader_controls.py) |
+| GX12 aviation connector, 5-pin, socket + plug pair (M12 x 1) | 1 | buy | socket in the case floor, plug on the pedal cable |
+| 6-core cable, 24-26 AWG, dia <= 6 mm (or a cut Ethernet cable) | 1 | buy | pedal wiring box -> GX12 plug at the case |
+| 16 mm metal momentary push button (normally open) (16 mm hole) | 2 | buy | REST + HEAD, case top |
+| WS2812B LED on a round ~10 mm PCB | 1 | buy | status light, glued behind the window in the case top |
+| passive piezo buzzer 12 mm (not the active kind) (12 x 9.5) | 1 | buy | glued under the buzzer holes in the case top |
+| perfboard (input board) (22 x 30 (8 x 11 holes)) | 1 | buy | case floor, 2 clips: 6 x (4.7 k pull-up, 1 k series, 100 nF), + 330 R for the LED data |
+| resistor 4.7 k, 1/4 W | 6 | buy | input board: pull-ups |
+| resistor 1 k, 1/4 W | 6 | buy | input board: in series with each input |
+| resistor 330 R, 1/4 W | 1 | buy | input board: in the LED data line |
+| ceramic capacitor 100 nF | 6 | buy | input board |
+| 22 mm latching mushroom e-stop (red, twist to release) (40 mm head) | 1 | buy | e-stop box on the desk |
+| NC contact block for the e-stop (rated >= 10 A) | 2 | buy | one per follower supply: cuts its 7.5 V line |
+| 2-core cable, 1.0 mm2 (18 AWG) | 2 | buy | the 2 supplies 7.5 V + lines through the e-stop and back |
+| WAGO 221-415 lever connector (5-way) | 1 | buy | common GND of the 4 pedals in the wiring box |
+| stick-on rubber foot 10 mm | 12 | buy | under the pedal tray (4 recesses per part) |
 
 ## 2b. Lift bench stand (`CAD/mini/stand`)
 
@@ -57,20 +73,20 @@ A spreadsheet version is in `bom.csv`.
 
 | Fastener | Arms | Torso | Head | Leader | Stand | **Total** | Status |
 |---|---|---|---|---|---|---|---|
-| M3 heat-set insert (your kit, 5.0 mm OD, 5.7 mm long) | 74 | 2 |  | 50 |  | **126** | have (kit): count, buy a 100 pack if < 200 |
+| M3 heat-set insert (your kit, 5.0 mm OD, 5.7 mm long) | 74 | 2 |  | 62 |  | **138** | have (kit): count, buy a 100 pack if < 200 |
 | M5 heat-set insert (7 mm OD, about 8 mm long) |  | 4 |  |  |  | **4** | buy |
 | M5 fender washer (20 mm outside) |  |  |  |  | 4 | **4** | buy |
 | M5 hex nut |  |  |  | 4 |  | **4** | buy |
-| M3 x 6 socket head (DIN 912) | 120 |  | 14 | 4 |  | **138** | have (servo boxes): count them |
+| M3 x 6 socket head (DIN 912) | 120 |  | 14 | 12 |  | **146** | have (servo boxes): count them |
 | M3 x 8 socket head (DIN 912) |  |  |  | 4 |  | **4** | buy |
 | M3 x 10 socket head (DIN 912) |  | 2 |  | 24 |  | **26** | buy |
 | M3 x 12 socket head (DIN 912) | 12 |  |  |  |  | **12** | buy |
-| M3 x 16 socket head (DIN 912) |  |  |  | 8 |  | **8** | buy |
+| M3 x 16 socket head (DIN 912) |  |  |  | 12 |  | **12** | buy |
 | M3 x 20 socket head (DIN 912) |  |  |  | 10 |  | **10** | buy |
 | M3 x 25 socket head (DIN 912) | 18 |  |  |  |  | **18** | buy |
 | M5 x 16 socket head (DIN 912) |  | 4 |  | 4 |  | **8** | buy |
 | M5 x 25 socket head (DIN 912) |  |  |  |  | 4 | **4** | buy |
-| M2 x 6 self-tapping (Phillips, like the SO-100 servo case screws) | 52 | 4 | 4 | 40 |  | **100** | check (servo boxes have some), else buy |
+| M2 x 6 self-tapping (Phillips, like the SO-100 servo case screws) | 52 | 4 | 4 | 42 |  | **102** | check (servo boxes have some), else buy |
 | M2 x 8 self-tapping (Phillips, like the SO-100 servo case screws) | 8 |  |  |  |  | **8** | buy |
 | M5 drop-in T-nut (20-series slot) |  |  |  |  | 4 | **4** | buy |
 | M5 x 10 socket head + M5 drop-in T-nut (20-series slot) |  |  |  | 6 |  | **6** | buy |
@@ -85,18 +101,13 @@ each `fasteners.csv`.
 
 | Material | Grams | Used for |
 |---|---|---|
-| PLA+ | ~2322 | everything that is not a gear or a fingertip (robot, torso, head, leader) |
-| PETG | ~214 | every gear, pinion and gear sector (100 % infill) |
+| PLA+ | ~2672 | everything that is not a gear or a fingertip (robot, torso, head, leader) |
+| PETG | ~213 | every gear, pinion and gear sector (100 % infill) |
 | TPU 95A | ~33 | the 4 Fin Ray fingertips |
 
 PLA+ at 4 walls / 15 % cubic, so the real weight can be off by ±30 %: weigh one printed part to correct.
 
-## 5. Not decided yet
-
-- **Leader pedals / buttons / e-stop** (`CAD/mini/leader/controls_proposal.md`, 6 questions). The choice adds parts
-  here and holes in the leader case, so decide before printing the case.
-
-## 6. Later (robot on its lift / base, not needed on the bench)
+## 5. Later (robot on its lift / base, not needed on the bench)
 
 - drag chain 15 x 30 mm, ~0.7 m: lift cable (24 V + one USB) beside the column; bracket is printed (torso part 04).
 - lift stepper driver + 24 V supply / battery: the C-Beam NEMA 23 (not designed for the mini yet).
