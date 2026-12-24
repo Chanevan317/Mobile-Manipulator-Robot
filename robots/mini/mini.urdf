@@ -3346,9 +3346,9 @@
   </joint>
   <link name="torso">
     <inertial>
-      <origin xyz="0.04189 0.00059 0.09199" rpy="0 0 0" />
-      <mass value="0.8929" />
-      <inertia ixx="2.462e-03" iyy="2.158e-03" izz="2.276e-03" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="0.04178 0.00059 0.09205" rpy="0 0 0" />
+      <mass value="0.8920" />
+      <inertia ixx="2.459e-03" iyy="2.155e-03" izz="2.274e-03" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables_0">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4060,9 +4060,9 @@
   </joint>
   <link name="left_hand">
     <inertial>
-      <origin xyz="-0.00895 -0.01571 -0.05098" rpy="0 0 0" />
-      <mass value="0.1363" />
-      <inertia ixx="1.044e-04" iyy="1.364e-04" izz="1.316e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00912 -0.01575 -0.05100" rpy="0 0 0" />
+      <mass value="0.1359" />
+      <inertia ixx="1.041e-04" iyy="1.360e-04" izz="1.312e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4177,7 +4177,7 @@
   </joint>
   <link name="left_finger_a">
     <inertial>
-      <origin xyz="-0.00012 0.00429 -0.01413" rpy="0 0 0" />
+      <origin xyz="-0.00010 0.00429 -0.01413" rpy="0 0 0" />
       <mass value="0.0137" />
       <inertia ixx="3.997e-06" iyy="3.781e-06" izz="1.042e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
@@ -4282,7 +4282,7 @@
   </joint>
   <link name="left_finger_b">
     <inertial>
-      <origin xyz="-0.00012 -0.00429 -0.01413" rpy="0 0 0" />
+      <origin xyz="-0.00010 -0.00429 -0.01413" rpy="0 0 0" />
       <mass value="0.0137" />
       <inertia ixx="3.997e-06" iyy="3.781e-06" izz="1.042e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
@@ -4828,9 +4828,9 @@
   </joint>
   <link name="right_hand">
     <inertial>
-      <origin xyz="-0.00895 0.01571 -0.05098" rpy="0 0 0" />
-      <mass value="0.1363" />
-      <inertia ixx="1.044e-04" iyy="1.364e-04" izz="1.316e-04" ixy="0" ixz="0" iyz="0" />
+      <origin xyz="-0.00912 0.01575 -0.05100" rpy="0 0 0" />
+      <mass value="0.1359" />
+      <inertia ixx="1.041e-04" iyy="1.360e-04" izz="1.312e-04" ixy="0" ixz="0" iyz="0" />
     </inertial>
     <visual name="cables">
       <origin xyz="0 0 0" rpy="0 0 0" />
@@ -4945,7 +4945,7 @@
   </joint>
   <link name="right_finger_a">
     <inertial>
-      <origin xyz="-0.00012 -0.00429 -0.01413" rpy="0 0 0" />
+      <origin xyz="-0.00010 -0.00429 -0.01413" rpy="0 0 0" />
       <mass value="0.0137" />
       <inertia ixx="3.997e-06" iyy="3.781e-06" izz="1.042e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>
@@ -5050,7 +5050,7 @@
   </joint>
   <link name="right_finger_b">
     <inertial>
-      <origin xyz="-0.00012 0.00429 -0.01413" rpy="0 0 0" />
+      <origin xyz="-0.00010 0.00429 -0.01413" rpy="0 0 0" />
       <mass value="0.0137" />
       <inertia ixx="3.997e-06" iyy="3.781e-06" izz="1.042e-06" ixy="0" ixz="0" iyz="0" />
     </inertial>

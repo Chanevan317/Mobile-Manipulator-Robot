@@ -919,8 +919,6 @@ def station_sf(torso_cups):
     xt = xi - 0.5 + PAD_H + PCB_T
     inside += [box(xi - 0.5, xt, y - 3.0, y + 3.0, z - 3.0, z + 3.0) for y, z, u in clip_spots()]
     inside += [box(x1 - 8.0, x1, y - 4.5, y + 4.5, z - 4.5, z + 4.5) for y, z in CASE_POSTS]
-    import leader_controls as LC                              # 2026-12-23: buttons, LED, buzzer, GX12, input board
-    inside += LC.case_adds()
     for sg in (1, -1):    # zip-tie bars: a bridge from the floor to a pillar (the tie goes through the 4 x 4 window)
         yy = sorted((sg * (CASE_Y - CW - 10.0), sg * (CASE_Y - CW - 7.0)))
         inside += [box(xi + 4.0, xi + 7.0, *yy, z0 + CW, z0 + CW + 7.0), box(xi - 0.5, xi + 7.0, *yy, z0 + CW + 5.0, z0 + CW + 7.0)]
@@ -937,15 +935,12 @@ def station_sf(torso_cups):
         cuts += [xf(c, basis((1, 0, 0), tuple(np.cross((0, sg, 0), (1, 0, 0))), (0, sg, 0), (86.0, sg * (CASE_Y - CW - 0.5), 140.0))),
                  xf(cyl(2.4, -1.0, CW + 2.0, hole=True), basis((0, 1, 0), (0, 0, 1), (1, 0, 0), (x0 - 1.0, sg * 62.0, 140.0)))]
     cuts += [screw_cut((xi, y, z), (-1, 0, 0), 'M3', 8.0) for y, z in CASE_SCREWS]
-    cuts += LC.case_cuts()
     case = case - union(cuts)
     lid = box(x1, x1 + LID_T, -CASE_Y, CASE_Y, z0, z1) - union([screw_cut((x1 + LID_T, y, z), (-1, 0, 0), 'M3', 6.0) for y, z in CASE_POSTS])
     foot = foot_plate()
     out = {'yoke': frame, 'case': case, 'case_lid': lid, 'foot': foot}
     for k, (y, z, u) in enumerate(clip_spots()):
         out[f'case_clip_{k}'] = xf(case_clip(), clip_frame(y, z, u))
-    for k, (x, y, u) in enumerate(LC.input_clip_spots()):
-        out[f'case_clip_in_{k}'] = xf(case_clip(), LC.input_clip_frame(x, y, u))
     return out
 
 

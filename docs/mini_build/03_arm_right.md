@@ -17,7 +17,7 @@ servo boxes), 9 × M3 × 25, 6 × M3 × 12, 26 × M2 × 6, 4 × M2 × 8, two 30 
 
 Before anything else, melt the M3 inserts into the parts that have them (37 per arm): shoulder hub flange (6), upper
 arm core (6), roll sector (3, its flat face without teeth), forearm, hand palm (5, from the front), each rigid finger
-(2 + 2), camera cradle tube ends (2). `CAD/mini/arm/fasteners.csv` lists them all.
+(2 in its back face for the pins + 2 in the tongue), camera cradle tube ends (2). `CAD/mini/arm/fasteners.csv` lists them all.
 
 ## Step 2: roll frame (06)
 
@@ -55,15 +55,63 @@ arm core (6), roll sector (3, its flat face without teeth), forearm, hand palm (
 
 ![](img/a4_roll_pins_right.png)
 
-Push the two roll pins in from outside through the bearings and screw them into the core: 3 × M3 × 12 each. Check with
-`watch shoulder_roll`: swinging the arm **in** toward the body must make the number go down.
+The two roll pins hold the upper arm in the roll frame's two bearings: the arm swings out to the side on them. Each pin
+is a ring: a **flange** (44 mm across, 3 mm thick) with a **sleeve** (39.9 mm across, about 7 mm long) and a 27 mm hole in
+the middle. **11 goes in at the back** of the arm, **12 at the front**. The 3 screws of each pin pull the pin and the
+upper arm's core together, with the bearing's inner ring clamped between them:
 
-Cable: from the strut hole down the outer side plate into the clip on its tab, past the end of the outer roll pin, down
-the outside of the upper arm and round to the elbow servo. Plug it in.
+![](img/a4_roll_pin_section_right.png)
+
+- The flange presses only on the bearing's **inner ring** (the ring that turns with the arm). It must not touch the
+  outer ring: that would brake the joint.
+- The core's end presses on the same inner ring from inside. The sleeve stops 0.3 mm short of the core, so the screws
+  clamp the ring instead of bottoming out.
+- The lip on the outer side of each frame plate stops that bearing's outer ring: the back lip stops the arm moving
+  back, the front lip stops it moving forward. So the arm has no play along the axis once both pins are tight.
+
+**You need:** the 2 pins, 6 × M3 × 12, a 2.5 mm hex key. Before you start:
+- The 2 roll bearings are pressed into the frame's side plates, lips outside (step 1), and the upper arm hangs between
+  the plates with the sector in mesh (step 4).
+- The core has 3 inserts in each end. Each insert must sit **flush or just below** the end face, with no ring of melted
+  plastic standing up round it. A bump there holds the pin off the bearing and the arm wobbles: shave it flat with a
+  knife.
+
+1. **Back pin (11).** From behind, push the sleeve into the back bearing's inner ring. Turn the pin until its 3 holes
+   line up with the 3 inserts in the core's end (look through a hole: you see the insert's thread). Push until the
+   flange sits flat on the inner ring.
+
+   ![](img/a4_pin_back_right.png)
+
+   - If the sleeve won't go in, the core is not centred in the bearing: lift or swing the arm a little while you
+     push. If it still sticks, sand the sleeve lightly all round (it is designed 0.1 mm smaller than the bearing).
+2. Put in the 3 M3 × 12 and turn them in by hand with the hex key until the heads just touch. Don't tighten yet.
+3. **Front pin (12):** the same at the front.
+
+   ![](img/a4_pin_front_right.png)
+
+4. **Tighten all 6 a little at a time,** going round: back 1, 2, 3, front 1, 2, 3, then again. The heads end up sunk in
+   the flange. Stop when a screw gets firm. The threads are brass inserts in plastic: too much force pulls an insert
+   out.
+5. **Check the joint** (servo unplugged or off):
+   - Swing the arm out to the side and back by hand. It turns the roll servo through the gears, so it is stiff but
+     smooth. A gritty or catching feel = a bearing is pinched: loosen the 3 screws on that side and look for a bump on
+     the core's end or a sleeve that is not fully in.
+   - Push and pull the arm along the axis (front / back). No knock, no movement. If it moves, a flange is not flat on
+     its inner ring: check that the sleeve went all the way in, then tighten again.
+6. **Direction check:** `watch shoulder_roll`: swinging the arm **in** toward the body must make the number go down.
+
+**Cable:** from the 10 mm strut hole down the front side plate into the clip on its tab, past the end of the front roll
+pin (12), down the outside of the upper arm and round to the elbow servo. Plug it in.
 
 ## Step 6: elbow and forearm (13–17)
 
 ![](img/a5_elbow_right.png)
+
+The same parts pulled apart, in the order they sit on the hub. Two washers here, both hidden once built:
+the **1 mm washer (`14`)** between the gear and the inner bearing, and the **2 mm washer (`16`)** between the outer
+bearing and the cheek. Don't leave either out.
+
+![](img/a5_stack_right.png)
 
 1. Hold the elbow servo at its build position: `build elbow`.
 2. Put the 40-tooth elbow gear (`13`) into the gap between the plates, keys lined up, **forearm hanging straight**, its
@@ -104,24 +152,68 @@ Hold it in the middle (`build forearm_roll`) for the next step.
 Slide the gripper servo (ID **7**) into the hand's clamp, rear end first, along the palm: 4 × M2 × 6. Don't hang the hand
 on the wrist yet: the gripper is easier to build on the bench.
 
-## Step 11: gripper linkage (21–26)
+## Step 11: gripper linkage, cover and fingers (21–27)
 
 ![](img/a10_linkage_right.png)
 
-1. Hold the gripper servo at its build position (`build gripper`).
-2. crank_b (`23`) through the palm's round hole onto the servo's horn: 4 × M3 × 6, pointing down and slightly inward.
-3. crank_a (`24`) on its pivot, its teeth in crank_b's: both cranks tilted inward by the same small angle (7.6°).
-4. The two parallel links (`25`, `26`) on their pivots, then each rigid finger (`21`, `22`) over its crank's and link's
-   tips. **Jaws closed.**
+How it works: each finger hangs on **two sticks**, a crank and a rocker (parallel link) of the same length. Only one
+stick is driven: crank `23` sits on the gripper servo's horn. Crank `24` turns on a pin, driven by `23` through their
+teeth, so both jaws move together. The two rockers are **not** on the servo: each turns freely on its own pin, and only
+keeps its finger upright. Every pin is an M3 × 25 from the front, held at the front by the cover (`27`) and screwed into
+an insert in the palm behind.
 
-## Step 12: front cover and Fin Ray fingertips (27–29)
+![](img/a10_pivots_right.png)
+
+**Before you start:** the palm's 5 M3 inserts are in (Step 1): 1 for crank `24`'s pin, 2 at the top for the cover, and
+1 in the tip of each of the 2 round posts that stick forward at the palm's outer ends (the rockers turn on these posts).
+
+1. Hold the gripper servo at its build position (`build gripper`).
+2. Crank `23` through the palm's round hole onto the servo's horn: 4 × M3 × 6, pointing down and slightly inward.
+3. Crank `24` in front of its insert (the other side of the palm), its teeth in `23`'s: both cranks tilted inward by
+   the same small angle (7.6°). Hold it there.
+4. Rockers `25`, `26`: put each one's top hole over the end of its round post, so the hole sits in front of the post's
+   insert. They hang straight down, in front of the cranks.
+5. Front cover `27` over all of them: its 3 lower holes must line up with crank `24`'s hole and the two rockers' top
+   holes. 2 × M3 × 25 through the cover's top into the palm. Then **3 × M3 × 25** through those 3 lower holes: through
+   crank `24` into its insert, and through each rocker into its post's insert. **Snug, then a quarter turn back**:
+   the cranks and rockers must swing freely.
+6. **Fingers onto the crank and rocker tips.** Each rigid finger (`21`, `22`) joins one crank and one rocker: it is a
+   block with **2 slots open at the top**, the rear slot for the crank's tip and the front slot for the rocker's tip.
+
+   ![](img/a10_fingers_right.png)
+
+   - **Inserts first** (Step 1): each finger has 2 M3 inserts for its pins, melted into its **back face** (the side
+     toward the palm), flush.
+   - Close the jaws by hand. Push the finger **up** from below the cover, so the crank's tip drops into the rear slot
+     and the rocker's tip into the front slot. The crank and rocker hang parallel, their round tips level.
+   - Look through the 2 holes in the finger's **front face**: you should see the holes in the two tips behind them.
+     Wiggle until they line up.
+   - **2 × M3 × 25 per finger, from the front face**: the inner hole goes through the crank's tip, the outer hole
+     through the rocker's tip, and each screws into its insert at the back (the tip comes out 0.5 mm: normal). Use a
+     2.5 mm hex key.
+   - **Tighten firmly:** the finger is one solid block, so tightening does not squeeze the tips. They must still turn
+     freely. Open and close the jaws by hand: both fingers stay upright (parallel) and move smoothly.
+   - **Fingers printed before 2026-12-24:** the rear (crank) insert can go in from the back face as above, but the
+     front (rocker) insert's hole is inside the slot, where the iron can't reach. Reprint the two fingers (14 g each),
+     or for that pin use an **M3 × 30** with a washer and nut on the finger's back face (there is room behind the
+     fingers over the whole stroke).
+
+## Step 12: Fin Ray fingertips (28–29)
 
 ![](img/a11_cover_right.png)
 
-1. Front cover (`27`): 2 × M3 × 25 into the palm. Then the 3 pivot pins through the cover and the 4 finger pins through
-   the fingers: all M3 × 25, snug, then a quarter turn back if a joint binds.
-2. Slide each TPU Fin Ray fingertip (`28`, `29`) up onto its finger's tongue: 2 × M3 × 6 from the side, snug.
-3. Check with `watch gripper`: closing the jaws must make the number go down. Open and close by hand: no binding.
+1. Fin Ray fingertips (`28`, `29`, TPU): each rigid finger has a flat "stick" hanging below it, the **tongue**, with 2
+   M3 inserts melted into its **front face** (the side facing away from the palm, toward the camera; Step 1).
+
+   ![](img/a11_finray_right.png)
+
+   - Push the fingertip **up** over the tongue: the tongue goes into the slot in the tip's thick top end, all the way
+     until the tip's top touches the finger. TPU is grippy: wiggle it on, don't hammer.
+   - The tip's 2 holes on its front face now sit in front of the tongue's 2 inserts. If they don't line up, the tip is
+     not fully up, or it is on back to front (the straight gripping face must face the other finger).
+   - Put an **M3 × 6** into each hole and screw it into the insert with a 2.5 mm hex key. The head sinks into the TPU.
+   - **Snug only:** stop as soon as the head touches. Tighter just squashes the soft TPU and pulls the insert out.
+2. Check with `watch gripper`: closing the jaws must make the number go down. Open and close by hand: no binding.
 
 ## Step 13: wrist camera (30)
 

@@ -709,7 +709,10 @@ def camera_cradle():
                   + [xf(cyl(2.8, -9.01, -1.6), T(0, sy * 14.0, sz * 14.0) @ Ry(90)) for sy in (-1, 1) for sz in (-1, 1)]
                   + [box(-12.0, -1.6, lo, hi, -18.0, 18.0) for lo, hi in ((17.0, 20.4), (-20.4, -17.0))]
                   + [xf(cyl(CAM_TUBE_R, -20.4, 20.4), T(xp, 0, 0) @ Rx(-90)), box(xp, -11.99, -20.4, 20.4, -3.0, 3.0)])
-    cut = [box(-13.0, -8.0, -11.0, 11.0, -11.0, 11.0), box(-8.5, -1.6, -11.0, 11.0, 10.9, 19.0),
+    # 2026-12-24 (user: "there shouldn't be a bridge link on one side cause the plug socket is there for data cable", as on the
+    # SCARA cradle 2026-12-14): the plug cut sat in front of the back plate (x -8.5..-1.6), where there was nothing to cut, so the
+    # back plate stayed a closed frame. Now the window runs out through the free end (+z, away from the cover): inverted U.
+    cut = [box(-13.0, -8.0, -11.0, 11.0, -11.0, 11.0), box(-13.0, -1.6, -11.0, 11.0, 10.9, 19.0),
            xf(cyl(1.7, -21, 21, hole=True), T(xp, 0, 0) @ Rx(-90))]
     cut += [insert_cut((xp, sy * 20.4, 0.0), (0, -sy, 0), 'M3', length=5.7) for sy in (-1, 1)]   # M3 insert in each tube end
     cut += [xf(cyl(0.8, -13.0, -1.0, hole=True), T(0, sy * 14.0, sz * 14.0) @ Ry(90)) for sy in (-1, 1) for sz in (-1, 1)]
@@ -772,10 +775,14 @@ def gripper(F):
         tongue = bx(-3.0, 3.0, *sorted((s * 3.0, s * 17.0)), ZB - 10.0, ZB + 0.01)
         fg = union([blk, tongue]) - union(slots)
         fg = fg - union([screw_cut((XF[1], y, tz), (-1, 0, 0), 'M3', PIN) for y in (ty, qy)])
-        fg = fg - insert_cut((XC[0] - 0.5, ty, tz), (-1, 0, 0), 'M3', length=5.7) - insert_cut((XK[0] - 0.5, qy, tz), (-1, 0, 0), 'M3', length=5.7)
+        # 2026-12-24 (user: "there is not insert or anything? should i use nuts", then "the inserts is cleaner, 2 each"): the pin
+        # inserts were melted in from INSIDE the slots; the rocker's (front, 7 mm slot) could not be reached with an iron. Now
+        # both go in from the finger's BACK face (x -12 .. -6.3, flush): the M3 x 25 from the front ends 0.5 mm past the back,
+        # through the whole insert. Checked: nothing comes behind the fingers over the stroke.
+        fg = fg - union([insert_cut((XR[0], y, tz), (1, 0, 0), 'M3', length=5.7) for y in (ty, qy)])
         fs = [(s * 6.0, ZB - 5.0), (s * 14.0, ZB - 5.0)]
         fg = fg - union([insert_cut((3.0, y, z), (-1, 0, 0), 'M3', length=5.7) for y, z in fs])
-        put('finger_' + k, 'finger_' + k, fg, 'parallel finger (coupler): pins + tongue for the Fin Ray finger, 4 inserts')
+        put('finger_' + k, 'finger_' + k, fg, 'parallel finger (coupler): 2 pins (inserts from the back face) + tongue for the Fin Ray finger (2 inserts)')
         put('finger_' + k, 'finray_' + k, finray(s, fs), 'Fin Ray finger, TPU (95A), bright colour; slides on the tongue, 2 x M3 x 6 (heads sunk)')
     # front cover: front plate over the pivots + top bar back to the palm (2 x M3 x 25) + boss round crank_a's pin
     yl = (-(GP + GS + 6.0), GP + GS + 6.0)
@@ -792,7 +799,7 @@ def gripper(F):
     fast('SHCS', 'M3', 6, 2, 'wrist camera tilt lock (through the cheeks into the inserts in the cradle tube)')
     fast('insert', 'M3', 5.7, 2, 'wrist camera tilt lock (cradle tube ends)')
     fast('SHCS', 'M3', 25, 9, 'gripper pins (3 pivots, 4 finger pins) + front cover (2)')
-    fast('insert', 'M3', 5.7, 13, 'gripper: palm 5 (3 pivots + 2 cover), fingers 4 + 4 (Fin Ray tongues)')
+    fast('insert', 'M3', 5.7, 13, 'gripper: palm 5 (3 pivots + 2 cover), fingers 4 (pins, from the back face) + 4 (Fin Ray tongues)')
     fast('SHCS', 'M3', 6, 4, 'Fin Ray fingers onto the finger tongues (heads sunk in the TPU)')
     fast('SHCS', 'M3', 6, 4, 'crank_b to the gripper servo horn')
 

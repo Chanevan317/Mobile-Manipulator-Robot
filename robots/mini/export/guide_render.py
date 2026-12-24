@@ -117,9 +117,14 @@ class Scene:
         return self.cache[k]
 
     def shot(self, out, done=(), new=(), view=(35, 25), q=None, size=(1200, 900), fit='all', margin=0.12, label=None,
-             ghost=()):
-        """ghost: context parts drawn pale (e.g. the column when the torso goes on)"""
+             ghost=(), explode=None, labels=None):
+        """ghost: context parts drawn pale (e.g. the column when the torso goes on).
+        explode: {spec: (dx, dy, dz)} world offsets in metres (exploded views: parts pulled apart along their axis).
+        labels: {spec: text} written next to those parts (alternately above / below, with a leader line)."""
         q = q or {}; W = self.frames(q)
+        off = {}
+        for s_, d_ in (explode or {}).items():
+            for k in self.match([s_]): off[k] = np.asarray(d_, float)
         groups = [(k, 'ghost') for k in self.match(ghost)] + [(k, 'done') for k in self.match(done)] + [(k, 'new') for k in self.match(new)]
         seen = {}
         for k, g in groups: seen[k] = g                      # later groups win (new over done over ghost)
@@ -133,7 +138,7 @@ class Scene:
         n0 = 0
         for pid, (k, g) in enumerate(seen.items()):
             V, F = self.mesh(k); O = self.vis[k][0]; M = W[k[0]] @ O
-            Vw = V @ M[:3, :3].T + M[:3, 3]; Vc = Vw @ R.T
+            Vw = V @ M[:3, :3].T + M[:3, 3] + off.get(k, 0.0); Vc = Vw @ R.T
             if fit == 'all' and g != 'ghost' or fit == 'new' and g == 'new': fitpts.append(Vc)
             col = NEW if g == 'new' else next(c for p, c in COLOURS if fnmatch.fnmatch(k[1], p))
             if g == 'ghost': col = tuple(0.93 + 0.05 * c for c in col)
@@ -161,6 +166,31 @@ class Scene:
         e = cv2.dilate(e.astype(np.uint8), np.ones((2, 2), np.uint8)).astype(bool)
         img[e] = img[e] * 0.25
         img = cv2.resize((img * 255).astype(np.uint8), size, interpolation=cv2.INTER_AREA)
+        if labels:
+            px = lambda v: (int(((v[0] - ctr[0]) * scale + Wd / 2) / ss), int((Hd / 2 - (v[1] - ctr[1]) * scale) / ss))
+            items = []
+            for s_, txt in labels.items():
+                ks = [k for k in self.match([s_]) if k in seen]
+                if not ks: continue
+                pts = []
+                for k in ks:
+                    V, F = self.mesh(k); M = W[k[0]] @ self.vis[k][0]
+                    pts.append((V @ M[:3, :3].T + M[:3, 3] + off.get(k, 0.0)) @ R.T)
+                P_ = np.vstack(pts); items.append((P_[:, 0].mean(), P_, txt))
+            items.sort(key=lambda t: t[0])
+            for i, (_, P_, txt) in enumerate(items):
+                c = P_.mean(0); top = i % 2 == 0
+                ax_, ay_ = px(c)
+                ey = int((Hd / 2 - ((P_[:, 1].max() if top else P_[:, 1].min()) - ctr[1]) * scale) / ss) + (-14 if top else 14)
+                nl = txt.count('\n')
+                ty = min(max(ey + (-30 if top else 42), 26 + 22 * nl if top else 26), size[1] - 12 - (0 if top else 22 * nl))
+                cv2.line(img, (ax_, ay_), (ax_, ty + (8 if top else -28)), (60, 60, 60), 1, cv2.LINE_AA)
+                for j, ln in enumerate(txt.split('\n')):
+                    (tw, th), _ = cv2.getTextSize(ln, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 1)
+                    yy = ty + j * 22 - (22 * (txt.count('\n')) if top else 0)
+                    x0 = min(max(ax_ - tw // 2, 4), size[0] - tw - 4)
+                    cv2.rectangle(img, (x0 - 3, yy - th - 4), (x0 + tw + 3, yy + 5), (255, 255, 255), -1)
+                    cv2.putText(img, ln, (x0, yy), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (30, 30, 30), 1, cv2.LINE_AA)
         if label:
             cv2.putText(img, label, (24, 52), cv2.FONT_HERSHEY_SIMPLEX, 1.25, (40, 40, 40), 2, cv2.LINE_AA)
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)

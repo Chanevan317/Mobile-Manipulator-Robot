@@ -51,6 +51,14 @@ outside, so the bearing stops against it). Press on the outer ring only.
 |---|---|
 | ![](img/t4_hub.png) | ![](img/t4_hub_right.png) |
 
+The same parts pulled apart, in the order they sit on the hub. The **1 mm washer (`03`)** is easy to miss: it is hidden
+inside the block once built, between the gear and the inner bearing. Don't leave it out: without it the gear sits 1 mm
+off the small gear and rubs on the bearing's outer ring.
+
+| Left block | Right block |
+|---|---|
+| ![](img/t4_stack.png) | ![](img/t4_stack_right.png) |
+
 1. Power the servo and hold it at its build position (page 1):
    `python tools/servo_setup.py --port /dev/ttyACM0 build shoulder_pitch`.
 2. Drop the 40-tooth gear (`02`) into the gap between the ribs, keys lined up, with the 1 mm washer (`03`) on the

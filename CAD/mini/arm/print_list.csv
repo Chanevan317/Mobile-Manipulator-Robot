@@ -19,8 +19,8 @@ left_arm|right_arm/links/17_forearm_cheek_left.stl|_right.stl,forearm_cheek,fore
 left_arm|right_arm/links/18_wrist_block_left.stl|_right.stl,wrist_block,forearm_lower,1,2,28 x 29 x 43,12.6,16.0,layers normal to link y,"on the forearm-roll output horn (4 x M3 x 6, from inside the empty clamp) + wrist-pitch servo clamp"
 left_arm|right_arm/links/19_wrist_fork_left.stl|_right.stl,wrist_fork,wrist,1,2,90 x 67 x 36,30.8,39.0,layers normal to link x,fork on the wrist-pitch servo + wrist-pan servo clamp
 left_arm|right_arm/links/20_hand_left.stl|_right.stl,hand,hand,1,2,90 x 86 x 85,58.4,74.0,layers normal to link x,fork on the wrist-pan servo + gripper servo clamp + palm (pivot inserts)
-left_arm|right_arm/links/21_finger_a_left.stl|_right.stl,finger_a,finger_a,1,2,28 x 30 x 24,10.8,14.0,layers normal to link x,"parallel finger (coupler): pins + tongue for the Fin Ray finger, 4 inserts"
-left_arm|right_arm/links/22_finger_b_left.stl|_right.stl,finger_b,finger_b,1,2,28 x 30 x 24,10.8,14.0,layers normal to link x,"parallel finger (coupler): pins + tongue for the Fin Ray finger, 4 inserts"
+left_arm|right_arm/links/21_finger_a_left.stl|_right.stl,finger_a,finger_a,1,2,28 x 30 x 24,10.8,14.0,layers normal to link x,parallel finger (coupler): 2 pins (inserts from the back face) + tongue for the Fin Ray finger (2 inserts)
+left_arm|right_arm/links/22_finger_b_left.stl|_right.stl,finger_b,finger_b,1,2,28 x 30 x 24,10.8,14.0,layers normal to link x,parallel finger (coupler): 2 pins (inserts from the back face) + tongue for the Fin Ray finger (2 inserts)
 left_arm|right_arm/gears/23_crank_b_left.stl|_right.stl,crank_b,crank_b,1,2,52 x 25 x 16,6.4,8.0,layers normal to link x,"on the gripper servo horn (4 x M3 x 6): crank + 26 T m1 gear sector, 100 % infill"
 left_arm|right_arm/gears/24_crank_a_left.stl|_right.stl,crank_a,crank_a,1,2,52 x 21 x 7,4.4,6.0,layers normal to link x,"on an M3 x 25 pin: crank + 26 T m1 gear sector, 100 % infill"
 left_arm|right_arm/links/25_rocker_a_left.stl|_right.stl,rocker_a,rocker_a,1,2,48 x 12 x 6,3.2,4.0,layers normal to link x,"parallel link, 2 x M3 x 25 pins"
@@ -28,4 +28,4 @@ left_arm|right_arm/links/26_rocker_b_left.stl|_right.stl,rocker_b,rocker_b,1,2,4
 left_arm|right_arm/links/27_front_cover_left.stl|_right.stl,front_cover,hand,1,2,49 x 70 x 53,17.9,23.0,layers normal to link x,front plate for the pivot pins + top bar + the 2 cheeks of the wrist camera tilt
 left_arm|right_arm/links/28_finray_a_left.stl|_right.stl,finray_a,finger_a,1,2,52 x 18 x 22,6.8,9.0,layers normal to link x,"Fin Ray finger, TPU (95A), bright colour; slides on the tongue, 2 x M3 x 6 (heads sunk)"
 left_arm|right_arm/links/29_finray_b_left.stl|_right.stl,finray_b,finger_b,1,2,52 x 18 x 22,6.8,9.0,layers normal to link x,"Fin Ray finger, TPU (95A), bright colour; slides on the tongue, 2 x M3 x 6 (heads sunk)"
-left_arm|right_arm/camera/30_camera_cradle_left.stl|_right.stl,camera_cradle,hand,1,2,24 x 37 x 41,8.6,11.0,layers normal to link y,holds the 32 x 32 camera board; tilts on 2 x M3 x 6 into inserts in its tube ends
+left_arm|right_arm/camera/30_camera_cradle_left.stl|_right.stl,camera_cradle,hand,1,2,24 x 37 x 41,8.1,10.0,layers normal to link y,holds the 32 x 32 camera board; tilts on 2 x M3 x 6 into inserts in its tube ends

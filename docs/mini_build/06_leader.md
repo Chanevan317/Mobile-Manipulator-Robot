@@ -8,7 +8,7 @@ comfort results and the print list: [`CAD/mini/leader`](../../CAD/mini/leader/RE
 **Bought:** 14 × AS5600 boards (the common 23 × 23 mm module, magnet included; 16 with spares) + magnets 6 × 2.5 mm
 **diametric** if the boards come without, 1 Raspberry Pi Pico / Pico 2, 2 × TCA9548A,
 1 × AMS1117-3.3 module, a small perfboard, a 1.5 m micro-USB cable, 4-core cable ≤ 3.0 mm thick (about 4.5 m
-per arm), 50 M3 inserts (+ 12 for step 7), M3 screws (24 × 10, 10 × 20, 4 × 8, 8 × 16, 4 × 6), 42 × M2 × 6 (SO-100 case screws), 4 rubber
+per arm), 50 M3 inserts, M3 screws (24 × 10, 10 × 20, 4 × 8, 8 × 16, 4 × 6), 40 × M2 × 6 (SO-100 case screws), 4 rubber
 bands or O-rings (12–15 mm inside), a **750 mm 2020 extrusion** (stock length, no cutting), 4 cast-aluminium
 20-series L brackets (20 × 20 × 20), 6 × M5 × 10 + 6 drop-in T-nuts, 4 × M5 × 16 + 4 M5 nuts, 2 C-clamps (2–3 inch,
 opening deep enough for the desk + 14 mm, throat ≥ 50 mm). Maybe 28 × 4.7 kΩ resistors (only if step 2's check says so).
@@ -142,88 +142,42 @@ it always turns the other arm's switch off before reading. Each failed read is t
 stays stuck it frees it (9 clock pulses). A sensor that still fails sends −1 for that frame instead of an old number,
 and the error count is in every line.
 
-## Step 7: pedals, buttons and e-stop
+## Step 7: foot pedals and e-stop
 
-Design: `robots/mini/model/leader_controls.py` (checks: `python checks/check_leader_controls.py`). The sizes of the
-bought parts are **guesses** (sellers differ): when each part arrives, measure it, change the number at the top of
-`leader_controls.py` (`FS1`, `GX12`, `BTN`, `LED`, `BUZ`, `ESTOP`) and export again (`python export/export_leader.py`)
-**before** printing its part. The FS-1 pocket has 1 mm of room on each side.
+All bought ready-made: nothing to print or solder except the e-stop's 2 wires.
 
-**Bought:** 4 FS-1 foot switches (momentary, normally open), a GX12 5-pin socket + plug, 2 m of 6-core cable (a cut
-Ethernet cable works), 2 × 16 mm metal push buttons (momentary), 1 WS2812B LED on a small round board, 1 **passive**
-12 mm buzzer, a 22 × 30 mm piece of perfboard, 6 × 4.7 kΩ, 6 × 1 kΩ, 1 × 330 Ω, 6 × 100 nF, a 22 mm red mushroom e-stop
-(latching, twist to release) with 2 NC contact blocks, 2 × 1.5 m of 2-core 1.0 mm² cable, a WAGO 221-415, 12 stick-on
-rubber feet. Prints (`CAD/mini/leader/print_ready_stl/controls/`): 2 pedal modules, the bridge with its wiring box + lid,
-the e-stop box + its bottom. 12 more M3 inserts, 4 × M3 × 16, 8 × M3 × 6.
+**Bought:** 4 **USB foot pedals** of the plug-and-play "keyboard" type (one 3-pedal unit + one single pedal, or 4
+single pedals). Before buying, check that the pedal reports **press and release** (it acts like holding a key down),
+not one keystroke per press: HOLD and the lift work only while the pedal is held. A **22 mm red mushroom e-stop in its
+own box** (latching, twist to release) with **2 NC contacts** (if the box has only 1, buy one more NC contact block
+that clips on), and 2 × 1.5 m of 2-core 1.0 mm² cable.
 
-**What each control does**
+**What each pedal does**
 
-| Control | Where | Does |
+| Pedal | Foot | Does |
 |---|---|---|
-| HOLD pedal | left foot, outer | the follower stops copying while you hold it (move your arms freely, let go of the leader) |
-| EPISODE pedal | left foot, inner | tap: start a recording, tap again: save it. Hold 1 s: throw it away |
-| LIFT DOWN / LIFT UP | right foot, inner / outer | lift moves at a fixed speed while you hold the pedal |
-| REST button | case top, left | follower goes slowly to its rest pose |
-| HEAD button | case top, right | next head preset (looking at the table, at the hands, ahead) |
-| Status light | case top, middle | yellow = no program linked, green = linked, red = recording, blue = on hold, white = going to rest |
-| E-stop | desk, right | cuts the power to the follower's servos. Twist to release |
+| HOLD | left, outer | the follower stops copying while you hold it (let go of the leader, fix the scene). When you let go of the pedal, the follower only moves again once the leader is back near where it stopped (no jump) |
+| EPISODE | left, inner | tap: start a recording, tap again: save it. Hold 1 s: throw it away |
+| LIFT DOWN / LIFT UP | right, inner / outer | lift moves at a fixed speed while you hold the pedal |
 
-The program on the PC decides taps and long presses; the Pico only sends which inputs are pressed. If the stream
-stops for more than 0.2 s, the follower holds still. After HOLD, the follower only moves again once the leader is back
-near where it stopped (no jump).
+Rest pose, head presets and the status are on the PC keyboard and screen, between recordings.
 
-### Pedal tray
+**Pedals:**
+1. Plug the pedals into the PC's USB ports. Set them up with the pedal's own setup tool if it has one (any keys
+   work: the teleop program reads the pedal devices directly and stops them from typing into other windows).
+2. Put them on the floor in front of the desk where your feet are when you stand at the leader: HOLD and EPISODE for
+   the left foot, LIFT DOWN and LIFT UP for the right. Tape them down or put them on a rubber mat so they do not slide.
 
-![](img/l9_pedals.png)
-
-1. Inserts: 2 in each module's inner rib (the side toward the middle), 4 in the wiring box's corner posts.
-2. Bridge between the two modules: 2 × M3 × 16 through each flange into the inserts. Rubber feet in the 12 round
-   recesses underneath.
-3. Each FS-1 in its pocket, toes forward, its cable out of the heel end, over the back lip and along the channel
-   behind the pockets (zip-tie it to the 2 anchors) into the wiring box through the side holes.
-4. In the wiring box: every pedal's 2 wires: one to the WAGO (all 4 joined = **GND**), the other to its own core of the
-   6-core cable (solder + heat-shrink). The 6-core cable leaves at the front hole; zip-tie it to the anchor inside
-   so a pull does not reach the joints. Lid on: 4 × M3 × 6.
-5. Other end: the GX12 **plug**. Pins 1 HOLD, 2 EPISODE, 3 LIFT DOWN, 4 LIFT UP, 5 GND (the 6th core is a spare: cut it
-   short). Write the pin list on a label inside the wiring box.
-
-Put the tray on the floor in front of the desk where your feet are when you stand at the leader; move it until both
-feet find their pedals without looking (the ribs between the pockets tell your shoe where it is).
-
-### In the electronics case (do this together with step 6)
-
-![](img/l8_controls.png)
-
-1. **Top face:** the 2 buttons through their holes, nut inside (REST on the left side when you stand behind the case,
-   HEAD on the right). The LED board glued into the round pocket behind the small window, LED toward the window (white
-   PLA lets the light through). The buzzer glued into its pocket under the 3 sound holes.
-2. **Floor:** the GX12 socket through its hole (from below), nut inside, beside the USB hole.
-3. **Input board** on its pad on the floor, 2 more printed clips (as in step 6). For each of the 6 inputs:
-   - the switch wire (GX12 pin, or a button leg) → one end of a **1 kΩ** → the Pico pin;
-   - a **4.7 kΩ** from the switch wire to 3.3 V (the strip);
-   - a **100 nF** from the Pico pin to GND.
-   - Pico pins: **GP10** HOLD, **GP11** EPISODE, **GP12** LIFT DOWN, **GP13** LIFT UP, **GP14** REST, **GP15** HEAD.
-   - The other side of each button and GX12 pin 5 → GND.
-4. LED: 5 V (Pico VBUS) and GND, data from **GP16** through the **330 Ω**. Buzzer: one leg to **GP17**, the other to GND.
-5. Copy the new `main.py` onto the Pico. Type **I** and press each pedal and button: its name turns `[CAPITAL]` while
-   pressed. At power-up the Pico warns if any input already reads pressed (wiring mistake or a pedal stuck down).
-   **L 0 255 0** turns the light green, **B 200** beeps.
-
-### E-stop box (wire it with the power OFF and the supplies unplugged)
-
-![](img/l10_estop.png)
-
-1. 4 inserts in the box's corner posts. The e-stop through the top hole (the notch stops it turning), its 2 **NC**
-   blocks clipped on behind.
-2. Each follower supply's **+7.5 V** line goes through one NC block: cut the + wire between the supply and that arm's
-   servo board, bring both ends into the box through the 2 back holes, one end on each screw of the block. The GND
-   wires are not cut. Use 1.0 mm² wire (each arm can draw 6 A).
-3. Zip-tie both cables to the anchors on the bottom plate, then the bottom on: 4 × M3 × 6. Screw (or clamp) the ears
-   to the desk on your right, where your hand finds it without looking.
-4. Test: power on, press the mushroom: both servo boards must go dark. Twist to release: they come back. Test it at
+**E-stop (wire it with the power OFF and the supplies unplugged):**
+1. Each follower supply's **+7.5 V** line goes through one NC contact: cut the + wire between the supply and that arm's
+   servo board and put one end on each screw of the contact. The GND wires are not cut. Use 1.0 mm² wire (each arm can
+   draw 6 A).
+2. Put the box on the desk on your right, where your hand finds it without looking (screw or tape it down).
+3. Test: power on, press the mushroom: both servo boards must go dark. Twist to release: they come back. Test it at
    the start of every session.
 
-The e-stop does not go through the Pico or the PC on purpose: it works even when a program hangs.
+The e-stop does not go through the Pico or the PC on purpose: it works even when a program hangs. The PC side (reading
+the pedals, taps and holds, safe resume) is not written yet.
 
 ## How to use it
 

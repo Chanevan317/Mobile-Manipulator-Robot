@@ -9,7 +9,6 @@ import numpy as np
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 import leader_cad as L
-import leader_controls as LC
 import printable as PR
 from lib import xf, print_mesh, mesh_arrays, T, Rx, Ry, Rz
 from stlio import write_stl
@@ -31,10 +30,10 @@ NOTE = {
     'finger_a': 'fork (2 inserts) + handle bar (finger_b: thumb ring (inner bar); finger_a: 4-finger loop), front-plate side + return-band post',
     'finger_b': 'fork (2 inserts) + handle bar (finger_b: thumb ring (inner bar); finger_a: 4-finger loop), front-plate side + return-band post',
     'yoke': 'frame: both shoulder-pitch cups + bar + sleeve round the 2020 post (2 x M5 x 10 + drop-in T-nuts) + 4 inserts for the case; prints on its back',
-    'case': 'electronics case (Pico standoffs, module pads + clip bosses, 4 lid inserts, zip-tie bars; top: REST + HEAD buttons, LED window, buzzer holes; floor: GX12 pedal socket + input-board pad), 4 x M3 x 8 into the yoke; prints on its back wall',
+    'case': 'electronics case (Pico standoffs, module pads + clip bosses, 4 lid inserts, zip-tie bars), 4 x M3 x 8 into the yoke; prints on its back wall',
     'spacer': 'spacer between the gripper plates (2 per arm), on an M3 x 20',
     'case_lid': 'case lid, 4 x M3 x 6',
-    'case_clip': 'module clip (10): holds the TCA9548As (2 each), the AMS1117 (2), the power strip (2) and the input board (2) on their pads, 1 x M2 x 6 each',
+    'case_clip': 'module clip (8): holds the TCA9548As (2 each), the AMS1117 (2) and the power strip (2) on their pads, 1 x M2 x 6 each',
     'foot': 'foot plate (14 mm): post in a recess, 4 metal L brackets onto M5 nuts pressed in from below; tongue over the desk edge with 2 ribs; 2 C-clamps on the ears',
     'cap': 'encoder cap (14: 7 per arm): presses the AS5600 board into its pocket, 2 x M2 x 6; the cable leaves through a rim notch'}
 OVER = math.cos(math.radians(45.0))
@@ -80,23 +79,9 @@ def main():
             os.makedirs(os.path.dirname(path), exist_ok=True); write_stl(path, V, F)
         bb = pb.bounding_box(); size = [bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]]
         rows.append(dict(file=os.path.relpath(path, OUT).replace('_right.stl', '_<side>.stl').replace('right_arm', '<side>_arm'),
-                         part=nm, qty=4 if nm == 'spacer' else 2 if nm in ARM else 14 if nm == 'cap' else len(L.clip_spots()) + len(LC.input_clip_spots()) if nm == 'case_clip' else 1, size_mm=' x '.join(f'{v:.0f}' for v in size),
+                         part=nm, qty=4 if nm == 'spacer' else 2 if nm in ARM else 14 if nm == 'cap' else len(L.clip_spots()) if nm == 'case_clip' else 1, size_mm=' x '.join(f'{v:.0f}' for v in size),
                          fits_A1='yes' if max(size) <= 256 else 'NO', support_mm2=round(max(sup.values())), volume_cm3=round(s.volume() / 1000, 1),
                          material='PETG' if nm in GEARS else 'PLA+', watertight=pb.status().name == 'NoError', note=NOTE[nm]))
-    CN = {'pedal_tray_left': 'left-foot pedal module: HOLD (outer) + EPISODE (inner) pockets, ribs, cable channel, 2 inserts for the bridge, 4 rubber-foot recesses',
-          'pedal_tray_right': 'right-foot pedal module: LIFT DOWN (inner) + LIFT UP (outer) pockets (same as the left, mirrored layout)',
-          'pedal_bridge': 'bridge between the modules (2 x M3 x 16 into each) + the wiring box: 4 pedal cables in, the 6-core cable out to the case',
-          'pedal_box_lid': 'wiring box lid, 4 x M3 x 6',
-          'estop_box': 'e-stop box: 22 mm mushroom hole with the anti-turn notch on top, 2 cable holes at the back; prints upside down (top on the bed)',
-          'estop_lid': 'e-stop box bottom: 4 x M3 x 6, 2 zip-tie anchors (strain relief), 2 ears for wood screws / a clamp to the desk'}
-    for k, (nm, s) in enumerate(LC.parts().items()):
-        o, pb = on_bed(s)
-        V, F = print_mesh(pb); path = os.path.join(OUT, 'print_ready_stl', 'controls', f'{k + 1:02d}_{nm}.stl')
-        os.makedirs(os.path.dirname(path), exist_ok=True); write_stl(path, V, F)
-        bb = pb.bounding_box(); size = [bb[3] - bb[0], bb[4] - bb[1], bb[5] - bb[2]]
-        rows.append(dict(file=os.path.relpath(path, OUT), part=nm, qty=1, size_mm=' x '.join(f'{v:.0f}' for v in size),
-                         fits_A1='yes' if max(size[:2]) <= 256 and size[2] <= 256 else 'NO', support_mm2=round(o), volume_cm3=round(s.volume() / 1000, 1),
-                         material='PLA+', watertight=pb.status().name == 'NoError', note=CN[nm]))
     with open(os.path.join(OUT, 'print_list.csv'), 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     fast = [  # kind, size, length, per arm, station, where
@@ -106,7 +91,7 @@ def main():
         ('socket head', 'M3', 8, 0, 4, 'case onto the yoke (from inside the case)'),
         ('socket head', 'M3', 16, 4, 0, 'finger pins (crank / rocker tips), into the rear cheek inserts'),
         ('socket head', 'M3', 6, 0, 4, 'case lid'),
-        ('self-tapping (SO-100 servo case screw)', 'M2', 6, 14, 4 + 10, 'encoder caps (2 each, 7 per arm); Pico onto its 4 standoffs; 10 module clips'),
+        ('self-tapping (SO-100 servo case screw)', 'M2', 6, 14, 4 + 8, 'encoder caps (2 each, 7 per arm); Pico onto its 4 standoffs; 8 module clips'),
         ('socket head + drop-in T-nut', 'M5', 10, 0, 2 + 4, 'yoke clamp on the post (2, any height) + the 4 foot brackets onto the post (no tapping)'),
         ('socket head', 'M5', 16, 0, 4, 'foot brackets down into the plate (nut below)'),
         ('hex nut', 'M5', '-', 0, 4, 'pressed into the hex channels under the foot plate'),
@@ -122,26 +107,10 @@ def main():
         ('4-core cable, 26-28 AWG, outer dia <= 3.0 mm', '-', '~0.6 m avg', 7, 0, 'one per encoder, inside the link channels to the case (~4.5 m per arm)'),
         ('2020 extrusion, stock length (no cutting)', '-', L.POST_L, 0, 1, 'the post'),
         ('C-clamp, 2-3 inch, throat >= 50 mm', '-', '-', 0, 2, 'foot ears to the desk'),
-        # ---- controls (leader_controls.py; sizes ASSUMED: measure on arrival, change leader_controls.py, export again)
-        ('heat-set insert', 'M3', 5.7, 0, 4 + 4 + 4, 'controls: pedal modules 2 + 2 (bridge), wiring box 4, e-stop box 4'),
-        ('socket head', 'M3', 16, 0, 4, 'controls: bridge flanges into the pedal modules'),
-        ('socket head', 'M3', 6, 0, 8, 'controls: wiring box lid 4, e-stop box bottom 4'),
-        ('FS-1 momentary foot switch (normally open)', '100 x 66 x 33 ASSUMED', '-', 0, 4, 'HOLD, EPISODE, LIFT DOWN, LIFT UP; in the pedal tray (FS1 in leader_controls.py)'),
-        ('GX12 aviation connector, 5-pin, socket + plug pair', 'M12 x 1', '-', 0, 1, 'socket in the case floor, plug on the pedal cable'),
-        ('6-core cable, 24-26 AWG, dia <= 6 mm (or a cut Ethernet cable)', '-', '2 m', 0, 1, 'pedal wiring box -> GX12 plug at the case'),
-        ('16 mm metal momentary push button (normally open)', '16 mm hole', '-', 0, 2, 'REST + HEAD, case top'),
-        ('WS2812B LED on a round ~10 mm PCB', '-', '-', 0, 1, 'status light, glued behind the window in the case top'),
-        ('passive piezo buzzer 12 mm (not the active kind)', '12 x 9.5', '-', 0, 1, 'glued under the buzzer holes in the case top'),
-        ('perfboard (input board)', '22 x 30 (8 x 11 holes)', '-', 0, 1, 'case floor, 2 clips: 6 x (4.7 k pull-up, 1 k series, 100 nF), + 330 R for the LED data'),
-        ('resistor 4.7 k, 1/4 W', '-', '-', 0, 6, 'input board: pull-ups'),
-        ('resistor 1 k, 1/4 W', '-', '-', 0, 6, 'input board: in series with each input'),
-        ('resistor 330 R, 1/4 W', '-', '-', 0, 1, 'input board: in the LED data line'),
-        ('ceramic capacitor 100 nF', '-', '-', 0, 6, 'input board'),
-        ('22 mm latching mushroom e-stop (red, twist to release)', '40 mm head', '-', 0, 1, 'e-stop box on the desk'),
-        ('NC contact block for the e-stop (rated >= 10 A)', '-', '-', 0, 2, 'one per follower supply: cuts its 7.5 V line'),
-        ('2-core cable, 1.0 mm2 (18 AWG)', '-', '2 x 1.5 m', 0, 2, 'the 2 supplies 7.5 V + lines through the e-stop and back'),
-        ('WAGO 221-415 lever connector', '5-way', '-', 0, 1, 'common GND of the 4 pedals in the wiring box'),
-        ('stick-on rubber foot 10 mm', '-', '-', 0, 12, 'under the pedal tray (4 recesses per part)')]
+        # controls (leader_controls.py, 2026-12-24): all bought ready-made
+        ('USB foot pedal, HID keyboard type (plug and play), must report press AND release', 'one 3-pedal unit + 1 single, or 4 singles', '-', 0, 4, 'HOLD, EPISODE, LIFT DOWN, LIFT UP; into the PC (USB)'),
+        ('22 mm mushroom e-stop in its own box, latching (twist to release), 2 NC contacts (or 1 NC + an extra NC block)', '-', '-', 0, 1, 'on the desk: cuts the 7.5 V lines of both follower supplies'),
+        ('2-core cable, 1.0 mm2 (18 AWG)', '-', '2 x 1.5 m', 0, 2, 'each supply\'s 7.5 V + line through the e-stop and back')]
     with open(os.path.join(OUT, 'fasteners.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['item', 'size', 'length_mm', 'per_arm', 'station', 'total_two_arms', 'where'])
         for k, s_, l_, a, st, wh in fast: w.writerow([k, s_, l_, a, st, 2 * a + st, wh])

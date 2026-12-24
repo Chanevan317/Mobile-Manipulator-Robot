@@ -435,8 +435,10 @@ def board_socket(sy):                                  # follower dovetail profi
 # pointing down in the 13 mm channel between the shoulder block's webs), the cables drop through a floor SLOT under the
 # channel and leave under the torso's back (bench: to the adapter / PC; later: into the drag chain). The slot runs forward
 # under the board into the open front corner, so a board slides out with its cables still plugged in.
+# 2026-12-24 (user, with a slicer screenshot: "raise the wall of bottom of the opening up to half ... you can raise from the
+# back wall, it can be 40 mm"): the slot starts 40 mm from the back wall (was 15), still open to the front edge
 def board_slot(sy):
-    return box(0.015, TD + 0.02, *sorted((sy * 0.058, sy * 0.071)), TZ0 - 0.001, BRD_Z[0])
+    return box(0.040, TD + 0.02, *sorted((sy * 0.058, sy * 0.071)), TZ0 - 0.001, BRD_Z[0])
 for sy in (1, -1):
     shell = shell - board_slot(sy)
 for sy in (1, -1):
@@ -509,6 +511,15 @@ SIDECH = R.batch_boolean([R.batch_hull([box(_ci - 0.0037, _ci + 0.0001, *sorted(
                                         box(_ci - 0.0001, _ci + 0.0001, *sorted((sy * WIN_Y, sy * (TW - WT + 0.001))), ZSL, TZ1)])
                           for sy in (1, -1)], m3.OpType.Add) ^ torso_solid(RT)
 _sh = (shell + FRAME + ph + CHAMF + LIPW + SIDECH) - _hc - TEAR                 # v25: the holder's cut also opens the case-screw holes in the top wall
+# 2026-12-24 (user: "the socket of the waveshare plate on the torso, there is something before sliding that blocks it"): the
+# front-corner chamfers (CHAMF, SIDECH) and the front lip's ramp (LIPW) were added after the sockets were cut and filled
+# their front ends: the side plates' pegs hit 96 mm3 of wall in the last 8 mm before the front, the head plate's peg hit
+# the lip 5 mm into its slide. Cut the three sockets again through everything (grooves run along the print direction).
+_sh = _sh - board_socket(1) - board_socket(-1) - head_socket()
+# 2026-12-24 (user: "like the previous torso design, the opening for the cables for the waveshare control board should be
+# open and all the way to the border"): the v25 front lip (LIPW) had closed the floor slots' front 20 mm (x 65..85): cut
+# them again to the front edge, so the plugged cables slide out with the board
+_sh = _sh - board_slot(1) - board_slot(-1)
 printed(tor, 'shell', max(_sh.decompose(), key=lambda x: x.volume()))   # drop a 0.1 mm3 sliver left by the pan servo cut
 # servo boards (user 2026-12-18: one Waveshare board + its own supply PER ARM). v18 (user: "what about having them on the
 # torso wall inside? ... opening at left and right back for data cable and power cable"): each board on its SO-101

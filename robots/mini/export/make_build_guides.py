@@ -49,6 +49,8 @@ STEPS = {   # name: (scene, done, new, view, fit, margin, ghost, q)
     'a2_roll_servo': ('mini', TORSO + ROLL, ['left_shoulder:roll_servo', 'left_shoulder:pinion_roll'], FRONT_L, 'new', 1.2, [], None),
     'a3_upper_arm': ('mini', TORSO + ROLL2, UA, FRONT_L, 'new', 0.35, [], None),
     'a4_roll_pins': ('mini', TORSO + ROLL2 + UA, ['left_upper_arm:roll_pin_*'], (80, 10), 'new', 2.0, [], None),
+    'a4_pin_back': ('mini', TORSO + ROLL2 + UA, ['left_upper_arm:roll_pin_a'], (160, 15), 'new', 2.2, [], None),
+    'a4_pin_front': ('mini', TORSO + ROLL2 + UA, ['left_upper_arm:roll_pin_b'], (20, 15), 'new', 2.2, [], None),
     'a5_elbow': ('mini', TORSO + ROLL2 + UA2, FA, (70, 10), 'new', 0.35, [], None),
     'a6_forearm_roll': ('mini', ROLL2 + UA2 + FA, ['left_forearm:forearm_roll_servo'], FRONT_L, 'new', 1.5, [], None),
     'a7_wrist_block': ('mini', ROLL2 + UA2 + FA + ['left_forearm:forearm_roll_servo'], WB, FRONT_L, 'new', 1.2, [], None),
@@ -71,12 +73,45 @@ STEPS = {   # name: (scene, done, new, view, fit, margin, ghost, q)
     'l4_gripper': ('leader', ['leader_left_wrist:*'], ['leader_left_hand:*', 'leader_left_crank_*:*', 'leader_left_rocker_*:*'], (30, 15), 'new', 0.5, [], None),
     'l5_handle': ('leader', ['leader_left_wrist:*', 'leader_left_hand:*', 'leader_left_crank_*:*', 'leader_left_rocker_*:*'], ['leader_left_finger_*:*'], (30, -35), 'new', 0.2, [], None),
     'l6_case': ('leader', ['leader_torso:yoke*', 'leader_torso:case_[0-9]*', 'leader_torso:cap*'], ['leader_torso:pico*', 'leader_torso:tca*', 'leader_torso:ams*', 'leader_torso:power*', 'leader_torso:case_cables*', 'leader_torso:usb_plug*', 'leader_torso:case_clip_[0-9]_*'], (20, 8), 'new', 0.25, [], None),
-    'l8_controls': ('leader', ['leader_torso:yoke*', 'leader_torso:case_[0-9]*', 'leader_torso:pico*', 'leader_torso:usb_plug*'],
-                    ['leader_torso:button_*', 'leader_torso:status_led*', 'leader_torso:buzzer*', 'leader_torso:gx12*', 'leader_torso:input_board*', 'leader_torso:case_clip_in*'], (-25, 40), 'new', 0.25, [], None),
-    'l9_pedals': ('leader', ['leader_torso:pedal_tray*', 'leader_torso:pedal_bridge*'], ['leader_torso:pedal_box_lid*', 'leader_torso:pedal_hold*', 'leader_torso:pedal_episode*', 'leader_torso:pedal_lift*'], (-35, 35), 'new', 0.08, [], None),
-    'l10_estop': ('leader', [], ['leader_torso:desk_estop*'], (-35, 25), 'new', 0.5, [], None),
     'l7_done': ('leader', ['leader_torso:*', 'leader_left_*:*', 'leader_right_*:*'], [], (40, 15), 'all', 0.05, [], None),
 }
+
+# exploded views (2026-12-24, user: "why aren't the washers in the guides"): the 1 mm gear washers sit hidden inside the
+# block, so each gear stack is also drawn pulled apart along its axis (y), parts labelled in order.
+# name: (parts, view, {spec: y offset m}, {spec: label})
+EXPLODED = {
+    't4_stack': (['torso:bearing_6808_0_*', 'torso:gear20_0'] + SH[4:], (25, 18),
+                 {'torso:bearing_6808_0_5*': -0.030, 'left_shoulder:hub_ring_shoulder': -0.060, 'left_shoulder:gear_washer_shoulder': -0.014,
+                  'torso:bearing_6808_0_7*': 0.016, 'left_shoulder:shoulder_hub': 0.050, 'torso:gear20_0': 0.0},
+                 {'left_shoulder:hub_ring_shoulder': '05 hub ring\n(inside)', 'torso:bearing_6808_0_5*': 'inner\n6808',
+                  'left_shoulder:gear_washer_shoulder': '03 washer 1 mm', 'left_shoulder:gear40_shoulder': '02 gear 40 T',
+                  'torso:bearing_6808_0_7*': 'outer\n6808', 'left_shoulder:shoulder_hub': '04 hub\n(from outside)',
+                  'torso:gear20_0': '01 pinion'}),
+    'a5_stack': (['left_upper_arm:bearing_6808_*'] + FA, (25, 18),
+                 {'left_forearm:forearm': -0.065, 'left_upper_arm:bearing_6808_-*': -0.030, 'left_forearm:gear_washer_elbow': -0.014,
+                  'left_upper_arm:bearing_6808_7': 0.016, 'left_forearm:elbow_washer': 0.032, 'left_forearm:forearm_cheek': 0.052},
+                 {'left_forearm:forearm': '15 forearm hub\n(from inside)', 'left_upper_arm:bearing_6808_-*': 'inner\n6808',
+                  'left_forearm:gear_washer_elbow': '14 washer 1 mm', 'left_forearm:gear40_elbow': '13 gear 40 T',
+                  'left_upper_arm:bearing_6808_7': 'outer\n6808', 'left_forearm:elbow_washer': '16 washer 2 mm',
+                  'left_forearm:forearm_cheek': '17 cheek\n(outside)'}),
+    # fingers on the crank / link tips (2026-12-24, user: "how do i screw the gripper servo sticks and the gripper"): fingers
+    # pulled 25 mm down off the tips
+    # pivots (2026-12-24, user: "the rockers a and b, as well as the rockers attached to the servo"): crank_a, the rockers and
+    # the cover pulled forward (+x) off the palm, in the order they go on
+    'a10_pivots': ((['left_hand:hand', 'left_hand:gripper_servo', 'left_crank_b:*'], ['left_crank_a:*', 'left_rocker_*:*', 'left_hand:front_cover']), (62, 8),
+                   {'left_crank_a:*': (0.016, 0, 0), 'left_rocker_*:*': (0.034, 0, 0), 'left_hand:front_cover': (0.075, 0, 0)},
+                   {'left_crank_a:*': '24 crank (dark: 23 on the horn)',
+                    'left_rocker_a:*': '25/26\nrockers', 'left_hand:front_cover': '27 cover'}),
+    'a10_fingers': ((['left_crank_*:*', 'left_rocker_*:*', 'left_hand:gripper_servo'], ['left_finger_a:finger_a', 'left_finger_b:finger_b']), (30, 28),
+                    {'left_finger_a:finger_a': (0, 0, -0.028), 'left_finger_b:finger_b': (0, 0, -0.028)},
+                    {'left_crank_b:*': '23 crank on the servo', 'left_rocker_b:*': '25/26 link', 'left_finger_a:finger_a': '21/22 finger', 'left_finger_b:finger_b': '21/22 finger'}),
+    # Fin Ray tips (2026-12-24, user: "how do i screw the fingers on those sticks?"): each tip pulled 30 mm down off its tongue
+    'a11_finray': (['left_finger_a:*', 'left_finger_b:*'], (25, 12),
+                   {'left_finger_*:finray_*': (0, 0, -0.030)},
+                   {'left_finger_a:finger_a': '21/22 finger: tongue,\n2 inserts in its front face', 'left_finger_b:finray_b': '28/29 Fin Ray tip (TPU)\nslides UP onto the tongue',
+                    'left_finger_a:finray_a': '2 x M3 x 6 from the front\n(holes in the tip\'s front face)'}),
+}
+
 
 def _right(L):
     """the same part list on the robot's right side (torso shoulder block parts _0 -> _1, arm links left_ -> right_)"""
@@ -92,6 +127,11 @@ def _right(L):
 for _n in [n for n in STEPS if n.startswith('a') or n in ('t1_block', 't2_bearings', 't3_servo', 't4_hub', 't5_ring')]:
     sc, done, new, view, fit, m, ghost, q = STEPS[_n]
     STEPS[_n + '_right'] = (sc, _right(done), _right(new), (-view[0], view[1]), fit, m, ghost, q)
+
+for _n in list(EXPLODED):
+    parts, view, ex, lab = EXPLODED[_n]
+    EXPLODED[_n + '_right'] = ((_right(parts[0]), _right(parts[1])) if isinstance(parts, tuple) else _right(parts), (-view[0], view[1]), {_right([k])[0]: (-v if isinstance(v, float) else (v[0], -v[1], v[2])) for k, v in ex.items()},
+                               {_right([k])[0]: v for k, v in lab.items()})
 
 DOCS = os.path.join(HERE, '..', '..', 'docs', 'mini_build')
 SIDE_L = 'This page is for the **left** arm (the robot\'s own left: stand behind the robot, facing where it faces). Use the parts\nin `CAD/mini/arm/print_ready_stl/left_arm/`. Building the right arm? Go to [3b. Right arm](03_arm_right.md).'
@@ -114,8 +154,14 @@ if __name__ == '__main__':
     if sys.argv[1:] == ['--pages']:
         write_right_page(); sys.exit()
     scenes = {'mini': Scene('mini.urdf'), 'leader': Scene('leader.urdf')}
-    want = sys.argv[1:] or list(STEPS)
+    want = sys.argv[1:] or list(STEPS) + list(EXPLODED)
     for n in want:
+        if n in EXPLODED:
+            parts, view, ex, lab = EXPLODED[n]
+            done_, new_ = parts if isinstance(parts, tuple) else ([], parts)
+            print(scenes['mini'].shot(os.path.join(OUT, n + '.png'), done=done_, new=new_, view=view, fit='all', margin=0.16,
+                                      explode={k: ((0, v, 0) if isinstance(v, float) else v) for k, v in ex.items()}, labels=lab, size=(1000, 750), ghost=[]))
+            continue
         sc, done, new, view, fit, m, ghost, q = STEPS[n]
         p = scenes[sc].shot(os.path.join(OUT, n + '.png'), done=NOCAB(done) if n != 'a13_cables' else done, new=new,
                             view=view, fit=fit, margin=m, ghost=ghost, q=q, size=(1000, 750))

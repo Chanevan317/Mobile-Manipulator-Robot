@@ -1,10 +1,11 @@
 # Pedals and buttons for the mini leader: proposal (2026-12-22)
 
-Status: **decided and designed (2026-12-23).** The user chose every recommendation below: 4 FS-1 pedals on a printed
-tray, the mushroom e-stop box, REST + HEAD buttons, the status light and the buzzer, head presets. Design:
-`robots/mini/model/leader_controls.py`; build + wiring: `docs/mini_build/06_leader.md` step 7; Pico program updated.
-Not written yet: the PC side (teleop program: taps / long presses, light colours, safe resume). The bought-part sizes are
-guesses: measure each part when it arrives.
+Status: **decided (2026-12-24): all bought ready-made.** First design (2026-12-23: FS-1 pedals on a printed tray, GX12
+into the case, case buttons / light / buzzer, printed e-stop box) was dropped by the user as too many parts to buy (in
+git 4b3e098). Now: 4 **USB foot pedals** (keyboard type, into the PC; HOLD, EPISODE | LIFT DOWN, LIFT UP) and a **boxed
+22 mm e-stop** with 2 NC contacts cutting both 7.5 V supply lines. Rest / head presets / status on the PC keyboard and
+screen. Build: `docs/mini_build/06_leader.md` step 7. Still to write: the PC side (read the pedals, taps / holds, safe
+resume). The text below is the original proposal, kept for the reasons.
 
 ## 1. What the operator must do while teleoperating
 

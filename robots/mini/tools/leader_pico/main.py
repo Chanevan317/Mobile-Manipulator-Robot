@@ -6,28 +6,14 @@
 # program turns the other switch fully off before it uses one (else two encoders answer at once and the reads clash).
 #
 # Commands (type a line, Enter):
-#   S        stream: one line per frame  "A <ms> <14 angles 0..4095, -1 = read failed> <error count since start> <buttons>"
-#            buttons = bit mask, 1 = pressed (debounced 20 ms): 1 HOLD, 2 EPISODE, 4 LIFT DOWN, 8 LIFT UP (pedals),
-#            16 REST, 32 HEAD (case buttons). Taps / long presses are worked out on the PC.
+#   S        stream: one line per frame  "A <ms> <14 angles 0..4095, -1 = read failed> <error count since start>"
 #   X        stop streaming
 #   T [n]    bus test, n frames (default 1000): per encoder errors, magnet status, noise; prints PASS / CHECK
 #   F <hz>   I2C speed (default 100000; try 50000 if the test shows errors)
 #   R <hz>   stream rate in frames/s (default 60; 0 = as fast as possible)
 #   P        I2C scan of every switch channel
-#   L r g b  status light colour, 0..255 each (shown at most 1/4 bright). The light turns YELLOW by itself whenever
-#            no stream is running (the PC sets green / red / blue / white while it is linked)
-#   B ms [hz] beep (buzzer, does not stop the stream; default 2000 Hz)
-#   I        input check: prints each pedal / button, pressed or not (press them one by one)
-#
-# Controls (2026-12-23, docs/mini_build/06_leader.md): GP10..GP15 = HOLD, EPISODE, LIFT DOWN, LIFT UP, REST, HEAD, each
-# switch to GND (pressed = 0) through the input board (4.7 k pull-up, 1 k series, 100 nF); GP16 = WS2812 data (330 R);
-# GP17 = passive buzzer. The e-stop is NOT read here: it cuts the follower's servo power by itself.
 import sys, time, select
-from machine import I2C, Pin, PWM
-try:
-    import neopixel
-except ImportError:
-    neopixel = None
+from machine import I2C, Pin
 
 SDA, SCL = 4, 5
 MUX = (0x70, 0x71)
@@ -36,24 +22,12 @@ ENC = 0x36
 RAW_ANGLE, STATUS = 0x0C, 0x0B
 NAMES = ('shoulder_pitch', 'shoulder_roll', 'elbow_pitch', 'forearm_roll', 'wrist_pitch', 'wrist_pan', 'gripper')
 RETRIES = 2
-IN_PINS = (10, 11, 12, 13, 14, 15)
-IN_NAMES = ('HOLD pedal', 'EPISODE pedal', 'LIFT DOWN pedal', 'LIFT UP pedal', 'REST button', 'HEAD button')
-DEBOUNCE_MS = 20
-LED_PIN, BUZ_PIN = 16, 17
-LED_MAX = 64                # 1/4 brightness: a bare WS2812 at full white is blinding (and draws 60 mA)
 
 freq = 100000
 rate = 60
 i2c = None
 cur = [None, None]          # channel byte currently set on each switch (None = unknown)
 errors = 0
-inputs = [Pin(p, Pin.IN, Pin.PULL_UP) for p in IN_PINS]
-btn_state = 0               # debounced mask
-btn_raw = 0; btn_since = 0
-led = neopixel.NeoPixel(Pin(LED_PIN), 1) if neopixel else None
-led_rgb = None
-buz = PWM(Pin(BUZ_PIN)); buz.duty_u16(0)
-beep_end = None
 
 
 def bus_reset():
@@ -97,57 +71,6 @@ def angle(arm, ch):
 
 def frame():
     return [angle(a, c) for a in (0, 1) for c in range(NCH)]
-
-
-def read_buttons():
-    """debounced bit mask: a change counts once it has held for DEBOUNCE_MS"""
-    global btn_state, btn_raw, btn_since
-    raw = 0
-    for k, p in enumerate(inputs):
-        if p.value() == 0: raw |= 1 << k
-    now = time.ticks_ms()
-    if raw != btn_raw: btn_raw = raw; btn_since = now
-    elif raw != btn_state and time.ticks_diff(now, btn_since) >= DEBOUNCE_MS: btn_state = raw
-    return btn_state
-
-
-def set_led(r, g, b):
-    global led_rgb
-    c = tuple(min(max(int(v), 0), 255) * LED_MAX // 255 for v in (r, g, b))
-    if led and c != led_rgb:
-        led[0] = c; led.write(); led_rgb = c
-
-
-def beep(ms, hz=2000):
-    global beep_end
-    buz.freq(max(int(hz), 50)); buz.duty_u16(32768); beep_end = time.ticks_add(time.ticks_ms(), int(ms))
-
-
-def beep_tick():
-    global beep_end
-    if beep_end is not None and time.ticks_diff(time.ticks_ms(), beep_end) >= 0:
-        buz.duty_u16(0); beep_end = None
-
-
-def input_check():
-    """print each input until a key is typed: press the pedals / buttons one by one"""
-    poll = select.poll(); poll.register(sys.stdin, select.POLLIN)
-    print('press each pedal / button; any key + Enter to stop')
-    last = None
-    while not poll.poll(0):
-        m = read_buttons()
-        if m != last:
-            print('  '.join(('[%s]' % n) if m & (1 << k) else n.lower() for k, n in enumerate(IN_NAMES)))
-            last = m
-        time.sleep_ms(5)
-    sys.stdin.readline()
-
-
-def stuck_check():
-    """at power-up nothing should be pressed: a 0 here = a pedal held down, a short or a wire to GND"""
-    time.sleep_ms(50)
-    for k, p in enumerate(inputs):
-        if p.value() == 0: print('WARNING: %s reads PRESSED at start (held down, shorted, or the GX12 / input board wired wrong)' % IN_NAMES[k])
 
 
 def scan():
@@ -200,8 +123,6 @@ def main():
         except OSError: pass
     poll = select.poll(); poll.register(sys.stdin, select.POLLIN)
     streaming = False; nxt = time.ticks_ms(); line = ''
-    stuck_check()
-    set_led(255, 200, 0); beep(80)
     print('mini leader ready (H for help)')
     while True:
         if poll.poll(0):
@@ -217,21 +138,16 @@ def main():
                     elif c == 'F': freq = int(cmd[1]); bus_reset(); print('I2C', freq, 'Hz')
                     elif c == 'R': rate = int(cmd[1]); print('rate', rate)
                     elif c == 'P': streaming = False; scan()
-                    elif c == 'L': set_led(int(cmd[1]), int(cmd[2]), int(cmd[3]))
-                    elif c == 'B': beep(int(cmd[1]), int(cmd[2]) if len(cmd) > 2 else 2000)
-                    elif c == 'I': streaming = False; input_check()
-                    else: print('S stream, X stop, T [n] test, F <hz> I2C speed, R <fps> rate, P scan, L r g b light, B ms [hz] beep, I inputs')
-                    if c in ('X', 'T', 'P', 'I'): set_led(255, 200, 0)               # not streaming: yellow
+                    else: print('S stream, X stop, T [n] test, F <hz> I2C speed, R <fps> rate, P scan')
                 except Exception as ex:
                     print('error:', ex)
             else:
                 line += ch
-        read_buttons(); beep_tick()
         if streaming and (rate == 0 or time.ticks_diff(time.ticks_ms(), nxt) >= 0):
             if rate: nxt = time.ticks_add(nxt, 1000 // rate)
             if rate and time.ticks_diff(time.ticks_ms(), nxt) > 100: nxt = time.ticks_ms()   # fell behind: resync
             v = frame()
-            print('A', time.ticks_ms(), ' '.join(str(x) for x in v), errors, read_buttons())
+            print('A', time.ticks_ms(), ' '.join(str(x) for x in v), errors)
 
 
 main()

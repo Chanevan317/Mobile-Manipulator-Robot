@@ -79,6 +79,7 @@ Run every script from this folder, with its folder in the path: `python checks/c
 |---|---|
 | `model/build_mini.py` | builds the robot: writes `mini.urdf` and `meshes/` (about 1 min) |
 | `tools/servo_setup.py` | bench tool for the build: servo IDs, build positions for meshing gears, live position check |
+| `export/roll_pin_section.py` | cut-away picture of the shoulder-roll bearings and roll pins for the arm guide (step 5) |
 | `export/guide_render.py`, `export/make_build_guides.py` | step pictures of the build guides (from `mini.urdf` / `leader.urdf`, about 15 s) |
 | `sim/view_mini.py [--demo] [--stand]` | opens it in Isaac Sim (fixed base, a set pose; `--demo`: both arms move in a loop, gripper opening / closing; `--stand`: on the bench stand without the EasyMech) |
 | `sim/handover_demo.py [--headless] [--cycles N]` | Isaac Sim loop: a chocolate bar (SimReady, 90 g) stands on the real table; one arm picks it, hands it to the other in the air, which stands it upright on its own side; next cycle the other way. Both arms move at the same time. Prints `RESULT cycle N ... OK` (~9.5 s per cycle, ~19 s for a full loop; `MINI_SPEED` = fraction of the servo speed limit, default 0.8; IK planning in worker processes, `sim/mini_plan.py`) |
@@ -96,6 +97,7 @@ Run every script from this folder, with its folder in the path: `python checks/c
 | `model/head_cad.py` | the head's printable parts (neck, camera fork); run alone: tilt sweep |
 | `export/export_head.py` | head print files, lists, picture -> `CAD/mini/head/` |
 | `checks/check_head.py [n]` | head against the column / carriage / drag chain (pan x tilt x lift), and arms against the head |
+| `checks/check_board_slide.py` | each Waveshare plate (2 side walls + head board on the floor) slides out of its torso socket to the front without hitting the shell |
 | `checks/fea_head.py [h_mm]` | voxel FEA of the camera fork and the neck (PLA+) |
 | `model/arm_cad.py` | the arm's printable parts (mm, in the URDF's link frames); `model/build_mini.py` uses them |
 | `export/export_arm.py` | print files, assembly, lists and picture -> `CAD/mini/arm/` |
@@ -112,8 +114,7 @@ Run every script from this folder, with its folder in the path: `python checks/c
 | `checks/printable.py` | slicer-like layer check used by `checks/check_print.py` and the leader export: support area, islands (layers starting on air), 45 deg keels |
 | **Leader** | |
 | `model/leader_cad.py` | the leader arms' printable parts (v2: AS5600 knuckles, box-beam links, support-free), the station (2020 post, printed foot plate, yoke, case) |
-| `model/leader_controls.py` | leader controls: pedal tray (4 FS-1), e-stop box, the case's buttons / light / buzzer / GX12 socket / input board (bought-part sizes at the top) |
-| `checks/check_leader_controls.py` | controls: support-free prints, the case parts vs the case modules, pedals in their pockets, e-stop fits |
+| `model/leader_controls.py` | leader controls, look only (4 USB pedals on the floor, boxed e-stop on the desk) for the pictures and Isaac |
 | `model/build_leader.py` | writes `leader.urdf` + `meshes/leader/` from `model/leader_cad.py` |
 | `export/export_leader.py` | leader print files, lists, picture -> `CAD/mini/leader/` |
 | `sim/view_leader.py` | opens the leader in Isaac Sim |
