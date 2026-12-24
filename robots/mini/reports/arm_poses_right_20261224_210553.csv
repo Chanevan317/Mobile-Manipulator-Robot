@@ -1,0 +1,15 @@
+pose,name,joint,servo_id,want_deg,got_deg,err_deg,goal_ticks,read_ticks,load_pct,temp_c
+0,hang (zero pose),up,1,0.0,0.18,0.18,760,764,4.0,31
+0,hang (zero pose),out,2,0.0,0.04,0.04,1138,1139,0.0,29
+0,hang (zero pose),bend,3,0.0,-0.04,-0.04,3300,3301,0.0,28
+0,hang (zero pose),froll,4,0.0,0.09,0.09,2048,2049,0.0,29
+0,hang (zero pose),wpitch,5,0.0,0.0,0.0,2048,2048,0.0,29
+0,hang (zero pose),wpan,6,0.0,0.44,0.44,2048,2053,4.8,28
+0,hang (zero pose),grip,7,0.0,0.26,0.26,2321,2318,-3.2,30
+-1,hang (zero pose),up,1,0.0,0.18,0.18,760,764,4.0,31
+-1,hang (zero pose),out,2,0.0,0.04,0.04,1138,1139,0.0,29
+-1,hang (zero pose),bend,3,0.0,-0.04,-0.04,3300,3301,0.0,28
+-1,hang (zero pose),froll,4,0.0,0.09,0.09,2048,2049,0.0,29
+-1,hang (zero pose),wpitch,5,0.0,0.0,0.0,2048,2048,0.0,29
+-1,hang (zero pose),wpan,6,0.0,0.44,0.44,2048,2053,4.8,28
+-1,hang (zero pose),grip,7,0.0,0.26,0.26,2321,2318,-3.2,30

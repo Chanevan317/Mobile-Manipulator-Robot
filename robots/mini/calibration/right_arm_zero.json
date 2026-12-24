@@ -1,0 +1,50 @@
+{
+ "arm": "right",
+ "recorded": "2026-12-24 20:21:42",
+ "pose": "rest position (user: \"the arm is at rest position\")",
+ "supply_v": 5.4,
+ "joints": {
+  "up": {
+   "id": 1,
+   "zero_ticks": 120,
+   "spread": 0,
+   "torque_on": 0
+  },
+  "out": {
+   "id": 2,
+   "zero_ticks": 409,
+   "spread": 0,
+   "torque_on": 0
+  },
+  "bend": {
+   "id": 3,
+   "zero_ticks": 3087,
+   "spread": 0,
+   "torque_on": 0
+  },
+  "froll": {
+   "id": 4,
+   "zero_ticks": 3982,
+   "spread": 0,
+   "torque_on": 0
+  },
+  "wpitch": {
+   "id": 5,
+   "zero_ticks": 1240,
+   "spread": 0,
+   "torque_on": 0
+  },
+  "wpan": {
+   "id": 6,
+   "zero_ticks": 461,
+   "spread": 0,
+   "torque_on": 0
+  },
+  "grip": {
+   "id": 7,
+   "zero_ticks": 2688,
+   "spread": 0,
+   "torque_on": 0
+  }
+ }
+}

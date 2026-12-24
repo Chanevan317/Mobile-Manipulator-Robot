@@ -1,0 +1,87 @@
+{
+ "arm": "right",
+ "recorded": "2026-12-24 20:36:30",
+ "method": "zero pose held by hand; offsets written to register 31 (reading = raw - offset)",
+ "joints": {
+  "up": {
+   "id": 1,
+   "raw_zero": 139,
+   "offset": -621,
+   "zero_ticks": 760,
+   "sign": 1
+  },
+  "out": {
+   "id": 2,
+   "raw_zero": 529,
+   "offset": -609,
+   "zero_ticks": 1138,
+   "sign": 1
+  },
+  "bend": {
+   "id": 3,
+   "raw_zero": 3186,
+   "offset": -114,
+   "zero_ticks": 3300,
+   "sign": -1
+  },
+  "froll": {
+   "id": 4,
+   "raw_zero": 1922,
+   "offset": -126,
+   "zero_ticks": 2048,
+   "sign": 1
+  },
+  "wpitch": {
+   "id": 5,
+   "raw_zero": 1231,
+   "offset": -817,
+   "zero_ticks": 2048,
+   "sign": 1
+  },
+  "wpan": {
+   "id": 6,
+   "raw_zero": 378,
+   "offset": -1670,
+   "zero_ticks": 2048,
+   "sign": 1
+  },
+  "grip": {
+   "id": 7,
+   "raw_zero": 2686,
+   "offset": 365,
+   "zero_ticks": 2321,
+   "sign": -1
+  }
+ },
+ "ranges_seen_by_hand_deg": {
+  "up": [
+   -30,
+   70
+  ],
+  "out": [
+   -23,
+   100
+  ],
+  "bend": [
+   -70,
+   112
+  ],
+  "froll": [
+   -20,
+   20
+  ],
+  "wpitch": [
+   -106,
+   115
+  ],
+  "grip": [
+   0,
+   56
+  ]
+ },
+ "rezeroed": {
+  "wpitch": "2026-12-24 20:59",
+  "wpan": "2026-12-24 20:59 (refitted: the wrist pan was on the wrong way round)",
+  "froll": "2026-12-24 21:00 (wrist block turned 180 deg on the roll horn when the wrist was refitted)"
+ }
+}

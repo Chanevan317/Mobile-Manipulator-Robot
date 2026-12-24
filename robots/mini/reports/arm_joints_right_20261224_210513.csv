@@ -1,0 +1,22 @@
+pose,name,joint,servo_id,want_deg,got_deg,err_deg,goal_ticks,read_ticks,load_pct,temp_c
+0,gripper +40,up,1,0.0,0.09,0.09,760,762,2.4,31
+0,gripper +40,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+0,gripper +40,bend,3,0.0,0.13,0.13,3300,3297,-3.2,28
+0,gripper +40,froll,4,0.0,0.09,0.09,2048,2049,0.0,29
+0,gripper +40,wpitch,5,0.0,0.18,0.18,2048,2050,2.4,29
+0,gripper +40,wpan,6,0.0,0.44,0.44,2048,2053,4.8,29
+0,gripper +40,grip,7,40,39.73,-0.27,1866,1869,3.2,30
+1,gripper back to 0,up,1,0.0,0.09,0.09,760,762,2.4,31
+1,gripper back to 0,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+1,gripper back to 0,bend,3,0.0,0.13,0.13,3300,3297,-3.2,28
+1,gripper back to 0,froll,4,0.0,0.09,0.09,2048,2049,0.0,29
+1,gripper back to 0,wpitch,5,0.0,0.18,0.18,2048,2050,2.4,29
+1,gripper back to 0,wpan,6,0.0,0.44,0.44,2048,2053,4.8,29
+1,gripper back to 0,grip,7,0.0,0.26,0.26,2321,2318,-3.2,30
+2,shoulder pitch -20,up,1,-20,-19.42,0.58,305,318,11.2,31
+2,shoulder pitch -20,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+2,shoulder pitch -20,bend,3,0.0,0.18,0.18,3300,3296,-4.0,28
+2,shoulder pitch -20,froll,4,0.0,-0.09,-0.09,2048,2047,0.0,29
+2,shoulder pitch -20,wpitch,5,0.0,0.26,0.26,2048,2051,3.2,29
+2,shoulder pitch -20,wpan,6,0.0,0.44,0.44,2048,2053,4.8,29
+2,shoulder pitch -20,grip,7,0.0,0.26,0.26,2321,2318,-3.2,30
