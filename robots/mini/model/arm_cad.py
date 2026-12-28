@@ -68,6 +68,9 @@ SECF = (-23.0, -17.0, 29.5)                 # flange on the upper arm core for t
                                             # roll pinion, which ends at x -24, so it may be bigger than the pinion's tip circle 28.5)
 SEC_SCREWS = (-90.0, -40.0, 10.0)           # sector screw angles b (as sector_cs), at r SEC_SR
 SEC_SR = 24.5                               # M3 x 6 from the flange side into inserts in the sector (insert wall 1.35 to the web edge)
+SEC_POCKET = (1.25, 1.2, 100.0)             # pocket in the upper arm core under the roll sector: extra radial depth (on top of
+                                            # the sector bore's 0.25 = 1.5 gap), axial gap at the core step, half-angle round the
+                                            # sector's centre line b = -40 (wide enough to slide the sector on from above)
 RSEC_PHASE = 4.5                            # sector teeth phase (deg), set by mesh_phase()
 EZ, FA, FR, PP, GZ = 85.0, 130.0, 84.0, 62.0, 62.0   # FR 88 -> 84 (no kinematic effect: roll joint along its own axis)
 WRZ = -(FA - FR)                            # wrist pitch below the roll joint (-46)
@@ -499,6 +502,17 @@ def upper_arm(F):
     # roll-pin inserts in the core ends: cut AFTER the union (cut in the core alone, the spine refilled one hole at the
     # c0 end with 12.6 mm3 of plastic from 2 mm deep: the insert would not go in; found by the insert check 2026-12-18)
     cuts += [xf(hub_inserts(c0, +1, a0=30.0), onX(0, 0)), xf(hub_inserts(c1, -1, a0=30.0), onX(0, 0))]
+    # 2026-12-28 (user: "the 1/3 gear cannot fit properly ... at least 1 mm, maybe 1.5"; "keep the original and just make an
+    # extra pocket for that gear only"): the printed sector stays; the core is cut back only on the sector's side, from 0.5 mm
+    # past the bearing end (the collar on the inner race stays full) to the flange
+    dr, dx, ha = SEC_POCKET
+    xs = c0 + 8.0 + 0.1 - dx                                    # pocket step x (sector step at c0 + 7.9, so dx gap)
+    keep = union([xcyl(COLLAR_R - dr, c0 + 0.5 - 0.01, xs + 0.01), xcyl(18.0 - dr, xs, SECF[0] + 0.01)])
+    bc = -40.0
+    wedge = CS([[(0.0, 0.0)] + [(-40.0 * math.cos(math.radians(b)), -40.0 * math.sin(math.radians(b)))
+                                for b in np.linspace(bc - ha, bc + ha, 40)]])
+    wedge = xf(wedge.extrude(SECF[0] - c0 - 0.5), onX(0, 0) @ T(0, 0, c0 + 0.5)) ^ xcyl(COLLAR_R + 0.5, c0 + 0.5, SECF[0])
+    cuts.append(wedge - keep)
     body = body - union(cuts)
     add('upper_arm', 'upper_arm', body, note='core on the 2 roll bearings + sector flange + elbow-servo clamp + 2 elbow bearing plates')
     add('upper_arm', 'roll_sector', roll_sector(), note='40 T roll sector, PETG 100 %; 3 inserts, 3 x M3 x 6 from the core flange')

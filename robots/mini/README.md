@@ -81,6 +81,7 @@ Run every script from this folder, with its folder in the path: `python checks/c
 | `tools/servo_setup.py` | bench tool for the build: servo IDs, build positions for meshing gears, live position check |
 | `tools/arm_poses.py` | pose series for one assembled arm: 20 whole-arm poses, 2 s each, starts 3 s after running; reached angle, load, temperature per joint (reports/arm_poses_*.csv). Needs `calibration/<arm>_arm.json` |
 | `tools/arm_joint_test.py` | joint test: each joint alone to both ends of its test range and back, 2 s each, starts 3 s after running (reports/arm_joints_*.csv) |
+| `tools/arm_random.py` | pick test: the hand goes to points picked at random from a grid in front of the robot (`--random`: any point in front), opens and closes the gripper at each. Every pose and move is checked first on the CAD model (no hits on the arm, torso or head, 10 mm clearance for the forearm / wrist / hand, never lower than hanging). `--list` plans without the arm; `--save plan.json` + `python sim/view_mini.py --zero --play plan.json` shows it in Isaac (points as spheres) |
 | `tools/arm_common.py` | shared code of those two (calibration, smooth moves, readings, report) |
 | `export/roll_pin_section.py` | cut-away picture of the shoulder-roll bearings and roll pins for the arm guide (step 5) |
 | `export/guide_render.py`, `export/make_build_guides.py` | step pictures of the build guides (from `mini.urdf` / `leader.urdf`, about 15 s) |

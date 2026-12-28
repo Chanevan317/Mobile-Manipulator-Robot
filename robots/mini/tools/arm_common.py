@@ -53,11 +53,16 @@ def args(doc, extra=None):
     ap.add_argument('--list', action='store_true', help='print the steps, no arm needed')
     ap.add_argument('--dry', action='store_true', help='read the arm and print the targets, no motion')
     ap.add_argument('--force', action='store_true', help='start even if a joint reads outside its range')
+    if extra: extra(ap)                                    # script-specific options
     return ap.parse_args()
 
 
 def run_steps(steps, a, tag):
-    """steps = [(name, {joint: degrees}), ...]; joints not named are 0. Ends at the hanging pose."""
+    """steps = [(name, {joint: degrees}), ...] or (name, pose, hold seconds); joints not named are 0. Ends hanging."""
+    hold = {}                                             # step index -> its own hold time (else a.hold)
+    for i, st in enumerate(steps):
+        if len(st) > 2: hold[i] = st[2]
+    steps = [st[:2] for st in steps]
     for nm, p in steps:                                   # never command outside a joint's range
         for j, v in p.items():
             lo, hi = JOINTS[j][3]
@@ -142,7 +147,7 @@ def run_steps(steps, a, tag):
     send(start)                                           # hold where it is before the torque comes on
     for j in ORDER: w1(JOINTS[j][0], A_TORQUE, 1)
     cur = {j: float(start[j]) for j in ORDER}
-    print(f'\n{len(run)} poses, {a.hold:g} s each. Ctrl+C = stop and hold.')
+    print(f'\n{len(run)} poses, {a.hold:g} s each' + (' (gripper steps shorter)' if hold else '') + '. Ctrl+C = stop and hold.')
     for k in range(int(a.delay), 0, -1):
         print(f'  starting in {k} ...', flush=True); time.sleep(1)
     time.sleep(a.delay - int(a.delay))
@@ -160,7 +165,7 @@ def run_steps(steps, a, tag):
                 time.sleep(max(0.0, t0 + s / RATE - time.time()))
             cur = {j: float(goal[j]) for j in ORDER}
             print(f'[{n + 1}/{len(run)}] pose {i}: {nm}  (move {T:.1f} s)')
-            time.sleep(a.hold)
+            time.sleep(hold.get(i, a.hold))
             for j in ORDER:
                 sid = JOINTS[j][0]
                 t = r2(sid, A_POS); ld = r2(sid, A_LOAD); tmp = r1(sid, A_TEMP)

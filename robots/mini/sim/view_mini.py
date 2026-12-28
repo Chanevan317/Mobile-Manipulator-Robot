@@ -1,6 +1,7 @@
 """Isaac viewer for mini v0 (experiment). Foot pinned; force drives hold a display pose.
 Run: OMNI_KIT_ACCEPT_EULA=YES conda run --no-capture-output -n env_isaaclab python sim/view_mini.py
-Options: --headless --duration S (stability check), --zero (all joints at 0), --demo (arms move in a loop)."""
+Options: --headless --duration S (stability check), --zero (all joints at 0), --demo (arms move in a loop),
+--play plan.json (one arm runs a tools/arm_random.py --save plan, real-arm timing; the other arm hangs: use with --zero)."""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); import mini_paths  # noqa: E401  (robots/mini on the path)
 import argparse, os, sys, math
 import xml.etree.ElementTree as ET
@@ -13,6 +14,7 @@ ap.add_argument('--no_arms', action='store_true', help='arms cut off after the s
 ap.add_argument('--demo', action='store_true', help='both arms run through a loop of moves (gripper opens / closes)')
 ap.add_argument('--stand', action='store_true', help='on the bench stand (lift_stand.py) instead of the EasyMech: 17 cm lower, lift +0.17 in the pose')
 ap.add_argument('--stand_base', action='store_true', help='(old flag: the stand on the EasyMech is now in mini.urdf, so this is the default view)')
+ap.add_argument('--play', help='JSON plan from tools/arm_random.py --save: that arm moves through it in a loop (real-arm timing)')
 args = ap.parse_args()
 args.stand_base = False                                        # 2026-12-23: the base stand is in mini.urdf itself
 import sim_app
@@ -197,10 +199,87 @@ def demo_targets(t):
     if 'head_pan' in names: q[names.index('head_pan')] = 25 * DEG * math.sin(2 * math.pi * t / T_LOOP)
     if 'head_tilt' in names: q[names.index('head_tilt')] = 35 * DEG
     return q
+PLAY = None
+if args.play:   # physical joint words (tools/arm_common.py) -> URDF joints; the right arm mirrors roll / pan
+    import json
+    sys.path.insert(0, os.path.join(here, 'tools'))
+    import arm_common as AC
+    PL = json.load(open(args.play)); side = PL['arm']; sg = -1.0 if side == 'right' else 1.0
+    def urdf_q(p):
+        # check_arm (left-arm CAD) words: pitch = -up, roll = out, elbow = -bend, wrist pan = -wpan (right arm, measured);
+        # forearm roll / wrist pitch direction vs the real arm NOT measured (shown with + here)
+        L = dict(shoulder_pitch=-p.get('up', 0), shoulder_roll=p.get('out', 0), elbow_pitch=-p.get('bend', 0),
+                 forearm_roll=p.get('froll', 0), wrist_pitch=p.get('wpitch', 0), wrist_pan=sg * p.get('wpan', 0))
+        q = {f'{side}_{j}': v * (sg if j in ('shoulder_roll', 'wrist_pan', 'forearm_roll') else 1) for j, v in L.items()}
+        q.update({f'{side}_{g}': p.get('grip', 0) for g in GR})
+        return q
+    PLAY, t_ = [], 0.0
+    prev = PL['steps'][-1][1]
+    for nm, p, hold in PL['steps']:
+        span = max(abs(p.get(j, 0) - prev.get(j, 0)) * AC.JOINTS[j][2] for j in AC.ORDER)
+        T = max(0.6, span / AC.SERVO_DPS * 1.5)
+        PLAY.append((t_, T, hold, nm, urdf_q(prev), urdf_q(p))); t_ += T + hold; prev = p
+    T_PLAY = t_
+    print(f'playing {args.play}: {len(PLAY)} steps, {T_PLAY:.0f} s per loop ({side} arm)')
+    # target markers: the TCP of each point from the URDF (forward kinematics, robot at the world origin, q0 elsewhere)
+    import urdf_fk as UF
+    from pxr import UsdGeom
+    _rt = ET.parse(URDF).getroot(); _J = _rt.findall('joint')
+    def tcp_of(qd):
+        W = {'base_link': np.eye(4)}; pend = list(_J)
+        while pend:
+            for j in list(pend):
+                pa = j.find('parent').get('link')
+                if pa not in W: continue
+                T = W[pa] @ UF.org(j); a = qd.get(j.get('name'), 0.0)
+                ax = [float(v) for v in (j.find('axis').get('xyz') if j.find('axis') is not None else '1 0 0').split()]
+                if j.get('type') in ('revolute', 'continuous'): T = T @ UF.axrot(ax, a)
+                elif j.get('type') == 'prismatic': T = T.copy(); T[:3, 3] += T[:3, :3] @ (np.asarray(ax) * a)
+                W[j.find('child').get('link')] = T; pend.remove(j)
+        return W[f'{side}_tcp'][:3, 3]
+    base_q = {nm: q0[i] for i, nm in enumerate(names)}
+    MARK = {}                                       # point label ('g12' / 'point 3') -> sphere prim
+    BASE = (0.55, 0.55, 0.6) if PL.get('grid') else (1.0, 0.45, 0.0)      # grid points grey, random points orange
+    marks = PL.get('grid') or [[nm.split(':')[0], p] for nm, p, hold in PL['steps'] if nm.endswith(' up')]
+    for lab, p in marks:
+        pos = tcp_of(dict(base_q, **{k_: v * DEG for k_, v in urdf_q(p).items()}))
+        sp = UsdGeom.Sphere.Define(stage, Sdf.Path(f'/Targets/m{len(MARK)}'))
+        sp.CreateRadiusAttr(0.010); UsdGeom.XformCommonAPI(sp.GetPrim()).SetTranslate(Gf.Vec3d(*map(float, pos)))
+        sp.CreateDisplayColorAttr([BASE])
+        MARK[lab] = sp
+        print(f'   marker {lab}: {np.round(pos, 3)} m')
+    last = [None]; seen = set()
+    def light(cur):                                 # current target green + bigger; visited grid points orange
+        seen.add(cur)
+        for k_, sp in MARK.items():
+            col = (0.1, 0.9, 0.2) if k_ == cur else (1.0, 0.45, 0.0) if (k_ in seen and PL.get('grid')) else BASE
+            sp.GetDisplayColorAttr().Set([col]); sp.GetRadiusAttr().Set(0.018 if k_ == cur else 0.010)
+    def play_targets(t):
+        t %= T_PLAY
+        for t0, T, hold, nm, qa, qb in PLAY:
+            if t < t0 + T + hold:
+                if last[0] != nm:
+                    print('  ', nm, flush=True); last[0] = nm; light(nm.split(':')[0])
+                f = 0.5 - 0.5 * math.cos(math.pi * min(1.0, (t - t0) / T))
+                q = q0.copy()
+                for jn in qb:
+                    if jn in names: q[names.index(jn)] = (qa[jn] + (qb[jn] - qa[jn]) * f) * DEG
+                return q
+        return q0
 k, steps = 0, int(args.duration * 60)
+if PLAY and args.headless:                          # check: the markers sit where the sim's TCP link really goes
+    from isaacsim.core.prims import XFormPrim
+    _tcp = XFormPrim(roots[0].rsplit('/', 1)[0] + f'/{side}_tcp') if stage.GetPrimAtPath(roots[0].rsplit('/', 1)[0] + f'/{side}_tcp') else None
+    _ends = {round((t0 + T + hold - 0.05) * 60): nm for t0, T, hold, nm, qa, qb in PLAY if nm.endswith(' up')}
 while app.is_running() and (steps <= 0 or k < steps):
-    if args.demo:
+    if PLAY:
+        robot.apply_action(ArticulationAction(joint_positions=play_targets(k / 60.0), joint_indices=np.arange(len(names))))
+    elif args.demo:
         robot.apply_action(ArticulationAction(joint_positions=demo_targets(k / 60.0), joint_indices=np.arange(len(names))))
+    if PLAY and args.headless and _tcp is not None and k in _ends:
+        _p = _tcp.get_world_poses()[0][0]
+        _m = UsdGeom.XformCommonAPI(MARK[_ends[k].split(':')[0]].GetPrim()).GetXformVectors(Usd.TimeCode.Default())[0]
+        print(f'   check {_ends[k].split(":")[0]}: sim TCP {np.round(_p, 3)}  marker {np.round(np.array(_m), 3)}  off {1000 * np.linalg.norm(np.array(_p) - np.array(_m)):.0f} mm')
     if args.headless:
         for _ in range(4): world.step(render=False)
     else:
