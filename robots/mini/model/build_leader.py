@@ -156,7 +156,7 @@ if __name__ == '__main__':
     torso = []
     for pn, s, c, pr in by_link['torso']:
         torso.append((pn, union([s, mir(s)]) if (pn.startswith(('enc_', 'cap_')) or pn == 'cables') else s, c, pr))
-    torso += [('post_2020', post, ALU, False), ('foot_brackets', L.foot_brackets(), ALU, False), ('desk', desk, WOOD, False)]
+    torso += [('post_2020', post, ALU, False), ('foot_brackets', L.foot_brackets(), ALU, False), ('knob_bolts', L.knob_bolts(), ALU, False), ('desk', desk, WOOD, False)]
     ET.SubElement(robot, 'link', name='leader_floor')
     add_link('leader_torso', torso)
     add_joint('leader_desk', 'fixed', 'leader_floor', 'leader_torso', (0.0, 0.0, DESK_H - L.TABLE_Z / 1000))

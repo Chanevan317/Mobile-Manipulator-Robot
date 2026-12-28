@@ -36,6 +36,7 @@ def norm(kind, size, length):
     if 'insert' in k:
         if sz == 'M5': return ('ins M5', 'M5 heat-set insert (7 mm OD, about 8 mm long)')
         return ('ins M3', 'M3 heat-set insert (your kit, 5.0 mm OD, 5.7 mm long)')
+    if 'hex-head' in k: return (f'hexb {sz}x{L}', f'{sz} x {L} hex-head bolt (DIN 933)' + (f' + {sz} drop-in T-nut (20-series slot)' if 't-nut' in k else ''))
     if 't-nut' in k:   return (f'tnut {sz}x{L}', f'{sz} x {L} socket head + {sz} drop-in T-nut (20-series slot)' if L else f'{sz} drop-in T-nut (20-series slot)')
     if 'hex nut' in k: return (f'nut {sz}', f'{sz} hex nut')
     if 'washer' in k:  return (f'fwash {sz}', f'{sz} fender washer (20 mm outside)') if 'fender' in k else (f'wash {sz}', f'{sz} washer')

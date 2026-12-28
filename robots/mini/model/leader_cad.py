@@ -389,7 +389,7 @@ def print_up(part, link):
     if not SUPPORT_FREE: return None
     if part == link and link in NCAB and link != 'hand': return up_of(link)
     return {'hand': (-1.0, 0, 0), 'spacer': (1.0, 0, 0), 'finger_a': (0, 0, 1.0), 'finger_b': (0, 0, 1.0),
-            'yoke': (1.0, 0, 0), 'case': (1.0, 0, 0), 'foot': (0, 0, 1.0)}.get(part)
+            'yoke': (1.0, 0, 0), 'case': (1.0, 0, 0), 'foot': (0, 0, 1.0), 'knob': (0, -1.0, 0)}.get(part)
 
 
 def up_of(link):
@@ -749,24 +749,34 @@ DESK_X = 90.0
 
 # FOOT PLATE (2026-12-23, user: "printed plate and metal brackets, strong and sturdy"; no cutting / tapping tools).
 # The post is a STOCK 750 mm 2020 (Robu sells 500 / 750; 500 is too short: the yoke top needs >= 530 mm over the plate).
-# It stands in a 1.5 mm locating recess on a 14 mm PLA plate, held by 4 bought cast-aluminium 20-series L brackets
-# (one per post face): post side M5 x 10 into drop-in T-nuts, plate side M5 x 16 down into M5 nuts pressed into hex
-# channels in the plate's underside (open to the bed: no support; the channel lets the nut slide +-3.5 mm because
-# bracket hole positions vary by seller). The brackets carry the bending, not the printed plate's layers.
-# The post stands 30 mm behind the desk edge (operator ergonomics), so the plate's TONGUE under it overhangs the desk:
-# two 24 mm ribs along x (|y| 47..54, clear of the side brackets' L-key) stiffen the tongue where it leaves the desk.
+# 2026-12-28 SLIDING POST (user: "the 750 is too long after all ... height can be adjusted anytime"; chose: post slides
+# through the plate, printed knobs, no tools): the yoke sits FIXED at the post's TOP (its 2 M5 clamp screws, set once),
+# and the post slides through a square hole in the plate's tongue; the spare length hangs below the desk top, in front
+# of the desk edge (212 mm at the design height). The 4 cast-aluminium 20-series L brackets are now UNDER the plate
+# (the tongue overhangs the desk: free room for the hands): M5 x 25 DOWN through a slot in the plate (20 mm fender washer
+# on top: the bracket's pry pulls the head into the plate; a nut in a pocket crushed its floor in the FEA, SF 0.7 at a
+# 50 N shove) and the bracket's horizontal leg, nut under the leg. Slots +-3.5 mm: bracket holes vary by seller.
+# Height lock: the 2 SIDE brackets (+-y) hold the post with a printed KNOB on an M5 x 60 hex bolt into a drop-in T-nut;
+# the knob's long stem puts the grip outside the plate (|y| > 62), where fingers fit. The front (-x, toward the operator)
+# and back (+x, at the desk edge) brackets are STOPS: pushed against the post, not screwed to it. The plate's hole (14 mm
+# deep) and the brackets 20 mm below it form the couple that holds the post upright. Raise: up to ~190 mm (the post's
+# bottom must stay below the brackets); lower: ~30 mm (the hanging hands reach the desk), as before.
 # The C-clamps go on two EARS that lie wholly on the desk (x >= DESK_X), right beside the desk edge, so their frames
 # pass the desk edge where nothing overhangs (2-3" C-clamps, throat >= 50 mm). Pad spots: 1 mm recesses.
-FOOT_T = 14.0                                     # plate thickness (M5 x 16 through a 3-5 mm bracket leg ends inside it)
+FOOT_T = 14.0                                     # plate thickness
 FOOT_X = (POST_X - 38.0, POST_X + 140.0)          # plate (tongue + desk part) x
 FOOT_Y = 60.0                                     # half width of the main plate
 EAR = (DESK_X, DESK_X + 80.0, 64.0, 106.0)        # clamp ears: x0, x1, |y| from, |y| to
 CLAMP_PAD = (DESK_X + 40.0, 85.0, 14.0)           # pad spot x, |y|, radius
 RIB = (47.0, 54.0, 24.0)                          # rib |y| from, to, height over the plate
 BRK_R = (18.5, 25.5)                              # bracket hole slot: distance from the post axis (hole ~22 on common brackets)
-POST_REC = 1.5                                    # locating recess depth
-POST_Z0 = TABLE_Z + FOOT_T - POST_REC             # post bottom
-POST_L = 750.0                                    # stock length; top 224 mm over the yoke: room to raise it for tall people
+BRK_HZ = 12.0                                     # bracket's post-side hole below the plate (ESTIMATED: ~ same as BRK_R hole)
+POST_HOLE = 10.25                                 # half side of the plate's post hole (post 20.0)
+POST_TOP = 168.0                                  # post top = the yoke sleeve's top
+POST_L = 750.0                                    # stock length
+POST_Z0 = POST_TOP - POST_L                       # post bottom (design height)
+KNOB = dict(r_stem=6.0, r_grip=15.0, y0=62.0, y1=72.0, head=66.0)   # knob along |y|: stem from the bracket leg (|y| 14) to y0,
+                                                  # grip y0..y1, bolt head seat at |y| head (M5 x 60: tip at |y| 6, in the T-nut)
 BRK_DIRS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
 
@@ -785,25 +795,51 @@ def foot_plate():
         xa, xb = FOOT_X[0] + 8.0, FOOT_X[1] - 8.0
         plate = plate + M.batch_hull([box(xa, xb, *yr, z1 - 0.01, z1 + 0.5),
                                       box(xa + RIB[2], xb - RIB[2], *yr, z1 - 0.01, z1 + RIB[2])])   # 45 deg ends
-    cuts = [box(POST_X - 10.3, POST_X + 10.3, -10.3, 10.3, z1 - POST_REC, z1 + 1.0)]
+    cuts = [box(POST_X - POST_HOLE, POST_X + POST_HOLE, -POST_HOLE, POST_HOLE, z0 - 1.0, z1 + 1.0)]   # post goes through
     for sg in (1, -1):
         cuts.append(cyl(CLAMP_PAD[2], z1 - 1.0, z1 + 1.0, CLAMP_PAD[0], sg * CLAMP_PAD[1]))
-    hexr = 8.3 / 2 / math.cos(math.pi / 6)        # M5 nut 8.0 AF + 0.3 play
-    for dx, dy in BRK_DIRS:
-        R = Rz(0.0 if dx else 90.0)
-        p0, p1 = [(POST_X + dx * r, dy * r) for r in BRK_R]
-        slot = M.batch_hull([cyl(2.8, z0 + 4.5, z1 + 1.0, *p0, hole=True), cyl(2.8, z0 + 4.5, z1 + 1.0, *p1, hole=True)])
-        hexes = [xf(cyl(hexr, z0 - 1.0, z0 + 5.0, n=6), R).translate((x, y, 0)) for x, y in (p0, p1)]
-        cuts += [slot, M.batch_hull(hexes)]
+    for dx, dy in BRK_DIRS:                        # bracket screws: M5 x 25 down from the top (20 mm fender washer on the
+        p0, p1 = [(POST_X + dx * r, dy * r) for r in BRK_R]    # plate spreads the pull), nut under the bracket's leg
+        cuts.append(M.batch_hull([cyl(2.8, z0 - 1.0, z1 + 1.0, *p0, hole=True), cyl(2.8, z0 - 1.0, z1 + 1.0, *p1, hole=True)]))
     return plate - union(cuts)
 
 
 def foot_brackets():
-    """the 4 bought L brackets (visual + clash), common 20 x 20 x 20 cast shape: 2 legs 4 mm + a gusset"""
-    z1 = TABLE_Z + FOOT_T
-    one = union([box(10.0, 30.0, -10.0, 10.0, z1, z1 + 4.0), box(10.0, 14.0, -10.0, 10.0, z1, z1 + 20.0),
-                 M.batch_hull([box(10.0, 30.0, -1.5, 1.5, z1, z1 + 4.0), box(10.0, 14.0, -1.5, 1.5, z1, z1 + 20.0)])])
+    """the 4 bought L brackets UNDER the plate (visual + clash), common 20 x 20 x 20 cast shape: 2 legs 4 mm + a side web
+    on each edge (y 8..10: the holes are in the middle, so the knob's stem sits between the webs; CHECK on the real one)"""
+    z0 = TABLE_Z
+    one = union([box(10.0, 30.0, -10.0, 10.0, z0 - 4.0, z0), box(10.0, 14.0, -10.0, 10.0, z0 - 20.0, z0)] +
+                [M.batch_hull([box(10.0, 30.0, y0, y0 + 2.0, z0 - 4.0, z0), box(10.0, 14.0, y0, y0 + 2.0, z0 - 20.0, z0)])
+                 for y0 in (-10.0, 8.0)])
     return union([xf(one, T(POST_X, 0, 0) @ Rz(a)) for a in (0.0, 180.0, 90.0, -90.0)])
+
+
+def knob():
+    """height-lock knob, built along +z (z = |y| from the post axis): stem from the bracket leg to the grip, 6-lobe grip,
+    hex pocket for the M5 x 60 hex bolt's head in the outer end. Prints outer end down (pocket open to the bed)."""
+    k = KNOB; zs = 14.0 + 0.3                                         # bracket leg outer face (post 10 + leg 4)
+    stem = cyl(k['r_stem'], zs, k['y0'] + 0.5)
+    lobes = union([cyl(4.0, k['y0'], k['y1']).translate((11.0 * math.cos(math.radians(a)), 11.0 * math.sin(math.radians(a)), 0))
+                   for a in range(0, 360, 60)])
+    grip = M.batch_hull([cyl(11.5, k['y0'], k['y1']), lobes]) - union([
+        cyl(3.0, k['y0'] - 1.0, k['y1'] + 1.0).translate((k['r_grip'] * math.cos(math.radians(a)), k['r_grip'] * math.sin(math.radians(a)), 0))
+        for a in range(30, 360, 60)])                                  # finger scallops between the lobes
+    hexr = 8.3 / 2 / math.cos(math.pi / 6)
+    cuts = [cyl(2.75, zs - 1.0, k['y1'] + 1.0, hole=True), cyl(hexr, k['head'], k['y1'] + 1.0, n=6)]
+    return union([stem, grip]) - union(cuts)
+
+
+def knob_frames():
+    """placing frames of the 2 knobs (knob z -> +-y), at the bracket's post-side hole"""
+    zc = TABLE_Z - BRK_HZ
+    return [basis((1, 0, 0), tuple(np.cross((0, sg, 0), (1, 0, 0))), (0, sg, 0), (POST_X, 0.0, zc)) for sg in (1, -1)]
+
+
+def knob_bolts():
+    """the 2 M5 x 60 hex bolts + T-nuts (visual)"""
+    one = union([cyl(2.5, KNOB['head'] - 60.0, KNOB['head']), cyl(9.2 / 2 / math.cos(math.pi / 6), KNOB['head'], KNOB['head'] + 3.5, n=6),
+                 box(-5.0, 5.0, -5.0, 5.0, 6.0, 9.8)])
+    return union([xf(one, F) for F in knob_frames()])
 
 
 # electronics CASE in the yoke (v2, user 2026-12-21: case for the Pico + the regulator for all 14 encoders, "top, in the
@@ -939,6 +975,7 @@ def station_sf(torso_cups):
     lid = box(x1, x1 + LID_T, -CASE_Y, CASE_Y, z0, z1) - union([screw_cut((x1 + LID_T, y, z), (-1, 0, 0), 'M3', 6.0) for y, z in CASE_POSTS])
     foot = foot_plate()
     out = {'yoke': frame, 'case': case, 'case_lid': lid, 'foot': foot}
+    out['knob'], out['knob_2'] = [xf(knob(), F) for F in knob_frames()]     # height lock (2026-12-28)
     for k, (y, z, u) in enumerate(clip_spots()):
         out[f'case_clip_{k}'] = xf(case_clip(), clip_frame(y, z, u))
     return out
@@ -986,6 +1023,7 @@ def station_v3(torso_cups):
     lid = box(x1, x1 + LID_T, -CASE_Y, CASE_Y, z0, z1) - union([screw_cut((x1 + LID_T, y, z), (-1, 0, 0), 'M3', 6.0) for y, z in CASE_POSTS])
     foot = foot_plate()
     out = {'yoke': yoke, 'case_lid': lid, 'foot': foot}
+    out['knob'], out['knob_2'] = [xf(knob(), F) for F in knob_frames()]
     for k, (y, z, u) in enumerate(clip_spots()):
         out[f'case_clip_{k}'] = xf(case_clip(), clip_frame(y, z, u))
     return out

@@ -20,7 +20,7 @@ bought,C-Beam XLarge 1000 mm linear actuator (lift),1,torso,have,carriage plate 
 stand,"steel L bracket, heavy duty with gusset 100 x 100 x 30, 3 mm",4,stand,,"2 behind the pillar, 2 in front right of the cradle"
 stand,"plywood 18 mm, cut by the shop 600 x 700 + 147 x 260",1,stand,,the sheet + the pillar (ask the shop to drill the pillar's 4 holes)
 stand,rubber mat / anti-slip sheet ~600 x 700,1,stand,,under the sheet
-leader,"L bracket, 20-series cast aluminium (20 x 20 x 20, one 5.5 mm hole per leg) -",4,leader,,"post onto the foot plate, one per post face"
+leader,"L bracket, 20-series cast aluminium (20 x 20 x 20, one 5.5 mm hole per leg) -",4,leader,,"under the foot plate, one per post face; side 2 hold the post (knobs), front / back 2 are stops"
 leader,rubber band / O-ring ~ID 12-15,4,leader,,"return spring: finger post -> hand ear post, one per side; pick one that opens the jaws gently (~1 N)"
 leader,AS5600 encoder board (common 23 x 23 module) 23 x 23 ESTIMATED,14,leader,,one per joint + the pinch; DIR wired to GND; MEASURE one before printing (EB_W in leader_cad.py)
 leader,diametric magnet 6 x 2.5 -,14,leader,,spigot tips + crank_a stub (most AS5600 boards include one)
@@ -37,7 +37,8 @@ leader,"22 mm mushroom e-stop in its own box, latching (twist to release), 2 NC 
 leader,"2-core cable, 1.0 mm2 (18 AWG) -",2,leader,,each supply's 7.5 V + line through the e-stop and back
 fastener,"M3 heat-set insert (your kit, 5.0 mm OD, 5.7 mm long)",126,"robot arms (x 2) 74, torso 2, leader station 50","have (kit): count, buy a 100 pack if < 200",
 fastener,"M5 heat-set insert (7 mm OD, about 8 mm long)",4,torso 4,buy,
-fastener,M5 fender washer (20 mm outside),4,lift stand 4,buy,
+fastener,M5 fender washer (20 mm outside),8,"leader station 4, lift stand 4",buy,
+fastener,M5 x 60 hex-head bolt (DIN 933) + M5 drop-in T-nut (20-series slot),2,leader station 2,buy,
 fastener,M5 hex nut,4,leader station 4,buy,
 fastener,M3 x 6 socket head (DIN 912),138,"robot arms (x 2) 120, head 14, leader station 4",have (servo boxes): count them,
 fastener,M3 x 8 socket head (DIN 912),4,leader station 4,buy,
@@ -46,15 +47,15 @@ fastener,M3 x 12 socket head (DIN 912),12,robot arms (x 2) 12,buy,
 fastener,M3 x 16 socket head (DIN 912),8,leader station 8,buy,
 fastener,M3 x 20 socket head (DIN 912),10,leader station 10,buy,
 fastener,M3 x 25 socket head (DIN 912),18,robot arms (x 2) 18,buy,
-fastener,M5 x 16 socket head (DIN 912),8,"torso 4, leader station 4",buy,
-fastener,M5 x 25 socket head (DIN 912),4,lift stand 4,buy,
+fastener,M5 x 16 socket head (DIN 912),4,torso 4,buy,
+fastener,M5 x 25 socket head (DIN 912),8,"leader station 4, lift stand 4",buy,
 fastener,"M2 x 6 self-tapping (Phillips, like the SO-100 servo case screws)",100,"robot arms (x 2) 52, torso 4, head 4, leader station 40","check (servo boxes have some), else buy",
 fastener,"M2 x 8 self-tapping (Phillips, like the SO-100 servo case screws)",8,robot arms (x 2) 8,buy,
 fastener,M5 drop-in T-nut (20-series slot),4,lift stand 4,buy,
-fastener,M5 x 10 socket head + M5 drop-in T-nut (20-series slot),6,leader station 6,buy,
+fastener,M5 x 10 socket head + M5 drop-in T-nut (20-series slot),2,leader station 2,buy,
 fastener,"1/4-20 UNC x 5/16"" (8 mm) camera screw",1,head 1,buy,
 fastener,M5 washer,4,torso 4,buy,
 fastener,"wood screw 4.5 x 16 mm, pan head",20,lift stand 20,buy,
-filament,PLA+,2343,all,,"grams, rough"
+filament,PLA+,2330,all,,"grams, rough"
 filament,PETG,213,all,,"grams, rough"
 filament,TPU,33,all,,"grams, rough"

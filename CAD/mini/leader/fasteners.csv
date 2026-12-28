@@ -6,10 +6,12 @@ socket head,M3,8,0,4,4,case onto the yoke (from inside the case)
 socket head,M3,16,4,0,8,"finger pins (crank / rocker tips), into the rear cheek inserts"
 socket head,M3,6,0,4,4,case lid
 self-tapping (SO-100 servo case screw),M2,6,14,12,40,"encoder caps (2 each, 7 per arm); Pico onto its 4 standoffs; 8 module clips"
-socket head + drop-in T-nut,M5,10,0,6,6,"yoke clamp on the post (2, any height) + the 4 foot brackets onto the post (no tapping)"
-socket head,M5,16,0,4,4,foot brackets down into the plate (nut below)
-hex nut,M5,-,0,4,4,pressed into the hex channels under the foot plate
-"L bracket, 20-series cast aluminium (20 x 20 x 20, one 5.5 mm hole per leg)",-,-,0,4,4,"post onto the foot plate, one per post face"
+socket head + drop-in T-nut,M5,10,0,2,2,"yoke clamp at the post top (2, set once)"
+hex-head bolt (DIN 933) + drop-in T-nut,M5,60,0,2,2,height lock: through the 2 knobs and the side brackets into the post (knob turns the bolt)
+socket head,M5,25,0,4,4,foot brackets: down through the plate slots and the bracket leg under it
+fender washer,M5,-,0,4,4,under the 4 bracket screw heads on top of the plate (20 mm outside)
+hex nut,M5,-,0,4,4,under each bracket leg (+ a plain washer if you have one)
+"L bracket, 20-series cast aluminium (20 x 20 x 20, one 5.5 mm hole per leg)",-,-,0,4,4,"under the foot plate, one per post face; side 2 hold the post (knobs), front / back 2 are stops"
 rubber band / O-ring,~ID 12-15,-,2,0,4,"return spring: finger post -> hand ear post, one per side; pick one that opens the jaws gently (~1 N)"
 AS5600 encoder board (common 23 x 23 module),23 x 23 ESTIMATED,-,7,0,14,one per joint + the pinch; DIR wired to GND; MEASURE one before printing (EB_W in leader_cad.py)
 diametric magnet 6 x 2.5,-,-,7,0,14,spigot tips + crank_a stub (most AS5600 boards include one)

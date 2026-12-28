@@ -48,11 +48,14 @@ parts, `view_leader.py` shows it in Isaac Sim next to the robot, and `leader_erg
   - **Return spring:** one rubber band or small O-ring per side, from the post on the back of each finger to the post on
     the hand's ear above it. It opens the gripper when you relax. Pick a band that opens it gently (about 1 N at the
     bar); to hold an object, keep a light squeeze.
-- **Station:** a yoke holds both shoulders and clamps onto a 2020 post at any height. The post (stock 750 mm, no
-  cutting) stands on a 14 mm printed foot plate, held by 4 bought metal L brackets (one per post face) that screw into
-  T-nuts in the post and into M5 nuts pressed into the plate from below: no tapping, and the metal takes the bending.
-  The plate's tongue under the post hangs about 7 cm over the desk's near edge and is stiffened by two ribs; the two
-  C-clamps go on side ears that lie fully on the desk.
+- **Station:** a yoke holds both shoulders and sits fixed at the top of a 2020 post (stock 750 mm, no cutting).
+  Since 2026-12-28 the **post slides through a square hole** in a 14 mm printed foot plate, so you can change the height
+  any time with 2 printed knobs and no tools. The spare post hangs below the desk top, in front of the desk edge. Under
+  the plate are 4 bought metal L brackets (one per post face), each held by an M5 × 25 that goes down from the top
+  (20 mm fender washer on the plate, nut under the bracket). The 2 side
+  brackets hold the post: a knob on an M5 × 60 hex bolt into a T-nut in the post. The front and back brackets only touch
+  the post. The plate's tongue under the post hangs about 7 cm over the desk's near edge and is stiffened by two ribs;
+  the two C-clamps go on side ears that lie fully on the desk.
 - **Electronics case** in front of the post, between the shoulders (lid in front, 4 × M3 × 6). Since 2026-12-23 it is
   its own print, screwed onto the yoke's front face (4 × M3 × 8 from inside into inserts), so you can wire it on the
   bench. Inside
@@ -77,8 +80,8 @@ elbows low, and your wrists stay fairly straight.
 
 - Sitting at a normal 0.75 m desk does not work well. The leader then has to sit higher than your shoulders (its hands
   reach 34 cm below its shoulders, so it needs that much room above the desk), and your wrists bend 40–70°.
-- The yoke slides up about 20 cm on the 750 mm post for taller people; it can go at most 3 cm lower (the hanging hands
-  would touch the desk).
+- Loosen the 2 knobs under the foot plate and slide the post: it goes up to about 19 cm higher for taller people, and
+  at most 3 cm lower (the hanging hands would touch the desk).
 - Work in sessions of about 20 minutes with short breaks, as with any leader arm.
 
 What the check found for an average adult (wrist bend: below 15° good, above 45° tiring; upper arm raised: below 20°
@@ -105,6 +108,7 @@ position of its file (2026-12-23), so keep the files as they are (don't turn the
 - The fingers stand on their bars, with a wedge under the fork.
 - The yoke lies on its back. The post hole has a pointed roof (the clamp screws pull the post against the back face, so
   the front face carries nothing). The case lies on its back wall, open side up.
+- The 2 knobs stand on their grip end (the bolt's hex pocket open on the bed), stem up.
 
 If the slicer still shows a few spots, they are tiny (0–25 mm² per part: 0.5 mm wide strips, or short bridges). It may
 also show 1 to 3 dots (under 1.5 mm²) a few mm over the bed where a wedge ends: they print fine without support.
@@ -130,8 +134,9 @@ Sizes, support left (by the layer check below) and volume per part: `print_list.
 - 50 × M3 heat-set inserts and M3 screws: 24 × M3 × 10, 10 × M3 × 20, 4 × M3 × 8, 8 × M3 × 16, 4 × M3 × 6.
 - 40 × M2 × 6 self-tapping screws (the SO-100 servo case screws): 28 for the caps, 4 for the Pico, 8 for the module clips.
 - 4 rubber bands or O-rings (about 12–15 mm inside diameter; buy a mixed pack and try).
-- 1 × 2020 extrusion, 750 mm (stock length). 4 × cast-aluminium 20-series L brackets (20 × 20 × 20). 6 × M5 × 10 +
-  6 drop-in T-nuts (yoke 2, brackets 4), 4 × M5 × 16 + 4 M5 nuts (brackets into the plate).
+- 1 × 2020 extrusion, 750 mm (stock length). 4 × cast-aluminium 20-series L brackets (20 × 20 × 20, hole in the middle
+  of each leg). 2 × M5 × 10 (yoke) + 2 × M5 × 60 hex-head bolts (knobs) + 4 drop-in T-nuts; 4 × M5 × 25 + 4 fender washers
+  (20 mm outside) + 4 M5 nuts (brackets under the plate).
 - Maybe 28 × 4.7 kΩ resistors: only if the AS5600 boards have no I2C pull-ups (build guide, step 2).
 - 2 × C-clamps, 2–3 inch, throat ≥ 50 mm (they press the plate ears onto the desk next to its edge).
 
@@ -149,9 +154,9 @@ Sizes, support left (by the layer check below) and volume per part: `print_list.
    fingers on M3 × 16 pins.
 5. Return bands: hook one band over each finger's back post and the post on the hand's ear above it. Squeeze and let go
    a few times: the gripper should open by itself, without snapping.
-6. Station: nuts into the foot plate's 4 hex channels, post into its recess, one L bracket on each post face (M5 × 10
-   into T-nuts, M5 × 16 into the nuts). Slide the yoke over the top and clamp it with 2 × M5 × 10 into T-nuts in the
-   post's back slot. C-clamps on the plate's two ears, next to the desk edge.
+6. Station: the 4 L brackets under the plate (M5 × 25 + fender washer down from the top, nut under the bracket). Yoke on the post's top end (flush), 2 × M5 × 10 into T-nuts in the post's back slot. Post down
+   through the plate's hole; the 2 knobs (M5 × 60 hex bolt in each) through the side brackets into T-nuts in the post's
+   side slots; front and back brackets pushed against the post. C-clamps on the plate's two ears, next to the desk edge.
 7. Case (on the bench, off the yoke): Pico on its standoffs (USB down, 4 × M2 × 6), switches / regulator / strip on their pads, 2 clips each
    (8 × M2 × 6). Solder the case's own wiring (Pico, regulator, strip, switches) on the bench first. Wiring:
    Pico VBUS → AMS1117 IN, GND common; AMS1117 3.3 V → strip → every encoder's VDD and both switches' VIN; Pico I2C0
@@ -164,14 +169,17 @@ Sizes, support left (by the layer check below) and volume per part: `print_list.
 - Support-free shapes (2026-12-23): the wedges added no contact (65 of 1,500 random poses touched something, the same
   poses as before). All of those have the hand curled back (elbow beyond about -90°, wrist pitch beyond about -80°),
   with a handle bar against the case, the post or the other hand. The zero pose is clear.
-- 750 mm post + foot plate (2026-12-23): the plate and its brackets touch nothing. The longer post sticks 22 cm above the
-  yoke, which adds 23 contacts (88 of 1,500): all with an arm raised overhead (shoulder pitch beyond about -110°) and the
-  hand folded back onto the post's top. Teleop rarely goes there.
-- Foot plate (2026-12-23, `robots/mini/checks/fea_foot.py`, voxel FEA in PLA+): the metal brackets are left out (each bracket
-  only pulls on its nut and presses on the plate), and the plate is held only where the C-clamps press, so the real
-  plate is stronger. Leaning 20 N on the shoulders in any direction: safety factor 5.7 or more at the worst point, the
-  shoulders move 1.2–2.1 mm (plus 1.7 mm from the post bending). A hard 50 N shove: 2.3 at the worst point (the nut
-  channel's roof), 8 over 99 % of the plate. Its own weight: far below the creep limit (it won't sag over time).
+- Sliding post (2026-12-28): post, plate, brackets, knobs, yoke and desk touch nothing (knob grips 2 mm from the plate
+  edge, knob stems 2 mm inside the brackets' side webs). The post no longer sticks up above the yoke, so the old
+  overhead post contacts are gone; the remaining contacts all have a hand curled back onto the post or the torso.
+- Foot plate (2026-12-28, `robots/mini/checks/fea_foot.py`, voxel FEA in PLA+, 2 mm voxels): the post presses on the
+  plate's hole wall and, 21 mm lower, on the bracket on the other side, which pries on its screw. The metal brackets
+  are left out and the plate is held only where the C-clamps press, so the real plate is stronger. Leaning 20 N on the
+  shoulders in any direction: safety factor 2.5 or more at the single worst point (where a bracket's corner presses up
+  under the plate; the model puts that load on a thin strip) and 17 or more over 99 % of the plate; the shoulders move
+  0.3–0.9 mm (plus 1.7 mm from the post bending). A hard 50 N shove: 1.2 at the worst point, 6.7 over 99 %. Its own
+  weight: far below the creep limit. The first version, with nuts pressed into pockets, crushed the pocket floor at a
+  50 N shove (0.7), so the bracket screws now go down from the top with fender washers.
 - Kinematics: the leader's hand frame equals the follower's in 1,000 random poses; all 24 joints (arms + grippers) have
   the follower's axes, tilts and limits.
 - Gripper: no part touches another over the whole stroke (gear sectors, bars, ears and band posts). The band shortens

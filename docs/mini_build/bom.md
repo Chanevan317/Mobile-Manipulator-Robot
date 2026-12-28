@@ -32,7 +32,7 @@ A spreadsheet version is in `bom.csv`.
 
 | Item | Qty | Status | Where |
 |---|---|---|---|
-| L bracket, 20-series cast aluminium (20 x 20 x 20, one 5.5 mm hole per leg) | 4 | buy | post onto the foot plate, one per post face |
+| L bracket, 20-series cast aluminium (20 x 20 x 20, one 5.5 mm hole per leg) | 4 | buy | under the foot plate, one per post face; side 2 hold the post (knobs), front / back 2 are stops |
 | rubber band / O-ring (~ID 12-15) | 4 | buy | return spring: finger post -> hand ear post, one per side; pick one that opens the jaws gently (~1 N) |
 | AS5600 encoder board (common 23 x 23 module) (23 x 23 ESTIMATED) | 14 | measure first | one per joint + the pinch; DIR wired to GND; MEASURE one before printing (EB_W in leader_cad.py) |
 | diametric magnet 6 x 2.5 | 14 | buy (often comes with the AS5600 boards) | spigot tips + crank_a stub (most AS5600 boards include one) |
@@ -62,7 +62,8 @@ A spreadsheet version is in `bom.csv`.
 |---|---|---|---|---|---|---|---|
 | M3 heat-set insert (your kit, 5.0 mm OD, 5.7 mm long) | 74 | 2 |  | 50 |  | **126** | have (kit): count, buy a 100 pack if < 200 |
 | M5 heat-set insert (7 mm OD, about 8 mm long) |  | 4 |  |  |  | **4** | buy |
-| M5 fender washer (20 mm outside) |  |  |  |  | 4 | **4** | buy |
+| M5 fender washer (20 mm outside) |  |  |  | 4 | 4 | **8** | buy |
+| M5 x 60 hex-head bolt (DIN 933) + M5 drop-in T-nut (20-series slot) |  |  |  | 2 |  | **2** | buy |
 | M5 hex nut |  |  |  | 4 |  | **4** | buy |
 | M3 x 6 socket head (DIN 912) | 120 |  | 14 | 4 |  | **138** | have (servo boxes): count them |
 | M3 x 8 socket head (DIN 912) |  |  |  | 4 |  | **4** | buy |
@@ -71,12 +72,12 @@ A spreadsheet version is in `bom.csv`.
 | M3 x 16 socket head (DIN 912) |  |  |  | 8 |  | **8** | buy |
 | M3 x 20 socket head (DIN 912) |  |  |  | 10 |  | **10** | buy |
 | M3 x 25 socket head (DIN 912) | 18 |  |  |  |  | **18** | buy |
-| M5 x 16 socket head (DIN 912) |  | 4 |  | 4 |  | **8** | buy |
-| M5 x 25 socket head (DIN 912) |  |  |  |  | 4 | **4** | buy |
+| M5 x 16 socket head (DIN 912) |  | 4 |  |  |  | **4** | buy |
+| M5 x 25 socket head (DIN 912) |  |  |  | 4 | 4 | **8** | buy |
 | M2 x 6 self-tapping (Phillips, like the SO-100 servo case screws) | 52 | 4 | 4 | 40 |  | **100** | check (servo boxes have some), else buy |
 | M2 x 8 self-tapping (Phillips, like the SO-100 servo case screws) | 8 |  |  |  |  | **8** | buy |
 | M5 drop-in T-nut (20-series slot) |  |  |  |  | 4 | **4** | buy |
-| M5 x 10 socket head + M5 drop-in T-nut (20-series slot) |  |  |  | 6 |  | **6** | buy |
+| M5 x 10 socket head + M5 drop-in T-nut (20-series slot) |  |  |  | 2 |  | **2** | buy |
 | 1/4-20 UNC x 5/16" (8 mm) camera screw |  |  | 1 |  |  | **1** | buy |
 | M5 washer |  | 4 |  |  |  | **4** | buy |
 | wood screw 4.5 x 16 mm, pan head |  |  |  |  | 20 | **20** | buy |
@@ -88,7 +89,7 @@ each `fasteners.csv`.
 
 | Material | Grams | Used for |
 |---|---|---|
-| PLA+ | ~2343 | everything that is not a gear or a fingertip (robot, torso, head, leader) |
+| PLA+ | ~2330 | everything that is not a gear or a fingertip (robot, torso, head, leader) |
 | PETG | ~213 | every gear, pinion and gear sector (100 % infill) |
 | TPU 95A | ~33 | the 4 Fin Ray fingertips |
 

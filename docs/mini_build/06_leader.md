@@ -10,7 +10,8 @@ comfort results and the print list: [`CAD/mini/leader`](../../CAD/mini/leader/RE
 1 × AMS1117-3.3 module, a small perfboard, a 1.5 m micro-USB cable, 4-core cable ≤ 3.0 mm thick (about 4.5 m
 per arm), 50 M3 inserts, M3 screws (24 × 10, 10 × 20, 4 × 8, 8 × 16, 4 × 6), 40 × M2 × 6 (SO-100 case screws), 4 rubber
 bands or O-rings (12–15 mm inside), a **750 mm 2020 extrusion** (stock length, no cutting), 4 cast-aluminium
-20-series L brackets (20 × 20 × 20), 6 × M5 × 10 + 6 drop-in T-nuts, 4 × M5 × 16 + 4 M5 nuts, 2 C-clamps (2–3 inch,
+20-series L brackets (20 × 20 × 20, one hole in the middle of each leg), 2 × M5 × 10 + 2 × M5 × 60 hex-head bolts +
+4 drop-in T-nuts, 4 × M5 × 25 + 4 fender washers (20 mm outside) + 4 M5 nuts, 2 C-clamps (2–3 inch,
 opening deep enough for the desk + 14 mm, throat ≥ 50 mm). Maybe 28 × 4.7 kΩ resistors (only if step 2's check says so).
 **Measure a board before printing**: the pockets are 23.6 mm square for a 23 mm board (sizes in the CAD are estimates).
 
@@ -18,19 +19,31 @@ opening deep enough for the desk + 14 mm, throat ≥ 50 mm). Maybe 28 × 4.7 kΩ
 
 ![](img/l1_station.png)
 
-1. **Foot plate:** press an M5 nut into each of the 4 hex channels under the plate (flat side up; a light tap is fine).
-   Stand the post in the square recess on top. Put one L bracket against each face of the post, its lower leg on the
-   plate: M5 × 10 through the upright leg into a drop-in T-nut in the post's slot, M5 × 16 down through the lower leg
-   into the nut below. Slide each nut along its channel until the screw goes in straight. Tighten all 8 screws with
-   the post held upright. No tapping or drilling is needed.
-2. Slide the yoke over the top and clamp it with 2 × M5 × 10 into T-nuts in the post's back slot. Height: the leader's
-   shoulders about 16 cm below your own shoulders when you stand at the desk. On a normal 75 cm desk that puts them
-   37 cm over the desk. If you are taller, slide the yoke up (the 750 mm post leaves about 20 cm). Don't go more than
-   3 cm lower: the hanging hands would touch the desk.
-3. Inserts: 4 in the yoke's two shoulder cups (2 bosses each), 4 in the yoke's front face (they hold the electronics
+The post **slides up and down through the foot plate**: the yoke sits fixed at the top of the post, and the post's
+spare length hangs down past the desk top, in front of the desk edge. To change the height, loosen the 2 knobs under
+the plate, slide the post, and tighten them again. No tools are needed.
+
+1. **Foot plate:** the 4 L brackets go **under** the plate, one against each side of the square hole, upright leg
+   pointing down. For each: an M5 × 25 with a fender washer **down** through the plate's slot and the bracket's flat leg,
+   nut underneath. The slots let you slide each bracket a little. Leave them slightly loose for now.
+2. **Yoke on the post top:** slide the yoke over one end of the post until the post's end is flush with the top of the
+   yoke, and clamp it with 2 × M5 × 10 into drop-in T-nuts in the post's back slot. This stays fixed for good.
+3. **Post into the plate:** put a drop-in T-nut into each **side** slot of the post (left and right, seen from where
+   you stand), at about the height of the brackets. Push the post's lower end down through the plate's square hole,
+   between the 4 brackets. Print the 2 **knobs**: push an M5 × 60 hex-head bolt into each knob (head into the hex pocket),
+   and screw each knob through a side bracket's upright leg into its T-nut. Push the front and back brackets against the
+   post and tighten all 4 bracket screws. The front and back brackets only touch the post: no screw goes into the post
+   there.
+   - **Height:** the leader's shoulders about 16 cm below your own shoulders when you stand at the desk. On a normal
+     75 cm desk that puts them 37 cm over the desk, with about 21 cm of post below the desk top. If you are taller,
+     raise it: loosen the knobs, pull the post up, tighten. It goes up to about 19 cm higher (the post's end must stay
+     below the brackets). Don't go more than 3 cm lower than the 37 cm: the hanging hands would touch the desk.
+   - **Check your brackets first:** the knob's stem sits on the upright leg around its hole. If your bracket has a rib
+     in the middle of that leg, tell me its size and I'll change the knob.
+4. Inserts: 4 in the yoke's two shoulder cups (2 bosses each), 4 in the yoke's front face (they hold the electronics
    case) and 4 in the case's lid posts. The case is its own print: you wire it on the table and screw it on in step 6.
-4. Push the plate onto the desk until the two side ears lie fully on it (the tongue under the post then hangs about
-   7 cm over the near edge, toward you). One C-clamp on each ear, on the round pad marks, right next to the desk edge.
+5. Push the plate onto the desk until the two side ears lie fully on it (the tongue under the post then hangs about
+   7 cm over the near edge, toward you, and the post passes in front of the desk edge). One C-clamp on each ear, on the round pad marks, right next to the desk edge.
 
 ## Step 2: encoders
 
