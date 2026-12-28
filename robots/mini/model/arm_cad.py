@@ -597,6 +597,9 @@ GP, GS, GL, ZP = 13.0, 16.0, 36.0, -GZ          # crank pivot |y| (= gear pitch 
 # and the jaws are long slim FIN RAY fingers (UMI-style, TPU) in a bright colour, which bend round the object
 XO = -33.0                                      # gripper servo / linkage shift along x (the fingers end up centred at x 0)
 XR, XC, XK, XF = (XO + 21.0, XO + 27.0), (XO + 27.5, XO + 34.5), (XO + 35.0, XO + 41.0), (XO + 41.5, XO + 45.5)
+# 2026-12-28 (user: "reduce the play/gap on finger a and finger b, the gripper wobbles"; only the fingers reprinted): the
+# finger's crank / rocker slots were 0.5 mm wider than the link on each side (1 mm slide); now FSG. Links / palm unchanged.
+FSG = 0.2                                       # side gap between a crank / rocker and the finger's fork plates
 GT = 26                                         # teeth of the (full) gear the sectors are cut from, module 1
 PHC = math.degrees(math.asin((8.25 - GP) / GL))  # closed crank angle (outward +): crank tips 8.25 mm off the centre line
 JAW_MAX = math.degrees(math.asin(math.sin(math.radians(PHC)) + JAW_STROKE / GL)) - PHC    # crank turn for the full stroke
@@ -770,7 +773,7 @@ def gripper(F):
         slots = []
         for q in np.linspace(0.0, JAW_MAX, 13):
             ph = math.radians(PHC + q); d = (-s * math.sin(ph), math.cos(ph))
-            for (py, pz), lay, r in (((ty, tz), (XC[0] - 0.5, XC[1] + 0.5), 6.2), ((qy, qz), (XK[0] - 0.5, XK[1] + 0.5), 6.7)):
+            for (py, pz), lay, r in (((ty, tz), (XC[0] - FSG, XC[1] + FSG), 6.2), ((qy, qz), (XK[0] - FSG, XK[1] + FSG), 6.7)):
                 slots.append(yz(CS.batch_hull([circ(r, py, pz), circ(r, py + 30 * d[0], pz + 30 * d[1])]), *lay))
         tongue = bx(-3.0, 3.0, *sorted((s * 3.0, s * 17.0)), ZB - 10.0, ZB + 0.01)
         fg = union([blk, tongue]) - union(slots)
