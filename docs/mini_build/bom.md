@@ -34,8 +34,8 @@ A spreadsheet version is in `bom.csv`.
 |---|---|---|---|
 | L bracket, 20-series cast aluminium (20 x 20 x 20, one 5.5 mm hole per leg) | 4 | buy | under the foot plate, one per post face; side 2 hold the post (knobs), front / back 2 are stops |
 | rubber band / O-ring (~ID 12-15) | 4 | buy | return spring: finger post -> hand ear post, one per side; pick one that opens the jaws gently (~1 N) |
-| AS5600 encoder board (common 23 x 23 module) (23 x 23 ESTIMATED) | 14 | measure first | one per joint + the pinch; DIR wired to GND; MEASURE one before printing (EB_W in leader_cad.py) |
-| diametric magnet 6 x 2.5 | 14 | buy (often comes with the AS5600 boards) | spigot tips + crank_a stub (most AS5600 boards include one) |
+| AS5600 encoder board (common 23 x 23 module) (23 x 23 (measured 2026-12-29)) | 14 | buy | one per joint + the pinch; DIR wired to GND; holes ~16 mm apart |
+| diametric magnet 6 x 2.5 | 14 | buy separately (6 mm dia x 2.5 mm, DIAMETRIC: N-S across the disc, not axial) | spigot tips + crank_a stub; bought separately (press fit in a 6.2 x 2.6 hole) |
 | TCA9548A I2C mux module (32 x 21 ASSUMED) | 2 | buy | one per arm (0x70 / 0x71), in the case, 2 clips each |
 | Raspberry Pi Pico / Pico 2 (no Wi-Fi) (51 x 21) | 1 | buy | in the case, 4 x M2 x 6; micro-USB down through the floor |
 | AMS1117-3.3 module (25 x 11 ASSUMED) | 1 | buy | 3.3 V for the 14 encoders + muxes, from the Pico VBUS (5 V); 2 clips |

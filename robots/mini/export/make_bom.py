@@ -171,7 +171,7 @@ def main():
     for src, item, size, q, where in other:
         if src != 'leader': continue
         st = 'measure first' if 'ESTIMATED' in size else 'buy'
-        if 'magnet' in item: st = 'buy (often comes with the AS5600 boards)'
+        if 'magnet' in item: st = 'buy separately (6 mm dia x 2.5 mm, DIAMETRIC: N-S across the disc, not axial)'
         W(f'| {item}{" (" + size + ")" if size and size not in "-" else ""} | {q} | {st} | {where} |')
     W('')
     W('## 2b. Lift bench stand (`CAD/mini/stand`)')

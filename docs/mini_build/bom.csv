@@ -22,8 +22,8 @@ stand,"plywood 18 mm, cut by the shop 600 x 700 + 147 x 260",1,stand,,the sheet 
 stand,rubber mat / anti-slip sheet ~600 x 700,1,stand,,under the sheet
 leader,"L bracket, 20-series cast aluminium (20 x 20 x 20, one 5.5 mm hole per leg) -",4,leader,,"under the foot plate, one per post face; side 2 hold the post (knobs), front / back 2 are stops"
 leader,rubber band / O-ring ~ID 12-15,4,leader,,"return spring: finger post -> hand ear post, one per side; pick one that opens the jaws gently (~1 N)"
-leader,AS5600 encoder board (common 23 x 23 module) 23 x 23 ESTIMATED,14,leader,,one per joint + the pinch; DIR wired to GND; MEASURE one before printing (EB_W in leader_cad.py)
-leader,diametric magnet 6 x 2.5 -,14,leader,,spigot tips + crank_a stub (most AS5600 boards include one)
+leader,AS5600 encoder board (common 23 x 23 module) 23 x 23 (measured 2026-12-29),14,leader,,one per joint + the pinch; DIR wired to GND; holes ~16 mm apart
+leader,diametric magnet 6 x 2.5 -,14,leader,,spigot tips + crank_a stub; bought separately (press fit in a 6.2 x 2.6 hole)
 leader,TCA9548A I2C mux module 32 x 21 ASSUMED,2,leader,,"one per arm (0x70 / 0x71), in the case, 2 clips each"
 leader,Raspberry Pi Pico / Pico 2 (no Wi-Fi) 51 x 21,1,leader,,"in the case, 4 x M2 x 6; micro-USB down through the floor"
 leader,AMS1117-3.3 module 25 x 11 ASSUMED,1,leader,,"3.3 V for the 14 encoders + muxes, from the Pico VBUS (5 V); 2 clips"

@@ -58,11 +58,12 @@ CUP_R, BORE_R, BORE_D, FLOOR = 14.0, 10.2, 16.0, 1.0
 SPIG_R, SPIG_L, FLANGE_T = 10.0, 15.5, 3.0
 GROOVE = (-9.5, -6.5, 8.0)            # z0, z1, inner radius
 # v2 (2026-12-21, user: "no more simple shape ... real parts"): ENCODER BOARD in a pocket. 2026-12-22 (user): the common
-# AS5600 module (23 x 23 x 1.6, holes on a 17 mm square (unused), chip in the middle, pin rows ~5 mm either side of
-# it; ESTIMATES from shop listings, no drawing found) instead of the XJX-134 MT6701: same pocket. Measure one: EB_W.
+# AS5600 module (23 x 23 x 1.6, holes on a ~16 mm square (unused), chip in the middle, pin rows ~5 mm either side of
+# it) instead of the XJX-134 MT6701: same pocket. 23 x 23 and the ~16 mm holes MEASURED by the user 2026-12-29 (holes
+# at +-8 sit inside the cap rim's 10..11.5 band and over the 19 mm parts recess: nothing to change). PCB 1.6 still assumed.
 # The board lies chip side down in a pocket under the cup floor (its back flush with the base), a printed CAP (2 x M2 x 6)
 # presses its edges; the cap's hollow takes the pin solder joints, its rim notch lets the 4-core cable out.
-EB_W, EB_T = 23.0, 1.6                # board size (ASSUMED), PCB thickness
+EB_W, EB_T = 23.0, 1.6                # board size (measured 2026-12-29), PCB thickness (assumed)
 EB_POCK = EB_W + 0.6                  # pocket
 EB_COMP = 1.8                         # recess under the board for the chip / parts (19 x 19)
 EB_REC = 19.0
