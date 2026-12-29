@@ -249,7 +249,7 @@ def plan(a):
 
 
 if __name__ == '__main__':
-    a = AC.args(__doc__, _extra)
+    a = AC.args(__doc__, _extra, both=False)     # one arm at a time
     if not 0 <= a.open <= 42: sys.exit('--open: 0 .. 42')
     if not a.list and not a.port:
         sys.exit('--port is needed (e.g. /dev/ttyACM0), or --list')

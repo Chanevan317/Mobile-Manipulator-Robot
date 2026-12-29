@@ -1,0 +1,71 @@
+{
+ "arm": "left",
+ "recorded": "2026-12-29 21:35:55",
+ "port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B91044077-if00",
+ "method": "zero pose held by hand (user: both arms at zero); directions from hand moves (shoulder fwd / out, elbow fwd, gripper open: all opposite to the right arm = mirror), wrist pan from its end stops (servo -92 / +35 deg; + = big side); offsets written to register 31 (reading = raw - offset); zero_ticks centre each range in 0..4095",
+ "joints": {
+  "up": {
+   "id": 1,
+   "raw_zero": 1966,
+   "offset": -1447,
+   "zero_ticks": 3413,
+   "sign": -1
+  },
+  "out": {
+   "id": 2,
+   "raw_zero": 1775,
+   "offset": -1354,
+   "zero_ticks": 3129,
+   "sign": -1
+  },
+  "bend": {
+   "id": 3,
+   "raw_zero": 204,
+   "offset": -592,
+   "zero_ticks": 796,
+   "sign": 1
+  },
+  "froll": {
+   "id": 4,
+   "raw_zero": 980,
+   "offset": -1068,
+   "zero_ticks": 2048,
+   "sign": 1
+  },
+  "wpitch": {
+   "id": 5,
+   "raw_zero": 2260,
+   "offset": 212,
+   "zero_ticks": 2048,
+   "sign": 1
+  },
+  "wpan": {
+   "id": 6,
+   "raw_zero": 3039,
+   "offset": 792,
+   "zero_ticks": 2247,
+   "sign": -1
+  },
+  "grip": {
+   "id": 7,
+   "raw_zero": 3148,
+   "offset": 1367,
+   "zero_ticks": 1781,
+   "sign": 1
+  }
+ },
+ "ranges_seen_by_hand_deg": {
+  "up": [
+   -13,
+   71
+  ],
+  "out": [
+   -14,
+   79
+  ],
+  "wpan_servo_stops": [
+   -92,
+   35
+  ]
+ }
+}

@@ -1,9 +1,12 @@
-"""Joint test for one assembled mini arm: each joint ON ITS OWN goes to one end of its test range, the other end and
+"""Joint test for one or both assembled mini arms: each joint ON ITS OWN goes to one end of its test range, the other end and
 back to 0 (2 s at each), the rest of the arm still. Reports per joint where it got to, the load and the temperature
 (also reports/arm_joints_<arm>_<time>.csv). Wrist joints are tested with the arm forward (shoulder 60, elbow 60) so the
 hand is free. Starts 3 s after you run it (--delay). Ctrl+C stops and holds the arm (torque on).
 
-    python tools/arm_joint_test.py --port /dev/ttyACM0 --arm right       # all joints (about 1.5 min)
+    python tools/arm_joint_test.py --arm right        # all joints (about 1.5 min); board found by its serial number
+    python tools/arm_joint_test.py --arm left
+    python tools/arm_joint_test.py --arm both         # both arms together, mirror images (each on its own board)
+    python tools/arm_joint_test.py --arm both --dry   # read both arms, print the targets, no motion
     python tools/arm_joint_test.py --list                                 # print the steps
 """
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); import mini_paths  # noqa: E401  (robots/mini on the path)

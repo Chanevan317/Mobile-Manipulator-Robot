@@ -1,11 +1,12 @@
-"""Pose series for one assembled mini arm: moves through a list of whole-arm poses, holds each 2 s, and reports per
+"""Pose series for one or both assembled mini arms: moves through a list of whole-arm poses, holds each 2 s, and reports per
 joint where it really got to, the load and the temperature (also reports/arm_poses_<arm>_<time>.csv).
 Starts 3 s after you run it (--delay). Ctrl+C stops and holds the arm (torque on).
 
-    python tools/arm_poses.py --port /dev/ttyACM0 --arm right            # all poses (about 1.5 min)
-    python tools/arm_poses.py --port /dev/ttyACM0 --arm right --only 3 4  # just poses 3 and 4 (then back to hang)
-    python tools/arm_poses.py --list                                      # print the poses, no arm needed
-    python tools/arm_poses.py --port /dev/ttyACM0 --arm right --dry       # read the arm, show the targets, don't move
+    python tools/arm_poses.py --arm right             # all poses (about 1.5 min); board found by its serial number
+    python tools/arm_poses.py --arm both              # both arms together, mirror images (each on its own board)
+    python tools/arm_poses.py --arm both --only 3 4   # just poses 3 and 4 (then back to hang)
+    python tools/arm_poses.py --list                  # print the poses, no arm needed
+    python tools/arm_poses.py --arm both --dry        # read the arms, show the targets, don't move
 """
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); import mini_paths  # noqa: E401  (robots/mini on the path)
 import arm_common as A
