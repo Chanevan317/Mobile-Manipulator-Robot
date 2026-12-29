@@ -35,8 +35,8 @@
   "wpitch": {
    "id": 5,
    "raw_zero": 2260,
-   "offset": 212,
-   "zero_ticks": 2048,
+   "offset": 0,
+   "zero_ticks": 2260,
    "sign": 1
   },
   "wpan": {
@@ -67,5 +67,8 @@
    -92,
    35
   ]
+ },
+ "notes": {
+  "wpitch": "2026-12-29: offset set to 0 (servo ran away with offset +212), zero kept in zero_ticks"
  }
 }

@@ -32,8 +32,10 @@ JOINTS = {
 ORDER = list(JOINTS)
 
 SERVO_DPS = 120.0                       # move speed limit, servo degrees per second (smooth start / stop)
+RETURN_DPS = 60.0                       # the last move back to the rest (zero) pose: half speed
 HOLD = 2.0
 RATE = 50.0
+MIN_UP = 0.0        # shoulder never swings BACK past hanging (a table stands behind the robot; user 2026-12-29)
 # each arm's board (by its USB serial number, so ttyACM0 / 1 order does not matter); --port / --port_left / --port_right override
 PORTS = {'left': '/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B91044077-if00',
          'right': '/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B90149220-if00'}
@@ -89,14 +91,20 @@ class Arm:
         self.sw = self.scs.GroupSyncWrite(self.ph, self.pk, A_GOAL, 2)
 
     def r2(self, sid, addr):
-        for _ in range(3):
-            v, res, _e = self.pk.read2ByteTxRx(self.ph, sid, addr)
+        for _ in range(5):
+            try:
+                v, res, _e = self.pk.read2ByteTxRx(self.ph, sid, addr)
+            except IndexError:                            # cut-short reply (the SDK crashes on it): try again
+                time.sleep(0.02); continue
             if res == self.scs.COMM_SUCCESS: return v
         raise RuntimeError(f'{self.name} arm, servo {sid}: no answer')
 
     def r1(self, sid, addr):
-        for _ in range(3):
-            v, res, _e = self.pk.read1ByteTxRx(self.ph, sid, addr)
+        for _ in range(5):
+            try:
+                v, res, _e = self.pk.read1ByteTxRx(self.ph, sid, addr)
+            except IndexError:
+                time.sleep(0.02); continue
             if res == self.scs.COMM_SUCCESS: return v
         raise RuntimeError(f'{self.name} arm, servo {sid}: no answer')
 
@@ -166,6 +174,7 @@ def run_steps(steps, a, tag):
         for j, v in p.items():
             lo, hi = JOINTS[j][3]
             assert lo <= v <= hi, f'step {nm}: {j} {v} outside {lo}..{hi}'
+        assert p.get('up', 0.0) >= MIN_UP, f'step {nm}: shoulder back to {p["up"]} (never behind: table)'
     if a.list:
         for i, (nm, p) in enumerate(steps):
             print(f'{i:2d}  {nm:44s} ' + '  '.join(f'{j} {p.get(j, 0):g}' for j in ORDER))
@@ -206,7 +215,8 @@ def run_steps(steps, a, tag):
         for n, (i, nm, p) in enumerate(run):
             goals = {arm.name: arm.goal(p) for arm in arms}
             span = max(abs(goals[arm.name][j] - arm.cur[j]) for arm in arms for j in ORDER) / TPD  # biggest servo move, deg
-            T = max(0.6, span / SERVO_DPS * 1.5)                            # cosine: peak speed 1.57 x the average
+            last = n == len(run) - 1 and not any(p.values())                # final return to rest: slower
+            T = max(1.0 if last else 0.6, span / (RETURN_DPS if last else SERVO_DPS) * 1.5)   # cosine: peak 1.57 x average
             nst = max(1, int(T * RATE))
             t0 = time.time()
             for s_ in range(1, nst + 1):

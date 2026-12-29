@@ -16,7 +16,7 @@ import arm_common as A
 FWD = {'up': 60, 'bend': 60}
 TESTS = [
     ('grip',   (40,),      {}),          # these 3 have one end at 0: out to the far end and back
-    ('up',     (-20, 135), {}),
+    ('up',     (135,),     {}),          # forward only: never back (table behind the robot)
     ('out',    (80,),      {}),
     ('bend',   (100,),     {'up': 60}),
     ('froll',  (90, -90),  FWD),

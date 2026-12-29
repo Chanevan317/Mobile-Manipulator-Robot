@@ -19,7 +19,6 @@ POSES = [
     ('shoulder up 45', {'up': 45}),
     ('shoulder up 90 (arm straight forward)', {'up': 90}),
     ('shoulder up 135', {'up': 135}),
-    ('shoulder back 20', {'up': -20}),
     ('elbow 60, shoulder 45', {'up': 45, 'bend': 60}),
     ('elbow 100, shoulder 90', {'up': 90, 'bend': 100}),
     ('roll out 30', {'out': 30}),

@@ -166,7 +166,7 @@ def solve(M, target, rng):
     """joint angles (physical words) putting the hand on target (mm from the shoulder), froll = wpitch = 0, or None"""
     from scipy.optimize import least_squares
     J = ('up', 'out', 'bend', 'wpan')
-    lo = [AC.JOINTS[j][3][0] + EDGE for j in J]; hi = [AC.JOINTS[j][3][1] - EDGE for j in J]
+    lo = [max(AC.JOINTS[j][3][0] + EDGE, AC.MIN_UP if j == 'up' else -999) for j in J]; hi = [AC.JOINTS[j][3][1] - EDGE for j in J]
     sg = (1.0, 1.0, -1.0)
     def pose(v): return dict(zip(J, v), froll=0.0, wpitch=0.0, grip=0.0)
     def res(v):
@@ -205,6 +205,7 @@ def plan(a):
     signs = [(sf, sp, -1.0) for sf in (1, -1) for sp in (1, -1)] if a.arm == 'right' else \
             [(sf, sp, sw) for sf in (1, -1) for sp in (1, -1) for sw in (1, -1)]
     rng_of = {j: (lo + EDGE, hi - EDGE) for j, (_, _, _, (lo, hi)) in AC.JOINTS.items()}
+    rng_of['up'] = (max(rng_of['up'][0], AC.MIN_UP), rng_of['up'][1])     # never back (table behind)
     poses, cur, tries, t0 = [], {}, 0, time.time()
     labels = []
     with Pool(a.jobs, initializer=_init, initargs=(a.margin,)) as pool:
