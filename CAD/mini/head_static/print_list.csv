@@ -1,0 +1,3 @@
+file,part,qty,size_mm,up,support_mm2,trapped_mm2,volume_cm3,grams,material,note
+01_anchor.stl,anchor,1,32 x 25 x 45,-x,0,0,32.1,32,PLA+,dummy pan servo: goes in the torso sleeve instead of the pan servo
+02_neck_static.stl,neck_static,1,56 x 62 x 39,+z,0,0,43.3,43,PLA+,foot + riser + tilt-axis cylinder with 8 M3 inserts: the camera fork bolts on at 50 deg

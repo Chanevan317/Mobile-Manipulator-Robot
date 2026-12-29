@@ -100,6 +100,9 @@ Run every script from this folder, with its folder in the path: `python checks/c
 | `export/export_torso.py` | torso print files, lists, picture -> `CAD/mini/torso/` |
 | `model/head_cad.py` | the head's printable parts (neck, camera fork); run alone: tilt sweep |
 | `export/export_head.py` | head print files, lists, picture -> `CAD/mini/head/` |
+| `model/head_static_cad.py` | STATIC head (no servos): anchor in the pan servo's place + static neck; reuses the head's camera fork at 50 deg; run alone: fit checks |
+| `export/export_head_static.py` | static head print files, lists, picture -> `CAD/mini/head_static/` |
+| `checks/check_head_static.py [n]` | static head vs the torso (foot contact, screw holes), column / carriage / chain, arms, camera pose |
 | `checks/check_head.py [n]` | head against the column / carriage / drag chain (pan x tilt x lift), and arms against the head |
 | `checks/check_board_slide.py` | each Waveshare plate (2 side walls + head board on the floor) slides out of its torso socket to the front without hitting the shell |
 | `checks/fea_head.py [h_mm]` | voxel FEA of the camera fork and the neck (PLA+) |

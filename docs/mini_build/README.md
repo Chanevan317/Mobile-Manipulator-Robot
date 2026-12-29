@@ -10,6 +10,7 @@ Do the pages in this order:
 | [2. Torso](02_torso.md) | the two shoulder blocks (shoulder servo, gears, bearings), the torso shell, onto the lift | 2 h |
 | [3a. Left arm](03_arm_left.md) / [3b. Right arm](03_arm_right.md) | one arm from the roll frame to the gripper and camera: same steps, each page with its own side's pictures | 3 h per arm |
 | [4. Head](04_head.md) | pan servo, neck, tilt servo, Gemini 2 camera | 45 min |
+| [4b. Static head](04b_head_static.md) (instead of 4) | the camera fixed, no head servos; swaps with page 4's head anytime | 20 min |
 | [5. Wiring and first power-on](05_wiring.md) | cables, power supplies, USB, first move | 1 h |
 | [6. Leader arms](06_leader.md) | the two teleop arms and their station | 3 h |
 
@@ -27,7 +28,7 @@ Do the pages in this order:
 ## Before you start
 
 - **Print everything first.** What to print and how: [`CAD/mini/arm`](../../CAD/mini/arm/README.md#print),
-  [`CAD/mini/torso`](../../CAD/mini/torso/README.md), [`CAD/mini/head`](../../CAD/mini/head/README.md),
+  [`CAD/mini/torso`](../../CAD/mini/torso/README.md), [`CAD/mini/head`](../../CAD/mini/head/README.md) (or [`CAD/mini/head_static`](../../CAD/mini/head_static/README.md)),
   [`CAD/mini/leader`](../../CAD/mini/leader/README.md). The arm files are numbered in build order (01–30).
 - **Print one fit test first:** the roll frame (arm part 06). Try a servo in its clamp and two 6808 bearings in their
   seats. If they are too tight, fix the printer settings before printing the rest.
