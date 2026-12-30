@@ -4,7 +4,7 @@ An Orbbec Gemini 2 on a pan (on the torso's top) and tilt joint. Details and str
 [`CAD/mini/head`](../../CAD/mini/head/README.md). A head with no servos fits the same torso, its camera angle set by hand (30–70° down, with a dial): [page 4b](04b_head_static.md).
 
 **Parts:** head `01_neck`, `02_camera_fork`. **Bought:** the C046 (pan, ID 8) and C044 (tilt, ID 9) servos from page 1,
-14 × M3 × 6, 4 + 4 × M2 × 6 (servo case screws: 4 for the pan servo, 4 for the tilt servo), 1 × 1/4-20 UNC × 5/16" (8 mm) camera screw (**not longer**: it may go
+12 × M3 × 6, 2 × M3 × 10 (camera), 4 + 4 × M2 × 6 (servo case screws: 4 for the pan servo, 4 for the tilt servo), 1 × 1/4-20 UNC × 5/16" (8 mm) camera screw (**not longer**: it may go
 only 5 mm into the camera), a **90° USB-C** cable for the camera.
 
 ## Step 1: pan servo
@@ -31,7 +31,7 @@ Screw it in with 4 × M2 × 6:
 
 ![](img/h3_camera.png)
 
-1. Camera onto the fork (`02`): 2 × M3 × 6 through the back plate into the camera's back, then the 1/4-20 screw from
+1. Camera onto the fork (`02`): 2 × M3 × 10 through the back plate into the camera's back (no longer: they may only go ~3 mm into the camera), then the 1/4-20 screw from
    below. Tighten the 1/4-20 last and gently: it pulls the camera into its seat.
 2. Hold the tilt servo in the middle (`build head_tilt`) and hang the fork on its horns, camera looking straight ahead:
    4 × M3 × 6 on each side.

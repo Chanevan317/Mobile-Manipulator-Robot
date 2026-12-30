@@ -28,7 +28,7 @@ CAM = dict(x=(-15.1, 15.1), y=(-44.75, 44.75), z=12.5)   # Gemini 2 body round i
 SEAT = 25.0                  # camera seat (bottom plate's lower face) over the tilt axis: clears the servo / clamp from -25 to +65 deg tilt
 PLT = 4.0                    # seat plate thickness
 CAMZ = SEAT + PLT + CAM['z'] # camera centre over the tilt axis
-BACK = (CAM['x'][0] - 4.0, CAM['x'][0])   # back plate x
+BACK = (CAM['x'][0] - 8.0, CAM['x'][0])   # back plate x: 8 mm (2026-12-30, was 4: camera screws M3 x 10, user has no M3 x 6)
 PLATE_Y = 34.0               # seat plate half length (y): over both fork arms, short of the camera's ends (USB plug on -y)
 Sp = SF((0, 0, -1), (-1, 0, 0), (0.0, 0.0, PAN_C))       # pan servo in N: output up, body to the back
 St = SF((0, 1, 0), (-1, 0, 0), (0.0, 0.0, TZ))           # tilt servo in N: output toward -y, idler / sockets toward +y
@@ -106,9 +106,11 @@ def fork():
            for y in (-PLATE_Y + 2.0, PLATE_Y - 2.0)]
     body = union([ps] + arms + [seat, back] + gus)
     cut = [pc, sv(StH)]
-    for y in (-22.5, 22.5):                                  # camera back M3s: M3 x 6 from behind, head sunk 1 mm -> 3 mm into the camera (max 3)
+    for y in (-22.5, 22.5):                                  # camera back M3s: M3 x 10 from behind, head sunk 1 mm in the 8 mm plate -> 3 mm into the camera (max 3)
         cut.append(xf(cyl(1.7, -20.0, 20.0, hole=True), T(0, y, CAMZ) @ AC.Ry(90)).translate((BACK[0] + 0.01, 0, 0)))
         cut.append(xf(cyl(3.1, -10.0, 1.0, hole=True), T(BACK[0], y, CAMZ) @ AC.Ry(90)))
+    h = 4.0 / math.sqrt(2)                                   # 4 mm 45 deg chamfer on the back plate's bottom edge (the 8 mm plate
+    cut.append(xf(bx(-h, h, -40.0, 40.0, -h, h), T(BACK[0], 0, z0) @ AC.Ry(45)))   # touched the clamp at -23 deg; clear to -25 again)
     cut.append(cyl(3.4, z0 - 1.0, z0 + PLT + 1.0))           # 1/4-20 tripod screw (6.8 mm) under the camera centre
     cut.append(pointer_cut())
     return body - union(cut)
@@ -137,7 +139,7 @@ def build():
     PARTS.clear()
     PARTS[('neck', 'neck')] = dict(solid=neck(), kind='print', note='disc on the pan horn (4 x M3 x 6) + riser + tilt-servo clamp (4 x M2 x 6)')
     PARTS[('neck', 'tilt_servo')] = dict(solid=sv(St), kind='servo', note='STS3215 (C044)')
-    PARTS[('head', 'camera_fork')] = dict(solid=fork(), kind='print', note='fork on both tilt horns (8 x M3 x 6) + camera seat (2 x M3 x 6, opt. 1/4-20 x 5/16")')
+    PARTS[('head', 'camera_fork')] = dict(solid=fork(), kind='print', note='fork on both tilt horns (8 x M3 x 6) + camera seat (2 x M3 x 10, opt. 1/4-20 x 5/16")')
     c, p = camera_solid()
     PARTS[('head', 'gemini2')] = dict(solid=c, kind='part', note='Orbbec Gemini 2, 97 g')
     PARTS[('head', 'usb_plug')] = dict(solid=p, kind='part', note='USB-C plug envelope')

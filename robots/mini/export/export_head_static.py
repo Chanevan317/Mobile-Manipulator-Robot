@@ -129,7 +129,7 @@ def guide_images():
         'hs3_neck': dict(done=torso + ANCH, new=NECK + RINGS, view=(35, 20), fit='new', margin=1.2),
         'hs4_camera': dict(done=['neck:camera_fork_static'], new=['neck:gemini2_static', 'neck:usb_plug_static'], view=(150, 35), fit='all', margin=0.2,
                            explode={'neck:gemini2_static': tuple(F[:3, 2] * 0.035), 'neck:usb_plug_static': tuple(F[:3, 2] * 0.035)},
-                           labels={'neck:gemini2_static': 'Gemini 2: 2 x M3 x 6 through the back plate,\n1/4-20 x 5/16 in. from below',
+                           labels={'neck:gemini2_static': 'Gemini 2: 2 x M3 x 10 through the back plate,\n1/4-20 x 5/16 in. from below',
                                    'neck:camera_fork_static': 'camera fork (from the\npan / tilt head)'}),
         'hs5_fork': dict(done=torso + ANCH + NECK + RINGS, new=CAMF, view=(-55, 15), fit='new', margin=0.9),
     }

@@ -33,7 +33,8 @@ See `print_list.csv` (sizes, orientation, support). Both parts print with the fa
 
 ## What to buy (see `fasteners.csv`)
 
-- 14 x M3 x 6 (the servo kits have them): 4 neck to pan horn, 8 fork to tilt horns, 2 camera to fork.
+- 12 x M3 x 6 (the servo kits have them): 4 neck to pan horn, 8 fork to tilt horns.
+- 2 x M3 x 10: camera to fork (the back plate is 8 mm since 2026-12-30, so they go 3 mm into the camera: no longer).
 - 1 x 90° USB-C cable for the Gemini 2 (the plug points down at the camera's end). **Needed**: a straight plug hits the
   column when the head turns.
 - 1 x 1/4-20 UNC x 5/16" (8 mm) screw for the camera's bottom thread (a common camera screw). The seat plate is 4 mm, so it goes
@@ -46,7 +47,7 @@ See `print_list.csv` (sizes, orientation, support). Both parts print with the fa
 2. Neck on the pan horn: 4 x M3 x 6 down the 4 channels in the neck (long hex key). Do this **before** the tilt servo
    goes in: the servo covers the channels.
 3. Tilt servo into the neck's clamp, rear end first (4 x M2 x 6 case screws), cable sockets toward +y (the robot's left).
-4. Camera onto the fork: 2 x M3 x 6 through the back plate into the camera's back then the 1/4-20 from below. Tighten the 1/4-20 last, gently: it pulls the camera into the seat.
+4. Camera onto the fork: 2 x M3 x 10 through the back plate into the camera's back then the 1/4-20 from below. Tighten the 1/4-20 last, gently: it pulls the camera into the seat.
 5. Fork onto the tilt servo's horns: 4 x M3 x 6 on each side. Set the tilt servo to the middle of its range first.
 6. 90° USB-C into the camera's end, cable down beside the neck into the torso (leave slack for ±90° pan).
 

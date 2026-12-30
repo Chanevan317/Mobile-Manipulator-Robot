@@ -65,9 +65,9 @@ A spreadsheet version is in `bom.csv`.
 | M5 fender washer (20 mm outside) |  |  |  | 4 | 4 | **8** | buy |
 | M5 x 60 hex-head bolt (DIN 933) + M5 drop-in T-nut (20-series slot) |  |  |  | 2 |  | **2** | buy |
 | M5 hex nut |  |  |  | 4 |  | **4** | buy |
-| M3 x 6 socket head (DIN 912) | 120 |  | 14 | 4 |  | **138** | have (servo boxes): count them |
+| M3 x 6 socket head (DIN 912) | 120 |  | 12 | 4 |  | **136** | have (servo boxes): count them |
 | M3 x 8 socket head (DIN 912) |  |  |  | 4 |  | **4** | buy |
-| M3 x 10 socket head (DIN 912) |  | 2 |  | 24 |  | **26** | buy |
+| M3 x 10 socket head (DIN 912) |  | 2 | 2 | 24 |  | **28** | buy |
 | M3 x 12 socket head (DIN 912) | 12 |  |  |  |  | **12** | buy |
 | M3 x 16 socket head (DIN 912) |  |  |  | 8 |  | **8** | buy |
 | M3 x 20 socket head (DIN 912) |  |  |  | 10 |  | **10** | buy |
@@ -103,7 +103,7 @@ Only if you build the static head (page 4b). It reuses the head's camera fork an
 
 | Material | Grams | Used for |
 |---|---|---|
-| PLA+ | ~2330 | everything that is not a gear or a fingertip (robot, torso, head, leader) |
+| PLA+ | ~2335 | everything that is not a gear or a fingertip (robot, torso, head, leader) |
 | PETG | ~213 | every gear, pinion and gear sector (100 % infill) |
 | TPU 95A | ~33 | the 4 Fin Ray fingertips |
 

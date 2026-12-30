@@ -44,9 +44,9 @@ fastener,"M5 heat-set insert (7 mm OD, about 8 mm long)",4,torso 4,buy,
 fastener,M5 fender washer (20 mm outside),8,"leader station 4, lift stand 4",buy,
 fastener,M5 x 60 hex-head bolt (DIN 933) + M5 drop-in T-nut (20-series slot),2,leader station 2,buy,
 fastener,M5 hex nut,4,leader station 4,buy,
-fastener,M3 x 6 socket head (DIN 912),138,"robot arms (x 2) 120, head 14, leader station 4",have (servo boxes): count them,
+fastener,M3 x 6 socket head (DIN 912),136,"robot arms (x 2) 120, head 12, leader station 4",have (servo boxes): count them,
 fastener,M3 x 8 socket head (DIN 912),4,leader station 4,buy,
-fastener,M3 x 10 socket head (DIN 912),26,"torso 2, leader station 24",buy,
+fastener,M3 x 10 socket head (DIN 912),28,"torso 2, head 2, leader station 24",buy,
 fastener,M3 x 12 socket head (DIN 912),12,robot arms (x 2) 12,buy,
 fastener,M3 x 16 socket head (DIN 912),8,leader station 8,buy,
 fastener,M3 x 20 socket head (DIN 912),10,leader station 10,buy,
@@ -60,6 +60,6 @@ fastener,M5 x 10 socket head + M5 drop-in T-nut (20-series slot),2,leader statio
 fastener,"1/4-20 UNC x 5/16"" (8 mm) camera screw",1,head 1,buy,
 fastener,M5 washer,4,torso 4,buy,
 fastener,"wood screw 4.5 x 16 mm, pan head",20,lift stand 20,buy,
-filament,PLA+,2330,all,,"grams, rough"
+filament,PLA+,2335,all,,"grams, rough"
 filament,PETG,213,all,,"grams, rough"
 filament,TPU,33,all,,"grams, rough"

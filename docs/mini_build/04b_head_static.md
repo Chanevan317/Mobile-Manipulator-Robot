@@ -16,7 +16,7 @@ In the pictures, **orange** = the parts of that step.
 | head_static `01_anchor` | only if you don't put a spare servo in the pan servo's place (step 2) |
 | head `02_camera_fork` (`CAD/mini/head`) | only if you don't have it yet: the pan / tilt head's fork, reused |
 
-**Bought:** 2 × M2 × 16, 2 × M2 × 6, 8 × M3 heat-set inserts, 8 × **M3 × 12**, 2 × M3 × 6 and 1 × 1/4-20 UNC × 5/16"
+**Bought:** 2 × M2 × 16, 2 × M2 × 6, 8 × M3 heat-set inserts, 8 × **M3 × 12**, 2 × M3 × 10 and 1 × 1/4-20 UNC × 5/16"
 (8 mm) for the camera, a USB-C cable for the camera.
 (The fork's usual M3 × 6 are too short to hold it on the neck: they must pass a 3 mm wall before they reach the inserts.)
 
@@ -57,7 +57,7 @@ its head. Don't force it.
 Skip this if the camera is already on the fork from the pan / tilt head.
 
 1. Set the Gemini 2 on the fork's seat, glass facing forward, its back against the back plate.
-2. 2 × M3 × 6 through the back plate into the camera's back (no longer: they may only go ~3 mm into the camera).
+2. 2 × M3 × 10 through the back plate into the camera's back (no longer: they may only go ~3 mm into the camera).
 3. The 1/4-20 × 5/16" from below, through the seat into the camera's tripod thread (no longer: ~5 mm max). Tighten it
    last and gently: it pulls the camera into its seat.
 
