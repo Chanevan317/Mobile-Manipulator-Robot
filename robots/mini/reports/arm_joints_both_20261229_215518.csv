@@ -1,0 +1,253 @@
+arm,pose,name,joint,servo_id,want_deg,got_deg,err_deg,goal_ticks,read_ticks,load_pct,temp_c
+left,0,gripper +40,up,1,0.0,0.31,0.31,3413,3406,-4.0,29
+left,0,gripper +40,out,2,0.0,0.31,0.31,3129,3122,-4.0,28
+left,0,gripper +40,bend,3,0.0,-0.22,-0.22,796,791,-3.2,28
+left,0,gripper +40,froll,4,0.0,0.35,0.35,2048,2052,2.8,28
+left,0,gripper +40,wpitch,5,0.0,0.35,0.35,2260,2264,2.8,28
+left,0,gripper +40,wpan,6,0.0,0.0,0.0,2247,2247,0.0,27
+left,0,gripper +40,grip,7,40,38.67,-1.33,2236,2221,-7.2,27
+right,0,gripper +40,up,1,0.0,-0.04,-0.04,760,759,0.0,29
+right,0,gripper +40,out,2,0.0,-0.13,-0.13,1138,1135,-3.2,29
+right,0,gripper +40,bend,3,0.0,0.13,0.13,3300,3297,-3.2,27
+right,0,gripper +40,froll,4,0.0,0.09,0.09,2048,2049,0.0,29
+right,0,gripper +40,wpitch,5,0.0,0.26,0.26,2048,2051,3.2,28
+right,0,gripper +40,wpan,6,0.0,0.0,0.0,2048,2048,0.0,27
+right,0,gripper +40,grip,7,40,39.73,-0.27,1866,1869,3.2,29
+left,1,gripper back to 0,up,1,0.0,0.31,0.31,3413,3406,-4.0,29
+left,1,gripper back to 0,out,2,0.0,0.31,0.31,3129,3122,-4.0,28
+left,1,gripper back to 0,bend,3,0.0,-0.22,-0.22,796,791,-3.2,28
+left,1,gripper back to 0,froll,4,0.0,0.35,0.35,2048,2052,2.8,28
+left,1,gripper back to 0,wpitch,5,0.0,0.35,0.35,2260,2264,2.8,28
+left,1,gripper back to 0,wpan,6,0.0,0.0,0.0,2247,2247,0.0,27
+left,1,gripper back to 0,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,1,gripper back to 0,up,1,0.0,-0.04,-0.04,760,759,0.0,29
+right,1,gripper back to 0,out,2,0.0,-0.13,-0.13,1138,1135,-3.2,29
+right,1,gripper back to 0,bend,3,0.0,0.13,0.13,3300,3297,-3.2,27
+right,1,gripper back to 0,froll,4,0.0,0.0,0.0,2048,2048,0.0,29
+right,1,gripper back to 0,wpitch,5,0.0,0.26,0.26,2048,2051,3.2,28
+right,1,gripper back to 0,wpan,6,0.0,0.0,0.0,2048,2048,0.0,39
+right,1,gripper back to 0,grip,7,0.0,0.18,0.18,2321,2319,-2.4,29
+left,2,shoulder pitch +135,up,1,135,131.35,-3.65,341,424,34.4,29
+left,2,shoulder pitch +135,out,2,0.0,0.66,0.66,3129,3114,-7.2,28
+left,2,shoulder pitch +135,bend,3,0.0,-0.26,-0.26,796,790,-3.6,28
+left,2,shoulder pitch +135,froll,4,0.0,-0.26,-0.26,2048,2045,-2.4,28
+left,2,shoulder pitch +135,wpitch,5,0.0,0.79,0.79,2260,2269,4.8,28
+left,2,shoulder pitch +135,wpan,6,0.0,0.09,0.09,2247,2246,0.0,27
+left,2,shoulder pitch +135,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,2,shoulder pitch +135,up,1,135,133.24,-1.76,3832,3792,-32.8,29
+right,2,shoulder pitch +135,out,2,0.0,-0.09,-0.09,1138,1136,-2.4,29
+right,2,shoulder pitch +135,bend,3,0.0,-0.13,-0.13,3300,3303,3.2,27
+right,2,shoulder pitch +135,froll,4,0.0,0.09,0.09,2048,2049,0.0,29
+right,2,shoulder pitch +135,wpitch,5,0.0,-0.18,-0.18,2048,2046,-2.4,28
+right,2,shoulder pitch +135,wpan,6,0.0,0.0,0.0,2048,2048,0.0,27
+right,2,shoulder pitch +135,grip,7,0.0,0.18,0.18,2321,2319,-2.4,29
+left,3,shoulder pitch back to 0,up,1,0.0,0.35,0.35,3413,3405,-4.4,29
+left,3,shoulder pitch back to 0,out,2,0.0,0.35,0.35,3129,3121,-4.4,28
+left,3,shoulder pitch back to 0,bend,3,0.0,-0.22,-0.22,796,791,-3.2,28
+left,3,shoulder pitch back to 0,froll,4,0.0,0.09,0.09,2048,2049,0.0,29
+left,3,shoulder pitch back to 0,wpitch,5,0.0,-0.09,-0.09,2260,2259,0.0,28
+left,3,shoulder pitch back to 0,wpan,6,0.0,0.0,0.0,2247,2247,0.0,27
+left,3,shoulder pitch back to 0,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,3,shoulder pitch back to 0,up,1,0.0,0.09,0.09,760,762,2.4,29
+right,3,shoulder pitch back to 0,out,2,0.0,-0.09,-0.09,1138,1136,-2.4,29
+right,3,shoulder pitch back to 0,bend,3,0.0,0.09,0.09,3300,3298,-2.4,27
+right,3,shoulder pitch back to 0,froll,4,0.0,0.0,0.0,2048,2048,0.0,29
+right,3,shoulder pitch back to 0,wpitch,5,0.0,0.18,0.18,2048,2050,2.4,28
+right,3,shoulder pitch back to 0,wpan,6,0.0,0.0,0.0,2048,2048,0.0,27
+right,3,shoulder pitch back to 0,grip,7,0.0,0.18,0.18,2321,2319,-2.4,29
+left,4,shoulder roll +80,up,1,0.0,0.35,0.35,3413,3405,-4.4,29
+left,4,shoulder roll +80,out,2,80,76.68,-3.32,1309,1384,31.2,28
+left,4,shoulder roll +80,bend,3,0.0,0.09,0.09,796,798,2.0,28
+left,4,shoulder roll +80,froll,4,0.0,0.26,0.26,2048,2051,2.4,28
+left,4,shoulder roll +80,wpitch,5,0.0,-0.44,-0.44,2260,2255,-3.2,28
+left,4,shoulder roll +80,wpan,6,0.0,0.18,0.18,2247,2245,-2.0,27
+left,4,shoulder roll +80,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,4,shoulder roll +80,up,1,0.0,0.09,0.09,760,762,2.4,29
+right,4,shoulder roll +80,out,2,80,78.57,-1.43,2958,2926,-26.4,29
+right,4,shoulder roll +80,bend,3,0.0,0.09,0.09,3300,3298,-2.4,27
+right,4,shoulder roll +80,froll,4,0.0,0.09,0.09,2048,2049,0.0,29
+right,4,shoulder roll +80,wpitch,5,0.0,0.0,0.0,2048,2048,0.0,28
+right,4,shoulder roll +80,wpan,6,0.0,0.18,0.18,2048,2050,2.4,27
+right,4,shoulder roll +80,grip,7,0.0,0.18,0.18,2321,2319,-2.4,29
+left,5,shoulder roll back to 0,up,1,0.0,0.35,0.35,3413,3405,-4.4,29
+left,5,shoulder roll back to 0,out,2,0.0,0.09,0.09,3129,3127,-2.0,28
+left,5,shoulder roll back to 0,bend,3,0.0,-0.09,-0.09,796,794,-2.0,28
+left,5,shoulder roll back to 0,froll,4,0.0,0.35,0.35,2048,2052,2.8,28
+left,5,shoulder roll back to 0,wpitch,5,0.0,-0.35,-0.35,2260,2256,-2.8,28
+left,5,shoulder roll back to 0,wpan,6,0.0,0.09,0.09,2247,2246,0.0,27
+left,5,shoulder roll back to 0,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,5,shoulder roll back to 0,up,1,0.0,0.09,0.09,760,762,2.4,29
+right,5,shoulder roll back to 0,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+right,5,shoulder roll back to 0,bend,3,0.0,0.09,0.09,3300,3298,-2.4,27
+right,5,shoulder roll back to 0,froll,4,0.0,0.0,0.0,2048,2048,0.0,29
+right,5,shoulder roll back to 0,wpitch,5,0.0,0.18,0.18,2048,2050,2.4,28
+right,5,shoulder roll back to 0,wpan,6,0.0,0.18,0.18,2048,2050,2.4,27
+right,5,shoulder roll back to 0,grip,7,0.0,0.18,0.18,2321,2319,-2.4,30
+left,6,elbow +100,up,1,60,57.35,-2.65,2048,2108,25.2,29
+left,6,elbow +100,out,2,0.0,0.13,0.13,3129,3126,-2.4,28
+left,6,elbow +100,bend,3,100,99.1,-0.9,3072,3051,-9.6,28
+left,6,elbow +100,froll,4,0.0,-0.26,-0.26,2048,2045,-2.4,28
+left,6,elbow +100,wpitch,5,0.0,0.7,0.7,2260,2268,4.4,28
+left,6,elbow +100,wpan,6,0.0,0.09,0.09,2247,2246,0.0,27
+left,6,elbow +100,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,6,elbow +100,up,1,60,58.71,-1.29,2125,2096,-24.0,29
+right,6,elbow +100,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+right,6,elbow +100,bend,3,100,99.49,-0.51,1024,1036,10.4,27
+right,6,elbow +100,froll,4,0.0,0.18,0.18,2048,2050,2.4,29
+right,6,elbow +100,wpitch,5,0.0,-0.26,-0.26,2048,2045,-3.2,28
+right,6,elbow +100,wpan,6,0.0,0.18,0.18,2048,2050,2.4,27
+right,6,elbow +100,grip,7,0.0,0.18,0.18,2321,2319,-2.4,29
+left,7,elbow back to 0,up,1,60,57.3,-2.7,2048,2109,25.6,29
+left,7,elbow back to 0,out,2,0.0,0.13,0.13,3129,3126,-2.4,28
+left,7,elbow back to 0,bend,3,0.0,-0.22,-0.22,796,791,-3.2,28
+left,7,elbow back to 0,froll,4,0.0,-0.26,-0.26,2048,2045,-2.4,28
+left,7,elbow back to 0,wpitch,5,0.0,0.79,0.79,2260,2269,4.8,28
+left,7,elbow back to 0,wpan,6,0.0,0.09,0.09,2247,2246,0.0,27
+left,7,elbow back to 0,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,7,elbow back to 0,up,1,60,58.67,-1.33,2125,2095,-24.8,29
+right,7,elbow back to 0,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+right,7,elbow back to 0,bend,3,0.0,-0.13,-0.13,3300,3303,3.2,27
+right,7,elbow back to 0,froll,4,0.0,0.18,0.18,2048,2050,2.4,29
+right,7,elbow back to 0,wpitch,5,0.0,-0.26,-0.26,2048,2045,-3.2,28
+right,7,elbow back to 0,wpan,6,0.0,0.18,0.18,2048,2050,2.4,27
+right,7,elbow back to 0,grip,7,0.0,0.18,0.18,2321,2319,-2.4,29
+left,8,forearm roll +90,up,1,60,57.3,-2.7,2048,2109,25.6,29
+left,8,forearm roll +90,out,2,0.0,0.13,0.13,3129,3126,-2.4,28
+left,8,forearm roll +90,bend,3,60,58.23,-1.77,2161,2121,-17.2,28
+left,8,forearm roll +90,froll,4,90,89.56,-0.44,3072,3067,-3.2,28
+left,8,forearm roll +90,wpitch,5,0.0,0.62,0.62,2260,2267,4.0,28
+left,8,forearm roll +90,wpan,6,0.0,-0.7,-0.7,2247,2255,4.4,27
+left,8,forearm roll +90,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,8,forearm roll +90,up,1,60,58.67,-1.33,2125,2095,-24.8,30
+right,8,forearm roll +90,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+right,8,forearm roll +90,bend,3,60,59.02,-0.98,1935,1957,18.4,27
+right,8,forearm roll +90,froll,4,90,89.65,-0.35,3072,3068,-4.0,29
+right,8,forearm roll +90,wpitch,5,0.0,-0.18,-0.18,2048,2046,-2.4,28
+right,8,forearm roll +90,wpan,6,0.0,0.18,0.18,2048,2050,2.4,27
+right,8,forearm roll +90,grip,7,0.0,0.18,0.18,2321,2319,-2.4,29
+left,9,forearm roll -90,up,1,60,57.3,-2.7,2048,2109,25.6,29
+left,9,forearm roll -90,out,2,0.0,0.13,0.13,3129,3126,-2.4,28
+left,9,forearm roll -90,bend,3,60,58.23,-1.77,2161,2121,-17.2,28
+left,9,forearm roll -90,froll,4,-90,-89.65,0.35,1024,1028,2.8,28
+left,9,forearm roll -90,wpitch,5,0.0,-0.35,-0.35,2260,2256,-2.8,28
+left,9,forearm roll -90,wpan,6,0.0,0.18,0.18,2247,2245,-2.0,27
+left,9,forearm roll -90,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,9,forearm roll -90,up,1,60,58.67,-1.33,2125,2095,-24.8,29
+right,9,forearm roll -90,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+right,9,forearm roll -90,bend,3,60,59.02,-0.98,1935,1957,18.4,27
+right,9,forearm roll -90,froll,4,-90,-89.38,0.62,1024,1031,6.4,29
+right,9,forearm roll -90,wpitch,5,0.0,0.0,0.0,2048,2048,0.0,28
+right,9,forearm roll -90,wpan,6,0.0,0.0,0.0,2048,2048,0.0,27
+right,9,forearm roll -90,grip,7,0.0,0.18,0.18,2321,2319,-2.4,29
+left,10,forearm roll back to 0,up,1,60,57.3,-2.7,2048,2109,25.6,29
+left,10,forearm roll back to 0,out,2,0.0,0.13,0.13,3129,3126,-2.4,28
+left,10,forearm roll back to 0,bend,3,60,58.23,-1.77,2161,2121,-17.2,28
+left,10,forearm roll back to 0,froll,4,0.0,-0.44,-0.44,2048,2043,-3.2,28
+left,10,forearm roll back to 0,wpitch,5,0.0,0.7,0.7,2260,2268,4.4,28
+left,10,forearm roll back to 0,wpan,6,0.0,0.18,0.18,2247,2245,-2.0,27
+left,10,forearm roll back to 0,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,10,forearm roll back to 0,up,1,60,58.67,-1.33,2125,2095,-24.8,30
+right,10,forearm roll back to 0,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+right,10,forearm roll back to 0,bend,3,60,59.02,-0.98,1935,1957,18.4,27
+right,10,forearm roll back to 0,froll,4,0.0,-0.18,-0.18,2048,2046,-2.4,29
+right,10,forearm roll back to 0,wpitch,5,0.0,-0.26,-0.26,2048,2045,-3.2,28
+right,10,forearm roll back to 0,wpan,6,0.0,0.0,0.0,2048,2048,0.0,27
+right,10,forearm roll back to 0,grip,7,0.0,0.18,0.18,2321,2319,-2.4,29
+left,11,wrist pitch +60,up,1,60,57.3,-2.7,2048,2109,25.6,29
+left,11,wrist pitch +60,out,2,0.0,0.13,0.13,3129,3126,-2.4,28
+left,11,wrist pitch +60,bend,3,60,58.32,-1.68,2161,2123,-16.4,28
+left,11,wrist pitch +60,froll,4,0.0,0.26,0.26,2048,2051,2.4,28
+left,11,wrist pitch +60,wpitch,5,60,59.94,-0.06,2943,2942,0.0,28
+left,11,wrist pitch +60,wpan,6,0.0,0.09,0.09,2247,2246,0.0,27
+left,11,wrist pitch +60,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,11,wrist pitch +60,up,1,60,58.67,-1.33,2125,2095,-24.8,30
+right,11,wrist pitch +60,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+right,11,wrist pitch +60,bend,3,60,59.02,-0.98,1935,1957,18.4,27
+right,11,wrist pitch +60,froll,4,0.0,-0.18,-0.18,2048,2046,-2.4,29
+right,11,wrist pitch +60,wpitch,5,60,59.41,-0.59,2731,2724,-6.4,28
+right,11,wrist pitch +60,wpan,6,0.0,0.0,0.0,2048,2048,0.0,27
+right,11,wrist pitch +60,grip,7,0.0,0.18,0.18,2321,2319,-2.4,29
+left,12,wrist pitch -60,up,1,60,57.3,-2.7,2048,2109,25.6,30
+left,12,wrist pitch -60,out,2,0.0,0.13,0.13,3129,3126,-2.4,28
+left,12,wrist pitch -60,bend,3,60,58.32,-1.68,2161,2123,-16.4,28
+left,12,wrist pitch -60,froll,4,0.0,-0.53,-0.53,2048,2042,-3.6,28
+left,12,wrist pitch -60,wpitch,5,-60,-58.8,1.2,1577,1591,6.8,28
+left,12,wrist pitch -60,wpan,6,0.0,0.09,0.09,2247,2246,0.0,27
+left,12,wrist pitch -60,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,12,wrist pitch -60,up,1,60,58.67,-1.33,2125,2095,-24.8,30
+right,12,wrist pitch -60,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+right,12,wrist pitch -60,bend,3,60,59.02,-0.98,1935,1957,18.4,27
+right,12,wrist pitch -60,froll,4,0.0,-0.18,-0.18,2048,2046,-2.4,29
+right,12,wrist pitch -60,wpitch,5,-60,-60.21,-0.21,1365,1363,-2.4,28
+right,12,wrist pitch -60,wpan,6,0.0,0.0,0.0,2048,2048,0.0,27
+right,12,wrist pitch -60,grip,7,0.0,0.18,0.18,2321,2319,-2.4,29
+left,13,wrist pitch back to 0,up,1,60,57.3,-2.7,2048,2109,25.6,30
+left,13,wrist pitch back to 0,out,2,0.0,0.13,0.13,3129,3126,-2.4,28
+left,13,wrist pitch back to 0,bend,3,60,58.32,-1.68,2161,2123,-16.4,28
+left,13,wrist pitch back to 0,froll,4,0.0,-0.44,-0.44,2048,2043,-3.2,28
+left,13,wrist pitch back to 0,wpitch,5,0.0,0.35,0.35,2260,2264,2.8,28
+left,13,wrist pitch back to 0,wpan,6,0.0,0.09,0.09,2247,2246,0.0,27
+left,13,wrist pitch back to 0,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,13,wrist pitch back to 0,up,1,60,58.67,-1.33,2125,2095,-24.8,30
+right,13,wrist pitch back to 0,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+right,13,wrist pitch back to 0,bend,3,60,59.02,-0.98,1935,1957,18.4,27
+right,13,wrist pitch back to 0,froll,4,0.0,-0.18,-0.18,2048,2046,-2.4,29
+right,13,wrist pitch back to 0,wpitch,5,0.0,-1.32,-1.32,2048,2033,-12.8,28
+right,13,wrist pitch back to 0,wpan,6,0.0,0.0,0.0,2048,2048,0.0,27
+right,13,wrist pitch back to 0,grip,7,0.0,0.18,0.18,2321,2319,-2.4,29
+left,14,wrist pan +70,up,1,60,57.3,-2.7,2048,2109,25.6,30
+left,14,wrist pan +70,out,2,0.0,0.48,0.48,3129,3118,-5.6,28
+left,14,wrist pan +70,bend,3,60,58.32,-1.68,2161,2123,-16.4,28
+left,14,wrist pan +70,froll,4,0.0,-0.53,-0.53,2048,2042,-3.6,28
+left,14,wrist pan +70,wpitch,5,0.0,0.26,0.26,2260,2263,2.4,28
+left,14,wrist pan +70,wpan,6,70,69.87,-0.13,1451,1452,0.0,27
+left,14,wrist pan +70,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,14,wrist pan +70,up,1,60,58.67,-1.33,2125,2095,-24.8,30
+right,14,wrist pan +70,out,2,0.0,0.13,0.13,1138,1141,3.2,29
+right,14,wrist pan +70,bend,3,60,59.02,-0.98,1935,1957,18.4,27
+right,14,wrist pan +70,froll,4,0.0,-0.09,-0.09,2048,2047,0.0,29
+right,14,wrist pan +70,wpitch,5,0.0,-1.23,-1.23,2048,2034,-12.0,28
+right,14,wrist pan +70,wpan,6,70,69.08,-0.92,2844,2834,-8.8,27
+right,14,wrist pan +70,grip,7,0.0,0.09,0.09,2321,2320,0.0,29
+left,15,wrist pan -45,up,1,60,57.3,-2.7,2048,2109,25.6,30
+left,15,wrist pan -45,out,2,0.0,0.0,0.0,3129,3129,0.0,28
+left,15,wrist pan -45,bend,3,60,58.32,-1.68,2161,2123,-16.4,28
+left,15,wrist pan -45,froll,4,0.0,0.35,0.35,2048,2052,2.8,28
+left,15,wrist pan -45,wpitch,5,0.0,0.26,0.26,2260,2263,2.4,28
+left,15,wrist pan -45,wpan,6,-45,-44.38,0.62,2759,2752,-4.0,27
+left,15,wrist pan -45,grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,15,wrist pan -45,up,1,60,58.67,-1.33,2125,2095,-24.8,30
+right,15,wrist pan -45,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+right,15,wrist pan -45,bend,3,60,59.02,-0.98,1935,1957,18.4,27
+right,15,wrist pan -45,froll,4,0.0,-0.26,-0.26,2048,2045,-3.2,29
+right,15,wrist pan -45,wpitch,5,0.0,-1.23,-1.23,2048,2034,-12.0,28
+right,15,wrist pan -45,wpan,6,-45,-44.82,0.18,1536,1538,2.4,27
+right,15,wrist pan -45,grip,7,0.0,0.09,0.09,2321,2320,0.0,29
+left,16,wrist pan back to 0,up,1,60,57.3,-2.7,2048,2109,25.6,30
+left,16,wrist pan back to 0,out,2,0.0,0.0,0.0,3129,3129,0.0,28
+left,16,wrist pan back to 0,bend,3,60,58.32,-1.68,2161,2123,-16.4,28
+left,16,wrist pan back to 0,froll,4,0.0,-0.35,-0.35,2048,2044,-2.8,28
+left,16,wrist pan back to 0,wpitch,5,0.0,0.35,0.35,2260,2264,2.8,28
+left,16,wrist pan back to 0,wpan,6,0.0,-0.26,-0.26,2247,2250,2.4,27
+left,16,wrist pan back to 0,grip,7,0.0,1.49,1.49,1781,1798,8.0,28
+right,16,wrist pan back to 0,up,1,60,58.67,-1.33,2125,2095,-24.8,30
+right,16,wrist pan back to 0,out,2,0.0,0.04,0.04,1138,1139,0.0,29
+right,16,wrist pan back to 0,bend,3,60,59.02,-0.98,1935,1957,18.4,28
+right,16,wrist pan back to 0,froll,4,0.0,-0.18,-0.18,2048,2046,-2.4,29
+right,16,wrist pan back to 0,wpitch,5,0.0,-1.23,-1.23,2048,2034,-12.0,28
+right,16,wrist pan back to 0,wpan,6,0.0,-0.35,-0.35,2048,2044,-4.0,27
+right,16,wrist pan back to 0,grip,7,0.0,0.09,0.09,2321,2320,0.0,29
+left,17,hang (zero pose),up,1,0.0,0.4,0.4,3413,3404,-4.8,30
+left,17,hang (zero pose),out,2,0.0,0.0,0.0,3129,3129,0.0,28
+left,17,hang (zero pose),bend,3,0.0,0.09,0.09,796,798,2.0,28
+left,17,hang (zero pose),froll,4,0.0,-0.09,-0.09,2048,2047,0.0,28
+left,17,hang (zero pose),wpitch,5,0.0,0.0,0.0,2260,2260,0.0,28
+left,17,hang (zero pose),wpan,6,0.0,-0.26,-0.26,2247,2250,2.4,27
+left,17,hang (zero pose),grip,7,0.0,1.49,1.49,1781,1798,8.0,27
+right,17,hang (zero pose),up,1,0.0,0.18,0.18,760,764,4.0,30
+right,17,hang (zero pose),out,2,0.0,0.04,0.04,1138,1139,0.0,29
+right,17,hang (zero pose),bend,3,0.0,0.18,0.18,3300,3296,-4.0,27
+right,17,hang (zero pose),froll,4,0.0,-0.26,-0.26,2048,2045,-3.2,29
+right,17,hang (zero pose),wpitch,5,0.0,0.0,0.0,2048,2048,0.0,28
+right,17,hang (zero pose),wpan,6,0.0,-0.35,-0.35,2048,2044,-4.0,27
+right,17,hang (zero pose),grip,7,0.0,0.09,0.09,2321,2320,0.0,29
