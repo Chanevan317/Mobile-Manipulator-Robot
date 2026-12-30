@@ -17,7 +17,9 @@ from stlio import write_stl
 
 OUT = os.path.join(HERE, '..', '..', 'CAD', 'mini', 'head_static')
 PARTS = [('anchor', 'anchor', None, 'dummy pan servo: goes in the torso sleeve instead of the pan servo'),
-         ('neck_static', 'neck_static', None, 'foot + riser + tilt-axis cylinder with curved slots + nut channels (camera 30..70 deg down) + angle dial')]
+         ('neck_static', 'neck_static', None, 'foot + riser + tilt-axis cylinder with curved slots + ring slots (camera 30..70 deg down) + angle dial'),
+         ('tilt_ring', 'tilt_ring_half', None, 'insert ring half: 2 per end, 2 M3 inserts each (the fork screws go into them)')]
+QTY = {'tilt_ring': 4}
 
 
 def main():
@@ -36,7 +38,7 @@ def main():
         r, size = score[k]
         V, F = print_mesh(E.on_bed(s, EH.UPS[k])); out = f'{i:02d}_{fn}.stl'
         write_stl(os.path.join(OUT, 'print_ready_stl', out), V, F)
-        rows.append(dict(file=out, part=fn, qty=1, size_mm=' x '.join(f'{v:.0f}' for v in size), up=k, support_mm2=round(r['total']),
+        rows.append(dict(file=out, part=fn, qty=QTY.get(key, 1), size_mm=' x '.join(f'{v:.0f}' for v in size), up=k, support_mm2=round(r['total']),
                          trapped_mm2=round(r['trapped']), volume_cm3=round(s.volume() / 1000, 1), grams=round(s.volume() / 1000 * EH.DENS),
                          material='PLA+', note=note))
     with open(os.path.join(OUT, 'print_list.csv'), 'w', newline='') as f:
@@ -44,9 +46,9 @@ def main():
     with open(os.path.join(OUT, 'fasteners.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['kind', 'size', 'length_mm', 'qty', 'where'])
         w.writerows([['screw (servo case type)', 'M2', 6, 2, 'anchor from below into its 2 floor holes (the pan servo\'s 2 lower screws, same holes)'],
-                     ['SHCS / pan head', 'M2', 16, 2, 'static neck foot down through the torso\'s 2 top holes into the anchor (buy: not in the servo kits)'],
-                     ['hex nut', 'M3', '', 8, 'static neck: 4 in the ring channel at each end of the tilt-axis cylinder (drop in through the entry hole)'],
-                     ['SHCS', 'M3', 10, 8, 'camera fork onto the static neck through the curved slots into the nuts (buy: not in the servo kits; M3 x 6 is too short here)'],
+                     ['SHCS / pan head', 'M2', 16, 2, 'static neck foot down through the torso\'s 2 top holes into the anchor (not in the servo kits)'],
+                     ['heat-set insert', 'M3', '', 8, 'the 4 ring halves, 2 each, from the flat side with the wide hole mouths'],
+                     ['SHCS', 'M3', 12, 8, 'camera fork onto the static neck through the curved slots into the ring inserts (M3 x 6 is too short here)'],
                      ['(head)', '', '', 1, 'the pan / tilt head\'s 02_camera_fork with the Gemini 2 on it: reused as it is']])
     for r in rows: print(f"  {r['file']:22s} {r['size_mm']:>12s} mm  up {r['up']}  support {r['support_mm2']} mm2  trapped {r['trapped_mm2']}  {r['grams']} g")
     render(P)
@@ -55,7 +57,7 @@ def main():
 def render(P):
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
-    col = {'anchor': '#d8c79f', 'neck_static': '#e6e6e2', 'camera_fork': '#9fb8d8', 'gemini2': '#3a3a3e', 'usb_plug': '#202022'}
+    col = {'anchor': '#d8c79f', 'neck_static': '#e6e6e2', 'tilt_ring': '#c0504d', 'tilt_rings_rest': '#c0504d', 'camera_fork': '#9fb8d8', 'gemini2': '#3a3a3e', 'usb_plug': '#202022'}
     fig = plt.figure(figsize=(19, 6))
     for k, (el, az, ttl) in enumerate(((15, -40, 'front left'), (5, -90, 'from the side'), (20, 150, 'from behind'))):
         ax = fig.add_subplot(1, 4, k + 1, projection='3d'); allv = []
@@ -67,7 +69,7 @@ def render(P):
         V = np.vstack(allv); lo, hi = V.min(0), V.max(0)
         ax.set_xlim(lo[0], hi[0]); ax.set_ylim(lo[1], hi[1]); ax.set_zlim(lo[2], hi[2]); ax.view_init(el, az); ax.set_box_aspect(tuple(hi - lo)); ax.set_axis_off(); ax.set_title(ttl)
     dial_view(fig.add_subplot(1, 4, 4))
-    fig.suptitle('mini static head: white = static neck (foot on the torso top, angle dial on its side), tan = anchor (in the pan servo\'s place),\nblue = the pan / tilt head\'s camera fork (reused), black = Gemini 2 (adjustable 30..70 deg down, shown at 50)')
+    fig.suptitle('mini static head: white = static neck (foot on the torso top, angle dial on its side), red = insert rings, tan = anchor (pan servo\'s place),\nblue = the pan / tilt head\'s camera fork (reused), black = Gemini 2 (adjustable 30..70 deg down, shown at 50)')
     out = os.path.join(OUT, 'preview_head_static.png'); plt.subplots_adjust(0, 0, 1, 0.92, 0, 0); plt.savefig(out, dpi=90); print('picture', out)
 
 

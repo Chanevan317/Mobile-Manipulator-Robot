@@ -208,7 +208,7 @@ def main():
     for r in static:
         if r['kind'].startswith('('): continue
         item = ' '.join(v for v in (r['size'], 'x ' + r['length_mm'] if r['length_mm'] else '', r['kind']) if v)
-        st = 'have (servo kit screws)' if 'servo case' in r['kind'] else 'buy'
+        st = 'have (servo kit screws)' if 'servo case' in r['kind'] else 'have'     # user 2026-12-30: has inserts, M3 x 10 / 12, M2 x 16
         W(f"| {item} | {r['qty']} | {st} | {r['where']} |")
     for r in rows('mini/head_static', 'print_list.csv'):
         W(f"| print {r['file']} | {r['qty']} | print | {r['note']} (~{r['grams']} g PLA+) |")
@@ -238,7 +238,7 @@ def main():
             if src in ('leader', 'stand'): w.writerow([src, f'{item} {size}'.strip(), q, src, '', where])
         for r in rows('mini/head_static', 'fasteners.csv'):
             if not r['kind'].startswith('('):
-                w.writerow(['static head (optional)', f"{r['size']} {r['kind']} {r['length_mm']}".strip(), r['qty'], 'static head', 'buy', r['where']])
+                w.writerow(['static head (optional)', f"{r['size']} {r['kind']} {r['length_mm']}".strip(), r['qty'], 'static head', 'have', r['where']])
         for k in order:
             label, q, wh = F[k]
             if sum(q.values()): w.writerow(['fastener', label, sum(q.values()), ', '.join(f'{gg} {q[gg]}' for gg in GROUPS if q[gg]), FSTATUS.get(k, 'buy'), ''])
