@@ -50,7 +50,8 @@ def send(conn, obj):
 
 
 class LeRobotPolicy:
-    def __init__(self, ck, n_action_steps=None):
+    def __init__(self, ck, n_action_steps=None, gripper=False, tcp=False):
+        self.ex = dict(gripper=gripper, tcp=tcp)
         try:
             from lerobot.utils.import_utils import register_third_party_plugins
             register_third_party_plugins()
@@ -74,7 +75,7 @@ class LeRobotPolicy:
     def __call__(self, req):
         b = {'observation.state': torch.tensor(req['state'], dtype=torch.float32)[None].cuda(), 'task': ['pick the target and pull it out']}
         for cam in ('head', 'wrist'):
-            im = PT.encode_image(req[f'{cam}_mask'], req[f'{cam}_depth'], cam)
+            im = PT.encode(cam, req[f'{cam}_mask'], req[f'{cam}_depth'], req['state'], req[f'{cam}_pose'], req[f'{cam}_K'], **self.ex)
             b[f'observation.images.{cam}'] = torch.from_numpy(im).permute(2, 0, 1).float().div(255.0)[None].cuda()
         q = getattr(self.policy, '_action_queue', None)
         if q is None and hasattr(self.policy, '_queues'):
@@ -135,9 +136,11 @@ def main():
     ap.add_argument('--checkpoint', required=True)
     ap.add_argument('--port', type=int, default=9990)
     ap.add_argument('--n_action_steps', type=int, default=None)
+    ap.add_argument('--gripper', action='store_true', help='draw the gripper into the masks (models trained on convert --gripper data)')
+    ap.add_argument('--tcp', action='store_true', help='picture channel 1 around the jaws (convert --tcp data)')
     args = ap.parse_args()
     ck = args.checkpoint
-    pol = DP3Policy(ck, args.n_action_steps) if ck.endswith('.ckpt') else LeRobotPolicy(ck, args.n_action_steps)
+    pol = DP3Policy(ck, args.n_action_steps) if ck.endswith('.ckpt') else LeRobotPolicy(ck, args.n_action_steps, args.gripper, args.tcp)
     print('policy', pol.name, flush=True)
     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)

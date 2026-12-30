@@ -29,7 +29,15 @@ import perturb as PT  # noqa: E402
 NAMES = ['shoulder_pitch', 'shoulder_roll', 'elbow_pitch', 'forearm_roll', 'wrist_pitch', 'wrist_pan', 'gripper', 'lift']
 
 
-def episodes(raw):
+def episodes(raws):
+    """successful episodes of one or more raw folders (comma-separated names or paths)"""
+    fs = []
+    for raw in raws.split(','):
+        fs += _episodes(raw)
+    return fs
+
+
+def _episodes(raw):
     raw = Path(raw) if Path(raw).is_dir() else REPO / 'train_pipeline' / 'data' / 'raw' / raw
     fs = []
     for p in sorted(raw.glob('episode_*.h5')):
@@ -68,13 +76,16 @@ def to_lerobot(args):
         with h5py.File(p, 'r') as f:
             st, ac = f['state'][:], f['action'][:]
             for t, hm, hd, wm, wd in frames(f, P):
+                ex = dict(gripper=args.gripper, tcp=args.tcp)
                 ds.add_frame({'observation.state': st[t], 'action': ac[t],
-                              'observation.images.head': PT.encode_image(hm, hd, 'head'),
-                              'observation.images.wrist': PT.encode_image(wm, wd, 'wrist'),
+                              'observation.images.head': PT.encode('head', hm, hd, st[t], f['head_pose'][t], f.attrs['head_K'], **ex),
+                              'observation.images.wrist': PT.encode('wrist', wm, wd, st[t], f['wrist_pose'][t], f.attrs['wrist_K'], **ex),
                               'task': 'pick the target and pull it out'})
         ds.save_episode()
         print(f'[{i + 1}/{len(files)}] {p.name} {len(st)} frames ({time.time() - t0:.0f} s)', flush=True)
     ds.finalize()
+    import json
+    json.dump(dict(gripper=args.gripper, tcp=args.tcp, raw=args.raw), open(out / 'meta' / 'shape_encoding.json', 'w'))
     print('done ->', out)
 
 
@@ -119,6 +130,8 @@ if __name__ == '__main__':
     ap.add_argument('--max_episodes', type=int, default=0)
     ap.add_argument('--points', type=int, default=1024)
     ap.add_argument('--n_target', type=int, default=256)
+    ap.add_argument('--gripper', action='store_true', help='draw the gripper into the masks (levels 255 / 170 / 85)')
+    ap.add_argument('--tcp', action='store_true', help='picture channel 1 = depth within +-12 cm of the jaws (TCP)')
     ap.add_argument('--clean', action='store_true', help='no depth noise / mask errors (for checks)')
     a = ap.parse_args()
     (to_lerobot if a.format == 'lerobot' else to_zarr)(a)

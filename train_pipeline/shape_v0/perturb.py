@@ -34,6 +34,32 @@ WRIST_ROWS = 180
 CROP = dict(x=(0.22, 0.75), y=(-0.55, 0.12), z=(0.62, 1.30))
 
 
+# levels with the gripper (gripper_v0 data): raw recordings keep target 255 / other 128; with_gripper() recodes them
+LEVELS = dict(gripper=255, target=170, other=85)
+_G = None
+
+
+def _gripper():
+    global _G
+    if _G is None:
+        import gripper_mask
+        _G = gripper_mask.Gripper()
+    return _G
+
+
+def with_gripper(cam, mask, depth_mm, state, pose, K):
+    """mask after Perturb (target 255 / other 128) -> gripper 255 / target 170 / other 85 / rest 0.
+    The gripper is drawn from the joint readings (gripper_mask.py) and kept where the noisy depth does not hide it."""
+    import gripper_mask
+    _G = _gripper()
+    H, W = mask.shape
+    gz = _G.wrist_depth(state, K, (W, H)) if cam == 'wrist' else _G.depth(state, pose, K, (W, H))
+    out = np.zeros_like(mask)
+    out[mask == 128] = LEVELS['other']; out[mask == 255] = LEVELS['target']
+    out[gripper_mask.visible(gz, depth_mm)] = LEVELS['gripper']
+    return out
+
+
 class Perturb:
     def __init__(self, rng, depth=True, mask=True):
         self.rng, self.on_depth, self.on_mask = rng, depth, mask
@@ -102,19 +128,35 @@ class Perturb:
         return self._mask(mask, 'wrist'), self._depth(depth, 'wrist')
 
 
-def encode_image(mask, depth_mm, cam):
-    """3-channel uint8 picture (H, W, 3): mask, depth over the working range, depth near the target"""
+def encode_image(mask, depth_mm, cam, target=255, tcp_z=None):
+    """3-channel uint8 picture (H, W, 3): mask, depth over the working range, depth near the target.
+    target = the target's mask level (255 in shape_v0 pictures, LEVELS['target'] with the gripper drawn in).
+    tcp_z = depth of the gripper's TCP (between the jaw tips) in this camera: channel 1 then shows depth within
+    +-12 cm of the jaws instead of over the whole working range, so channel 1 vs 2 says how far the target is from the jaws."""
     lo, hi = RANGE[cam]
     z = depth_mm.astype(np.float32) / 1000.0
     v = z > 0
-    g = np.where(v, 1 + 254 * np.clip((z - lo) / (hi - lo), 0, 1), 0)
-    t = (mask == 255) & v
+    if tcp_z is None:
+        g = np.where(v, 1 + 254 * np.clip((z - lo) / (hi - lo), 0, 1), 0)
+    else:
+        g = np.where(v, 1 + 254 * np.clip((z - tcp_z + LOCAL) / (2 * LOCAL), 0, 1), 0)
+    t = (mask == target) & v
     ref = float(np.median(z[t])) if t.sum() >= 5 else (float(np.median(z[v])) if v.any() else 0.5)
     l = np.where(v, 1 + 254 * np.clip((z - ref + LOCAL) / (2 * LOCAL), 0, 1), 0)
     img = np.stack([mask, g, l], -1).astype(np.uint8)
     if cam == 'wrist' and img.shape[0] > WRIST_ROWS:                # same size as the head picture (Diffusion needs it):
         img = img[img.shape[0] - WRIST_ROWS:]                       # drop the top rows (far away; the jaws are at the bottom)
     return img
+
+
+def encode(cam, mask, depth_mm, state, pose, K, gripper=False, tcp=False):
+    """picture for one camera with the chosen extras (convert and policy server call this the same way).
+    mask = after Perturb (target 255 / other 128). gripper: draw the gripper in (levels 255 / 170 / 85). tcp: channel 1
+    around the jaws."""
+    if gripper:
+        mask = with_gripper(cam, mask, depth_mm, state, pose, K)
+    tz = _gripper().tcp_z(cam, state, pose) if tcp else None
+    return encode_image(mask, depth_mm, cam, target=LEVELS['target'] if gripper else 255, tcp_z=tz)
 
 
 def backproject(mask, depth_mm, K, pose, tag):

@@ -2,6 +2,10 @@
 
     OMNI_KIT_ACCEPT_EULA=YES python train_pipeline/shape_v0/record.py --episodes 400 --name shape_v0 --seed 1
 
+    --dart: 1-2 smooth random pushes per demo on the executed arm / lift command during the approach (before the last
+            2.5 cm); the recorded action stays the planner's, so the demos show the way back from a slightly-off hand.
+    --slow K: the last 2.5 cm before the grasp takes K times longer (more frames where precision matters).
+
 Output: train_pipeline/data/raw/<name>/episode_XXXXXX.h5 (numbering continues). Only successful demos are kept.
 Per frame (30 fps): head / wrist mask (uint8: target 255, other 128, rest 0), head / wrist depth (uint16 mm, 0 = none),
 state (8: 6 arm joints rad, gripper angle rad, lift m), action (8: 6 arm joints + gripper command (rad) + lift (m)), camera poses
@@ -26,6 +30,8 @@ ap.add_argument('--split', default='train', choices=('train', 'unseen'))
 ap.add_argument('--seed', type=int, default=1)
 ap.add_argument('--window', action='store_true')
 ap.add_argument('--keep_failed', action='store_true')
+ap.add_argument('--dart', action='store_true', help='noise pushes during the approach (recorded action stays clean)')
+ap.add_argument('--slow', type=float, default=1.0, help='final approach (last 2.5 cm) this many times slower')
 args = ap.parse_args()
 
 import sim_app  # noqa: E402
@@ -78,19 +84,42 @@ def episode(sim, P, rng, split):
         return None, 'no reachable grasp'
     narrow = min(spec['size'][0], spec['size'][1]) * 1000
     g_close = SS.jaw(max(2.0, narrow - 8.0))
-    frames, ev = P.timeline(ready_q, plan['waypoints'], SS.OPEN, g_close, rng)
+    frames, ev = P.timeline(ready_q, plan['waypoints'], SS.OPEN, g_close, rng, slow=args.slow)
+    noise, pushes = (dart(len(frames), ev, rng) if args.dart else (np.zeros((len(frames), 8), np.float32), []))
     rec = []
-    for q, g in frames:
+    for k, (q, g) in enumerate(frames):
         o = sim.observe()
         a = np.array([q[n] for n in SS.ARM] + [g, q['lift']], np.float32)
-        o['action'] = a
+        o['action'] = a                                             # the clean planner command is what gets learned
         rec.append(o)
-        sim.act(a)
+        sim.act(a + noise[k])                                       # the robot is pushed off it (zero without --dart)
     ok, res = success(sim, ep)
     info = dict(ep=ep, lift=lift, head=head, ready_pos=ready_pos.tolist(), plan=dict(tilt=plan['tilt'], approach=plan['approach'].tolist(),
                 jaw=plan['jaw'].tolist(), grasp=plan['grasp'].tolist()), events=ev, success=ok, result=res,
-                target_bottom=b.tolist(), target_yaw=float(yaw), g_close=g_close)
+                target_bottom=b.tolist(), target_yaw=float(yaw), g_close=g_close,
+                dart=pushes, slow=args.slow)
     return rec, info
+
+
+ARM_STD, LIFT_STD = math.radians(2.0), 0.005
+
+
+def dart(n, ev, rng):
+    """(n, 8) offsets added to the executed command: 1-2 bumps (sin^2, 0.4-0.8 s) with a random size per joint
+    (arm 2 deg, lift 5 mm std), all ending before the last 2.5 cm of the approach (event 'in2'), none on the gripper"""
+    out = np.zeros((n, 8), np.float32)
+    end = int(ev.get('in2', 0))
+    pushes = []
+    for _ in range(int(rng.integers(1, 3))):
+        dur = int(rng.uniform(0.4, 0.8) * SS.FPS)
+        if end - dur < 1:
+            break
+        t0 = int(rng.integers(0, end - dur))
+        amp = np.r_[rng.normal(0, ARM_STD, 6), 0.0, rng.normal(0, LIFT_STD)]
+        w = np.sin(np.pi * np.arange(dur) / dur) ** 2
+        out[t0:t0 + dur] += w[:, None] * amp[None]
+        pushes.append(dict(start=t0, frames=dur, amp=amp.tolist()))
+    return out, pushes
 
 
 def save(rec, info, idx):

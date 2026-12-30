@@ -132,17 +132,18 @@ class Planner:
         return None, None
 
     @staticmethod
-    def timeline(start_q, wps, grip_open, grip_close, rng, fps=30):
+    def timeline(start_q, wps, grip_open, grip_close, rng, fps=30, slow=1.0):
         """per-frame commands [(q dict, gripper)], cosine-timed segments at a random fraction of the servo speeds.
+        slow > 1: the last 2.5 cm before the grasp (in2 -> grasp) takes that many times longer (more frames where precision matters).
         Returns (frames, events) with events = frame index of each waypoint / jaw action."""
         frac = rng.uniform(0.30, 0.55)
         frames, ev = [], {}
         q, g = dict(start_q), grip_open
 
-        def seg(qb, tmin):
+        def seg(qb, tmin, k_slow=1.0):
             nonlocal q
             d = max(abs(qb[n] - q[n]) / (VLIM[n] * (frac if n != 'lift' else 0.9)) for n in JN)
-            n = max(1, int(round(max(tmin, d * math.pi / 2) * fps)))
+            n = max(1, int(round(max(tmin, d * math.pi / 2) * k_slow * fps)))
             qa = dict(q)
             for k in range(1, n + 1):
                 s = 0.5 - 0.5 * math.cos(math.pi * k / n)
@@ -162,7 +163,7 @@ class Planner:
         for name, qb in wps:
             if name == 'lift':
                 ev['close'] = len(frames); hold(0.7, grip_close); hold(rng.uniform(0.1, 0.3))
-            seg(qb, {'pre': 0.8, 'in1': 0.35, 'in2': 0.3, 'grasp': 0.35, 'lift': 0.8, 'out': 0.6}[name])
+            seg(qb, {'pre': 0.8, 'in1': 0.35, 'in2': 0.3, 'grasp': 0.35, 'lift': 0.8, 'out': 0.6}[name], slow if name == 'grasp' else 1.0)
             ev[name] = len(frames)
         hold(1.0)
         return frames, ev
