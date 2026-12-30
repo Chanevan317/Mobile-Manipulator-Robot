@@ -24,7 +24,9 @@ WIN = 4 * FPS
 
 
 def smooth(p):
-    a = np.asarray(p['action'], np.float64)[:, :6]
+    a = np.asarray(p['action'], np.float64)
+    if a.ndim < 2 or len(a) < 3: return {}
+    a = a[:, :6]
     s = np.asarray(p['state'], np.float64)[:, :6]
     if len(a) < 8:
         return None
