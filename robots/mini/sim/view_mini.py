@@ -14,6 +14,7 @@ ap.add_argument('--no_arms', action='store_true', help='arms cut off after the s
 ap.add_argument('--demo', action='store_true', help='both arms run through a loop of moves (gripper opens / closes)')
 ap.add_argument('--stand', action='store_true', help='on the bench stand (lift_stand.py) instead of the EasyMech: 17 cm lower, lift +0.17 in the pose')
 ap.add_argument('--stand_base', action='store_true', help='(old flag: the stand on the EasyMech is now in mini.urdf, so this is the default view)')
+ap.add_argument('--static_head', action='store_true', help='the static head (CAD/mini/head_static) instead of the pan / tilt head; the camera turns slowly through its 30..70 deg range, as when you loosen the 8 fork screws')
 ap.add_argument('--play', help='JSON plan from tools/arm_random.py --save: that arm moves through it in a loop (real-arm timing)')
 args = ap.parse_args()
 args.stand_base = False                                        # 2026-12-23: the base stand is in mini.urdf itself
@@ -34,6 +35,8 @@ POSE = {} if args.zero else {
     **{'left_' + g: 25 for g in ('crank_a', 'crank_b', 'finger_a', 'finger_b', 'rocker_a', 'rocker_b')},   # gripper half open
     'right_shoulder_pitch': -25, 'right_shoulder_roll': -6, 'right_elbow_pitch': -80, 'right_wrist_pitch': -40, 'right_wrist_pan': -20,
     'head_pan': 10, 'head_tilt': 35}
+if args.static_head:
+    POSE.update(head_pan=0, head_tilt=0)
 sys.path.insert(0, here)
 import mini_drives                                             # gains: THE place (geared joints 3.8 N m)
 
@@ -140,6 +143,47 @@ for lk in ur.findall('link'):
             if p.GetTypeName() == 'Mesh':
                 UsdShade.MaterialBindingAPI.Apply(p).Bind(mat_for(rgb), UsdShade.Tokens.strongerThanDescendants); nb += 1
 print('colours bound to', nb, 'meshes,', len(mats), 'colours')
+set_tilt = None
+if args.static_head:   # static head parts as plain meshes on the neck link (its frame = the CAD's N frame at pan 0)
+    from pxr import UsdGeom
+    import head_static_cad as HS
+    from lib import mesh_arrays
+    def add_mesh(path, sol, rgb):
+        V, F = mesh_arrays(sol); V = np.asarray(V, float) / 1000.0; F = np.asarray(F, int)
+        m = UsdGeom.Mesh.Define(stage, path)
+        m.CreatePointsAttr([Gf.Vec3f(*map(float, v)) for v in V])
+        m.CreateFaceVertexCountsAttr([3] * len(F)); m.CreateFaceVertexIndicesAttr(F.flatten().tolist())
+        m.CreateSubdivisionSchemeAttr('none')
+        UsdShade.MaterialBindingAPI.Apply(m.GetPrim()).Bind(mat_for(rgb))
+    for pp in (f'{top}/neck/visuals', f'{top}/head/visuals', f'{top}/torso/visuals/pan_servo'):
+        if stage.GetPrimAtPath(pp): UsdGeom.Imageable(stage.GetPrimAtPath(pp)).MakeInvisible()
+    SP = HS.build(); g = f'{top}/neck/static_head'; UsdGeom.Xform.Define(stage, g)
+    add_mesh(g + '/anchor', SP['anchor']['solid'], (0.85, 0.85, 0.82))
+    add_mesh(g + '/neck_static', SP['neck_static']['solid'], (0.92, 0.92, 0.90))
+    mv = UsdGeom.Xform.Define(stage, g + '/turns'); mvop = mv.AddTransformOp()
+    F50 = HS.cam_frame(); cam_, plug_ = HS.HC.camera_solid()
+    add_mesh(g + '/turns/camera_fork', HS.xf(HS.HC.fork(), F50), (0.95, 0.52, 0.13))
+    add_mesh(g + '/turns/gemini2', HS.xf(cam_, F50), (0.15, 0.15, 0.17))
+    add_mesh(g + '/turns/usb_plug', HS.xf(plug_, F50), (0.10, 0.10, 0.10))
+    R180 = HS.T(0, 0, HS.HC.TZ) @ HS.AC.Ry(180.0) @ HS.T(0, 0, -HS.HC.TZ)
+    for i, face in enumerate((-1, +1)):
+        h = HS.ring_half(face)
+        add_mesh(g + f'/turns/ring_{i}a', h, (0.85, 0.15, 0.12)); add_mesh(g + f'/turns/ring_{i}b', HS.xf(h, R180), (0.85, 0.15, 0.12))
+    F50i = np.linalg.inv(F50)
+    def set_tilt(t):
+        D = HS.cam_frame(t) @ F50i; D = D.copy(); D[:3, 3] /= 1000.0
+        mvop.Set(Gf.Matrix4d(D.T.tolist()))
+    set_tilt(HS.TILT)
+    print('static head: fork, camera and rings turn about the bar (30..70 deg down)')
+    # the sweep: hold 50, to 70, hold, to 30, hold, back to 50 (seconds, angle)
+    SWEEP = [(3, 50), (4, 70), (2, 70), (6, 30), (2, 30), (4, 50)]
+    T_SWEEP = sum(t for t, _ in SWEEP)
+    def tilt_at(t):
+        t %= T_SWEEP; prev = SWEEP[-1][1]
+        for dt, a in SWEEP:
+            if t <= dt: return prev + (a - prev) * (0.5 - 0.5 * math.cos(math.pi * t / dt))
+            t -= dt; prev = a
+        return prev
 # head work light (constant 5000 K, aimed 30 deg below forward), moves with the head
 hp = stage.GetPrimAtPath(top + '/head')
 if hp:
@@ -164,6 +208,11 @@ if not args.headless:
         Mt = UsdGeom.Xformable(stage.GetPrimAtPath(top + '/torso')).ComputeLocalToWorldTransform(Usd.TimeCode.Default())
         P_ = lambda v: list(Mt.Transform(Gf.Vec3d(*v)))
         set_camera_view(eye=P_((0.42, -0.20, 0.16)), target=P_((0.040, 0.0, 0.035)))
+    if args.static_head:                                   # close look at the head from the front-left (the dial side is -y)
+        from pxr import UsdGeom
+        Mn = UsdGeom.Xformable(stage.GetPrimAtPath(top + '/neck')).ComputeLocalToWorldTransform(Usd.TimeCode.Default())
+        Pn = lambda v: list(Mn.Transform(Gf.Vec3d(*v)))
+        set_camera_view(eye=Pn((0.10, -0.32, 0.12)), target=Pn((0.0, 0.0, 0.03)))
 # demo loop: keyframes for the LEFT arm (deg; lift m; 'jaw' = gripper opening), the right arm mirrors them half a loop later
 GR = ('crank_a', 'crank_b', 'rocker_a', 'rocker_b', 'finger_a', 'finger_b')
 KEYS = [  # (seconds to get there, pose)
@@ -276,6 +325,9 @@ while app.is_running() and (steps <= 0 or k < steps):
         robot.apply_action(ArticulationAction(joint_positions=play_targets(k / 60.0), joint_indices=np.arange(len(names))))
     elif args.demo:
         robot.apply_action(ArticulationAction(joint_positions=demo_targets(k / 60.0), joint_indices=np.arange(len(names))))
+    if set_tilt is not None:
+        a_ = tilt_at(k / 60.0); set_tilt(a_)
+        if k % 30 == 0: print(f'   camera tilt {a_:4.1f} deg down', flush=True)
     if PLAY and args.headless and _tcp is not None and k in _ends:
         _p = _tcp.get_world_poses()[0][0]
         _m = UsdGeom.XformCommonAPI(MARK[_ends[k].split(':')[0]].GetPrim()).GetXformVectors(Usd.TimeCode.Default())[0]

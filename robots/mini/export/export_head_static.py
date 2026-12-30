@@ -52,6 +52,7 @@ def main():
                      ['(head)', '', '', 1, 'the pan / tilt head\'s 02_camera_fork with the Gemini 2 on it: reused as it is']])
     for r in rows: print(f"  {r['file']:22s} {r['size_mm']:>12s} mm  up {r['up']}  support {r['support_mm2']} mm2  trapped {r['trapped_mm2']}  {r['grams']} g")
     render(P)
+    guide_images()
 
 
 def render(P):
@@ -99,5 +100,48 @@ def dial_view(ax):
     ax.set_title('angle dial (from the side): blue = fork outline,\nred = its pointer line, here at 50')
 
 
+def guide_images():
+    """step pictures for docs/mini_build/04b_head_static.md (guide_render style: orange = this step's parts), the static parts
+    added to the mini.urdf scene on the neck link (N frame, head_pan 0), the pan / tilt head and pan servo left out"""
+    import fnmatch
+    from guide_render import Scene
+    import make_build_guides as G
+    S = Scene('mini.urdf')
+    P = HS.build()
+    R180 = HS.T(0, 0, HS.HC.TZ) @ HS.AC.Ry(180.0) @ HS.T(0, 0, -HS.HC.TZ)
+    c_, p_ = HS.HC.camera_solid(); F = HS.cam_frame()
+    extra = {'anchor': P['anchor']['solid'], 'neck_static': P['neck_static']['solid'], 'camera_fork_static': HS.xf(HS.HC.fork(), F),
+             'gemini2_static': HS.xf(c_, F), 'usb_plug_static': HS.xf(p_, F)}
+    for i, face in enumerate((-1, +1)):
+        h = HS.ring_half(face); extra[f'ring_{i}a'] = h; extra[f'ring_{i}b'] = HS.xf(h, R180)
+    for name, sol in extra.items():
+        V, Fc = mesh_arrays(sol)
+        k = ('neck', name)
+        S.vis[k] = (np.eye(4), name, np.ones(3)); S.cache[k] = (np.asarray(V) / 1000.0, np.asarray(Fc))
+    torso = [x for x in G.TORSO]                                          # torso without the pan servo
+    RINGS = ['neck:ring_*']; NECK = ['neck:neck_static']; ANCH = ['neck:anchor']
+    CAMF = ['neck:camera_fork_static', 'neck:gemini2_static', 'neck:usb_plug_static']
+    out = os.path.join(G.OUT)
+    shots = {
+        'hs1_rings': dict(done=NECK, new=RINGS, view=(-60, 25), fit='all', margin=0.25, explode={'neck:ring_*': (0, 0, 0.025)},
+                          labels={'neck:ring_0a': '2 ring halves per end\n(2 inserts each, mouths outward)', 'neck:neck_static': 'drop in from above,\nslide round the hub'}),
+        'hs2_anchor': dict(done=torso, new=ANCH, view=(15, -20), fit='all', margin=0.08),
+        'hs3_neck': dict(done=torso + ANCH, new=NECK + RINGS, view=(35, 20), fit='new', margin=1.2),
+        'hs4_camera': dict(done=['neck:camera_fork_static'], new=['neck:gemini2_static', 'neck:usb_plug_static'], view=(150, 35), fit='all', margin=0.2,
+                           explode={'neck:gemini2_static': tuple(F[:3, 2] * 0.035), 'neck:usb_plug_static': tuple(F[:3, 2] * 0.035)},
+                           labels={'neck:gemini2_static': 'Gemini 2: 2 x M3 x 6 through the back plate,\n1/4-20 x 5/16 in. from below',
+                                   'neck:camera_fork_static': 'camera fork (from the\npan / tilt head)'}),
+        'hs5_fork': dict(done=torso + ANCH + NECK + RINGS, new=CAMF, view=(-55, 15), fit='new', margin=0.9),
+    }
+    for n, kw in shots.items():
+        print(S.shot(os.path.join(out, n + '.png'), size=(1000, 750), ghost=[], **kw))
+    import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(6, 6)); dial_view(ax)
+    ax.set_title('angle dial, seen from the side (fork outline blue,\nits pointer line red: here 50 deg down)')
+    plt.savefig(os.path.join(out, 'hs6_dial.png'), dpi=110, bbox_inches='tight'); print(os.path.join(out, 'hs6_dial.png'))
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['--guide']:
+        guide_images(); sys.exit()
     main()
