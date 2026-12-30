@@ -28,7 +28,7 @@ def placed_static(q):
     """head + anchor in the world for robot pose q (N = neck frame with head_pan 0), camera at TILT"""
     M = (CC.fk('neck', dict(q, head_pan=0.0)) @ S)[:3, :]
     c, p = HC.camera_solid(); F = HS.cam_frame(TILT)
-    sol = dict(neck_static=P['neck_static']['solid'], anchor=P['anchor']['solid'], camera_fork=HS.xf(HC.fork(), F),
+    sol = dict(neck_static=P['neck_static']['solid'], anchor=P['anchor']['solid'], plug=P['plug']['solid'], sleeves=P['sleeves']['solid'], camera_fork=HS.xf(HC.fork(), F),
                gemini2=HS.xf(c, F), usb_plug=HS.xf(p, F))
     return [(n, m.transform(M)) for n, m in sol.items()]
 

@@ -13,8 +13,13 @@ by hand: change the code and run `python export/export_head_static.py` again (fr
 
 - **Anchor (`01`)**: a plain printed block with the same outside shape as the pan servo. It goes into the torso exactly
   where the pan servo goes, the same way, and takes the same screws. Because it is a block, it cannot turn.
-- **Static neck (`02`)**: sits flat on the torso's top. Two long M2 screws go down through it and the torso's top wall into
-  the anchor. On top, a short round bar takes the **camera fork from the pan / tilt head** (`CAD/mini/head`,
+- **Neck plug (`04`) + 2 insert sleeves (`05`)**: a flat round plug that drops into the torso top's round hole (where
+  the pan servo's shaft normally comes through) and screws down onto the anchor. The 2 hex sleeves go up through it from
+  below (flange underneath), each with an M2 insert at its top, standing 2.7 mm above the torso into small pockets under
+  the neck foot. So the head takes short M2 screws: **any M2 from 4 to 8 mm** for the neck, 4 mm and up for the plug
+  (2026-12-30; the torso is unchanged).
+- **Static neck (`02`)**: sits flat on the torso's top. 2 M2 screws go down 2 channels (in front of and behind the bar,
+  ~20 mm deep) into the sleeves' inserts. On top, a short round bar takes the **camera fork from the pan / tilt head** (`CAD/mini/head`,
   `02_camera_fork`), with the camera still on it. The fork bolts on with 8 × M3 × 12 through **curved slots** in the bar's
   end walls into **insert rings** (2 printed halves per end, 2 M3 inserts each) that sit in an open slot behind each wall
   and turn with the fork. Tightening clamps the wall between the fork and the ring. Loosen, turn, tighten.
@@ -34,6 +39,8 @@ See `print_list.csv`. Both print without supports in the orientation of the STL 
 | `01_anchor.stl` | block in the pan servo's place | on its back end, ~32 g |
 | `02_neck_static.stl` | foot + riser + bar for the fork, angle dial | foot on the bed, ~40 g |
 | `03_tilt_ring_half.stl` | **print 4**: insert ring halves (2 per end) | flat, ~1 g each |
+| `04_neck_plug.stl` | plug in the torso top hole, holds the neck | flat face on the bed, ~7 g |
+| `05_insert_sleeve.stl` | **print 2**: hex sleeves with the neck's M2 inserts | flange on the bed, < 1 g |
 
 You also need the pan / tilt head's `02_camera_fork` (the one you already have, with the camera on it). The newer fork file
 has the pointer line; an older fork works too: draw the line with a marker (see page 4b).
@@ -43,8 +50,10 @@ hub across the ring slot (7 mm span). They print as short bridges, no supports n
 
 ## What to buy (see `fasteners.csv`)
 
-- 2 × **M2 × 16** (not in the servo kits): static neck into the anchor.
-- 2 × M2 × 6 (servo kit screws): anchor from below.
+- 6 × M2 screws: anchor from below (2, the servo case screws), plug into the anchor (2, 4 mm or longer), neck into the
+  sleeves (2, **4 to 8 mm**).
+- 4 × **M2 heat-set inserts** (holes 3.2 mm, inserts up to 4 mm long): 2 in the anchor's top, 1 in each sleeve.
+- A thin screwdriver (3 mm shaft, ≥ 40 mm long) for the neck's 2 channels.
 - 8 × **M3 heat-set inserts**: 2 in each ring half.
 - 8 × **M3 × 12**: the fork onto the static neck. Keep the fork's M3 × 6 for the pan / tilt head.
 
@@ -57,8 +66,10 @@ hub across the ring slot (7 mm span). They print as short bridges, no supports n
 4. Melt 2 inserts into each ring half (wide hole mouths). At each end of the bar: drop one half into the slot from above,
    slide it round the hub to the bottom, drop the second half on top; insert mouths toward the end wall.
 5. Put the anchor in the same way the servo went in: push it **up from below** about 1 cm in front of its place, then slide
-   it **back** onto the holder's floor. 2 × M2 × 6 from below through the floor.
-6. Static neck on the torso top, its tab toward the back: 2 × M2 × 16 down through the tab's two holes into the anchor.
+   it **back** onto the holder's floor (2 M2 inserts in its top first). 2 × M2 × 6 from below through the floor.
+6. Sleeves (an M2 insert in each) up through the plug's hex holes from below; plug into the torso top's round hole, flat
+   face up, round holes over the anchor's inserts: 2 × M2 down into the anchor. Then the static neck on the torso top,
+   tab toward the back, sleeve tops in its 2 pockets: 2 × M2 (4–8 mm) down its 2 channels into the sleeves.
 7. Fork onto the bar: 4 × M3 × 12 on each side into the ring inserts. Line the pointer up with the angle you want (50 = normal)
    and tighten all 8, a little at a time on both sides. To change the angle later: loosen all 8 half a turn, turn, tighten.
 8. USB-C into the camera, cable down beside the neck into the torso. A straight plug is fine now (nothing turns).
@@ -79,7 +90,10 @@ To go back, do it in reverse, then follow [`docs/mini_build/04_head.md`](../../.
 - **Anchor fits wherever the servo fits:** it lies inside the servo's own shape. The only extra material is inside the
   servo's own screw holes, which the anchor's pilot holes replace.
 - **Torso:** no overlaps with any torso part. The foot rests flat on the torso top, with no gap where it touches.
-- **Screws:** the M2 × 16 passes the torso's 2 mm pad and goes 6.7 mm into the anchor.
+- **Screws:** an M2 of length L goes L − 1.5 mm into its insert: neck → sleeve for L = 4..8 mm (longer would stop on the
+  torso's servo holder under the plug), plug → anchor for L = 4..21 mm. The plug and sleeves touch nothing of the torso
+  (the plug's disc rests on the servo holder's roof) and drop straight in. (The tab's 2 holes still take 2 × M2 × 16 through the
+  torso's top holes into the anchor, if you ever have them: an optional second hold.)
 - **Fork:**
   - all 8 of its screw holes line up with the inserts;
   - it does not touch the static neck.

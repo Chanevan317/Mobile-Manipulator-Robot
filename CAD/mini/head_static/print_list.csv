@@ -1,4 +1,6 @@
 file,part,qty,size_mm,up,support_mm2,trapped_mm2,volume_cm3,grams,material,note
-01_anchor.stl,anchor,1,32 x 25 x 45,-x,0,0,32.1,32,PLA+,dummy pan servo: goes in the torso sleeve instead of the pan servo
-02_neck_static.stl,neck_static,1,56 x 62 x 60,+z,203,0,40.4,40,PLA+,foot + riser + tilt-axis cylinder with curved slots + ring slots (camera 30..70 deg down) + angle dial
+01_anchor.stl,anchor,1,32 x 25 x 45,-x,0,0,31.9,32,PLA+,dummy pan servo: goes in the torso sleeve instead of the pan servo
+02_neck_static.stl,neck_static,1,56 x 62 x 60,+z,203,0,39.8,39,PLA+,foot + riser + tilt-axis cylinder with curved slots + ring slots (camera 30..70 deg down) + angle dial
 03_tilt_ring_half.stl,tilt_ring_half,4,20 x 19 x 7,+y,0,0,1.0,1,PLA+,"insert ring half: 2 per end, 2 M3 inserts each (the fork screws go into them)"
+04_neck_plug.stl,neck_plug,1,42 x 42 x 9,-z,0,0,7.0,7,PLA+,"plug in the torso top hole, screwed onto the anchor; holds the neck (M2 screws 4..8 mm)"
+05_insert_sleeve.stl,insert_sleeve,2,7 x 7 x 7,+z,0,0,0.2,0,PLA+,"insert sleeve: hex tube up through the plug, M2 insert at its top, flange under the plug"

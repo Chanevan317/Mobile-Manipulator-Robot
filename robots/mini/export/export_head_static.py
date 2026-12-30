@@ -18,8 +18,10 @@ from stlio import write_stl
 OUT = os.path.join(HERE, '..', '..', 'CAD', 'mini', 'head_static')
 PARTS = [('anchor', 'anchor', None, 'dummy pan servo: goes in the torso sleeve instead of the pan servo'),
          ('neck_static', 'neck_static', None, 'foot + riser + tilt-axis cylinder with curved slots + ring slots (camera 30..70 deg down) + angle dial'),
-         ('tilt_ring', 'tilt_ring_half', None, 'insert ring half: 2 per end, 2 M3 inserts each (the fork screws go into them)')]
-QTY = {'tilt_ring': 4}
+         ('tilt_ring', 'tilt_ring_half', None, 'insert ring half: 2 per end, 2 M3 inserts each (the fork screws go into them)'),
+         ('plug', 'neck_plug', None, 'plug in the torso top hole, screwed onto the anchor; holds the neck (M2 screws 4..8 mm)'),
+         ('sleeve', 'insert_sleeve', None, 'insert sleeve: hex tube up through the plug, M2 insert at its top, flange under the plug')]
+QTY = {'tilt_ring': 4, 'sleeve': 2}
 
 
 def main():
@@ -46,7 +48,9 @@ def main():
     with open(os.path.join(OUT, 'fasteners.csv'), 'w', newline='') as f:
         w = csv.writer(f); w.writerow(['kind', 'size', 'length_mm', 'qty', 'where'])
         w.writerows([['screw (servo case type)', 'M2', 6, 2, 'anchor from below into its 2 floor holes (the pan servo\'s 2 lower screws, same holes)'],
-                     ['SHCS / pan head', 'M2', 16, 2, 'static neck foot down through the torso\'s 2 top holes into the anchor (not in the servo kits)'],
+                     ['screw', 'M2', '4-20', 2, 'neck plug down into the anchor\'s 2 inserts (heads sit inside the plug; any M2 from 4 mm)'],
+                     ['screw', 'M2', '4-8', 2, 'static neck foot down its 2 channels (~20 mm deep: thin screwdriver) into the 2 insert sleeves'],
+                     ['heat-set insert', 'M2', '', 4, '2 in the anchor top + 1 in each insert sleeve (holes 3.2 mm; inserts up to 4 mm long)'],
                      ['heat-set insert', 'M3', '', 8, 'the 4 ring halves, 2 each, from the flat side with the wide hole mouths'],
                      ['SHCS', 'M3', 12, 8, 'camera fork onto the static neck through the curved slots into the ring inserts (M3 x 6 is too short here)'],
                      ['(head)', '', '', 1, 'the pan / tilt head\'s 02_camera_fork with the Gemini 2 on it: reused as it is']])
@@ -110,7 +114,7 @@ def guide_images():
     P = HS.build()
     R180 = HS.T(0, 0, HS.HC.TZ) @ HS.AC.Ry(180.0) @ HS.T(0, 0, -HS.HC.TZ)
     c_, p_ = HS.HC.camera_solid(); F = HS.cam_frame()
-    extra = {'anchor': P['anchor']['solid'], 'neck_static': P['neck_static']['solid'], 'camera_fork_static': HS.xf(HS.HC.fork(), F),
+    extra = {'anchor': P['anchor']['solid'], 'plug': P['plug']['solid'], 'sleeves': P['sleeves']['solid'], 'neck_static': P['neck_static']['solid'], 'camera_fork_static': HS.xf(HS.HC.fork(), F),
              'gemini2_static': HS.xf(c_, F), 'usb_plug_static': HS.xf(p_, F)}
     for i, face in enumerate((-1, +1)):
         h = HS.ring_half(face); extra[f'ring_{i}a'] = h; extra[f'ring_{i}b'] = HS.xf(h, R180)
@@ -119,19 +123,22 @@ def guide_images():
         k = ('neck', name)
         S.vis[k] = (np.eye(4), name, np.ones(3)); S.cache[k] = (np.asarray(V) / 1000.0, np.asarray(Fc))
     torso = [x for x in G.TORSO]                                          # torso without the pan servo
-    RINGS = ['neck:ring_*']; NECK = ['neck:neck_static']; ANCH = ['neck:anchor']
+    RINGS = ['neck:ring_*']; NECK = ['neck:neck_static']; ANCH = ['neck:anchor']; PLUG = ['neck:plug', 'neck:sleeves']
     CAMF = ['neck:camera_fork_static', 'neck:gemini2_static', 'neck:usb_plug_static']
     out = os.path.join(G.OUT)
     shots = {
         'hs1_rings': dict(done=NECK, new=RINGS, view=(-60, 25), fit='all', margin=0.25, explode={'neck:ring_*': (0, 0, 0.025)},
                           labels={'neck:ring_0a': '2 ring halves per end\n(2 inserts each, mouths outward)', 'neck:neck_static': 'drop in from above,\nslide round the hub'}),
         'hs2_anchor': dict(done=torso, new=ANCH, view=(15, -20), fit='all', margin=0.08),
-        'hs3_neck': dict(done=torso + ANCH, new=NECK + RINGS, view=(35, 20), fit='new', margin=1.2),
+        'hs2b_plug': dict(done=torso + ANCH, new=PLUG, view=(35, 30), fit='new', margin=1.0, explode={'neck:plug': (0, 0, 0.03), 'neck:sleeves': (0, 0, 0.015)},
+                          labels={'neck:plug': 'plug: drops into the torso top hole,\n2 x M2 down into the anchor',
+                                  'neck:sleeves': '2 insert sleeves: up through\nthe plug from below'}),
+        'hs3_neck': dict(done=torso + ANCH + PLUG, new=NECK + RINGS, view=(35, 20), fit='new', margin=1.2),
         'hs4_camera': dict(done=['neck:camera_fork_static'], new=['neck:gemini2_static', 'neck:usb_plug_static'], view=(150, 35), fit='all', margin=0.2,
                            explode={'neck:gemini2_static': tuple(F[:3, 2] * 0.035), 'neck:usb_plug_static': tuple(F[:3, 2] * 0.035)},
                            labels={'neck:gemini2_static': 'Gemini 2: 2 x M3 x 10 through the back plate,\n1/4-20 x 5/16 in. from below',
                                    'neck:camera_fork_static': 'camera fork (from the\npan / tilt head)'}),
-        'hs5_fork': dict(done=torso + ANCH + NECK + RINGS, new=CAMF, view=(-55, 15), fit='new', margin=0.9),
+        'hs5_fork': dict(done=torso + ANCH + PLUG + NECK + RINGS, new=CAMF, view=(-55, 15), fit='new', margin=0.9),
     }
     for n, kw in shots.items():
         print(S.shot(os.path.join(out, n + '.png'), size=(1000, 750), ghost=[], **kw))

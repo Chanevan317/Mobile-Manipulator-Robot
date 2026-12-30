@@ -23,7 +23,7 @@ Parts: 01 anchor + 02 static neck (printed, new) + the pan / tilt head's own 02_
                    Angle dial on the -y side (output prong side): a 3 mm plate just inside the prong, behind / above the tilt
                    axis, radial ticks every 5 deg, long ticks + 4 mm numbers at 30..70 (40 / 60 nearer, 30 / 50 / 70 farther
                    out), engraved 0.6 mm. Read against the fork's pointer line (head_cad.pointer_cut: a 0.6 mm groove on the
-                   output prong, straight back from the axis; cosmetic, the fork still fits the tilt servo). Held by 2 x M2 x 16 from
+                   output prong, straight back from the axis; cosmetic, the fork still fits the tilt servo). Held by 2 x M2 x 6 into a NECK PLUG (see PLUG) or 2 x M2 x 16 from
                    above through the tab and the torso's 2 top holes into the anchor; the anchor's box shape in the sleeve
                    stops it turning.
   fork             the moving head's camera fork with the Gemini 2 on it, as built (no change, camera stays on it).
@@ -61,7 +61,25 @@ TAB = dict(x=(-34.0, -10.0), y=(-15.0, 15.0))      # foot tab over the 2 top scr
 TOP_HOLES = [(-29.0, 10.25), (-29.0, -10.25)]      # servo-frame case holes on the output face (screws from above)
 BOT_HOLES = [(-32.8, 10.25), (-32.8, -10.25)]      # on the socket face (screws from below, as the pan servo's)
 M2_PILOT = 1.7                  # M2 self-tapping into PLA
-M2_LONG = 16.0                  # head -> anchor screw length
+M2_LONG = 16.0                  # head -> anchor screw length (optional route through the torso's 2 top holes)
+# NECK PLUG (2026-12-30, user: only M2 x 6, has M2 inserts): a printed plug in the torso top's r 21.5 hole (the moving neck's
+# disc turns there; empty in the static head), down onto the anchor's flat top (z -9). Plug -> anchor 2 x M2 x 6 (heads in
+# the plug, M2 inserts in the anchor), neck foot -> plug 2 x M2 x 6 (M2 inserts in the plug top). Torso unchanged.
+PLUG = dict(r_top=21.0, z_flush=-0.2, z_mid=-4.3, z_bot=-9.0, r_core=11.3)   # flat disc (top z -0.2) on the holder's roof (z -4.4)
+# INSERT SLEEVES (x 2): hex tube, M2 insert at its top, flange at its bottom. Up through a hex hole in the plug from below;
+# the flange sits in a recess in the disc's underside (trapped by the holder roof), the top stands 2.7 mm over the torso
+# into a small pocket under the neck foot: 6.8 mm under the neck's insert, so M2 screws of 4 to 8 mm all work. (Bosses on the
+# plug itself: the plug prints top down, they'd hold the disc 2.7 mm off the bed; one wide pocket: a 42 mm roof in the foot.)
+SLEEVE = dict(af=5.6, z_top=2.5, z_bot=-4.3, flange_r=3.6, flange_t=1.2, play=0.15)
+POCKET = dict(r=3.6, top=2.7)                      # per sleeve, in the neck foot's underside (hex corners r 3.23 + play)
+PLUG_NECK = [(16.5, 0.0), (-16.5, 0.0)]           # neck foot -> plug (N), inserts in the plug's disc (4.1 thick); channels ~17 mm down the riser (its lowest spots)
+NECK_INS_DEPTH = 4.0                               # M2 inserts up to 4 mm long; below them a 2.2 clearance hole to the disc's bottom
+PLUG_ANCH = [(4.0, 6.0), (4.0, -6.0)]              # plug -> anchor (N), inserts in the anchor top
+M2I = dict(r=1.6, depth=4.5)                       # M2 heat-set insert hole (hw M2 'ins' 3.2 x 4.5)
+M2_HEAD = dict(cb_r=2.3)                           # M2 head counterbore r
+NECK_SEAT = FOOT_T                                 # neck screw heads on the foot's top (1.3 mm of foot over the plug)
+PLUG_FLOOR = 1.5                                   # plug -> anchor screw heads on a 1.5 mm floor
+ANCH_DEEP = 20.0                                   # anchor: 2.2 clearance under its inserts, this deep (long screws)
 PARTS = {}
 
 
@@ -79,7 +97,40 @@ def anchor():
         cut.append(cyl(M2_PILOT / 2, -RIM - 1.0, -RIM + 9.0, x=x, y=y, hole=True))
     for (x, y) in BOT_HOLES:                                             # from the socket face side (+z)
         cut.append(cyl(M2_PILOT / 2, RIM - 9.0, RIM + 1.0, x=x, y=y, hole=True))
-    return xf(blk - union(cut), HC.Sp)
+    ins = [cyl(M2I['r'], PLUG['z_bot'] - M2I['depth'], PLUG['z_bot'] + 1.0, x=x, y=y, hole=True) for (x, y) in PLUG_ANCH] + \
+          [hull(cyl(1.1, PLUG['z_bot'] - ANCH_DEEP, PLUG['z_bot'], x=x, y=y), cyl(0.05, PLUG['z_bot'] - ANCH_DEEP, PLUG['z_bot'], x=x - 1.56, y=y))
+           for (x, y) in PLUG_ANCH]                                      # teardrop toward N -x (the anchor prints with -x up)
+    return xf(blk - union(cut), HC.Sp) - union(ins)          # + 2 M2 inserts in its top for the neck plug
+
+
+def plug():
+    """neck plug in N: disc in the torso top's hole + core and back leg down onto the anchor's top (see PLUG)"""
+    P_ = PLUG
+    body = union([cyl(P_['r_top'], P_['z_mid'], P_['z_flush']), cyl(P_['r_core'], P_['z_bot'], P_['z_mid'] + 0.1)])
+    cut = []
+    for (x, y) in PLUG_NECK:                                             # inserts for the neck foot's 2 x M2 x 6
+        cut.append(_hex(SLEEVE['af'] + 2 * SLEEVE['play'], P_['z_mid'] - 1.0, P_['z_flush'] + 1.0, x, y))      # sleeve hole
+        cut.append(cyl(SLEEVE['flange_r'] + SLEEVE['play'], P_['z_mid'] - 1.0, P_['z_mid'] + SLEEVE['flange_t'] + 0.1, x=x, y=y))  # flange recess
+    for (x, y) in PLUG_ANCH:                                             # 2 x M2 x 6 down into the anchor: clearance + head pocket
+        cut.append(cyl(1.2, P_['z_bot'] - 1.0, P_['z_flush'] + 1.0, x=x, y=y, hole=True))
+        cut.append(cyl(M2_HEAD['cb_r'], P_['z_bot'] + PLUG_FLOOR, P_['z_flush'] + 1.0, x=x, y=y, hole=True))
+    return body - union(cut)
+
+
+def _hex(af, z0, z1, x=0.0, y=0.0):
+    """hexagonal prism, af across the flats (flats along y)"""
+    r = af / math.sqrt(3.0)
+    pts = [(x + r * math.cos(math.radians(60 * k)), y + r * math.sin(math.radians(60 * k))) for k in range(6)]
+    return hull(*[cyl(0.01, z0, z1, x=px, y=py) for px, py in pts])
+
+
+def sleeve(x=0.0, y=0.0):
+    """insert sleeve in N at (x, y): hex body + round flange at the bottom, M2 insert from the top, clearance below"""
+    S_ = SLEEVE
+    body = union([_hex(S_['af'], S_['z_bot'] + S_['flange_t'] - 0.1, S_['z_top'], x, y), cyl(S_['flange_r'], S_['z_bot'], S_['z_bot'] + S_['flange_t'], x=x, y=y)])
+    cut = [cyl(M2I['r'], S_['z_top'] - NECK_INS_DEPTH, S_['z_top'] + 1.0, x=x, y=y, hole=True),
+           cyl(1.1, S_['z_bot'] - 1.0, S_['z_top'], x=x, y=y, hole=True)]
+    return body - union(cut)
 
 
 def cam_frame(tilt=None):
@@ -223,6 +274,11 @@ def neck_static():
     for (x, y) in TOP_HOLES:                                              # M2 x 16 down into the anchor: clearance + head counterbore
         cut.append(cyl(1.2, -1.0, FOOT_T + 1.0, x=x, y=y, hole=True))
         cut.append(cyl(2.3, FOOT_T - 1.8, FOOT_T + 60.0, x=x, y=y, hole=True))
+    for (x, y) in PLUG_NECK:                                              # M2 x 6 down into the plug's inserts
+        cut.append(cyl(1.2, -1.0, FOOT_T + 1.0, x=x, y=y, hole=True))
+        cut.append(cyl(M2_HEAD['cb_r'], NECK_SEAT, FOOT_T + 60.0, x=x, y=y, hole=True))
+    for (x, y) in PLUG_NECK:                                              # pockets for the plug's 2 bosses
+        cut.append(cyl(POCKET['r'], -1.0, POCKET['top'], x=x, y=y))
     return body - union(cut)
 
 
@@ -240,6 +296,9 @@ def build():
     PARTS.clear()
     PARTS['anchor'] = dict(solid=anchor(), kind='print', note='dummy pan servo in the torso sleeve, 4 x M2 pilots')
     PARTS['neck_static'] = dict(solid=neck_static(), kind='print', note='foot + riser + tilt-axis cylinder with curved slots + insert-ring slots (tilt 30..70, 8 x M3 x 10) + angle dial')
+    PARTS['plug'] = dict(solid=plug(), kind='print', note='neck plug in the torso top hole, onto the anchor: 2 x M2 x 6 down + 2 M2 inserts for the neck')
+    PARTS['sleeves'] = dict(solid=union([sleeve(x, y) for (x, y) in PLUG_NECK]), kind='print', note='2 insert sleeves in the plug, placed (preview / checks)')
+    PARTS['sleeve'] = dict(solid=sleeve(*PLUG_NECK[0]), kind='print', note='insert sleeve (x 2): M2 insert at the top, flange under the plug')
     PARTS['tilt_ring'] = dict(solid=ring_half(-1), kind='print', note='insert ring half (x 4: 2 per end, the other half and the other end alike), 2 x M3 insert')
     PARTS['tilt_rings_rest'] = dict(solid=_ring_rest(), kind='print (same part)', note='the other 3 ring halves, placed (preview / checks)')
     PARTS['camera_fork'] = dict(solid=xf(HC.fork(), cam_frame()), kind='print (head)', note='the pan / tilt head\'s 02_camera_fork, unchanged')
@@ -291,4 +350,11 @@ if __name__ == '__main__':
     a_ = ring_half(-1); print('ring halves at one end overlap each other (mm3):', round((a_ ^ xf(a_, T(0, 0, HC.TZ) @ AC.Ry(180.0) @ T(0, 0, -HC.TZ))).volume(), 3))
     print('dial ticks vs the fork pointer: tick t sits where the pointer is at tilt t (by construction, tick_dir)')
     hs, tip, ct, eng = screw_check()
-    print(f'M2 x {M2_LONG:.0f}: head seat z {hs:.1f}, tip z {tip:.1f}, anchor top z {ct:.1f} -> {eng:.1f} mm into the anchor')
+    print(f'(optional route) M2 x {M2_LONG:.0f}: head seat z {hs:.1f}, tip z {tip:.1f}, anchor top z {ct:.1f} -> {eng:.1f} mm into the anchor')
+    pl = P['plug']['solid']; s_, c_ = HC.pan_holder()
+    print('neck plug vs torso holder / anchor / neck (mm3, must be 0):', round((pl ^ (s_ - c_)).volume(), 3), round((pl ^ P['anchor']['solid']).volume(), 3),
+          round((pl ^ P['neck_static']['solid']).volume(), 3), '| pieces', len(pl.decompose()))
+    for L in (4, 5, 6, 8, 10, 12, 16, 20):
+        tn = NECK_SEAT - L; ta = PLUG['z_bot'] + PLUG_FLOOR - L
+        en = SLEEVE['z_top'] - tn if tn >= SLEEVE['z_bot'] else None; ea = PLUG['z_bot'] - ta if ta >= PLUG['z_bot'] - ANCH_DEEP else None
+        print(f"M2 x {L}: neck -> plug {'%.1f mm in' % en if en else 'too long (stops on the torso)'}  |  plug -> anchor {'%.1f mm in' % ea if ea else 'too long'}")

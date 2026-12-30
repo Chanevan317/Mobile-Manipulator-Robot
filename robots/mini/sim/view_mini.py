@@ -160,6 +160,8 @@ if args.static_head:   # static head parts as plain meshes on the neck link (its
     SP = HS.build(); g = f'{top}/neck/static_head'; UsdGeom.Xform.Define(stage, g)
     add_mesh(g + '/anchor', SP['anchor']['solid'], (0.85, 0.85, 0.82))
     add_mesh(g + '/neck_static', SP['neck_static']['solid'], (0.92, 0.92, 0.90))
+    add_mesh(g + '/plug', SP['plug']['solid'], (0.85, 0.85, 0.82))
+    add_mesh(g + '/sleeves', SP['sleeves']['solid'], (0.85, 0.85, 0.82))
     mv = UsdGeom.Xform.Define(stage, g + '/turns'); mvop = mv.AddTransformOp()
     F50 = HS.cam_frame(); cam_, plug_ = HS.HC.camera_solid()
     add_mesh(g + '/turns/camera_fork', HS.xf(HS.HC.fork(), F50), (0.95, 0.52, 0.13))

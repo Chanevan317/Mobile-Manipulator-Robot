@@ -92,12 +92,16 @@ Only if you build the static head (page 4b). It reuses the head's camera fork an
 | Item | Qty | Status | Where |
 |---|---|---|---|
 | M2 x 6 screw (servo case type) | 2 | have (servo kit screws) | anchor from below into its 2 floor holes (the pan servo's 2 lower screws, same holes) |
-| M2 x 16 SHCS / pan head | 2 | have | static neck foot down through the torso's 2 top holes into the anchor (not in the servo kits) |
+| M2 x 4-20 screw | 2 | have | neck plug down into the anchor's 2 inserts (heads sit inside the plug; any M2 from 4 mm) |
+| M2 x 4-8 screw | 2 | have | static neck foot down its 2 channels (~20 mm deep: thin screwdriver) into the 2 insert sleeves |
+| M2 heat-set insert | 4 | have | 2 in the anchor top + 1 in each insert sleeve (holes 3.2 mm; inserts up to 4 mm long) |
 | M3 heat-set insert | 8 | have | the 4 ring halves, 2 each, from the flat side with the wide hole mouths |
 | M3 x 12 SHCS | 8 | have | camera fork onto the static neck through the curved slots into the ring inserts (M3 x 6 is too short here) |
 | print 01_anchor.stl | 1 | print | dummy pan servo: goes in the torso sleeve instead of the pan servo (~32 g PLA+) |
-| print 02_neck_static.stl | 1 | print | foot + riser + tilt-axis cylinder with curved slots + ring slots (camera 30..70 deg down) + angle dial (~40 g PLA+) |
+| print 02_neck_static.stl | 1 | print | foot + riser + tilt-axis cylinder with curved slots + ring slots (camera 30..70 deg down) + angle dial (~39 g PLA+) |
 | print 03_tilt_ring_half.stl | 4 | print | insert ring half: 2 per end, 2 M3 inserts each (the fork screws go into them) (~1 g PLA+) |
+| print 04_neck_plug.stl | 1 | print | plug in the torso top hole, screwed onto the anchor; holds the neck (M2 screws 4..8 mm) (~7 g PLA+) |
+| print 05_insert_sleeve.stl | 2 | print | insert sleeve: hex tube up through the plug, M2 insert at its top, flange under the plug (~0 g PLA+) |
 
 ## 4. Filament (rough)
 

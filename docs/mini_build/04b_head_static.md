@@ -13,10 +13,12 @@ In the pictures, **orange** = the parts of that step.
 |---|---|
 | head_static `02_neck_static` | yes |
 | head_static `03_tilt_ring_half` | yes, **4** |
-| head_static `01_anchor` | only if you don't put a spare servo in the pan servo's place (step 2) |
+| head_static `01_anchor` | yes |
+| head_static `04_neck_plug` | yes |
+| head_static `05_insert_sleeve` | yes, **2** |
 | head `02_camera_fork` (`CAD/mini/head`) | only if you don't have it yet: the pan / tilt head's fork, reused |
 
-**Bought:** 2 × M2 × 16, 2 × M2 × 6, 8 × M3 heat-set inserts, 8 × **M3 × 12**, 2 × M3 × 10 and 1 × 1/4-20 UNC × 5/16"
+**Bought:** 6 × M2 screws (any length from 4 to 8 mm; the plug's 2 also take longer ones), 4 × M2 heat-set inserts (up to 4 mm long), 8 × M3 heat-set inserts, 8 × **M3 × 12**, 2 × M3 × 10 and 1 × 1/4-20 UNC × 5/16"
 (8 mm) for the camera, a USB-C cable for the camera.
 (The fork's usual M3 × 6 are too short to hold it on the neck: they must pass a 3 mm wall before they reach the inserts.)
 
@@ -29,28 +31,39 @@ In the pictures, **orange** = the parts of that step.
    slide it round the small hub to the bottom, then drop the second half in on top. Do both ends.
 3. The insert mouths must face the end wall (outward), where the screws come in.
 
-## Step 2: anchor (or a spare servo)
+## Step 2: anchor
 
 ![](img/hs2_anchor.png)
 
-The anchor takes the pan servo's place, so the neck's screws have something to grip (the torso's top has no inserts).
+The anchor takes the pan servo's place, so the head has something solid to screw into (the torso's top has no inserts).
 
-1. Push it **up from below**, about 1 cm in front of its place, then slide it **back** onto the holder's floor.
-2. 2 × M2 × 6 from below, up through the floor.
+1. Melt 2 M2 inserts into the anchor's top face (the 2 holes near its round end).
+2. Push it **up from below**, about 1 cm in front of its place, then slide it **back** onto the holder's floor.
+3. 2 × M2 from below, up through the floor (the servo case screws, M2 × 6).
 
-**Or use a real servo** (any STS3215, unplugged) instead of the anchor: fit it exactly like the pan servo, but **take its
-horn off** (the horn would press on the neck's foot). In step 3 the M2 × 16 then go about 6.7 mm into the servo's top
-case holes: stop as soon as a screw gets tight, and if it bottoms out before the neck is snug, put 1–2 M2 washers under
-its head. Don't force it.
+## Step 3: neck plug
 
-## Step 3: static neck
+![](img/hs2b_plug.png)
+
+The plug fills the round hole in the torso top and gives the neck's short screws something to bite into.
+
+1. Melt 1 M2 insert into the top of each of the 2 small hex **insert sleeves** (the end without the flange).
+2. Push the 2 sleeves up through the plug's 2 hex holes **from below** (flat face of the plug up), until their flanges sit
+   in the recesses underneath. Their tops now stand 2.7 mm above the plug.
+3. Drop the plug into the torso top's round hole, flat face up, until it sits on the anchor. Turn it until its 2 round
+   holes line up with the anchor's 2 inserts.
+4. 2 × M2 down through the round holes into the anchor (the heads sit inside the plug).
+
+## Step 4: static neck
 
 ![](img/hs3_neck.png)
 
-1. Put the neck on the torso top, tab toward the back.
-2. 2 × M2 × 16 down through the tab's holes, through the torso's top, into the anchor (or the servo).
+1. Put the neck on the torso top, tab toward the back. The 2 sleeve tops fit into 2 small pockets under its foot (one in
+   front of the round bar, one behind it): turn the neck until it drops flat.
+2. Drop an M2 (4–8 mm) down each of the 2 channels above the pockets and screw it into the sleeve's insert. The channels
+   are about 20 mm deep: use a thin screwdriver (3 mm shaft, at least 40 mm long).
 
-## Step 4: camera onto the fork
+## Step 5: camera onto the fork
 
 ![](img/hs4_camera.png)
 
@@ -61,7 +74,7 @@ Skip this if the camera is already on the fork from the pan / tilt head.
 3. The 1/4-20 × 5/16" from below, through the seat into the camera's tripod thread (no longer: ~5 mm max). Tighten it
    last and gently: it pulls the camera into its seat.
 
-## Step 5: fork onto the neck
+## Step 6: fork onto the neck
 
 ![](img/hs5_fork.png)
 
@@ -87,5 +100,5 @@ If your fork has no pointer line (printed before 2026-12-30), make one with a fi
 ahead (fork arms straight up), draw a short line on the round end's rim straight **behind** the bar, on the dial side.
 
 **Swapping from the pan / tilt head:** fork off (8 screws, camera stays on it), tilt servo out (4), neck off (4), pan servo
-out (2 from above, 2 from below; or leave it in and use it as in step 2, horn off), then steps 1–3 and 5. Back: the same
+out (2 from above, 2 from below), then steps 1–4 and 6. Back: the same
 in reverse (the fork goes back on the tilt servo with its M3 × 6), then page 4. The rings can stay in the neck.
