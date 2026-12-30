@@ -17,7 +17,7 @@ from stlio import write_stl
 
 OUT = os.path.join(HERE, '..', '..', 'CAD', 'mini', 'head_static')
 PARTS = [('anchor', 'anchor', None, 'dummy pan servo: goes in the torso sleeve instead of the pan servo'),
-         ('neck_static', 'neck_static', None, 'foot + riser + tilt-axis cylinder with 8 M3 inserts: the camera fork bolts on at 50 deg')]
+         ('neck_static', 'neck_static', None, 'foot + riser + tilt-axis cylinder with curved slots + nut channels (camera 30..70 deg down) + angle dial')]
 
 
 def main():
@@ -45,8 +45,8 @@ def main():
         w = csv.writer(f); w.writerow(['kind', 'size', 'length_mm', 'qty', 'where'])
         w.writerows([['screw (servo case type)', 'M2', 6, 2, 'anchor from below into its 2 floor holes (the pan servo\'s 2 lower screws, same holes)'],
                      ['SHCS / pan head', 'M2', 16, 2, 'static neck foot down through the torso\'s 2 top holes into the anchor (buy: not in the servo kits)'],
-                     ['heat-set insert', 'M3', '', 8, 'static neck: 4 in each end of the tilt-axis cylinder (the fork screws go in here)'],
-                     ['SHCS', 'M3', 6, 8, 'camera fork onto the static neck (the same 8 that hold it on the tilt servo)'],
+                     ['hex nut', 'M3', '', 8, 'static neck: 4 in the ring channel at each end of the tilt-axis cylinder (drop in through the entry hole)'],
+                     ['SHCS', 'M3', 10, 8, 'camera fork onto the static neck through the curved slots into the nuts (buy: not in the servo kits; M3 x 6 is too short here)'],
                      ['(head)', '', '', 1, 'the pan / tilt head\'s 02_camera_fork with the Gemini 2 on it: reused as it is']])
     for r in rows: print(f"  {r['file']:22s} {r['size_mm']:>12s} mm  up {r['up']}  support {r['support_mm2']} mm2  trapped {r['trapped_mm2']}  {r['grams']} g")
     render(P)
@@ -56,9 +56,9 @@ def render(P):
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
     from mpl_toolkits.mplot3d.art3d import Poly3DCollection
     col = {'anchor': '#d8c79f', 'neck_static': '#e6e6e2', 'camera_fork': '#9fb8d8', 'gemini2': '#3a3a3e', 'usb_plug': '#202022'}
-    fig = plt.figure(figsize=(14, 6))
+    fig = plt.figure(figsize=(19, 6))
     for k, (el, az, ttl) in enumerate(((15, -40, 'front left'), (5, -90, 'from the side'), (20, 150, 'from behind'))):
-        ax = fig.add_subplot(1, 3, k + 1, projection='3d'); allv = []
+        ax = fig.add_subplot(1, 4, k + 1, projection='3d'); allv = []
         for key, c in col.items():
             V, Fc = mesh_arrays(P[key]['solid']); allv.append(V)
             n = np.cross(V[Fc][:, 1] - V[Fc][:, 0], V[Fc][:, 2] - V[Fc][:, 0]); n /= (np.linalg.norm(n, axis=1)[:, None] + 1e-9)
@@ -66,8 +66,35 @@ def render(P):
             pc = Poly3DCollection(V[Fc], edgecolor='none'); pc.set_facecolor(np.clip(np.array(matplotlib.colors.to_rgb(c))[None] * sh[:, None], 0, 1)); ax.add_collection3d(pc)
         V = np.vstack(allv); lo, hi = V.min(0), V.max(0)
         ax.set_xlim(lo[0], hi[0]); ax.set_ylim(lo[1], hi[1]); ax.set_zlim(lo[2], hi[2]); ax.view_init(el, az); ax.set_box_aspect(tuple(hi - lo)); ax.set_axis_off(); ax.set_title(ttl)
-    fig.suptitle('mini static head: white = static neck (foot on the torso top), tan = anchor (under the top wall, in the pan servo\'s place),\nblue = the pan / tilt head\'s camera fork (reused), black = Gemini 2 (50 deg down)')
+    dial_view(fig.add_subplot(1, 4, 4))
+    fig.suptitle('mini static head: white = static neck (foot on the torso top, angle dial on its side), tan = anchor (in the pan servo\'s place),\nblue = the pan / tilt head\'s camera fork (reused), black = Gemini 2 (adjustable 30..70 deg down, shown at 50)')
     out = os.path.join(OUT, 'preview_head_static.png'); plt.subplots_adjust(0, 0, 1, 0.92, 0, 0); plt.savefig(out, dpi=90); print('picture', out)
+
+
+def dial_view(ax):
+    """2D close-up of the angle dial as seen from the -y side: the neck's outline + engraved marks, the fork pointer at 50"""
+    import math
+    import manifold3d as m3
+    D = HS.DIAL
+    neck = HS.build()['neck_static']['solid']
+    to2 = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0]], float)    # N (x, y, z) -> (x, z, y): slice at y = const
+    face = neck.transform(to2).slice(D['y0'] + 0.3)                         # inside the engraving depth: marks show as holes
+    for poly in face.to_polygons():
+        P = np.vstack([poly, poly[:1]]); ax.fill(P[:, 0], P[:, 1], color='#e6e6e2', ec='#888', lw=0.5)
+    from matplotlib.path import Path
+    from matplotlib.patches import PathPatch
+    mk = (neck.transform(to2).slice(D['y0'] + D['deep'] + 0.3) - face)
+    verts, codes = [], []
+    for poly in mk.to_polygons():                                          # one path, even-odd: the inside of a '0' stays open
+        P = np.vstack([poly, poly[:1]]); verts += P.tolist(); codes += [Path.MOVETO] + [Path.LINETO] * (len(P) - 2) + [Path.CLOSEPOLY]
+    if verts: ax.add_patch(PathPatch(Path(verts, codes), color='#333', lw=0))
+    fk = HS.xf(HS.HC.fork(), HS.cam_frame(HS.TILT)).transform(to2).slice(-(HS.AC.LD.OUT_F + 4.0))
+    for poly in fk.to_polygons():
+        P = np.vstack([poly, poly[:1]]); ax.plot(P[:, 0], P[:, 1], color='#4a6fa5', lw=1.0)
+    d = HS.tick_dir(HS.TILT); c = np.array([0.0, HS.HC.TZ])
+    ax.plot(*np.c_[c + 9.5 * d, c + 13.0 * d], color='#c03030', lw=2.0)
+    ax.set_aspect('equal'); ax.set_xlim(-38, 8); ax.set_ylim(14, 64); ax.axis('off')
+    ax.set_title('angle dial (from the side): blue = fork outline,\nred = its pointer line, here at 50')
 
 
 if __name__ == '__main__':

@@ -35,6 +35,10 @@ leader,"C-clamp, 2-3 inch, throat >= 50 mm -",2,leader,,foot ears to the desk
 leader,"USB foot pedal, HID keyboard type (plug and play), must report press AND release one 3-pedal unit + 1 single, or 4 singles",4,leader,,"HOLD, EPISODE, LIFT DOWN, LIFT UP; into the PC (USB)"
 leader,"22 mm mushroom e-stop in its own box, latching (twist to release), 2 NC contacts (or 1 NC + an extra NC block) -",1,leader,,on the desk: cuts the 7.5 V lines of both follower supplies
 leader,"2-core cable, 1.0 mm2 (18 AWG) -",2,leader,,each supply's 7.5 V + line through the e-stop and back
+static head (optional),M2 screw (servo case type) 6,2,static head,buy,"anchor from below into its 2 floor holes (the pan servo's 2 lower screws, same holes)"
+static head (optional),M2 SHCS / pan head 16,2,static head,buy,static neck foot down through the torso's 2 top holes into the anchor (buy: not in the servo kits)
+static head (optional),M3 hex nut,8,static head,buy,static neck: 4 in the ring channel at each end of the tilt-axis cylinder (drop in through the entry hole)
+static head (optional),M3 SHCS 10,8,static head,buy,camera fork onto the static neck through the curved slots into the nuts (buy: not in the servo kits; M3 x 6 is too short here)
 fastener,"M3 heat-set insert (your kit, 5.0 mm OD, 5.7 mm long)",126,"robot arms (x 2) 74, torso 2, leader station 50","have (kit): count, buy a 100 pack if < 200",
 fastener,"M5 heat-set insert (7 mm OD, about 8 mm long)",4,torso 4,buy,
 fastener,M5 fender washer (20 mm outside),8,"leader station 4, lift stand 4",buy,

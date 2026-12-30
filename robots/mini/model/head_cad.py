@@ -110,7 +110,20 @@ def fork():
         cut.append(xf(cyl(1.7, -20.0, 20.0, hole=True), T(0, y, CAMZ) @ AC.Ry(90)).translate((BACK[0] + 0.01, 0, 0)))
         cut.append(xf(cyl(3.1, -10.0, 1.0, hole=True), T(BACK[0], y, CAMZ) @ AC.Ry(90)))
     cut.append(cyl(3.4, z0 - 1.0, z0 + PLT + 1.0))           # 1/4-20 tripod screw (6.8 mm) under the camera centre
+    cut.append(pointer_cut())
     return body - union(cut)
+
+
+def pointer_cut():
+    """tilt pointer for the STATIC head's angle dial (head_static_cad): a 0.6 mm groove on the output prong, straight back
+    from the tilt axis (H -x): across the rim and on the outer face from r 9.5 to the rim. Cosmetic: the fork still fits the
+    tilt servo as before."""
+    import numpy as np, math
+    d = np.linalg.inv(StH)[:3, :3] @ np.array([-1.0, 0.0, 0.0])        # H -x in the servo frame (in its x-y plane)
+    a = math.degrees(math.atan2(d[1], d[0]))
+    rim = bx(12.4, 13.5, -0.4, 0.4, PR_B[0] - 0.5, PR_B[1] - 0.6)       # along the rim (stops short of the inner face)
+    face = bx(9.5, 13.5, -0.4, 0.4, PR_B[0] - 0.5, PR_B[0] + 0.6)       # on the outer face
+    return xf(union([rim, face]), StH @ AC.Rz(a))
 
 
 def camera_solid():

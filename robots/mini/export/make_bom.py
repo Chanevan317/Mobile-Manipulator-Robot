@@ -198,6 +198,21 @@ def main():
     W('Buy about 10 % extra of every screw and insert (they get lost or strip). Where each one goes: the `where` column of')
     W('each `fasteners.csv`.')
     W('')
+    W('## 3b. Optional: static head (`CAD/mini/head_static`, instead of the pan / tilt head)')
+    W('')
+    W('Only if you build the static head (page 4b). It reuses the head\'s camera fork and camera; the pan / tilt servos stay unused.')
+    W('')
+    W('| Item | Qty | Status | Where |')
+    W('|---|---|---|---|')
+    static = rows('mini/head_static', 'fasteners.csv')
+    for r in static:
+        if r['kind'].startswith('('): continue
+        item = ' '.join(v for v in (r['size'], 'x ' + r['length_mm'] if r['length_mm'] else '', r['kind']) if v)
+        st = 'have (servo kit screws)' if 'servo case' in r['kind'] else 'buy'
+        W(f"| {item} | {r['qty']} | {st} | {r['where']} |")
+    for r in rows('mini/head_static', 'print_list.csv'):
+        W(f"| print {r['file']} | {r['qty']} | print | {r['note']} (~{r['grams']} g PLA+) |")
+    W('')
     W('## 4. Filament (rough)')
     W('')
     W('| Material | Grams | Used for |')
@@ -221,6 +236,9 @@ def main():
         for grp, item, q, st, note in PARTS: w.writerow(['bought', item, q, grp, st, note])
         for src, item, size, q, where in other:
             if src in ('leader', 'stand'): w.writerow([src, f'{item} {size}'.strip(), q, src, '', where])
+        for r in rows('mini/head_static', 'fasteners.csv'):
+            if not r['kind'].startswith('('):
+                w.writerow(['static head (optional)', f"{r['size']} {r['kind']} {r['length_mm']}".strip(), r['qty'], 'static head', 'buy', r['where']])
         for k in order:
             label, q, wh = F[k]
             if sum(q.values()): w.writerow(['fastener', label, sum(q.values()), ', '.join(f'{gg} {q[gg]}' for gg in GROUPS if q[gg]), FSTATUS.get(k, 'buy'), ''])

@@ -1,6 +1,6 @@
 kind,size,length_mm,qty,where
 screw (servo case type),M2,6,2,"anchor from below into its 2 floor holes (the pan servo's 2 lower screws, same holes)"
 SHCS / pan head,M2,16,2,static neck foot down through the torso's 2 top holes into the anchor (buy: not in the servo kits)
-heat-set insert,M3,,8,static neck: 4 in each end of the tilt-axis cylinder (the fork screws go in here)
-SHCS,M3,6,8,camera fork onto the static neck (the same 8 that hold it on the tilt servo)
+hex nut,M3,,8,static neck: 4 in the ring channel at each end of the tilt-axis cylinder (drop in through the entry hole)
+SHCS,M3,10,8,camera fork onto the static neck through the curved slots into the nuts (buy: not in the servo kits; M3 x 6 is too short here)
 (head),,,1,the pan / tilt head's 02_camera_fork with the Gemini 2 on it: reused as it is

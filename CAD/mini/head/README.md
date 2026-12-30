@@ -29,7 +29,7 @@ See `print_list.csv` (sizes, orientation, support). Both parts print with the fa
 | File | Part |
 |---|---|
 | `01_neck.stl` | disc on the pan servo's horn + flange + riser + the tilt servo's clamp |
-| `02_camera_fork.stl` | fork on both tilt servo horns + the camera seat |
+| `02_camera_fork.stl` | fork on both tilt servo horns + the camera seat (the short groove on the back of one round end is the static head's angle pointer, 2026-12-30; nothing else changed) |
 
 ## What to buy (see `fasteners.csv`)
 

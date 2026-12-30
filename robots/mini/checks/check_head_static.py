@@ -4,7 +4,8 @@
   2. the 2 torso holes the M2 x 16 go through are under the foot's holes (the shell is open there)
   3. column / top beam / carriage / drag chain at lift 0 .. 0.871
   4. both arms vs the head: random arm poses (as check_head.py)
-  5. camera pose = the pan / tilt head's camera at pan 0 / tilt 50
+  5. camera pose = the pan / tilt head's camera at pan 0 / tilt 50 (the default setting)
+1, 3, 4 are run at camera tilt 30 / 40 / 50 / 60 / 70 (adjustable range)
 Run: python checks/check_head_static.py [n_random, default 400]"""
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); import mini_paths  # noqa: E401
 import sys, collections
@@ -20,10 +21,16 @@ N_W = CC.fk('neck', Q0)                                              # neck fram
 S = np.diag([1e-3, 1e-3, 1e-3, 1.0])
 
 
+TILT = HS.TILT                                                       # camera setting under test (main() loops over the range)
+
+
 def placed_static(q):
-    """head + anchor in the world for robot pose q (N = neck frame with head_pan 0)"""
+    """head + anchor in the world for robot pose q (N = neck frame with head_pan 0), camera at TILT"""
     M = (CC.fk('neck', dict(q, head_pan=0.0)) @ S)[:3, :]
-    return [(n, P[n]['solid'].transform(M)) for n in ('neck_static', 'anchor', 'camera_fork', 'gemini2', 'usb_plug')]
+    c, p = HC.camera_solid(); F = HS.cam_frame(TILT)
+    sol = dict(neck_static=P['neck_static']['solid'], anchor=P['anchor']['solid'], camera_fork=HS.xf(HC.fork(), F),
+               gemini2=HS.xf(c, F), usb_plug=HS.xf(p, F))
+    return [(n, m.transform(M)) for n, m in sol.items()]
 
 
 def torso_check():
@@ -109,7 +116,10 @@ def camera():
 
 
 if __name__ == '__main__':
-    torso_check()
-    column()
     camera()
-    arms(int(sys.argv[1]) if len(sys.argv) > 1 else 400)
+    for t in (HS.TILT_RANGE[0], 40.0, HS.TILT, 60.0, HS.TILT_RANGE[1]):   # the camera setting changes what sits where
+        TILT = t
+        print(f'=== camera tilt {t:.0f} deg ===')
+        torso_check()
+        column()
+        arms(int(sys.argv[1]) if len(sys.argv) > 1 else 400)

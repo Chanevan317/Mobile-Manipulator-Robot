@@ -85,6 +85,19 @@ A spreadsheet version is in `bom.csv`.
 Buy about 10 % extra of every screw and insert (they get lost or strip). Where each one goes: the `where` column of
 each `fasteners.csv`.
 
+## 3b. Optional: static head (`CAD/mini/head_static`, instead of the pan / tilt head)
+
+Only if you build the static head (page 4b). It reuses the head's camera fork and camera; the pan / tilt servos stay unused.
+
+| Item | Qty | Status | Where |
+|---|---|---|---|
+| M2 x 6 screw (servo case type) | 2 | have (servo kit screws) | anchor from below into its 2 floor holes (the pan servo's 2 lower screws, same holes) |
+| M2 x 16 SHCS / pan head | 2 | buy | static neck foot down through the torso's 2 top holes into the anchor (buy: not in the servo kits) |
+| M3 hex nut | 8 | buy | static neck: 4 in the ring channel at each end of the tilt-axis cylinder (drop in through the entry hole) |
+| M3 x 10 SHCS | 8 | buy | camera fork onto the static neck through the curved slots into the nuts (buy: not in the servo kits; M3 x 6 is too short here) |
+| print 01_anchor.stl | 1 | print | dummy pan servo: goes in the torso sleeve instead of the pan servo (~32 g PLA+) |
+| print 02_neck_static.stl | 1 | print | foot + riser + tilt-axis cylinder with curved slots + nut channels (camera 30..70 deg down) + angle dial (~44 g PLA+) |
+
 ## 4. Filament (rough)
 
 | Material | Grams | Used for |

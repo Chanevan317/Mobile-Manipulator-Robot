@@ -13,15 +13,25 @@ Parts: 01 anchor + 02 static neck (printed, new) + the pan / tilt head's own 02_
                    where the servo's case threads are: 2 on top (output face, x -29, y +-10.25), 2 underneath (x -32.8).
   02 static neck   foot plate flat ON the torso top (r 28 round the pan axis + a tab back over the torso's 2 top screw holes),
                    riser, and a cylinder r 12 on the tilt axis between the tilt servo's two horn faces (y -18.7 .. +17.7): the
-                   camera fork's prongs sit on its ends as on the servo's horns, 4 + 4 M3 x 6 into M3 heat-set inserts placed
-                   on the horn hole pattern turned 50 deg, so the fork can only go on at tilt 50. Held by 2 x M2 x 16 from
+                   camera fork's prongs sit on its ends as on the servo's horns.
+                   ADJUSTABLE TILT (2026-12-30, user): 30..70 deg down, default 50. Each end has a 3 mm wall with 4 curved
+                   slots (the fork's 4 screws over the whole range), a ring channel behind it holding 4 M3 nuts (too narrow
+                   for them to turn) and one round entry hole the nuts drop in through (covered by the prong). Screws M3 x 10:
+                   the fork seats its screw heads 3.5 mm inside its prongs (made for M3 x 6 into a servo horn, 2.5 mm past
+                   the prong), so x 6 can't reach a nut behind a wall; x 10 + nuts are NOT in the SO-100 screw set (the only
+                   way with the shared fork unchanged). Loosen the 8 screws, turn the camera, tighten.
+                   Angle dial on the -y side (output prong side): a 3 mm plate just inside the prong, behind / above the tilt
+                   axis, radial ticks every 5 deg, long ticks + 4 mm numbers at 30..70 (40 / 60 nearer, 30 / 50 / 70 farther
+                   out), engraved 0.6 mm. Read against the fork's pointer line (head_cad.pointer_cut: a 0.6 mm groove on the
+                   output prong, straight back from the axis; cosmetic, the fork still fits the tilt servo). Held by 2 x M2 x 16 from
                    above through the tab and the torso's 2 top holes into the anchor; the anchor's box shape in the sleeve
                    stops it turning.
   fork             the moving head's camera fork with the Gemini 2 on it, as built (no change, camera stays on it).
-Prints: both new parts support-free (foot on the bed; the anchor on its side).
+Prints: both new parts support-free (foot on the bed; the anchor on its side; the dial plate stands on the bed too).
 Swap to static: fork off the tilt servo (8 x M3), tilt servo out of the neck clamp (4 x M2), neck off the pan horn (4 x M3
 through its channels), pan servo out (2 x M2 from above, 2 from below), anchor in (2 x M2 x 6 from below), static neck on
-(2 x M2 x 16), fork on (8 x M3 x 6). Back: the same in reverse, then docs/mini_build/04_head.md.
+(2 x M2 x 16), fork on (8 x M3 x 10 into the nuts). Back: the same in reverse (fork onto the tilt servo with its
+M3 x 6), then docs/mini_build/04_head.md.
 """
 import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))); import mini_paths  # noqa: E401
 import os, sys, math
@@ -33,7 +43,16 @@ import head_cad as HC
 from arm_cad import xf, T, union, cyl, hull, bx, sv
 from joint import SERVO, RIM
 
-TILT = 50.0                     # camera tilt, deg down (head_tilt in the URDF)
+TILT = 50.0                     # camera tilt, deg down (head_tilt in the URDF): the default setting, model pose
+TILT_RANGE = (30.0, 70.0)       # adjustable range (curved slots), deg down
+SCREW_L = 10.0                  # fork screws M3 x 10: the fork seats their heads 3.5 mm inside its prongs (made for M3 x 6 into the
+                                # servo horn: 2.5 mm past the prong), so 6.5 mm past it here: 3 mm wall + 2.4 mm nut + 1.1 mm
+SLOT_W = 3.6                    # slot width (M3 shank 3.0)
+FACE_WALL = 3.0                 # slotted wall at each end of the axis cylinder
+NUT_AF, NUT_H = 5.5, 2.4        # M3 hex nut
+CH_W, CH_D = 6.1, 4.2           # nut channel behind the wall: 6.1 wide (the nut's 6.35 corners can't turn in it), 4.2 deep
+ENTRY_D = 6.9                   # round hole through the wall where the nuts drop into the channel (covered by the fork prong)
+DIAL = dict(y0=-AC.LD.OUT_F + 0.5, t=3.0, r_in=13.6, minor=(15.5, 19.0), major=(15.5, 21.0), deep=0.6, stroke=0.6, digit_h=4.0)
 FOOT_T = 4.0                    # foot plate thickness (z 0..4 on the torso top)
 FOOT_R = 28.0                   # as the moving neck's flange
 TAB = dict(x=(-34.0, -10.0), y=(-15.0, 15.0))      # foot tab over the 2 top screw holes (N frame)
@@ -61,39 +80,114 @@ def anchor():
     return xf(blk - union(cut), HC.Sp)
 
 
-def cam_frame():
-    """H at the fixed tilt, in N (the moving head's head link at pan 0 / tilt TILT)"""
-    return T(0, 0, HC.TZ) @ AC.Ry(TILT)
+def cam_frame(tilt=None):
+    """H at the tilt (default TILT), in N (the moving head's head link at pan 0 / that tilt)"""
+    return T(0, 0, HC.TZ) @ AC.Ry(TILT if tilt is None else tilt)
 
 
 CYL_R = 12.0                    # axis cylinder (inside the servo's outline round its shaft: the fork clears it at any tilt)
 
 
-def tear_insert(x, y, z_face, d, r=AC.SPEC['M3']['ins'] / 2, depth=AC.SPEC['M3']['ins_d']):
-    """M3 heat-set insert hole along servo z (sideways in print): teardrop pointing up (N +z = servo -y), so it prints
-    without support; mouth widened 0.4 for the insert's lead-in"""
-    import manifold3d as m3
-    def tear(rr):
-        c = m3.CrossSection.circle(rr / math.cos(math.pi / 32), 32)
-        a = math.radians(50.0)                                           # sides 50 deg from horizontal (45 sits on the limit)
-        tip = m3.CrossSection([[(rr * math.sin(a), -rr * math.cos(a)), (-rr * math.sin(a), -rr * math.cos(a)), (0.0, -rr / math.cos(a))]])   # counter-clockwise
-        return (c + tip).translate((x, y))
-    z0, z1 = (z_face - 0.5, z_face + depth) if d > 0 else (z_face - depth, z_face + 0.5)
-    hole = tear(r).extrude(z1 - z0).translate((0, 0, z0))
-    lead = tear(r + 0.4).extrude(0.9).translate((0, 0, z_face - 0.5 if d > 0 else z_face - 0.4))
-    return hole + lead
-
-
-def horn_inserts():
-    """M3 insert holes (N frame) on both horn faces, on the hole pattern turned with the fork to TILT; returns (cuts, points)"""
-    Rt = np.linalg.inv(HC.St) @ cam_frame() @ T(0, 0, -HC.TZ) @ HC.St    # fork motion seen in the servo frame (turn about z)
-    cuts, pts = [], []
-    for z_face, d in ((-AC.LD.OUT_F, +1.0), (AC.LD.IDL_F, -1.0)):        # into the cylinder from each face
+def hole_points(tilt):
+    """the fork's 8 screw axes at a tilt: (servo-frame points on each face, z_face, direction into the neck)"""
+    Rt = np.linalg.inv(HC.St) @ cam_frame(tilt) @ T(0, 0, -HC.TZ) @ HC.St    # fork motion seen in the servo frame (turn about z)
+    out = []
+    for z_face, d in ((-AC.LD.OUT_F, +1.0), (AC.LD.IDL_F, -1.0)):
         for (x, y) in AC.HORN_HOLES:
             p = Rt @ np.array([x, y, z_face, 1.0])
-            cuts.append(xf(tear_insert(p[0], p[1], z_face, d), HC.St))
-            pts.append((HC.St @ np.array([p[0], p[1], z_face, 1.0]))[:3])
-    return cuts, pts
+            out.append((p[:2], z_face, d))
+    return out
+
+
+def _zcyl(x, y, r, z0, z1):
+    import manifold3d as m3
+    return m3.Manifold.cylinder(z1 - z0, r, r, 48).translate((x, y, z0))
+
+
+def slot_cuts():
+    """in the servo frame, both ends: 4 curved slots per face (the 4 fork screws over the whole tilt range), the nut channel
+    (a ring behind the wall) and the nut entry hole; returned in N"""
+    import manifold3d as m3
+    tilts = np.arange(TILT_RANGE[0], TILT_RANGE[1] + 0.01, 2.0)
+    per = [hole_points(t) for t in tilts]
+    cuts = []
+    for k in range(8):
+        z_face, d = per[0][k][1], per[0][k][2]
+        z0, z1 = (z_face - 0.5, z_face + FACE_WALL + 0.5) if d > 0 else (z_face - FACE_WALL - 0.5, z_face + 0.5)
+        pts = [p[k][0] for p in per]
+        for a_, b_ in zip(pts[:-1], pts[1:]):
+            cuts.append(hull(_zcyl(*a_, SLOT_W / 2, z0, z1), _zcyl(*b_, SLOT_W / 2, z0, z1)))
+    r_mid = float(np.hypot(*AC.HORN_HOLES[0]))
+    for z_face, d in ((-AC.LD.OUT_F, +1.0), (AC.LD.IDL_F, -1.0)):
+        zc0, zc1 = (z_face + FACE_WALL, z_face + FACE_WALL + CH_D) if d > 0 else (z_face - FACE_WALL - CH_D, z_face - FACE_WALL)
+        ring = _zcyl(0, 0, r_mid + CH_W / 2, zc0, zc1) - _zcyl(0, 0, r_mid - CH_W / 2, zc0 - 1, zc1 + 1)
+        cuts.append(ring)
+        p0 = hole_points(TILT)[0 if d > 0 else 4][0]                    # entry: half-way between two slots, 45 deg from a hole
+        a0 = math.atan2(p0[1], p0[0]) + math.radians(45.0)
+        ze0, ze1 = (z_face - 0.5, zc0 + 0.5) if d > 0 else (zc1 - 0.5, z_face + 0.5)
+        cuts.append(_zcyl(r_mid * math.cos(a0), r_mid * math.sin(a0), ENTRY_D / 2, ze0, ze1))
+    return xf(union(cuts), HC.St)
+
+
+# --------------------------------------------------------------------------- angle dial
+DIGITS = {'0': [[(0, 0), (1, 0), (1, 1), (0, 1), (0, 0)]], '3': [[(0, 1), (1, 1), (1, 0), (0, 0)], [(0.15, 0.5), (1, 0.5)]],
+          '4': [[(0.7, 0), (0.7, 1), (0, 0.35), (1, 0.35)]], '5': [[(1, 1), (0, 1), (0, 0.55), (1, 0.55), (1, 0), (0, 0)]],
+          '6': [[(1, 1), (0, 1), (0, 0), (1, 0), (1, 0.5), (0, 0.5)]], '7': [[(0, 1), (1, 1), (0.35, 0)]]}
+
+
+def tick_dir(t):
+    """unit vector (N x, z) from the tilt axis to the dial tick for tilt t: where the fork's pointer line (back of the
+    output prong's rim, head frame -x, head_cad.fork) points when the camera is t deg down"""
+    return np.array([-math.cos(math.radians(t)), math.sin(math.radians(t))])
+
+
+def _stroke(p, q, w, y0, y1):
+    """engraving groove from 2D (x, z) point p to q, width w, between N y0 .. y1"""
+    import manifold3d as m3
+    c = [m3.Manifold.cylinder(y1 - y0, w / 2, w / 2, 12).translate((pt[0], pt[1], y0)) for pt in (p, q)]
+    return xf(hull(*c), _XZY)
+
+
+def _xz(r, t):
+    return np.array([0.0, HC.TZ]) + r * tick_dir(t)
+
+
+def dial():
+    """(plate, engraving cuts) on the -y side (output prong side): a 3 mm plate just inside the fork prong, behind and above
+    the tilt axis, radial ticks every 5 deg (long at 30..70) with numbers; read against the fork's pointer line"""
+    import manifold3d as m3
+    D = DIAL; y0, y1 = D['y0'], D['y0'] + D['t']
+    h = D['digit_h']; w = 0.6 * h; gap = 0.35 * h
+    r_near = D['major'][1] + 1.5                                        # 40 / 60 labels (base of the text)
+    r_far = r_near + h + 1.5                                            # 30 / 50 / 70 labels (staggered: 10 deg apart is too tight)
+    r_out = r_far + h + 1.2
+    ts = np.arange(TILT_RANGE[0], TILT_RANGE[1] + 0.01, 5.0)
+    pts = [_xz(r, t) for t in np.linspace(ts[0] - 9.0, ts[-1] + 9.0, 25) for r in (D['r_in'], r_out)]
+    pts = np.array(pts)
+    poly = np.vstack([pts, [[pts[:, 0].min(), 0.0], [0.0, 0.0]]])     # down to the foot: prints on the bed, no overhang
+    plate = xf(m3.CrossSection.hull_points(poly.tolist()).extrude(y1 - y0).translate((0, 0, y0)), _XZY)
+    plate = plate - xf(cyl(D['r_in'], -60.0, 60.0), HC.St)               # clear of the prong's rim
+    cut = []
+    ge0, ge1 = y0 - 0.5, y0 + D['deep']
+    for t in ts:
+        major = abs(t % 10.0) < 1e-6
+        r0, r1 = D['major'] if major else D['minor']
+        cut.append(_stroke(_xz(r0, t), _xz(r1, t), D['stroke'], ge0, ge1))
+        if not major:
+            continue
+        txt = f'{int(t)}'; up = tick_dir(t); right = np.array([up[1], -up[0]])   # viewer on -y looking +y: x right, z up
+        c0 = _xz(r_near if int(t) % 20 == 0 else r_far, t)
+        total = len(txt) * w + (len(txt) - 1) * gap
+        for i, ch in enumerate(txt):
+            ox = -total / 2 + i * (w + gap)
+            for pl in DIGITS[ch]:
+                q = [c0 + right * (ox + px * w) + up * (py * h) for (px, py) in pl]
+                for p1, p2 in zip(q[:-1], q[1:]):
+                    cut.append(_stroke(p1, p2, D['stroke'], ge0, ge1))
+    return plate, union(cut)
+
+
+_XZY = np.array([[1, 0, 0, 0], [0, 0, 1, 0], [0, 1, 0, 0], [0, 0, 0, 1.0]])   # (x, z, y) -> N (x, y, z)
 
 
 def neck_static():
@@ -101,19 +195,19 @@ def neck_static():
     base = cyl(20.0, FOOT_T - 0.1, FOOT_T) ^ bx(-20.0, 20.0, -AC.LD.OUT_F + 0.5, AC.LD.IDL_F - 0.5, FOOT_T - 0.2, FOOT_T + 0.1)
     riser = hull(base, axis_cyl)                                         # stays between the two horn faces: the prongs clear it
     foot = union([cyl(FOOT_R, 0.0, FOOT_T), bx(*TAB['x'], *TAB['y'], 0.0, FOOT_T)])
-    body = union([foot, riser, axis_cyl])
-    cut, _ = horn_inserts()
+    plate, marks = dial()
+    body = union([foot, riser, axis_cyl, plate])
+    cut = [slot_cuts(), marks]
     for (x, y) in TOP_HOLES:                                              # M2 x 16 down into the anchor: clearance + head counterbore
         cut.append(cyl(1.2, -1.0, FOOT_T + 1.0, x=x, y=y, hole=True))
         cut.append(cyl(2.3, FOOT_T - 1.8, FOOT_T + 60.0, x=x, y=y, hole=True))
-    fork = xf(HC.fork(), cam_frame())                                     # fork at TILT: must not overlap (check), cut anyway
-    return body - union(cut) - fork
+    return body - union(cut)
 
 
 def build():
     PARTS.clear()
     PARTS['anchor'] = dict(solid=anchor(), kind='print', note='dummy pan servo in the torso sleeve, 4 x M2 pilots')
-    PARTS['neck_static'] = dict(solid=neck_static(), kind='print', note='foot + riser + tilt-axis cylinder, 8 x M3 inserts (fork at 50 deg)')
+    PARTS['neck_static'] = dict(solid=neck_static(), kind='print', note='foot + riser + tilt-axis cylinder with curved slots (tilt 30..70, 8 x M3 x 10 + nuts) + angle dial')
     PARTS['camera_fork'] = dict(solid=xf(HC.fork(), cam_frame()), kind='print (head)', note='the pan / tilt head\'s 02_camera_fork, unchanged')
     c, p = HC.camera_solid()
     PARTS['gemini2'] = dict(solid=xf(c, cam_frame()), kind='part', note='Orbbec Gemini 2, 97 g')
@@ -137,19 +231,31 @@ if __name__ == '__main__':
     a = P['anchor']['solid']
     print('anchor outside the pan servo shape (mm3, must be 0):', round((a - sv(HC.Sp)).volume(), 3))
     h = P['neck_static']['solid']
-    fork_raw = xf(HC.fork(), cam_frame())
     for n in ('gemini2', 'usb_plug', 'anchor'):
         print(f'static neck vs {n} overlap (mm3):', round((h ^ P[n]['solid']).volume(), 2))
-    body_nocut = union([cyl(FOOT_R, 0.0, FOOT_T), hull(cyl(20.0, FOOT_T - 0.1, FOOT_T) ^ bx(-20.0, 20.0, -AC.LD.OUT_F + 0.5, AC.LD.IDL_F - 0.5, FOOT_T - 0.2, FOOT_T + 0.1), xf(cyl(CYL_R, -AC.LD.OUT_F, AC.LD.IDL_F), HC.St))])
-    print('fork vs the neck before the fork cut (mm3, must be ~0):', round((fork_raw ^ body_nocut).volume(), 2))
-    _, pts = horn_inserts()
-    # every fork screw hole axis must pass through an insert centre: fork's screw cuts at TILT vs the insert points
-    fc = xf(union([AC.LD.horn_cut(AC.LD.OUT_F, AC.LD.PT, AC.LD.HORN_SCREW), AC.LD.horn_cut(AC.LD.IDL_F, AC.LD.PT + AC.LD.BOSS, AC.LD.IDL_SCREW, side=+1)]), HC.StH)
-    fc = xf(fc, cam_frame())
-    import manifold3d as m3
-    ok = sum((fc ^ m3.Manifold.sphere(0.3, 8).translate(tuple(p))).volume() > 0.01 for p in pts)
-    print(f'fork screw holes lined up with the inserts: {ok} / {len(pts)}')
-    for n in ('camera_fork',):
-        print(f'static neck vs {n} overlap (mm3):', round((h ^ P[n]['solid']).volume(), 2))
+    print('fork / camera / USB plug vs the neck over the tilt range (mm3, must be 0):')
+    c_, p_ = HC.camera_solid(); worst = 0.0
+    for t in np.arange(TILT_RANGE[0], TILT_RANGE[1] + 0.01, 2.5):
+        v = [(h ^ xf(x, cam_frame(t))).volume() for x in (HC.fork(), c_, p_)]
+        worst = max(worst, max(v))
+        if max(v) > 0.01: print(f'   tilt {t:.1f}: fork {v[0]:.2f}, camera {v[1]:.2f}, plug {v[2]:.2f}')
+    print(f'   worst {worst:.3f}')
+    bad, n_ok = 0, 0
+    for t in np.arange(TILT_RANGE[0], TILT_RANGE[1] + 0.01, 1.0):     # every screw: shank in its slot, nut in the channel
+        for (xy, z_face, d) in hole_points(t):
+            prot = SCREW_L - (AC.LD.HORN_SCREW - 2.5)                    # 6.5 mm past the prong face
+            z0, z1 = (z_face, z_face + prot) if d > 0 else (z_face - prot, z_face)
+            shank = _zcyl(*xy, 1.5, z0 + 0.05 * d, z1)
+            a_ = math.atan2(xy[1], xy[0])
+            import manifold3d as m3
+            hexn = m3.CrossSection.circle(NUT_AF / 2 / math.cos(math.pi / 6), 6).rotate(math.degrees(a_) + 30.0).translate(tuple(xy))   # flats radial
+            zn0 = z_face + FACE_WALL + 0.05 if d > 0 else z_face - FACE_WALL - NUT_H - 0.05
+            nut = hexn.extrude(NUT_H).translate((0, 0, zn0))
+            v = (h ^ xf(union([shank, nut]), HC.St)).volume()
+            if v > 0.01: bad += 1
+            else: n_ok += 1
+    print(f'screws M3 x {SCREW_L:.0f} + nuts, tilt 30..70 every 1 deg: {n_ok} clear, {bad} blocked; tip {SCREW_L - 3.5:.1f} mm past the prong '
+          f'(wall {FACE_WALL} + nut {NUT_H} = {FACE_WALL + NUT_H:.1f}, channel ends at {FACE_WALL + CH_D:.1f})')
+    print('dial ticks vs the fork pointer: tick t sits where the pointer is at tilt t (by construction, tick_dir)')
     hs, tip, ct, eng = screw_check()
     print(f'M2 x {M2_LONG:.0f}: head seat z {hs:.1f}, tip z {tip:.1f}, anchor top z {ct:.1f} -> {eng:.1f} mm into the anchor')
