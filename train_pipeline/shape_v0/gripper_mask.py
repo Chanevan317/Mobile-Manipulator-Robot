@@ -174,6 +174,8 @@ def project(c, K, size):
     v = np.floor(K[1, 1] * c[:, 1] / z + K[1, 2]).astype(np.int64)
     ok = (u >= 0) & (u < W_) & (v >= 0) & (v < H_)
     idx, zz = v[ok] * W_ + u[ok], z[ok]
+    if idx.size == 0:                                  # gripper wholly outside the picture (2026-12-30: crashed a test)
+        return np.full((H_, W_), np.inf)
     o = np.lexsort((zz, idx))                          # nearest per pixel (faster than minimum.at for big clouds)
     idx, zz = idx[o], zz[o]
     first = np.r_[True, idx[1:] != idx[:-1]]
