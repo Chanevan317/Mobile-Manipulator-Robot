@@ -21,8 +21,8 @@ parts, `view_leader.py` shows it in Isaac Sim next to the robot, and `leader_erg
   the electronics case in the yoke. Channels are sized for the cables they carry (6 in the shoulder down to 1 at the
   gripper). Between two links the bundle runs along the side of the knuckle with a slack loop (leave about 6 cm per
   knuckle). The friction-screw bosses moved to the free side of each knuckle (in v1 a link body covered one of them).
-  **The board size is an estimate: 23 × 23 × 1.6 mm, holes on a 17 mm square, chip in the middle** (shop listings; no
-  drawing found): measure one and change `EB_W` in `leader_cad.py` before printing if it differs.
+  **Board size measured (2026-12-29): 23 × 23 mm, holes on a ~16 mm square, chip in the middle.** It fits the 23.6 mm
+  pocket as drawn. The holes are not used: the cap's rim holds the board.
 - **Box-beam links** (2026-12-22, user: the thin tubes looked weak). Each link is a rounded box beam (22 × 18 mm at
   the shoulder down to 19 × 15 at the wrist, sized for its cables) along the same hand-routed path as the v2 tubes,
   with the cable channel inside. 3.5–3.9 × the bending strength of the 13–15 mm tubes; each arm 39 g heavier
