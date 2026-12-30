@@ -38,6 +38,7 @@ ap.add_argument('--server', default=None, help='"<conda env>:<script> <args>": s
 ap.add_argument('--planner', action='store_true')
 ap.add_argument('--clean', action='store_true', help='no depth noise / mask errors')
 ap.add_argument('--window', action='store_true')
+ap.add_argument('--steady_frames', type=int, default=40, help='extra still frames checked before a trial starts (0 = off, old behaviour)')
 args = ap.parse_args()
 
 import sim_app  # noqa: E402
@@ -107,12 +108,30 @@ def setup(sim, P, i):
         sim.set_robot(ready_q, ready_q['lift'], head)
         sim.settle(24)
         sim.mark()
+        if not steady(sim):                                           # 2026-12-30: objects still rolling / tipping after the
+            continue                                                  # settle failed ~6 / 50 trials in their first 0.5 s
         b, yaw, _ = sim.bottom(0)
         if abs(b[2] - sh['H']) > 0.01:
             continue
         plan = P.plan(spec, b, yaw, lift, ready_q, rng)
         return dict(ep=ep, spec=spec, lift=lift, ready_q=ready_q, plan=plan, rng=rng, j=j)
     return None
+
+
+def steady(sim, frames=None, max_move=0.002, max_tilt=3.0):
+    """hold the robot still for `frames` more frames: every object must stay within max_move (m) and max_tilt (deg) of its
+    pose at mark(), else the scene is rejected (next layout). Re-marks the poses when it passes."""
+    frames = args.steady_frames if frames is None else frames
+    if frames <= 0:
+        return True
+    sim.settle(frames)
+    for k, o in enumerate(sim.objs):
+        p, R = sim.pose(k)
+        tilt = math.degrees(math.acos(min(1.0, abs(float((R @ o['R0'].T)[2, 2])))))
+        if np.linalg.norm(p - o['p0']) > max_move or tilt > max_tilt:
+            return False
+    sim.mark()
+    return True
 
 
 sim = SS.ShapeSim(headless=not args.window)
@@ -179,7 +198,7 @@ try:
         print(f"trial {i}: {'OK  ' if ok else 'FAIL'} {reason:22s} {len(ac):4d} frames  {spec['kind']}/{spec['shape']}"
               f"  up {up * 1000:.0f} mm tilt {tilt:.0f}  plan {'yes' if tr['plan'] else 'no '}  [{n_ok}/{len(results)}]"
               f"  ({(time.time() - t0) / (i - args.first + 1):.0f} s/trial)", flush=True)
-        json.dump(dict(name=args.name, split=args.split, seed=args.seed, trials=results), open(res_path, 'w'), indent=1)
+        json.dump(dict(name=args.name, split=args.split, seed=args.seed, steady_frames=args.steady_frames, trials=results), open(res_path, 'w'), indent=1)
         np.savez_compressed(os.path.join(OUT, 'paths.npz'), **paths)
 finally:
     if sock:
